@@ -44,10 +44,50 @@ Minecraft 1.21.1, NeoForge and Fabric.
 | | |
 |---|---|
 | ![Items](docs/images/inventory.jpg) | ![Periodic Handbook](docs/images/handbook.jpg) |
-| ![Storage blocks with the element symbol](docs/images/blocks.jpg) | ![Ores](docs/images/ores.jpg) |
+| ![Storage blocks](docs/images/blocks.jpg) | ![Ores](docs/images/ores.jpg) |
 | ![Particle accelerator](docs/images/accelerator.jpg) | ![Gas lamps](docs/images/lamps.jpg) |
 
 ![Ponder scenes](docs/images/ponder.jpg)
+
+## Textures
+
+Every group of metals has its own surface: polished, soft, forged, minted, riveted, brushed or glowing. Bars, plates and storage blocks share it, so you can tell them apart by more than the color. Minerals have the shape of the real thing.
+
+**Ingots**
+
+![Ingots](docs/images/textures/ingots.png)
+
+**Nuggets**
+
+![Nuggets](docs/images/textures/nuggets.png)
+
+**Plates**
+
+![Plates](docs/images/textures/plates.png)
+
+**Minerals and crystals**
+
+![Minerals and crystals](docs/images/textures/minerals.png)
+
+**Storage blocks**
+
+![Storage blocks](docs/images/textures/blocks.png)
+
+**Ores**
+
+![Ores](docs/images/textures/ores.png)
+
+**Tools, armour and the handbook**
+
+![Tools, armour and the handbook](docs/images/textures/equipment.png)
+
+**Components**
+
+![Components](docs/images/textures/components.png)
+
+**Ion traps, elements 100 to 118**
+
+![Ion traps](docs/images/textures/ion_traps.png)
 
 ## Requirements
 
@@ -76,6 +116,12 @@ Textures, models, sounds, recipes, tags and language files are written by Python
 
 ```bash
 python3 tools/build_assets.py
+```
+
+Draw the texture pictures of this page again after a change:
+
+```bash
+python3 tools/art/gallery.py
 ```
 
 Build the jars:

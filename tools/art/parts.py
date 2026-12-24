@@ -34,7 +34,7 @@ def phosphor(body, shadow):
 def pellets():
     """Three fuel pellets."""
     whole = Sprite()
-    for x, y in ((5, 1), (1, 8), (9, 8)):
+    for x, y in ((5, 1), (2, 8), (8, 8)):
         whole.over(edged(drawing(PELLET, x, y)))
     return whole.canvas(fine_ramp(solid_ramp('#86cf4e', '#1c4e1a')))
 
@@ -94,7 +94,7 @@ COMPONENTS = {
     'solar_cell': part('solar_cell', ('#4470cc', '#14224e'), ('#c3ccd6', '#4e5a6c')),
     'lithium_cell': part('lithium_cell', STEEL, ('#e24a62', '#6c1230'), ('#ffe05a', '#b06a14')),
     'neodymium_magnet': part('horseshoe', ('#a9b4c2', '#3a4458'), ('#ea4a40', '#701420'), ('#4a80ee', '#182a72')),
-    'samarium_magnet': part('horseshoe', ('#dcb044', '#6e4214'), STEEL, STEEL),
+    'samarium_magnet': part('horseshoe', STEEL, ('#ecc04e', '#7a4a16'), ('#cf9a3a', '#643812')),
     'superconducting_wire': part('superconducting_wire', WIRE, STEEL),
     'superconducting_coil': part('superconducting_coil', WIRE, STEEL),
     'turbine_blade': part('turbine_blade', ('#c3cfdc', '#4a5468'), ('#878d9c', '#2c3040')),

@@ -25,6 +25,9 @@ def edged(s):
 
 def gem(id):
     """The item of a mineral or a crystal."""
+    if id in pixels.NINE_TONES:
+        body, shadow, *second = palette.MINERALS.get(id) or palette.CRYSTALS[id]
+        return drawing(pixels.NINE_TONES[id]).canvas(palette.gem_ramp(body, shadow), *(palette.gem_ramp(c, body) for c in second if c))
     rows = pixels.MINERALS.get(id) or pixels.CRYSTALS[id]
     if isinstance(rows, tuple):
         whole = Sprite()

@@ -4,7 +4,7 @@ Digits are the eight shades of the main ramp from dark to light, a to h, i to p 
 """
 from .core import Canvas, ramp
 from .gems import paint
-from .pixels_items import HANDBOOK, HAZMAT_SUIT, TITANIUM_SUIT, TOOLS
+from .pixels_items import CARBIDE_TOOLS, HANDBOOK, HAZMAT_SUIT, TITANIUM_SUIT, TITANIUM_TOOLS
 
 KEYS = ('01234567', 'abcdefgh', 'ijklmnop', 'qrstuvwx')
 
@@ -33,9 +33,8 @@ HAZMAT_CLOTH = ('#f8c834', '#8a4512'), ('#52c4d4', '#123e5c'), ('#5e6176', '#1b1
 BOOK = ('#4b7fd8', '#16245c'), ('#ffd95e', '#94521a'), ('#f2e6ca', '#8c7458')
 
 SPRITES = {
-    **{'titanium_' + tool: (TOOLS[tool], TITANIUM_TOOL) for tool in ('sword', 'pickaxe', 'axe', 'shovel', 'hoe')},
-    'tungsten_carbide_sword': (TOOLS['heavy_sword'], CARBIDE_TOOL),
-    **{'tungsten_carbide_' + tool: (TOOLS[tool], CARBIDE_TOOL) for tool in ('pickaxe', 'axe', 'shovel')},
+    **{'titanium_' + tool: (rows, TITANIUM_TOOL) for tool, rows in TITANIUM_TOOLS.items()},
+    **{'tungsten_carbide_' + tool: (rows, CARBIDE_TOOL) for tool, rows in CARBIDE_TOOLS.items()},
     **{'titanium_' + piece: (rows, TITANIUM_TOOL) for piece, rows in TITANIUM_SUIT.items()},
     **{'hazmat_' + piece: (rows, HAZMAT_CLOTH) for piece, rows in HAZMAT_SUIT.items()},
     'periodic_handbook': (HANDBOOK, BOOK),
@@ -44,7 +43,7 @@ SPRITES = {
 
 def icon(id):
     rows, colors = SPRITES[id]
-    return paint(rows, *colors, x=0, y=0, grip=2 if rows in TOOLS.values() else None)
+    return paint(rows, *colors, x=0, y=0, grip=2 if id.rsplit('_', 1)[-1] in TITANIUM_TOOLS else None)
 
 
 class Layer:

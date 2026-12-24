@@ -95,7 +95,7 @@ CRYSTALS = {
     'germanium': ('#c8c2d6', '#4a4266'),
     'arsenic': ('#babdb0', '#44473e'),
     'selenium': ('#c4626a', '#401830'),
-    'tellurium': ('#d6cfcc', '#625660'),
+    'tellurium': ('#d6cfcc', '#625660', '#8b8078'),
     'iodine': ('#9a5fd0', '#2a1050'),
     'astatine': ('#8a6a8c', '#241830'),
 }
@@ -117,15 +117,15 @@ MINERALS = {
     'pitchblende': ('#5f7054', '#14201c', '#a8ff48'),
     'coltan': ('#7a7294', '#201a36', '#ecb880'),
     'iridosmine': ('#d8eef2', '#486c90', '#86baf4'),
-    'zircon': ('#ee8c5c', '#7a2622', None),
+    'zircon': ('#ee8c5c', '#7a2622', '#97909a'),
     'lepidolite': ('#deaef4', '#683890', None),
     'barite': ('#c2def2', '#3d6690', None),
     'halite': ('#ffdccf', '#ae6470', None),
     'sylvite': ('#ffb074', '#a0442e', None),
     'fluorite': ('#ba8af8', '#422290', '#6ce4ca'),
     'borax': ('#f4f7ea', '#5a665b', None),
-    'apatite': ('#5cdacb', '#0e5662', None),
-    'stibnite': ('#b4c6e2', '#36446c', None),
+    'apatite': ('#5cdacb', '#0e5662', '#8e939c'),
+    'stibnite': ('#b4c6e2', '#36446c', '#7d7f8c'),
     'cinnabar': ('#d8323c', '#660c30', '#b8a79c'),
 }
 
@@ -198,3 +198,9 @@ def glow_over(ramp, id):
     """The same metal where its own light shines through."""
     glow = GLOW[id]
     return [mix_lab(c, glow, 0.7) for c in ramp[:6]] + [mix_lab(ramp[6], glow, 0.75), glow, mix_lab(glow, '#ffffff', 0.5)]
+
+
+def gem_ramp(body, shadow):
+    """Like a metal, but the light faces keep more color."""
+    ramp = metal_ramp(body, shadow)
+    return ramp[:7] + [mix_lab(body, ramp[7], 0.75), mix_lab(ramp[7], ramp[8], 0.4)]

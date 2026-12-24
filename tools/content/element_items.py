@@ -67,7 +67,7 @@ def draw_all():
         for shape in ('ingot', 'nugget', 'plate'):
             if shape == 'ingot' or a[shape]:
                 result[a['id'] + '_' + shape] = metal(shape, a['id'])
-    result.update({id: gem(id) for id in pixels.MINERALS})
+    result.update({id: gem(id) for id in palette.MINERALS})
     return result
 
 
