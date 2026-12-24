@@ -3,6 +3,8 @@
 A map has nine tones per ramp: 0 to 8 the first, a to i the second, j to r the third, A to I the fourth.
 0 to 2 are the outline from the dark to the lit side, 3 to 6 lead from the shade to the plain color, 7 and 8 are light.
 """
+from itertools import groupby
+
 from .core import Canvas, mix_lab, oklch, ramp, relight
 from .palette import metal_ramp
 from .sprites import Sprite
@@ -67,10 +69,18 @@ def grid(text, width=16):
     return rows + ['.' * width] * (16 - len(rows))
 
 
+def lit_from_left(row):
+    """Sorts neighbours of one ramp from light to dark, outlines stay where they are."""
+    result = []
+    for (index, solid), run in groupby(row, lambda c: (tone(c)[0], tone(c)[1] > 2) if tone(c) else (None, False)):
+        result += sorted(run, key=lambda c: -tone(c)[1]) if solid else run
+    return ''.join(result)
+
+
 def mirrored(text):
-    """Armour is drawn as its left half, the right half is the same in shade."""
+    """Armour is drawn as its left half. The right half has the same shape in shade, with the light from the left as well."""
     rows = grid(text, 8)
-    return [row + ''.join(key(tone(c)[0], 1) if tone(c) and tone(c)[1] == 2 else in_shade(c) for c in reversed(row)) for row in rows]
+    return [row + lit_from_left([key(tone(c)[0], 1) if tone(c) and tone(c)[1] == 2 else in_shade(c) for c in reversed(row)]) for row in rows]
 
 
 def folded(text):
