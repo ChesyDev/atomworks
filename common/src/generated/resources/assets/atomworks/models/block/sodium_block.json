@@ -1,7 +1,6 @@
 {
-  "parent": "minecraft:block/cube_column",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "side": "atomworks:block/sodium_block",
-    "end": "atomworks:block/sodium_block_top"
+    "all": "atomworks:block/sodium_block"
   }
 }

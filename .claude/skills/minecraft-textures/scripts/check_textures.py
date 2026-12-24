@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compares 16x16 textures with limits measured from Minecraft. See SKILL.md."""
+"""Compares 16x16 textures with limits measured from Minecraft and popular tech mods. See SKILL.md."""
 import argparse
 import sys
 from pathlib import Path
@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 
 LIMITS = {
     'item': {'colors': (4, 18), 'range': 0.62, 'step': 0.17, 'coverage': (0.12, 0.68), 'dark': 0.16},
-    'metal': {'colors': (4, 14), 'range': 0.32, 'step': 0.065},
+    'metal': {'colors': (4, 14), 'range': 0.48, 'step': 0.11},
     'crystal': {'colors': (4, 9), 'range': 0.40, 'step': 0.10},
     'ore': {'colors': (4, 24), 'range': 0.46, 'step': 0.105, 'coverage': (0.18, 0.38)},
     'tile': {'colors': (3, 14), 'range': 0.30, 'step': 0.065},

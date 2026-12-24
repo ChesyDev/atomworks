@@ -81,6 +81,22 @@ def mix(a, b, t):
     return rgb_hex(tuple(x + (y - x) * t for x, y in zip(ra, rb)))
 
 
+def mix_lab(a, b, t):
+    """Mix that keeps the lightness steps even for the eye."""
+    points = []
+    for value in (a, b):
+        light, chroma, hue = oklch(value)
+        points.append((light, chroma * math.cos(math.radians(hue)), chroma * math.sin(math.radians(hue))))
+    light, x, y = (p + (q - p) * t for p, q in zip(*points))
+    return from_oklch(light, math.hypot(x, y), math.degrees(math.atan2(y, x)) % 360)
+
+
+def relight(value, light):
+    """Same color with another lightness."""
+    _, chroma, hue = oklch(value)
+    return from_oklch(light, chroma, hue)
+
+
 class Canvas:
     def __init__(self, w, h, fill=None):
         self.w, self.h = w, h

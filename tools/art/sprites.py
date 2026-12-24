@@ -164,148 +164,124 @@ def disc(cx, cy, r):
     return s, at
 
 
-def ingot(foot=None):
-    """Cast bar. Top plane, left end and long front side, the edges between them catch the light."""
-    s = Sprite()
-    if foot:
-        s.art(foot, 6, 11)
-    s.art([
-        '..........66...',
-        '........66665..',
-        '......666666555',
-        '....66666665553',
-        '.887666666577843',
-        '4878666677884434',
-        '4587877884433443',
-        '454887884333443.',
-        '.55488433334....',
-        '..5583333.......',
-        '...53...........',
-    ], 0, 3)
-    s.set(15, 7, EMPTY)
-    s.set(15, 8, EMPTY)
-    return s.outline()
-
-
-def billet():
-    """Thick round bar for metals that melt too hot for casting."""
-    s = Sprite()
-    x0, y0, x1, y1, r = 4.3, 9.7, 12.4, 6.1, 3.55
-    length = math.hypot(x1 - x0, y1 - y0)
-    ux, uy = (x1 - x0) / length, (y1 - y0) / length
-    for y in range(SIZE):
-        for x in range(SIZE):
-            px, py = x + 0.5 - x0, y + 0.5 - y0
-            along, across = px * ux + py * uy, (py * ux - px * uy) / r
-            if abs(across) <= 1 and -0.2 < along and along < length + 1.5 * math.sqrt(max(0, 1 - across * across)):
-                s.set(x, y, 5 if across < -0.72 else 7 if across < -0.36 else 6 if across < 0.02 else 5 if across < 0.34 else 4 if across < 0.68 else 3)
-            if (along / 1.75) ** 2 + across ** 2 <= 1:
-                rim = (along / 1.05) ** 2 + (across / 0.68) ** 2 > 1
-                s.set(x, y, (8 if across < -0.1 else 6) if rim else 4)
-    return s.outline()
-
-
-def slab():
-    """Thin minted bar with a stamped field."""
-    return Sprite().art([
-        '.........66....',
-        '.......666665..',
-        '.....6665556665',
-        '...66655555766.',
-        '.6666555557668.',
-        '8666555576688..',
-        '4866557668833..',
-        '.48667688333...',
-        '..486688333....',
-        '...4883333.....',
-        '....4733.......',
-    ], 0, 3).outline()
-
-
-def dome():
-    """Button of melted metal from an arc plate, it rests on a thin rim."""
-    return Sprite().art([
-        '....6666.....',
-        '..77766655...',
-        '.7887666555..',
-        '.8876666555..',
-        '788766665554.',
-        '7776666655544',
-        '6666666555444',
-        '4666655554443',
-        '.44444444433.',
-        '..555444333..',
-    ], 1, 3).outline()
-
-
-def puck(core=None):
-    """Short pressed cylinder. The field on top can have a material of its own."""
-    s = Sprite().art([
-        '....8777....',
-        '..88555577..',
-        '.8555555557.',
-        '.8555555557.',
-        '.6885555776.',
-        '566677774443',
-        '566665554443',
-        '566665554443',
-        '.5666555443.',
-        '...6555443..',
-    ], 2, 3)
-    if core is not None:
-        for x, y in ((6, 4), (7, 4), (8, 4), (9, 4), *((x, y) for y in (5, 6) for x in range(4, 12)), (6, 7), (7, 7), (8, 7), (9, 7)):
-            s.mat[y, x] = core
-    return s.outline()
-
-
-PIECES = {
-    'ingot': (['..666..', '.666665', '8777765', '5877743', '.54433.'], ['87.', '654', '.4.']),
-    'rod': (['...777.', '.887665', '8666554', '4865443', '.44433.'], ['.87', '864', '44.']),
-    'bar': (['...666.', '.666667', '8666678', '.88783.', '..833..'], ['.76', '867', '.4.']),
-    'button': (['..776..', '.877665', '8876654', '7666544', '.55443.'], ['.7.', '865', '.4.']),
-    'puck': (['..8877.', '.855557', '5877775', '5665543', '.65543.'], ['.8.', '757', '64.']),
-    'jar': (['..776..', '.876655', '8766554', '6665544', '.5444..'], ['.7.', '765', '.4.']),
+# The three basic shapes stay the same for every metal, players know them from Minecraft, Create and other mods.
+INGOT = [
+    '................',
+    '................',
+    '.........222....',
+    '.......2266622..',
+    '.....22666666622',
+    '...2266666666881',
+    '.226666666688551',
+    '2886666668844540',
+    '2558866884433400',
+    '155558844333300.',
+    '1555584433300...',
+    '.1455743300.....',
+    '..1456300.......',
+    '...1100.........',
+]
+PLATE = [
+    '................',
+    '................',
+    '................',
+    '.........222....',
+    '.......2266622..',
+    '.....22666666622',
+    '...2266666666881',
+    '.226666666688400',
+    '28866666688400..',
+    '144886688400....',
+    '.004488400......',
+    '...004400.......',
+    '.....00.........',
+]
+NUGGET = [
+    '.....222........',
+    '....2876122.....',
+    '....28766561....',
+    '....17665441....',
+    '.....1655440....',
+    '......154430....',
+    '.......1000.....',
+]
+HEAP = [
+    '.......22.......',
+    '......2861......',
+    '.....267651.....',
+    '....27656541....',
+    '...2765675441...',
+    '..276566545431..',
+    '..265756454430..',
+    '..156645654340..',
+    '...1545443430...',
+    '....11443300....',
+    '......0000......',
+]
+# Glowing grains of radioactive metals.
+SPARKS = {
+    'ingot': ((10, 4), (5, 6), (6, 6), (9, 6), (3, 10), (9, 9)),
+    'plate': ((10, 5), (6, 7), (7, 7), (4, 8), (9, 7)),
+    'nugget': ((7, 6), (8, 8)),
+    'dust': ((8, 5), (5, 8), (9, 8), (4, 11), (7, 11), (11, 10)),
 }
 
 
-def nugget(shape, core=None):
-    """One nugget and a crumb next to it, in the shape of the metal."""
-    front, crumb = Sprite().art(PIECES[shape][0], 3, 5), Sprite().art(PIECES[shape][1], 10, 10)
-    if core is not None and shape == 'puck':
-        for x, tone in ((5, 7), (6, 8), (7, 8), (8, 7)):
-            front.set(x, 6, tone, core)
-        crumb.set(11, 11, 8, core)
-    return crumb.outline().over(front.outline())
+def sheen(s, first=-4, tones=(6, 7)):
+    """Two bands of light across the top, the way polished copper has them."""
+    top, light = tones
+    for y in range(SIZE):
+        for x in range(SIZE):
+            if s.ix[y, x] == top:
+                along = x - 2 * y - first
+                s.ix[y, x] = light if 0 <= along < 3 or 5 <= along < 6 else 5 if 6 <= along < 9 else top
+    return s
 
 
-HEAPS = (
-    ['.....67.....', '....7665....', '...76855....', '...656654...', '..76565453..', '..58654543..', '.5665465343.', '.6545534433.', '..44543433..', '....3433....'],
-    ['.....76.....', '....66554...', '...768655...', '..6656545...', '..75654543..', '.665464543..', '.5686544334.', '.4554543433.', '..34434333..', '....3333....'],
-    ['............', '.....676....', '...67685....', '..7656554...', '.665465443..', '.76565544543', '.55464543434', '..4543343433', '...343333...', '............'],
-)
+def roughen(s, spots):
+    for x, y in spots:
+        if s.ix[y, x] in (4, 5, 6, 7):
+            s.ix[y, x] -= 1
+    return s
 
 
-# Places where glowing grains sit in a heap.
-SPARKS = ((7, 4), (5, 7), (9, 7), (4, 10), (7, 9), (10, 10), (8, 12))
+def sparkle(s, shape, core=1):
+    for x, y in SPARKS[shape]:
+        if s.ix[y, x] > 2:
+            s.set(x, y, 7 if s.ix[y, x] > 4 else 5, core)
+    return s
 
 
-def dust(kind, core=None):
-    """Loose heap in the middle of the slot, grains are single pixels on purpose."""
-    s = Sprite().art(HEAPS[kind], 2, 3)
-    if core is not None:
-        for x, y in SPARKS:
-            if s.ix[y, x] != EMPTY:
-                s.set(x, y, 8, core)
-    return s.outline()
+def ingot(finish='plain'):
+    s = Sprite().art(INGOT)
+    if finish == 'polished':
+        sheen(s)
+    elif finish == 'rough':
+        roughen(s, ((10, 3), (8, 4), (12, 4), (6, 5), (9, 5), (4, 6), (7, 6), (11, 5), (5, 7), (8, 7), (12, 9), (8, 11), (3, 10), (10, 10)))
+    elif finish == 'glow':
+        sparkle(s, 'ingot')
+    return s
 
 
-def jar():
-    """Metal under oil. Materials: 0 metal, 1 glass, 2 oil, 3 lid."""
-    s = Sprite().art(['.665544.', '66666655', '77555554', '75555554', '75555554', '75555554', '75555554', '.555554.'], 4, 6, 1).outline()
-    s.art(['77777766', '66666655', '66666655', '66666655', '.666655.'], 4, 9, 2)
-    s.art(['.776..', '776655', '766554', '.5544.'], 5, 9, 0)
-    s.art(['8', '8', '7'], 4, 7, 1)
-    return s.over(Sprite().art(['.776655.', '87766554'], 4, 3, 3).outline())
+def plate(finish='plain'):
+    s = Sprite().art(PLATE)
+    if finish == 'polished':
+        sheen(s, -6)
+    elif finish == 'rough':
+        roughen(s, ((10, 4), (8, 5), (12, 5), (6, 6), (10, 6), (4, 7), (8, 7), (3, 8), (6, 8), (5, 9)))
+    elif finish == 'glow':
+        sparkle(s, 'plate')
+    return s
+
+
+def nugget(finish='plain'):
+    s = Sprite().art(NUGGET, 0, 4)
+    return sparkle(s, 'nugget') if finish == 'glow' else s
+
+
+def dust(finish='plain'):
+    s = Sprite().art(HEAP, 0, 3)
+    return sparkle(s, 'dust') if finish == 'glow' else s
 
 
 EMPTY_TRAP = ['11122211', '11222111', '12221111', '12211112', '11111122', '11111222', '11112221', '11122211']
@@ -319,24 +295,6 @@ def ion_trap(view=EMPTY_TRAP):
     for y in (2, 12):
         s.over(Sprite().art(['8776666555', '6655555444'], 3, y, 1).outline())
     return s
-
-
-def plate():
-    """Rolled sheet with two bands of light and a thin bright edge."""
-    s = Sprite()
-    for y in range(SIZE):
-        for x in range(SIZE):
-            if inside([(0.9, 8.4), (9.6, 3.4), (15.1, 6.2), (6.4, 11.4)], x + 0.5, y + 0.5):
-                band = x + y * 1.6
-                s.set(x, y, 7 if 15.5 < band < 18.4 or 21.8 < band < 23.2 else 6 if band < 19.8 else 5)
-    for x in range(1, 15):
-        edge = int(np.nonzero(s.ix[:, x] != EMPTY)[0].max())
-        s.set(x, edge, 7 if x < 6 else 8)
-        s.set(x, edge + 1, 4 if x < 6 else 3)
-    return s.outline()
-
-
-SHAPES = {'ingot': ingot, 'rod': billet, 'bar': slab, 'button': dome, 'puck': puck}
 
 
 def lit_outline(canvas, share=0.3):

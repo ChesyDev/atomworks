@@ -1,180 +1,159 @@
-"""Storage blocks: calm metal plates with an engraved element symbol, crystals and alloys. Rules: .claude/skills/minecraft-textures."""
+"""Storage blocks. The pattern tells the group of the metal, the color tells the metal. Rules: .claude/skills/minecraft-textures."""
 import math
 
 import numpy as np
 
 from .blocks import spread, torus, voronoi
-from .core import Canvas, from_oklch, mix, oklch
+from .core import Canvas, from_oklch, mix_lab, oklch
+from .palette import CRYSTALS as CRYSTAL_COLORS
+from .palette import GLOW, METALS, metal_ramp
 
 SIZE = 16
-# Lightness and hue change of each shade, index 4 is the midtone.
-STEPS = ((-0.20, 9), (-0.14, 7), (-0.085, 4), (-0.04, 2), (0, 0), (0.04, -2), (0.08, -4), (0.115, -6))
 
-CAPS = {
-    'A': ' ## /#  #/#  #/####/#  #/#  #/#  #', 'B': '### /#  #/#  #/### /#  #/#  #/### ', 'C': ' ## /#  #/#   /#   /#   /#  #/ ## ',
-    'D': '### /#  #/#  #/#  #/#  #/#  #/### ', 'E': '####/#   /#   /### /#   /#   /####', 'G': ' ## /#  #/#   /# ##/#  #/#  #/ ###',
-    'H': '#  #/#  #/#  #/####/#  #/#  #/#  #', 'I': '###/ # / # / # / # / # /###', 'L': '#   /#   /#   /#   /#   /#   /####',
-    'M': '#   #/## ##/# # #/# # #/#   #/#   #/#   #', 'N': '#  #/## #/## #/# ##/# ##/#  #/#  #', 'O': ' ## /#  #/#  #/#  #/#  #/#  #/ ## ',
-    'P': '### /#  #/#  #/### /#   /#   /#   ', 'R': '### /#  #/#  #/### /# # /#  #/#  #', 'S': ' ###/#   /#   / ## /   #/   #/### ',
-    'T': '#####/  #  /  #  /  #  /  #  /  #  /  #  ', 'U': '#  #/#  #/#  #/#  #/#  #/#  #/ ## ', 'V': '#   #/#   #/#   #/#   #/ # # / # # /  #  ',
-    'W': '#   #/#   #/#   #/# # #/# # #/## ##/#   #', 'Y': '#   #/#   #/ # # /  #  /  #  /  #  /  #  ', 'K': '#  #/#  #/# # /##  /# # /#  #/#  #',
-    'Z': '####/   #/  # / #  /#   /#   /####',
+
+def block_ramp(id):
+    """Eight tones from the frame in the shadow to the glint, 5 is the plain metal."""
+    body, shadow = (METALS.get(id) or CRYSTAL_COLORS[id])[:2]
+    light = oklch(body)[0]
+    lift = min(0.75, 0.12 / max(0.001, 1 - light))
+    return [mix_lab(shadow, body, t) for t in (0.14, 0.28, 0.44, 0.60, 0.74, 0.86)] + [body, mix_lab(body, '#ffffff', lift)]
+
+
+def grid(fn):
+    return np.array([[fn(x, y) for x in range(SIZE)] for y in range(SIZE)])
+
+
+def framed(inner):
+    """Dark outer line, a bright bevel inside it, then the field."""
+    def tone(x, y):
+        ring, lit, dark = min(x, y, 15 - x, 15 - y), min(x, y), max(x, y)
+        if ring > 1:
+            return inner(x, y)
+        if x + y == 15:
+            return 2 if ring == 0 else 4
+        if x + y < 15:
+            return 3 if ring == 0 else 7
+        return 1 if ring == 0 else 2
+    return grid(tone)
+
+
+def shine(x, y):
+    d = x + y
+    return 7 if d == 10 else 6 if d in (8, 9, 11, 17) else 4 if d > 21 else 5
+
+
+def polished():
+    """Hard metals: frame and a band of light."""
+    return framed(shine)
+
+
+def bars():
+    """Rare earths: three cast bars on top of each other."""
+    def tone(x, y):
+        row = y % 5
+        if y == 15:
+            return 1
+        base = (7, 5, 5, 4, 2)[row]
+        if x in (0, 15):
+            return (6, 6, 5, 5, 2)[row] if x == 0 else (5, 4, 3, 3, 1)[row]
+        if row == 1 and x < 7 or row == 2 and x < 4:
+            return 6
+        if row == 2 and x > 10 or row == 1 and x > 13:
+            return 4
+        return base
+    return grid(tone)
+
+
+def soft():
+    """Soft metals: no frame, broad bands of light run across."""
+    steps = (0, 0, 1, 1, 0, 0, -1, -1, 0, 0, 1, 1, 0, 0, -1, -1)
+    def tone(x, y):
+        if (x, y) in ((15, 0), (0, 15)):
+            return 4
+        if x == 0 or y == 0:
+            return 7 if x + y < 11 else 6
+        if x == 15 or y == 15:
+            return 2 if x + y > 18 else 3
+        d = x + y + steps[y]
+        return 7 if 7 <= d <= 9 else 6 if d < 7 or d in (10, 11, 17, 18) else 5 if d < 23 else 4
+    return grid(tone)
+
+
+def riveted():
+    """High melting metals: plate with a bolt in every corner."""
+    ix = framed(lambda x, y: 6 if y in (2, 3) else 4 if y in (12, 13) else 5)
+    for x in (3, 11):
+        for y in (3, 11):
+            ix[y:y + 2, x:x + 2] = ((7, 5), (4, 1))
+            ix[y + 2, x:x + 2] = 3
+    return ix
+
+
+def minted():
+    """Precious metals: a sunken field with a band of light."""
+    def tone(x, y):
+        ring = min(x, y, 15 - x, 15 - y)
+        if ring == 2:
+            return 5
+        if ring == 3:
+            return 4 if x + y == 15 else 2 if x + y < 15 else 7
+        return shine(x + 1, y)
+    return framed(tone)
+
+
+def forged():
+    """Heavy dull metals: broad dents of a hammer."""
+    dents = ((3, 3, 2.6), (9, 2.5, 2.4), (6, 7.5, 2.8), (12, 7, 2.5), (2.5, 11.5, 2.4), (9, 12, 2.7), (13, 12.5, 1.8))
+    def tone(x, y):
+        for a, b, r in dents:
+            d = math.hypot(x - a, y - b)
+            if d <= r:
+                return 4 if (x - a) + (y - b) < -r * 0.45 else 6 if (x - a) + (y - b) > r * 0.75 else 5
+        return 5
+    return framed(tone)
+
+
+GROUPS = {
+    'soft': ('lithium', 'sodium', 'potassium', 'rubidium', 'cesium', 'magnesium', 'calcium', 'strontium', 'barium', 'gallium', 'indium', 'tin', 'bismuth', 'antimony'),
+    'riveted': ('beryllium', 'zirconium', 'niobium', 'molybdenum', 'hafnium', 'tantalum', 'tungsten', 'rhenium', 'vanadium'),
+    'minted': ('ruthenium', 'rhodium', 'palladium', 'silver', 'osmium', 'iridium', 'platinum'),
+    'forged': ('manganese', 'cadmium', 'thallium', 'lead'),
+    'bars': ('scandium', 'yttrium', 'lanthanum', 'cerium', 'praseodymium', 'neodymium', 'samarium', 'europium', 'gadolinium', 'terbium', 'dysprosium', 'holmium', 'erbium',
+             'thulium', 'ytterbium', 'lutetium'),
 }
-# Small letters stand on the same line, the first row is counted from the top of the capital.
-SMALL = {
-    'a': (2, ' ## /   #/ ###/#  #/ ###'), 'b': (0, '#   /#   /### /#  #/#  #/#  #/### '), 'c': (2, ' ##/#  /#  /#  / ##'), 'd': (0, '   #/   #/ ###/#  #/#  #/#  #/ ###'),
-    'e': (2, ' ## /#  #/####/#   / ###'), 'f': (0, ' ##/#  /## /#  /#  /#  /#  '), 'g': (2, ' ###/#  #/#  #/ ###/   #/ ## '), 'h': (0, '#   /#   /### /#  #/#  #/#  #/#  #'),
-    'i': (0, '#/ /#/#/#/#/#'), 'l': (0, '# /# /# /# /# /# / #'), 'm': (2, '#### /# # #/# # #/# # #/# # #'), 'n': (2, '### /#  #/#  #/#  #/#  #'),
-    'o': (2, ' ## /#  #/#  #/#  #/ ## '), 'p': (2, '### /#  #/#  #/### /#   /#   '), 'r': (2, '# #/## /#  /#  /#  '), 's': (2, ' ##/#  / # /  #/## '),
-    't': (0, ' # / # /###/ # / # / # /  #'), 'u': (2, '#  #/#  #/#  #/#  #/ ###'), 'y': (2, '#  #/#  #/#  #/ ###/   #/ ## '),
-}
-FLAME = {'lithium': '#c23a44', 'sodium': '#d8892c', 'potassium': '#8c62bc', 'rubidium': '#a83a62', 'cesium': '#3f74c8'}
+PATTERNS = {'soft': soft, 'riveted': riveted, 'minted': minted, 'forged': forged, 'bars': bars, 'polished': polished}
+GROUP_OF = {id: group for group, members in GROUPS.items() for id in members}
 
 
-def shades(color, strength=1.0):
-    """Quiet ramp of eight shades around the color."""
-    light, chroma, hue = oklch(color)
-    light = min(light, 0.86)
-    return [from_oklch(max(0.05, min(0.97, light + d * strength)), chroma * (1.12 if d < 0 else 0.94), hue + turn * (1 if 118 < hue < 290 else -1)) for d, turn in STEPS]
-
-
-def letters(symbol):
-    """Pixels of the symbol, centred in 16 by 16."""
-    parts = []
-    for ch in symbol:
-        row, art = SMALL[ch] if ch.islower() else (0, CAPS[ch])
-        parts.append((row, art.split('/')))
-    width = sum(len(a[0]) for _, a in parts) + len(parts) - 1
-    x = (SIZE - width + 1) // 2
-    result = set()
-    for row, art in parts:
-        for dy, line in enumerate(art):
-            for dx, ch in enumerate(line):
-                if ch == '#':
-                    result.add((x + dx, 4 + row + dy))
-        x += len(art[0]) + 1
-    return result
-
-
-def engrave(ix, symbol, dark=0, light=6):
-    """Cuts the symbol into the plate. The lower edge of every stroke catches the light."""
-    mark = letters(symbol)
-    for x, y in mark:
-        ix[y, x] = dark
-    for x, y in mark:
-        if (x, y + 1) not in mark and (x, y + 2) not in mark and y + 1 < SIZE - 1:
-            ix[y + 1, x] = light
-    return ix
-
-
-def plate():
-    """Polished metal: a frame, a bright bevel inside it and two broad bands of light."""
-    ix = np.full((SIZE, SIZE), 4)
-    for y in range(SIZE):
-        for x in range(SIZE):
-            d = x + y
-            ix[y, x] = 6 if d in (8, 9) else 5 if d in (7, 10, 11, 19, 20) else 3 if d > 23 else 4
-    ix[1, 1:15], ix[1:15, 1] = 6, 6
-    ix[14, 1:15], ix[1:15, 14] = 2, 2
-    ix[1, 14], ix[14, 1], ix[1, 1] = 4, 4, 7
-    ix[0, :], ix[:, 0] = 3, 3
-    ix[15, :], ix[:, 15] = 2, 2
-    ix[0, 15], ix[15, 0] = 2, 2
-    return ix
-
-
-def bolts():
-    """High melting metal: one bolt in every corner."""
-    ix = plate()
-    for x in (2, 12):
-        for y in (2, 12):
-            ix[y:y + 2, x:x + 2] = ((7, 3), (3, 1))
-    return ix
-
-
-def inset():
-    """Noble metal: a second, sunken field like on a minted bar."""
-    ix = plate()
-    ix[3, 3:13], ix[3:13, 3] = 2, 2
-    ix[12, 3:13], ix[3:13, 12] = 7, 7
-    ix[3, 12], ix[12, 3] = 4, 4
-    return ix
-
-
-def disc():
-    """Rare earth: a round button melted into the plate."""
-    ix = plate()
-    for y in range(2, 14):
-        for x in range(2, 14):
-            r = math.hypot(x - 7.5, y - 7.5)
-            if r > 6.3:
-                ix[y, x] = 3
-            elif r > 5.4:
-                ix[y, x] = 7 if x + y < 13 else 2 if x + y > 17 else 4
-    return ix
-
-
-SHAPES = {'ingot': plate, 'rod': bolts, 'bar': inset, 'button': disc, 'puck': plate, 'jar': plate}
-
-
-def colored(ix, ramp, frame=None, rings=1):
-    """Paints an index plate, the outer rings can have another ramp."""
+def colored(ix, ramp):
     c = Canvas(SIZE, SIZE)
     for y in range(SIZE):
         for x in range(SIZE):
-            ring = min(x, y, 15 - x, 15 - y)
-            c.set(x, y, (frame if frame and ring < rings else ramp)[ix[y, x]])
+            c.set(x, y, ramp[ix[y, x]])
     return c
 
 
-def metal_block(shape, color, symbol=None, id=None):
-    """One face of a metal block, without a symbol for top and bottom."""
-    ramp, ix = shades(color), SHAPES[shape]()
-    if shape == 'puck':
-        return glowing(color, symbol)
-    if symbol:
-        engrave(ix, symbol)
-    if shape == 'jar':
-        ix[2, 2:14], ix[2:14, 2] = 6, 6
-        ix[13, 2:14], ix[2:14, 13] = 2, 2
-        if symbol:
-            engrave(ix, symbol)
-        return colored(ix, ramp, shades(FLAME[id], 1.1), 2)
-    return colored(ix, ramp)
+def metal_block(id):
+    if METALS[id][2] == 'glow':
+        return glowing(id)
+    return colored(PATTERNS[GROUP_OF.get(id, 'polished')](), block_ramp(id))
 
 
-def glowing(color, symbol):
-    """Radioactive metal: darker plate, the symbol glows and lights up the pixels around it."""
-    light, chroma, hue = oklch(color)
-    ramp = shades(from_oklch(min(light, 0.52), chroma * 0.8, hue))
-    glow = from_oklch(0.88, max(chroma * 1.7, 0.12), hue)
-    ix = plate()
+def glowing(id):
+    """Radioactive metals: the glow breaks through the middle of a dark frame."""
+    ramp, glow = block_ramp(id), GLOW[id]
+    ix = framed(lambda x, y: 4)
     c = colored(ix, ramp)
-    if symbol:
-        mark = letters(symbol)
-        for y in range(2, 14):
-            for x in range(1, 15):
-                near = min((math.hypot(x - a, y - b) for a, b in mark), default=9)
-                if near == 0:
-                    c.set(x, y, glow)
-                elif near < 1.5:
-                    c.set(x, y, mix(ramp[4], glow, 0.24))
-    else:
-        for y in range(4, 12):
-            for x in range(4, 12):
-                r = math.hypot(x - 7.5, y - 7.5)
-                if r < 2.2:
-                    c.set(x, y, glow)
-                elif r < 4:
-                    c.set(x, y, mix(ramp[4], glow, 0.24))
+    for y in range(2, 14):
+        for x in range(2, 14):
+            r = max(abs(x - 7.5), abs(y - 7.5)) * 0.55 + math.hypot(x - 7.5, y - 7.5) * 0.5
+            c.set(x, y, mix_lab(glow, '#ffffff', 0.35) if r < 1.7 else glow if r < 2.8 else mix_lab(glow, ramp[5], 0.5) if r < 3.9 else ramp[5] if r < 5.2 else ramp[3])
     return c
 
 
-def facets(color, seed, count, sx=1.0, sy=1.0, strength=1.0, turn=1.0):
-    """Broken crystal: many small faces, each one is light at the top left and falls off to the bottom right."""
-    ramp = shades(color, strength)
-    points = spread(seed, count)
-    cell, near, _ = voronoi(points, sx=sx, sy=sy)
+def chunks(id, seed, count, sx=1.0, sy=1.0):
+    """Broken crystals side by side. Every piece is flat, with a lit edge and a dark edge."""
+    cell, _, _ = voronoi(spread(seed, count), sx=sx, sy=sy)
     touching = {n: set() for n in range(count)}
     for axis in (0, 1):
         for a, b in zip(cell.flat, np.roll(cell, -1, axis).flat):
@@ -184,77 +163,110 @@ def facets(color, seed, count, sx=1.0, sy=1.0, strength=1.0, turn=1.0):
     level = {}
     for n in sorted(touching, key=lambda k: -len(touching[k])):
         used = [level[m] for m in touching[n] if m in level]
-        level[n] = min((3, 4, 5), key=lambda v: (used.count(v), (v * 7 + n + seed) % 3))
-    c = Canvas(SIZE, SIZE)
-    size = SIZE / math.sqrt(count)
-    for y in range(SIZE):
-        for x in range(SIZE):
-            px, py = points[cell[y, x]]
-            fall = (torus(x + 0.5 - px) * sx * turn + torus(y + 0.5 - py) * sy) / size
-            c.set(x, y, ramp[max(0, min(7, int(round(level[cell[y, x]] - fall * 3.6))))])
-    return c
+        level[n] = min((4, 5, 3), key=lambda v: (used.count(v), (v * 7 + n + seed) % 3))
+    def tone(x, y):
+        me = cell[y, x]
+        lit = cell[y - 1, x] != me or cell[y, x - 1] != me
+        dark = cell[(y + 1) % SIZE, x] != me or cell[y, (x + 1) % SIZE] != me
+        inner = cell[y - 2, x] != me or cell[y, x - 2] != me
+        return max(0, min(7, level[me] + (0 if lit and dark else 2 if lit else -2 if dark else 1 if inner else 0)))
+    return colored(grid(tone), block_ramp(id))
+
+
+def layers(id, breaks):
+    """Thin sheets on top of each other, each one is broken at another place."""
+    def tone(x, y):
+        row, v = y // 3, y % 3
+        if y == 15:
+            return 1
+        if (x - breaks[row]) % SIZE == 0:
+            return 1
+        after = (x - breaks[row]) % SIZE
+        return (7 if after < 4 else 6 if after < 9 else 5, 5 if after < 6 else 4, 2)[v]
+    return colored(grid(tone), block_ramp(id))
+
+
+def gem(id):
+    """Cut crystal: steps that go down to a flat field."""
+    def tone(x, y):
+        ring = min(x, y, 15 - x, 15 - y)
+        if ring >= 5:
+            return 7 if x + y in (12, 13) else 6 if x + y == 14 else 5
+        if x + y == 15:
+            return 4
+        return ((3, 7, 5, 6, 3) if x + y < 15 else (1, 3, 2, 4, 6))[ring]
+    return colored(grid(tone), block_ramp(id))
+
+
+def grains(id):
+    """Pressed powder that is darker in the middle."""
+    rough = np.random.default_rng(7).random((SIZE, SIZE))
+    def tone(x, y):
+        ring = min(x, y, 15 - x, 15 - y)
+        if ring == 0:
+            return 6 if x + y < 15 else 2
+        r = math.hypot(x - 7.5, y - 7.5)
+        base = 5 if r > 6.6 else 4 if r > 4 else 3
+        return base + (1 if rough[y, x] > 0.86 else -1 if rough[y, x] < 0.12 else 0)
+    return colored(grid(tone), block_ramp(id))
 
 
 CRYSTALS = {
-    'boron': lambda: facets('#54463c', 5, 11),
-    'graphite': lambda: facets('#41434f', 11, 9, sx=0.45, sy=1.6, strength=0.9),
-    'silicon': lambda: facets('#66708f', 4, 9, strength=1.15),
-    'phosphorus': lambda: facets('#ab3a2e', 21, 12),
-    'sulfur': lambda: facets('#dcbf3a', 8, 11, strength=1.15),
-    'germanium': lambda: facets('#96948f', 14, 8, strength=1.1),
-    'arsenic': lambda: facets('#7f8777', 31, 12, sx=0.8, sy=1.2),
-    'selenium': lambda: facets('#83484e', 17, 10, sx=1.5, sy=0.55),
-    'tellurium': lambda: facets('#b3a698', 23, 10, sx=1.5, sy=0.55, strength=1.1),
-    'iodine': lambda: facets('#603b82', 27, 11, sx=0.7, sy=1.3, strength=1.15),
+    'boron': lambda: chunks('boron', 8, 6),
+    'graphite': lambda: layers('graphite', (4, 11, 1, 8, 14)),
+    'silicon': lambda: gem('silicon'),
+    'phosphorus': lambda: grains('phosphorus'),
+    'sulfur': lambda: chunks('sulfur', 5, 7),
+    'germanium': lambda: gem('germanium'),
+    'arsenic': lambda: chunks('arsenic', 21, 6, sx=0.9, sy=1.1),
+    'selenium': lambda: chunks('selenium', 20, 7, sx=1.5, sy=0.6),
+    'tellurium': lambda: chunks('tellurium', 14, 8, sx=1.6, sy=0.6),
+    'iodine': lambda: chunks('iodine', 22, 8, sx=0.7, sy=1.3),
 }
 
 
-def steel(color):
+def steel():
     """Two riveted plates."""
-    ix = plate()
-    ix[7, :], ix[8, :] = 2, 6
-    ix[7, 15], ix[8, 15] = 1, 4
-    for x in (2, 13):
-        for y in (2, 5, 10, 13):
-            ix[y, x] = 6
-            ix[y + 1, x] = 2
-    ix[7, 2] = ix[7, 13] = 2
-    ix[14, 2] = ix[14, 13] = 2
-    return colored(ix, shades(color))
+    def tone(x, y):
+        v = y % 8
+        if v == 0 or x == 0:
+            return 4 if v == 7 or x == 15 else 7
+        if v == 7 or x == 15:
+            return 1
+        if x in (2, 13) and v in (2, 3, 5):
+            return 7 if v in (2, 5) else 2
+        return 6 if x + v in (9, 10) else 4 if v == 6 else 5
+    return colored(grid(tone), block_ramp('steel'))
 
 
-def stainless(color):
+def stainless():
     """Four brushed panels."""
-    ix = np.full((SIZE, SIZE), 4)
-    for y in range(SIZE):
-        for x in range(SIZE):
-            u, v = x % 8, y % 8
-            ix[y, x] = 6 if v == 0 or u == 0 else 3 if v == 7 or u == 7 else 5 if (u + v) in (5, 6) else 4
-    return colored(ix, shades(color, 0.8))
+    def tone(x, y):
+        u, v = x % 8, y % 8
+        if u == 0 or v == 0:
+            return 4 if u == 7 or v == 7 else 7
+        if u == 7 or v == 7:
+            return 2
+        return 6 if u + v in (5, 6) else 4 if u + v > 11 else 5
+    return colored(grid(tone), block_ramp('stainless_steel'))
 
 
-def superalloy(color):
+def superalloy():
     """Heat plate with a raised cross."""
-    ix = plate()
-    for y in range(2, 14):
-        for x in range(2, 14):
-            a, b = abs(x - y), abs(x + y - 15)
-            if a <= 1 or b <= 1:
-                ix[y, x] = 6 if (a == 1 and y < x) or (b == 1 and x + y < 15) else 5
-            elif a == 2 and y > x or b == 2 and x + y > 15:
-                ix[y, x] = 2
-    return colored(ix, shades(color))
+    def tone(x, y):
+        a, b = x - y, x + y - 15
+        if abs(a) <= 1 or abs(b) <= 1:
+            return 7 if a == 1 or b == -1 else 6
+        return 2 if a in (-2, -3) or b in (2, 3) else 4
+    return colored(framed(tone), block_ramp('superalloy'))
 
 
-def carbide(color, symbol='WC'):
+def carbide():
     """Dark plate with golden bolts."""
-    ix = bolts()
-    if symbol:
-        engrave(ix, symbol)
-    c, gold = colored(ix, shades(color)), shades('#c9983e', 1.3)
-    for x in (2, 12):
-        for y in (2, 12):
-            for dy, row in enumerate(((7, 4), (4, 1))):
+    c, gold = colored(framed(lambda x, y: 3 if (x + y) % 4 == 0 or (x - y) % 4 == 0 else 5), block_ramp('tungsten_carbide')), metal_ramp('#f3c552', '#7c4a1c')
+    for x in (2, 11):
+        for y in (2, 11):
+            for dy, row in enumerate(((2, 2, 1), (2, 8, 1), (1, 5, 0))):
                 for dx, i in enumerate(row):
                     c.set(x + dx, y + dy, gold[i])
     return c

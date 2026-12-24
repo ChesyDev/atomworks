@@ -3,6 +3,7 @@ import math
 
 from . import sprites
 from .core import mix
+from .palette import gem_ramp, metal_ramp
 from .sprites import EMPTY, SIZE, Sprite, disc, lathe, tones
 
 STEEL, DARK, COPPER, BRASS, GLASS, PAPER = '#a3adb9', '#4a4f5e', '#c37a4e', '#d8a648', '#a5c3d2', '#dfe2e4'
@@ -13,14 +14,13 @@ def pic(rows, x, y, *colors, outline=True, contrast=1.0):
     return (s.outline() if outline else s).canvas(*(tones(c, contrast) for c in colors))
 
 
-def heap(kind, color, *grains, contrast=1.0):
+def heap(color, *grains, contrast=1.0):
     """Powder, the other colors are mixed in as single grains."""
-    s = sprites.dust(kind)
-    if grains:
-        for y in range(SIZE):
-            for x in range(SIZE):
-                if s.ix[y, x] > 3 and (x * 7 + y * 5) % 9 < 5:
-                    s.mat[y, x] = 1 + (x * 3 + y * 7) % len(grains)
+    s = sprites.dust()
+    for y in range(SIZE):
+        for x in range(SIZE):
+            if grains and s.ix[y, x] > 3 and (x * 7 + y * 5) % 9 < 5:
+                s.mat[y, x] = 1 + (x * 3 + y * 7) % len(grains)
     return s.canvas(tones(color, contrast), *(tones(g) for g in grains))
 
 
@@ -35,23 +35,23 @@ def rod(window, seed=0, tip=STEEL):
     return s.outline().canvas(tones(window, 1.15), tones(tip))
 
 
-def boule(color):
-    """Single crystal pulled from a melt: a long point that ends in a round body."""
+def boule(body, shadow):
+    """Single crystal pulled from a melt: a thin neck, a cone and a long round body."""
     return Sprite().art([
         '...76...',
         '...76...',
         '..8765..',
-        '..8765..',
-        '.887654.',
-        '.887654.',
-        '88776554',
-        '87876554',
-        '87876554',
-        '87876554',
-        '87866544',
-        '76665544',
-        '.555444.',
-    ], 4, 1).outline().canvas(tones(color, 1.15))
+        '.876655.',
+        '87766554',
+        '87766554',
+        '87666554',
+        '87666554',
+        '87666544',
+        '87665544',
+        '87665544',
+        '76655443',
+        '.655443.',
+    ], 4, 1).outline().canvas(gem_ramp(body, shadow))
 
 
 def wafer(color, shine):
@@ -65,7 +65,8 @@ def wafer(color, shine):
         if math.hypot(dx, dy) > 5.2:
             s.set(x, y, 7 if band < -2 else 5, 0)
     s.ix[13, :] = EMPTY
-    return s.outline().canvas(tones(color), *(tones(mix(color, c, 0.85)) for c in shine))
+    s.outline().mat[s.ix < 3] = 0
+    return s.canvas(tones(color), *(tones(mix(color, c, 0.85)) for c in shine))
 
 
 def lens(color, ring):
@@ -83,7 +84,7 @@ def lens(color, ring):
 
 
 def alumina():
-    return heap(1, '#dfe6ea')
+    return heap('#dfe6ea')
 
 
 def caustic_soda():
@@ -165,11 +166,11 @@ def anode_sludge():
 
 
 def light_lanthanide_concentrate():
-    return heap(1, '#dcd6cc', '#e7b6cc', '#d6e0a2', '#c9b9e4')
+    return heap('#dcd6cc', '#e7b6cc', '#d6e0a2', '#c9b9e4')
 
 
 def heavy_lanthanide_concentrate():
-    return heap(1, '#c0a296', '#d98e6e', '#cf7f9c', '#a9c486')
+    return heap('#c0a296', '#d98e6e', '#cf7f9c', '#a9c486')
 
 
 def platinum_group_residue():
@@ -203,11 +204,11 @@ def carbon_fiber():
 
 
 def polymer_sheet():
-    return sprites.plate().canvas(tones('#e39a40', 1.1))
+    return sprites.plate().canvas(metal_ramp('#f2ae5a', '#8c4a1c'))
 
 
 def silicon_boule():
-    return boule('#6e7a9c')
+    return boule('#93a2d0', '#272f5c')
 
 
 def silicon_wafer():
@@ -215,7 +216,7 @@ def silicon_wafer():
 
 
 def gallium_arsenide_boule():
-    return boule('#75608f')
+    return boule('#a487c4', '#38204e')
 
 
 def gallium_arsenide_wafer():
@@ -223,7 +224,7 @@ def gallium_arsenide_wafer():
 
 
 def ruby_boule():
-    return boule('#c92f4c')
+    return boule('#f0506a', '#6c0e34')
 
 
 def ruby_lens():
@@ -231,7 +232,7 @@ def ruby_lens():
 
 
 def garnet_boule():
-    return boule('#a25fd2')
+    return boule('#bf7cf2', '#46207c')
 
 
 def garnet_lens():
@@ -347,18 +348,21 @@ def solar_cell():
 
 def lithium_cell():
     return pic([
-        '..5764...',
-        '876665544',
-        'ghgffffee',
-        'ghfffrfee',
-        'ghffrrfee',
-        'ghfrrrree',
-        'ghffrrfee',
-        'ghffrfffd',
-        'gffffffed',
-        'fffeeeedd',
-        '655554443',
-    ], 3, 3, STEEL, '#d63f5c', '#f4f1e6')
+        '..8765..',
+        '.877665.',
+        '87766554',
+        '76655443',
+        'hggffeed',
+        'hgffrfed',
+        'hgfrqfed',
+        'hgrqqped',
+        'hgffqped',
+        'hgfqpeed',
+        'hgfpeeed',
+        'gffeeedd',
+        '76655443',
+        '.655443.',
+    ], 4, 1, STEEL, '#d8445e', '#f2cf4a')
 
 
 def neodymium_magnet():
@@ -383,18 +387,22 @@ def samarium_magnet():
 
 
 def superconducting_wire():
-    return pic([
-        'hgg......ff',
-        'hgf887766fe',
-        'hgf333333fe',
-        'hgf877665fe',
-        'hgf333333fe',
-        'hgf877665fe',
-        'hgf333333fe',
-        'hgf776554fe',
-        'gfe......ed',
-        '.......65..',
-    ], 2, 3, '#7e6ed6', STEEL)
+    """Drum seen from the side, the wire lies in tight turns."""
+    s = Sprite()
+    for y in range(4, 13):
+        for x in range(2, 9):
+            s.set(x, y, (7, 7, 6, 6, 5, 5, 4, 4, 3)[y - 4] - (2 if (x + y // 3) % 2 else 0), 0)
+    for x, y in ((2, 4), (2, 12)):
+        s.set(x, y, EMPTY)
+    s.outline()
+    drum = Sprite()
+    for y in range(SIZE):
+        for x in range(SIZE):
+            r = math.hypot((x + 0.5 - 10.8) / 3.1, (y + 0.5 - 8.5) / 5.4)
+            if r <= 1:
+                side = (x - 10.3) / 3.1 + (y - 8) / 5.4
+                drum.set(x, y, 1 if r < 0.3 else 3 if r < 0.5 and side < 0 else 7 if side < -0.6 else 6 if side < 0.1 else 5 if side < 0.7 else 4, 1)
+    return s.over(drum.outline()).canvas(gem_ramp('#a994ff', '#32208a'), tones('#8d97a8'))
 
 
 def superconducting_coil():
@@ -409,20 +417,21 @@ def superconducting_coil():
 
 def turbine_blade():
     return pic([
-        '........77.',
-        '......87766',
-        '.....877665',
-        '....8776655',
-        '...8776655.',
-        '..87766554.',
-        '..8766554..',
-        '.8766554...',
-        '.766554....',
-        'fe6554.....',
-        'gfeed......',
-        '.gfed......',
-        '..fe.......',
-    ], 3, 1, '#a9b3be', '#7d7f8a')
+        '..........76.',
+        '.........8766',
+        '........87665',
+        '.......877654',
+        '......8776544',
+        '.....8776654.',
+        '.....876654..',
+        '....8776543..',
+        '....876543...',
+        '...8765443...',
+        '..g766543....',
+        '.hgfe54......',
+        'hgffed.......',
+        '.fedd........',
+    ], 2, 1, '#b8c4d2', '#6c6f80')
 
 
 def empty_fuel_rod():
@@ -446,42 +455,38 @@ def spent_fuel_rod():
 
 
 def control_rod():
-    return pic([
-        '...7665...',
-        '.87666554.',
-        '8766655544',
-        '.fe.fe.fe.',
-        '.fe.fe.fe.',
-        '.fe.fe.fe.',
-        '.fe.fe.fe.',
-        '.fe.fe.fe.',
-        '.fe.fe.fe.',
-        '.ed.ed.ed.',
-    ], 3, 3, STEEL, '#54586a')
+    """Same form as a fuel rod, but dark and with a warning band at the grip."""
+    s, at = lathe(lambda t: 2.1, (2.6, 13.4), (13.4, 2.6), (7, 6, 5, 4))
+    for (x, y), t in at.items():
+        if t < 2.2 or t > 13:
+            s.mat[y, x] = 1
+        elif 7.6 < t < 12:
+            s.mat[y, x] = 2 if int((t - 7.6) / 1.1) % 2 == 0 else 0
+    return s.outline().canvas(tones('#4a4d5e', 1.1), tones(STEEL), tones('#f0b830'))
 
 
 def empty_ion_trap():
     return sprites.ion_trap().canvas(tones('#7d879c'), tones(COPPER), tones('#4c6484'))
 
 
-def phosphor(color, kind):
+def phosphor(body, shadow):
     """Glowing powder, brighter than a normal one and with a bright outline."""
-    s = sprites.dust(kind)
-    s.ix[s.ix >= 3] = s.ix[s.ix >= 3].clip(3, 7) + 1
-    s.ix[(s.ix >= 0) & (s.ix <= 2)] += 2
-    return s.canvas(tones(color, 1.3))
+    s = sprites.dust()
+    s.ix[s.ix >= 3] = (s.ix[s.ix >= 3] + 1).clip(3, 8)
+    s.ix[(s.ix >= 0) & (s.ix <= 2)] += 1
+    return s.canvas(metal_ramp(body, shadow))
 
 
 def red_phosphor():
-    return phosphor('#f0503c', 0)
+    return phosphor('#ff6a52', '#a01430')
 
 
 def green_phosphor():
-    return phosphor('#4ed850', 1)
+    return phosphor('#66f06a', '#0e7a3c')
 
 
 def blue_phosphor():
-    return phosphor('#4a7cf4', 0)
+    return phosphor('#62a0ff', '#1c2ea8')
 
 
 def fertilizer():

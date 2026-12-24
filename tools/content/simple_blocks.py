@@ -90,13 +90,6 @@ def lamp_templates(g):
     model(g, 'template/lamp_lit', 'minecraft:block/block', 'translucent', ao=False, particle='#tube', cap='block/lamp_cap', elements=fittings + lit)
 
 
-def column(g, id, side, end):
-    g.texture('block/' + id, side)
-    g.texture('block/' + id + '_top', end)
-    model(g, id, 'minecraft:block/cube_column', side='block/' + id, end='block/' + id + '_top')
-    simple(g, id)
-
-
 def cube(g, id, canvas):
     g.texture('block/' + id, canvas)
     model(g, id, 'minecraft:block/cube_all', all='block/' + id)
@@ -104,19 +97,12 @@ def cube(g, id, canvas):
 
 
 def storage_blocks(g):
-    """The sides show the element symbol, top and bottom stay plain for builders."""
     for e in ELEMENTS:
         for id in ids.element_blocks(e):
-            if e['kind'] == 'crystal':
-                cube(g, id, plates.CRYSTALS[ids.crystal_id(e)]())
-            else:
-                column(g, id, *(plates.metal_block(e['shape'], e['color'], symbol, e['id']) for symbol in (e['symbol'], None)))
+            cube(g, id, plates.CRYSTALS[ids.crystal_id(e)]() if e['kind'] == 'crystal' else plates.metal_block(e['id']))
     for a in ALLOYS:
         for id in ids.alloy_blocks(a):
-            if a['id'] == 'tungsten_carbide':
-                column(g, id, plates.carbide(a['color']), plates.carbide(a['color'], None))
-            else:
-                cube(g, id, plates.ALLOYS[a['id']](a['color']))
+            cube(g, id, plates.ALLOYS[a['id']]())
 
 
 def ore_blocks(g):

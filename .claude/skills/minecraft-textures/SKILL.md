@@ -13,13 +13,33 @@ A texture is seen small, next to twenty others. It must read in one second. One 
 
 Before you draw, ask: "What single thing tells the player what this is?" Draw that and nothing that competes with it.
 
-**Always put vanilla textures next to yours at large scale and look.** This finds more mistakes than any rule. Read them from the game jar, never copy them into the mod.
+## Look first, then draw
+
+**Never guess how something should look.** Look at how the game, Create and popular tech mods draw the same thing, then draw your own version of it. This finds more mistakes than any rule.
+
+```bash
+python3 .claude/skills/minecraft-textures/scripts/references.py fetch /tmp/references
+```
+
+```bash
+python3 .claude/skills/minecraft-textures/scripts/references.py sheet /tmp/references sheet.png "Mekanism=mekanism/item/ingot_*" "Create=create/item/*ingot" "ours=$PWD/common/src/generated/resources/assets/atomworks/textures/item/*_ingot.png"
+```
+
+Ask three questions: Which shape do they all share? How do they keep materials apart? Where is mine the odd one out? Only look and measure, never copy pixels into the mod, most licences do not allow it.
+
+What the comparison of ten mods showed:
+
+- **One shape per item type.** Every ingot has the same form in all mods, also nuggets (one small lump, not two), dusts (one even heap), plates, raw ores (big lump and a small one in front). A lithium ingot in a jar or a round neodymium ingot is confusing, even if it is realistic.
+- **Colour tells the metal.** Real metals are all grey, mods are not. Each metal gets a hue of its own: titanium lilac, chromium pink, platinum light cyan, osmium blue, nickel straw, lead navy, tungsten slate.
+- **Two colours per metal:** a light body and a shadow with another hue (Create brass goes from cream to maroon, zinc from mint to dark teal). Mix them in OKLab for the tones between.
+- **No letters on blocks.** Storage blocks use known patterns: frame with a shine, bars, bolts, a sunken field, soft copper bands, a glowing middle.
+- **Ore, raw item, dust and block share their colours.**
 
 ## Items
 
 | Rule | Measured in the game |
 |---|---|
-| Free space | Gems, dusts and balls use pixels 2 to 13. Ingots are 16 wide but only 12 high. Nuggets are about 8 by 6. |
+| Free space | Gems, dusts and balls use pixels 2 to 13. Ingots are 16 wide but only 12 high. Nuggets are about 7 by 7. |
 | Filled share of the slot | Gem or dust 0.34 to 0.48, ingot 0.53, raw ore up to 0.66 |
 | Colours | 5 to 10 |
 | Outline | One closed line, tinted like the material, never black. Lit side about 0.65 of the lightness of the item, shadow side about 0.45. |
@@ -46,17 +66,17 @@ L is OKLab lightness from 0 to 1. "Range" is the distance between the 5th and 95
 
 | Kind | Colours | L range | Step | Examples in the game |
 |---|---|---|---|---|
-| Metal and storage blocks | 4 to 14 | up to 0.32 | up to 0.065 | iron 0.18, gold 0.28, copper 0.19, netherite 0.22 |
+| Metal and storage blocks | 4 to 14 | up to 0.48 | up to 0.11 | iron 0.18, gold 0.28, 45 blocks of other mods 0.38 on average |
 | Crystals and raw blocks | 4 to 9 | up to 0.40 | up to 0.10 | amethyst 0.30, raw iron 0.40 |
 | Ores, stone included | 4 to 24 | up to 0.46 | up to 0.105 | iron ore 0.27, diamond ore 0.34 |
 | Tiles, bricks | 3 to 14 | up to 0.30 | up to 0.065 | quartz 0.07, Create industrial iron 0.23 |
 | Casings with a frame, glowing marks | 3 to 18 | up to 0.50 | up to 0.085 | Create andesite casing 0.30, brass casing 0.68 |
 
 - **Metal:** a frame, a bright bevel inside its top and left edge, two broad diagonal bands of light.
-- **Crystal:** many small faces, each one light at the top left and darker to the bottom right. No outlines between them, that looks like a giraffe.
+- **Crystal:** six to eight flat pieces, each with a lit edge at the top left and a dark edge at the bottom right, or steps like a cut gem.
 - **Ore:** five to eight crystals that cover 20 to 38 % of the face. The stone stays the main thing.
 - **Tile it.** Look at a 3 by 3 wall. Nothing may jump out as a grid except a wanted panel edge.
-- **Family:** same layout, other colour and one mark. 60 grey metals need a mark such as the element symbol, colour alone is not enough.
+- **Family:** the pattern shows the group, the colour shows the material. With 70 metals use five or six patterns.
 
 ## Fluids
 

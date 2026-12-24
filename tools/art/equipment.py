@@ -12,7 +12,7 @@ def shades(base, spark, mid=4, **options):
     return ramp(base, 7, mid=mid, **options) + [spark]
 
 
-TITANIUM = shades('#a3abc8', '#f7f9ff', contrast=1.05, cool=20, chroma=1.1)
+TITANIUM = shades('#b49fe0', '#fcf8ff', contrast=1.05, cool=20)
 ANODIZED = shades('#4f7df0', '#d9f6ff', contrast=0.85, cool=10)
 CARBIDE = shades('#5d6a70', '#d6dfdf', contrast=1.0, chroma=1.2)
 NITRIDE = shades('#eaae3c', '#fff6cd', contrast=1.0, cool=30)

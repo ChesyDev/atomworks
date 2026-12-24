@@ -376,7 +376,7 @@ class Material:
 
 steel = Material('steel', ['#27303c', '#434f5c', '#66737f', '#8593a0', '#a2afb8', '#bfcacf', '#dbe4e4', '#f5faf4'], 4, 'h', 0.80, 1.0, 0.7)
 dark_steel = Material('dark_steel', ['#17181f', '#262832', '#373a47', '#494e5c', '#5c6370', '#747d89', '#939da6', '#bcc6ca'], 4, 'h', 0.72, 0.9, 0.5)
-titanium = Material('titanium', ['#2a2a42', '#414361', '#5c607e', '#777d99', '#9298b0', '#aeb3c5', '#cccfd9', '#eeeeec'], 4, 'v', 0.70, 0.9, 0.6)
+titanium = Material('titanium', ['#292346', '#403967', '#5c5487', '#7a72a4', '#9890bd', '#b6afd3', '#d4cee7', '#f3f0fa'], 4, 'v', 0.70, 0.9, 0.6)
 brass = Material('brass', ['#46202a', '#6c3730', '#955b38', '#ba8144', '#d8a551', '#eec463', '#fbde82', '#fff3bd'], 4, 'd', 0.75, 1.0, 0.9)
 copper = Material('copper', ['#3b1527', '#61232d', '#8a3a34', '#ab513f', '#c6684d', '#db8061', '#ec9d7b', '#fac3a0'], 4, 'd', 0.75, 1.0, 0.8)
 andesite = Material('andesite', ['#2b3532', '#414d49', '#5b6963', '#75847d', '#8d9c94', '#a5b2a9', '#bfcac0', '#dde4d8'], 4, 'v', 0.95, 0.7, 0.0)

@@ -1,7 +1,6 @@
 {
-  "parent": "minecraft:block/cube_column",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "side": "atomworks:block/indium_block",
-    "end": "atomworks:block/indium_block_top"
+    "all": "atomworks:block/indium_block"
   }
 }

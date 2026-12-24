@@ -3,6 +3,7 @@ package com.chesy.atomworks.content.knowledge.client;
 import com.chesy.atomworks.config.ModConfig;
 import com.chesy.atomworks.element.Element;
 import com.chesy.atomworks.element.ElementHolder;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.LightTexture;
@@ -30,13 +31,19 @@ public final class SymbolOverlay {
             return;
         }
         boolean crowded = text == null ? stack.getCount() > 9 : text.length() > 1;
-        int top = crowded ? y : y + 11;
+        float scale = scale(Minecraft.getInstance().getWindow().getGuiScale());
         GuiCanvas.Face face = GuiCanvas.Face.TINY;
         FormattedCharSequence symbol = SYMBOLS.computeIfAbsent(element, key -> face.apply(key.symbol).getVisualOrderText());
         graphics.pose().pushPose();
-        graphics.pose().translate(0, 0, 200);
-        font.drawInBatch8xOutline(symbol, x, top + face.shift, 0xFF000000 | Colors.light(element.category), OUTLINE, graphics.pose().last().pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT);
+        graphics.pose().translate(x, crowded ? y : y + 16 - 5 * scale, 200);
+        graphics.pose().scale(scale, scale, 1);
+        font.drawInBatch8xOutline(symbol, 0, face.shift, 0xFF000000 | Colors.light(element.category), OUTLINE, graphics.pose().last().pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT);
         graphics.flush();
         graphics.pose().popPose();
+    }
+
+    /** About two thirds of the normal size, but every pixel of a letter still covers whole pixels of the screen. */
+    private static float scale(double guiScale) {
+        return (float) (Math.ceil(guiScale * 0.6) / guiScale);
     }
 }
