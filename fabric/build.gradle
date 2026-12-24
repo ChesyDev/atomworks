@@ -1,0 +1,75 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.fabricmc.fabric-loom-remap'
+}
+
+dependencies {
+    minecraft("com.mojang:minecraft:${minecraft_version}")
+    mappings(loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${parchment_minecraft}:${parchment_version}@zip")
+    })
+    modImplementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
+    modImplementation("net.fabricmc.fabric-api:fabric-api:${fabric_version}")
+
+    modImplementation("com.simibubi.create:create-fucked-up-${minecraft_version}:${create_fabric_version}") { transitive = false }
+    ['attributes', 'base', 'blocks', 'brewing', 'chunk_loading', 'client_events', 'common', 'config', 'core', 'data', 'entity', 'fluids',
+     'gametest', 'gui_utils', 'item_abilities', 'items', 'level_events', 'loot', 'milk', 'mixin_extensions', 'model_data', 'model_loader',
+     'models', 'obj_loader', 'recipe_book_categories', 'registry', 'render_types', 'resources', 'tags', 'transfer'].each { module ->
+        modImplementation("io.github.fabricators_of_create.Porting-Lib:${module}:${porting_lib_version}") { transitive = false }
+    }
+    modImplementation("com.tterrag.registrate_fabric:Registrate-Fabric:${registrate_fabric_version}") { transitive = false }
+    modImplementation("net.createmod.ponder:Ponder-Fabric-${minecraft_version}:${ponder_fabric_version}")
+    modImplementation("dev.engine-room.flywheel:flywheel-fabric-${minecraft_version}:${flywheel_fabric_version}")
+    modRuntimeOnly("curse.maven:modern-keybinding-fabric-695433:${modern_keybinding_file}")
+    implementation("io.github.llamalad7:mixinextras-fabric:${mixin_extras_fabric_version}")
+
+    modCompileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
+    modCompileOnly("mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}")
+    modLocalRuntime("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}")
+
+    if (project.hasProperty('mctest')) {
+        modLocalRuntime("com.coolerpromc.mctest:mctest-fabric-${minecraft_version}:${mctest_version}") { transitive = false }
+    }
+}
+
+loom {
+    def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
+    if (aw.exists()) {
+        accessWidenerPath.set(aw)
+    }
+    runs {
+        client {
+            client()
+            setConfigName('Fabric Client')
+            ideConfigGenerated(true)
+            runDir('runs/client')
+        }
+        server {
+            server()
+            setConfigName('Fabric Server')
+            ideConfigGenerated(true)
+            runDir('runs/server')
+        }
+    }
+}
+
+sourceSets.main.resources.srcDir 'src/generated/resources'
+
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements', 'includeInternal', 'modCompileClasspath'].each { variant ->
+    configurations.named(variant) {
+        attributes {
+            attribute(loaderAttribute, 'fabric')
+        }
+    }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant ->
+        configurations.named(variant) {
+            attributes {
+                attribute(loaderAttribute, 'fabric')
+            }
+        }
+    }
+}
