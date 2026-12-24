@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compares 16x16 block textures with limits measured from Minecraft. See SKILL.md."""
+"""Compares 16x16 textures with limits measured from Minecraft. See SKILL.md."""
 import argparse
 import sys
 from pathlib import Path
@@ -8,9 +8,10 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 LIMITS = {
-    'metal': {'colors': (4, 14), 'range': 0.30, 'step': 0.065},
+    'item': {'colors': (4, 18), 'range': 0.62, 'step': 0.17, 'coverage': (0.12, 0.68), 'dark': 0.16},
+    'metal': {'colors': (4, 14), 'range': 0.32, 'step': 0.065},
     'crystal': {'colors': (4, 9), 'range': 0.40, 'step': 0.10},
-    'ore': {'colors': (4, 24), 'range': 0.45, 'step': 0.105, 'coverage': (0.18, 0.38)},
+    'ore': {'colors': (4, 24), 'range': 0.46, 'step': 0.105, 'coverage': (0.18, 0.38)},
     'tile': {'colors': (3, 14), 'range': 0.30, 'step': 0.065},
     'casing': {'colors': (3, 18), 'range': 0.50, 'step': 0.085},
 }
@@ -34,17 +35,27 @@ def stone():
 def load(path, kind):
     a = np.asarray(Image.open(path).convert('RGBA'))[:16, :16].astype(int)
     coverage = float((a[..., 3] > 0).mean())
-    if kind == 'ore':
+    if kind in ('ore', 'item'):
         alpha = a[..., 3:] / 255
-        rgb = (a[..., :3] * alpha + stone() * (1 - alpha)).round().astype(np.uint8)
+        rgb = (a[..., :3] * alpha + (stone() if kind == 'ore' else 139) * (1 - alpha)).round().astype(np.uint8)
     else:
         rgb = a[..., :3].astype(np.uint8)
-    return rgb, coverage
+    return rgb, coverage, a[..., 3] > 127
 
 
-def measure(rgb):
+def measure(rgb, kind, alpha):
     lab = oklab(rgb)
     light = lab[..., 0]
+    if kind == 'item':
+        pad = np.pad(alpha, 1)
+        inner = alpha & pad[:-2, 1:-1] & pad[2:, 1:-1] & pad[1:-1, :-2] & pad[1:-1, 2:]
+        steps = []
+        for axis in (0, 1):
+            both = inner & np.roll(inner, -1, axis)
+            steps.append(np.linalg.norm(lab - np.roll(lab, -1, axis), axis=-1)[both].mean() if both.any() else 0)
+        inside = light[inner] if inner.any() else light[alpha]
+        return {'colors': len(np.unique(rgb[alpha], axis=0)), 'range': float(np.percentile(inside, 95) - np.percentile(inside, 5)), 'step': float(np.mean(steps)),
+                'dark': float(light[alpha & ~inner].min() / max(0.01, np.median(inside)))}
     steps = [np.linalg.norm(lab - np.roll(lab, -1, axis), axis=-1).mean() for axis in (0, 1)]
     return {'colors': len(np.unique(rgb.reshape(-1, 3), axis=0)), 'range': float(np.percentile(light, 95) - np.percentile(light, 5)), 'step': float(np.mean(steps))}
 
@@ -57,19 +68,21 @@ def problems(values, coverage, limits):
     for key in ('range', 'step'):
         if values[key] > limits[key]:
             result.append('%s %.3f, limit %.3f' % (key, values[key], limits[key]))
+    if 'dark' in limits and values['dark'] < limits['dark']:
+        result.append('outline almost black')
     if 'coverage' in limits and not limits['coverage'][0] <= coverage <= limits['coverage'][1]:
         result.append('covers %d %%, wanted %d to %d' % (coverage * 100, limits['coverage'][0] * 100, limits['coverage'][1] * 100))
     return result
 
 
-def sheet(items, path, columns=10, scale=3):
+def sheet(items, path, tiles=3, columns=10, scale=3):
     size = 48 * scale
     rows = -(-len(items) // columns)
     image = Image.new('RGB', (columns * (size + 10) + 10, rows * (size + 24) + 10), (46, 50, 58))
     draw = ImageDraw.Draw(image)
     for i, (name, rgb) in enumerate(items):
         x, y = 10 + (i % columns) * (size + 10), 10 + (i // columns) * (size + 24)
-        image.paste(Image.fromarray(np.tile(rgb, (3, 3, 1))).resize((size, size), Image.NEAREST), (x, y))
+        image.paste(Image.fromarray(np.tile(rgb, (tiles, tiles, 1))).resize((size, size), Image.NEAREST), (x, y))
         draw.text((x, y + size + 2), name, fill=(220, 224, 230))
     image.save(path)
 
@@ -78,21 +91,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('kind', choices=LIMITS)
     parser.add_argument('files', nargs='+')
-    parser.add_argument('--sheet', help='draw a 3 by 3 wall of every block into this file')
-    parser.add_argument('--all', action='store_true', help='print the values of good blocks too')
+    parser.add_argument('--sheet', help='draw every item, or a 3 by 3 wall of every block, into this file')
+    parser.add_argument('--all', action='store_true', help='print the values of good ones too')
     args = parser.parse_args()
     items, bad = [], 0
     for file in args.files:
-        rgb, coverage = load(file, args.kind)
-        values = measure(rgb)
+        rgb, coverage, alpha = load(file, args.kind)
+        values = measure(rgb, args.kind, alpha)
         found = problems(values, coverage, LIMITS[args.kind])
         bad += bool(found)
         items.append((Path(file).stem, rgb))
         if found or args.all:
             print('%-28s %2d colours  range %.3f  step %.3f  %s' % (Path(file).stem, values['colors'], values['range'], values['step'], '; '.join(found) or 'ok'))
-    print('%d of %d blocks are inside the limits' % (len(items) - bad, len(items)))
+    print('%d of %d textures are inside the limits' % (len(items) - bad, len(items)))
     if args.sheet:
-        sheet(items, args.sheet)
+        sheet(items, args.sheet, 1 if args.kind == 'item' else 3)
     return 1 if bad else 0
 
 

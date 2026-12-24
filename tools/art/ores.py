@@ -1,4 +1,4 @@
-"""Ore overlays: a few clear crystals, each mineral with its own shape. Rules: .claude/skills/minecraft-block-textures."""
+"""Ore overlays: a few clear crystals, each mineral with its own shape. Rules: .claude/skills/minecraft-textures."""
 from .core import Canvas, from_oklch, oklch
 
 # Lightness and hue change of the shades 0 to 6.

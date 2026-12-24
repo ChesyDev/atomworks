@@ -1,14 +1,14 @@
-"""Storage blocks: calm metal plates with an engraved element symbol, crystals and alloys. Rules: .claude/skills/minecraft-block-textures."""
+"""Storage blocks: calm metal plates with an engraved element symbol, crystals and alloys. Rules: .claude/skills/minecraft-textures."""
 import math
 
 import numpy as np
 
-from .blocks import paint, smooth, spread, voronoi
+from .blocks import spread, torus, voronoi
 from .core import Canvas, from_oklch, mix, oklch
 
 SIZE = 16
 # Lightness and hue change of each shade, index 4 is the midtone.
-STEPS = ((-0.19, 9), (-0.125, 7), (-0.07, 4), (-0.03, 2), (0, 0), (0.03, -2), (0.06, -4), (0.09, -6))
+STEPS = ((-0.20, 9), (-0.14, 7), (-0.085, 4), (-0.04, 2), (0, 0), (0.04, -2), (0.08, -4), (0.115, -6))
 
 CAPS = {
     'A': ' ## /#  #/#  #/####/#  #/#  #/#  #', 'B': '### /#  #/#  #/### /#  #/#  #/### ', 'C': ' ## /#  #/#   /#   /#   /#  #/ ## ',
@@ -68,25 +68,18 @@ def engrave(ix, symbol, dark=0, light=6):
 
 
 def plate():
-    """Flat metal with a thin bevel and one soft diagonal shine."""
+    """Polished metal: a frame, a bright bevel inside it and two broad bands of light."""
     ix = np.full((SIZE, SIZE), 4)
     for y in range(SIZE):
         for x in range(SIZE):
-            if x + y in (9, 10, 11, 20):
-                ix[y, x] = 5
-    ix[0, :], ix[:, 0] = 6, 6
+            d = x + y
+            ix[y, x] = 6 if d in (8, 9) else 5 if d in (7, 10, 11, 19, 20) else 3 if d > 23 else 4
+    ix[1, 1:15], ix[1:15, 1] = 6, 6
+    ix[14, 1:15], ix[1:15, 14] = 2, 2
+    ix[1, 14], ix[14, 1], ix[1, 1] = 4, 4, 7
+    ix[0, :], ix[:, 0] = 3, 3
     ix[15, :], ix[:, 15] = 2, 2
-    ix[0, 0], ix[15, 15], ix[0, 15], ix[15, 0] = 7, 1, 4, 4
-    return ix
-
-
-def rails():
-    """Cast metal: a seam above and below the field."""
-    ix = plate()
-    for y in (2, 13):
-        ix[y, 1:15] = 2
-    ix[3, 1:15] = 5
-    ix[14, 1:15] = 5
+    ix[0, 15], ix[15, 0] = 2, 2
     return ix
 
 
@@ -95,33 +88,33 @@ def bolts():
     ix = plate()
     for x in (2, 12):
         for y in (2, 12):
-            ix[y:y + 2, x:x + 2] = ((6, 3), (3, 1))
+            ix[y:y + 2, x:x + 2] = ((7, 3), (3, 1))
     return ix
 
 
 def inset():
-    """Noble metal: a sunken field like on a minted bar."""
+    """Noble metal: a second, sunken field like on a minted bar."""
     ix = plate()
-    ix[2, 2:14], ix[2:14, 2] = 2, 2
-    ix[13, 2:14], ix[2:14, 13] = 6, 6
-    ix[2, 13], ix[13, 2] = 4, 4
+    ix[3, 3:13], ix[3:13, 3] = 2, 2
+    ix[12, 3:13], ix[3:13, 12] = 7, 7
+    ix[3, 12], ix[12, 3] = 4, 4
     return ix
 
 
 def disc():
     """Rare earth: a round button melted into the plate."""
     ix = plate()
-    for y in range(1, 15):
-        for x in range(1, 15):
+    for y in range(2, 14):
+        for x in range(2, 14):
             r = math.hypot(x - 7.5, y - 7.5)
-            if r > 6.7:
+            if r > 6.3:
                 ix[y, x] = 3
-            elif r > 5.75:
-                ix[y, x] = 6 if x + y < 13 else 2 if x + y > 17 else 4
+            elif r > 5.4:
+                ix[y, x] = 7 if x + y < 13 else 2 if x + y > 17 else 4
     return ix
 
 
-SHAPES = {'ingot': rails, 'rod': bolts, 'bar': inset, 'button': disc, 'puck': plate, 'jar': plate}
+SHAPES = {'ingot': plate, 'rod': bolts, 'bar': inset, 'button': disc, 'puck': plate, 'jar': plate}
 
 
 def colored(ix, ramp, frame=None, rings=1):
@@ -142,8 +135,8 @@ def metal_block(shape, color, symbol=None, id=None):
     if symbol:
         engrave(ix, symbol)
     if shape == 'jar':
-        ix[2, 2:14], ix[2:14, 2] = 5, 5
-        ix[13, 2:14], ix[2:14, 13] = 3, 3
+        ix[2, 2:14], ix[2:14, 2] = 6, 6
+        ix[13, 2:14], ix[2:14, 13] = 2, 2
         if symbol:
             engrave(ix, symbol)
         return colored(ix, ramp, shades(FLAME[id], 1.1), 2)
@@ -177,11 +170,11 @@ def glowing(color, symbol):
     return c
 
 
-def facets(color, seed, count, sx=1.0, sy=1.0, strength=1.0, warm=0):
-    """Large flat crystal faces. Every face has one shade and a lit edge at the top left."""
+def facets(color, seed, count, sx=1.0, sy=1.0, strength=1.0, turn=1.0):
+    """Broken crystal: many small faces, each one is light at the top left and falls off to the bottom right."""
     ramp = shades(color, strength)
-    cell, _, _ = voronoi(spread(seed, count), sx=sx, sy=sy)
-    # Neighbour faces should not get the same shade.
+    points = spread(seed, count)
+    cell, near, _ = voronoi(points, sx=sx, sy=sy)
     touching = {n: set() for n in range(count)}
     for axis in (0, 1):
         for a, b in zip(cell.flat, np.roll(cell, -1, axis).flat):
@@ -191,28 +184,28 @@ def facets(color, seed, count, sx=1.0, sy=1.0, strength=1.0, warm=0):
     level = {}
     for n in sorted(touching, key=lambda k: -len(touching[k])):
         used = [level[m] for m in touching[n] if m in level]
-        level[n] = min((2, 3, 4, 5), key=lambda v: (used.count(v), (v * 7 + n + seed) % 4))
-    ix = np.array([[level[cell[y, x]] for x in range(SIZE)] for y in range(SIZE)])
+        level[n] = min((3, 4, 5), key=lambda v: (used.count(v), (v * 7 + n + seed) % 3))
     c = Canvas(SIZE, SIZE)
+    size = SIZE / math.sqrt(count)
     for y in range(SIZE):
         for x in range(SIZE):
-            here, up, left = cell[y, x], cell[(y - 1) % SIZE, x], cell[y, (x - 1) % SIZE]
-            lit = (up != here and ix[y, x] >= ix[(y - 1) % SIZE, x]) or (left != here and ix[y, x] >= ix[y, (x - 1) % SIZE])
-            c.set(x, y, ramp[min(7, ix[y, x] + (2 if lit else 0))])
+            px, py = points[cell[y, x]]
+            fall = (torus(x + 0.5 - px) * sx * turn + torus(y + 0.5 - py) * sy) / size
+            c.set(x, y, ramp[max(0, min(7, int(round(level[cell[y, x]] - fall * 3.6))))])
     return c
 
 
 CRYSTALS = {
-    'boron': lambda: facets('#54463c', 5, 6),
-    'graphite': lambda: facets('#41434f', 11, 6, sx=0.4, sy=1.6, strength=0.8),
-    'silicon': lambda: facets('#66708f', 4, 5),
-    'phosphorus': lambda: facets('#ab3a2e', 21, 6),
-    'sulfur': lambda: facets('#dcbf3a', 8, 6),
-    'germanium': lambda: facets('#96948f', 14, 5),
-    'arsenic': lambda: facets('#7f8777', 31, 6, sx=0.6, sy=1.4),
-    'selenium': lambda: facets('#83484e', 17, 6, sx=1.6, sy=0.5),
-    'tellurium': lambda: facets('#b3a698', 23, 6, sx=1.6, sy=0.5),
-    'iodine': lambda: facets('#603b82', 27, 7, sx=0.6, sy=1.4),
+    'boron': lambda: facets('#54463c', 5, 11),
+    'graphite': lambda: facets('#41434f', 11, 9, sx=0.45, sy=1.6, strength=0.9),
+    'silicon': lambda: facets('#66708f', 4, 9, strength=1.15),
+    'phosphorus': lambda: facets('#ab3a2e', 21, 12),
+    'sulfur': lambda: facets('#dcbf3a', 8, 11, strength=1.15),
+    'germanium': lambda: facets('#96948f', 14, 8, strength=1.1),
+    'arsenic': lambda: facets('#7f8777', 31, 12, sx=0.8, sy=1.2),
+    'selenium': lambda: facets('#83484e', 17, 10, sx=1.5, sy=0.55),
+    'tellurium': lambda: facets('#b3a698', 23, 10, sx=1.5, sy=0.55, strength=1.1),
+    'iodine': lambda: facets('#603b82', 27, 11, sx=0.7, sy=1.3, strength=1.15),
 }
 
 
