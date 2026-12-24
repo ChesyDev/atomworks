@@ -29,6 +29,8 @@ public final class RecipePainter {
     private static final int REMEMBERED = 24;
     private static final int LABEL_DEPTH = 260;
     private static final int STAT_GAP = 9;
+    private static final int STAT_MARGIN = 5;
+    private static final int LABEL_BACK = 0xB0101218;
     private static final int GLASS = 0x33FFFFFF;
     private static final Reference2ObjectLinkedOpenHashMap<MachineRecipe, RecipePainter> PAINTERS = new Reference2ObjectLinkedOpenHashMap<>();
 
@@ -93,13 +95,19 @@ public final class RecipePainter {
         GuiCanvas canvas = new GuiCanvas(graphics);
         if (slot.isFluid()) {
             String amount = ViewerText.amount(slot.fluids().get(0).amount());
-            canvas.text(Face.TINY, amount, x + 16 - canvas.inkWidth(Face.TINY, amount), y + 11, Colors.TEXT);
+            corner(canvas, amount, x + 16 - canvas.inkWidth(Face.TINY, amount), y + 11, Colors.TEXT);
         }
         if (slot.chance() < 1) {
-            canvas.text(Face.TINY, ViewerText.chance(slot.chance()), x, y, Colors.BRASS);
+            corner(canvas, ViewerText.chance(slot.chance()), x, y, Colors.BRASS);
         }
         canvas.flush();
         graphics.pose().popPose();
+    }
+
+    /** Small text with a dark back, because some fluids are nearly white. */
+    private static void corner(GuiCanvas canvas, String text, int x, int y, int color) {
+        canvas.fill(x - 1, y - 1, canvas.inkWidth(Face.TINY, text) + 2, 7, LABEL_BACK);
+        canvas.text(Face.TINY, text, x, y, color, false);
     }
 
     /** Explains the entry of the status line below the mouse. Empty everywhere else. */
@@ -107,13 +115,14 @@ public final class RecipePainter {
         if (mouseY < layout.height() - RecipeLayout.STATUS || mouseY >= layout.height()) {
             return List.of();
         }
-        int x = statStart();
+        int gap = statGap();
+        int x = statStart(gap);
         for (Stat stat : layout.stats()) {
             int width = width(stat);
             if (mouseX >= x - 2 && mouseX < x + width + 2) {
                 return stat.tooltip();
             }
-            x += width + STAT_GAP;
+            x += width + gap;
         }
         return List.of();
     }
@@ -168,21 +177,28 @@ public final class RecipePainter {
     private void drawStats(GuiCanvas canvas) {
         int top = layout.height() - RecipeLayout.STATUS;
         canvas.fill(3, top, layout.width() - 6, 1, Colors.LINE);
-        int x = statStart();
+        int gap = statGap();
+        int x = statStart(gap);
         for (Stat stat : layout.stats()) {
             Sprite icon = icon(stat);
             canvas.sprite(icon, x, top + 7 - icon.height() / 2);
             canvas.text(Face.NORMAL, stat.text().getString(), x + icon.width() + 2, top + 3, color(stat.text()));
-            x += width(stat) + STAT_GAP;
+            x += width(stat) + gap;
         }
     }
 
-    private int statStart() {
-        int width = -STAT_GAP;
-        for (Stat stat : layout.stats()) {
-            width += width(stat) + STAT_GAP;
-        }
-        return (layout.width() - width) / 2;
+    private int statWidth() {
+        return layout.stats().stream().mapToInt(RecipePainter::width).sum();
+    }
+
+    /** Long numbers move closer together. */
+    private int statGap() {
+        int gaps = layout.stats().size() - 1;
+        return gaps < 1 ? 0 : Math.min(STAT_GAP, (layout.width() - 2 * STAT_MARGIN - statWidth()) / gaps);
+    }
+
+    private int statStart(int gap) {
+        return (layout.width() - statWidth() - gap * (layout.stats().size() - 1)) / 2;
     }
 
     private static int width(Stat stat) {

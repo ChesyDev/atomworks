@@ -26,7 +26,9 @@ abstract class GlowingMachineRenderer<T extends GlowingMachineBlockEntity> exten
     }
 
     protected static double distance(GlowingMachineBlockEntity entity) {
-        return Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceTo(Vec3.atCenterOf(entity.getBlockPos()));
+        Minecraft minecraft = Minecraft.getInstance();
+        // Ponder scenes have their own level, there the camera of the player means nothing.
+        return entity.getLevel() != minecraft.level ? 0 : minecraft.gameRenderer.getMainCamera().getPosition().distanceTo(Vec3.atCenterOf(entity.getBlockPos()));
     }
 
     @Override

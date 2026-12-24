@@ -43,6 +43,8 @@ public final class RecipeLayout {
     private static final int COLUMNS = 3;
     private static final int COLUMN_X = 70;
     private static final int MAX_TRAY = 20;
+    private static final int CATHODE = 0x7DB0FF;
+    private static final int ANODE = 0xFF8374;
     /** The fusion controller never starts with less, recipes can ask for more. */
     private static final int IGNITION_SPEED = 128;
 
@@ -255,7 +257,7 @@ public final class RecipeLayout {
         int width = entries.size() * SLOT;
         int x = left ? 44 - width : WIDTH - 44;
         String key = left ? "cathode" : "anode";
-        labels.add(new Label(ViewerText.of(key).withStyle(left ? ChatFormatting.BLUE : ChatFormatting.RED), x + width / 2, middle - SLOT / 2 - 10));
+        labels.add(new Label(ViewerText.of(key).withColor(left ? CATHODE : ANODE), x + width / 2, middle - SLOT / 2 - 10));
         arrows.add(new Arrow(left ? 47 : WIDTH - 47 - 12, middle - 4, true, left, 0, 1));
         for (LayoutSlot entry : entries) {
             put(note(entry, ViewerText.of(key + "_port").withStyle(ChatFormatting.GRAY)), x + 1, middle - SLOT / 2 + 1);

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts a client with the MCTest control API on a virtual display. Usage: client.sh fabric|neoforge [display] [port]
+# Starts a client with the MCTest control API on a virtual display. Usage: [VIEWER=jei|emi|rei] client.sh fabric|neoforge [display] [port]
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 loader=$1
@@ -29,4 +29,4 @@ O
 fi
 export DISPLAY="$display" LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null MCTEST_PORT="${3:-25599}"
 export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Dmctest.port=${3:-25599}"
-exec ./gradlew --console=plain ":$loader:runClient" -Pmctest
+exec ./gradlew --console=plain ":$loader:runClient" -Pmctest -Pviewer="${VIEWER:-jei}"

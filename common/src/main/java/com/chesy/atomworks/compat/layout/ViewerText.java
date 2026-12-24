@@ -21,7 +21,7 @@ public final class ViewerText {
     /** Length in ticks with the two largest units that matter, such as 1 min 30 s. */
     public static MutableComponent time(int ticks) {
         if (ticks < MINUTE) {
-            return of("seconds", decimal(ticks / (float) SECOND));
+            return of("seconds", decimal(Math.round(ticks * 10F / SECOND) / 10F));
         }
         if (ticks < HOUR) {
             MutableComponent minutes = of("minutes", ticks / MINUTE);

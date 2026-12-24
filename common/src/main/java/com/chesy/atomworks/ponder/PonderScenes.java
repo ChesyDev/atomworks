@@ -1,9 +1,13 @@
 package com.chesy.atomworks.ponder;
 
 import com.chesy.atomworks.Constants;
+import com.chesy.atomworks.ponder.scenes.AcceleratorScenes;
 import com.chesy.atomworks.ponder.scenes.ChemistryScenes;
+import com.chesy.atomworks.ponder.scenes.FusionScenes;
 import com.chesy.atomworks.ponder.scenes.GasScenes;
 import com.chesy.atomworks.ponder.scenes.HeatScenes;
+import com.chesy.atomworks.ponder.scenes.LaboratoryScenes;
+import com.chesy.atomworks.ponder.scenes.NuclearScenes;
 import com.chesy.atomworks.ponder.scenes.PowerScenes;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
 import net.createmod.ponder.api.registration.MultiSceneBuilder;
@@ -47,6 +51,27 @@ public final class PonderScenes {
             .addStoryBoard("solar_array", PowerScenes::solarArray, PonderTags.ELECTRONICS, AllCreatePonderTags.KINETIC_SOURCES);
         of(helper, "radioisotope_generator")
             .addStoryBoard("radioisotope_generator", PowerScenes::radioisotopeGenerator, PonderTags.NUCLEAR, AllCreatePonderTags.KINETIC_SOURCES);
+
+        of(helper, "fission_core", "graphite_moderator", "control_rod_drive", "uranium_fuel_rod", "mox_fuel_rod", "thorium_fuel_rod")
+            .addStoryBoard("fission_reactor", NuclearScenes::reactor, PonderTags.NUCLEAR)
+            .addStoryBoard("fission_control", NuclearScenes::control, PonderTags.NUCLEAR);
+        of(helper, "fission_core", "lead_block", "lead_glass", "lead_lined_casing", "geiger_counter", "iodine_tablets", "hazmat_helmet", "hazmat_chestplate", "hazmat_leggings", "hazmat_boots")
+            .addStoryBoard("radiation", NuclearScenes::radiation, PonderTags.NUCLEAR);
+        of(helper, "beam_pipe", "ion_injector", "collision_chamber", "superconducting_magnet")
+            .addStoryBoard("particle_accelerator", AcceleratorScenes::ring, PonderTags.ACCELERATOR)
+            .addStoryBoard("particle_accelerator", AcceleratorScenes::collision, PonderTags.ACCELERATOR);
+        of(helper, "empty_ion_trap")
+            .addStoryBoard("particle_accelerator", AcceleratorScenes::collision, PonderTags.ACCELERATOR);
+        of(helper, "fusion_controller", "fusion_vessel", "fusion_coil", "fusion_glass")
+            .addStoryBoard("fusion_reactor", FusionScenes::build, PonderTags.FUSION)
+            .addStoryBoard("fusion_reactor", FusionScenes::run, PonderTags.FUSION);
+
+        of(helper, "bunsen_burner")
+            .addStoryBoard("bunsen_burner", LaboratoryScenes::bunsenBurner, PonderTags.LABORATORY);
+        of(helper, "element_display")
+            .addStoryBoard("element_display", LaboratoryScenes::elementDisplay, PonderTags.LABORATORY);
+        of(helper, "canister", "empty_lamp", "helium_lamp", "neon_lamp", "argon_lamp", "krypton_lamp", "xenon_lamp")
+            .addStoryBoard("canister", LaboratoryScenes::canisters, PonderTags.LABORATORY);
     }
 
     private static MultiSceneBuilder of(PonderSceneRegistrationHelper<ResourceLocation> helper, String... components) {

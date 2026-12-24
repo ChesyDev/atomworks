@@ -74,8 +74,9 @@ public class ElementDisplayRenderer implements BlockEntityRenderer<ElementDispla
         drawGlow(pose, buffers, element, flash);
         DisplayWriting.Pen pen = pen(pose, buffers);
         DisplayWriting.symbol(pen, element, flash);
-        Vec3 camera = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
-        if (camera.closerThan(Vec3.atCenterOf(entity.getBlockPos()), DETAIL_DISTANCE)) {
+        Minecraft minecraft = Minecraft.getInstance();
+        // Ponder scenes have their own level, there the camera of the player means nothing.
+        if (entity.getLevel() != minecraft.level || minecraft.gameRenderer.getMainCamera().getPosition().closerThan(Vec3.atCenterOf(entity.getBlockPos()), DETAIL_DISTANCE)) {
             DisplayWriting.details(pen, element, TableView.name(element));
             drawSample(entity, partialTicks, pose, buffers);
         }

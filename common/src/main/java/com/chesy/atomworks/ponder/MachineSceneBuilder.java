@@ -1,8 +1,11 @@
 package com.chesy.atomworks.ponder;
 
 import com.chesy.atomworks.Constants;
+import com.chesy.atomworks.content.equipment.CanisterItem;
 import com.chesy.atomworks.content.equipment.GasParticleOptions;
+import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.machine.MachineBlockEntity;
+import com.chesy.atomworks.registry.ModComponents;
 import com.chesy.atomworks.storage.MachineStorage;
 import com.chesy.atomworks.storage.MachineTank;
 import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
@@ -61,6 +64,12 @@ public class MachineSceneBuilder extends CreateSceneBuilder {
 
     public static ItemStack item(String id, int count) {
         return new ItemStack(BuiltInRegistries.ITEM.get(location(id)), count);
+    }
+
+    public static ItemStack canister(String fluid) {
+        ItemStack stack = item("canister");
+        ModComponents.setFluid(stack, new FluidAmount(fluid(fluid), CanisterItem.CAPACITY));
+        return stack;
     }
 
     private static ResourceLocation location(String id) {
@@ -152,7 +161,11 @@ public class MachineSceneBuilder extends CreateSceneBuilder {
 
     /** Edits the data that the server would send to clients. */
     public void sync(BlockPos pos, Consumer<CompoundTag> change) {
-        world().modifyBlockEntity(pos, SmartBlockEntity.class, entity -> sync(entity, change));
+        update(pos, (entity, tag) -> change.accept(tag));
+    }
+
+    public void update(BlockPos pos, BiConsumer<SmartBlockEntity, CompoundTag> change) {
+        world().modifyBlockEntity(pos, SmartBlockEntity.class, entity -> sync(entity, tag -> change.accept(entity, tag)));
     }
 
     private static void sync(SmartBlockEntity entity, Consumer<CompoundTag> change) {

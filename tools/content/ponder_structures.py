@@ -73,6 +73,10 @@ class Stage(Structure):
         self._wheel((x, y, z), 'gearbox', axis, [f for f in VECTORS if f not in AXES[axis]])
         return self.entity((x, y, z), ('create:gearbox', {'axis': axis}), 'create:gearbox')
 
+    def flywheel(self, x, y, z, axis):
+        self._wheel((x, y, z), 'shaft', axis)
+        return self.entity((x, y, z), ('create:flywheel', {'axis': axis}), 'create:flywheel')
+
     def gauge(self, x, y, z, kind='speedometer', facing='north', along_first=False):
         """Gauge on a shaft, the dial looks to the facing."""
         axis = {'x': ('y', 'z'), 'y': ('x', 'z'), 'z': ('x', 'y')}[axis_of(facing)][0 if along_first else 1]
@@ -418,8 +422,119 @@ def radioisotope_generator():
     return s.drive(3, 1, 3, 32)
 
 
+def fission_reactor():
+    """Two cores with moderators behind them, a boiler on top and a steam engine on its side."""
+    s = lab(6)
+    for x in (4, 5):
+        s.machine(x, 1, 3, 'fission_core')
+        s.set(x, 1, 4, 'atomworks:graphite_moderator')
+    s.tank(4, 2, 3, 2, 2, 'minecraft:water', 40000, window=False)
+    s.blocks[(4, 2, 3)][1]['Boiler'] = {'Supply': Float(200), 'ActiveHeat': 0, 'PassiveHeat': Byte(0), 'Engines': 1, 'Whistles': 0, 'Update': Byte(0)}
+    s.entity((3, 3, 3), ('create:steam_engine', {'face': 'wall', 'facing': 'west', 'waterlogged': 'false'}), 'create:steam_engine')
+    s.entity((1, 3, 3), ('create:powered_shaft', {'axis': 'z', 'waterlogged': 'false'}), 'create:powered_shaft')
+    s._wheel((1, 3, 3), 'shaft', 'z')
+    s.flywheel(1, 3, 4, 'z')
+    return s.drive(1, 3, 3, 64)
+
+
+def fission_control():
+    s = lab(5)
+    s.machine(3, 1, 3, 'fission_core')
+    for pos in ((4, 1, 3), (3, 1, 4)):
+        s.set(*pos, 'atomworks:graphite_moderator')
+    s.machine(2, 1, 3, 'control_rod_drive')
+    s.entity((1, 1, 3), ('create:analog_lever', {'face': 'wall', 'facing': 'west'}), 'create:analog_lever', State=0, ChangeTimer=0)
+    s.pump(3, 2, 4, 'north').tank(3, 1, 5, 2, fluid='minecraft:water', amount=16000)
+    s.pipes((3, 1, 3), (3, 2, 3), (3, 2, 4), (3, 2, 5))
+    s.cog(4, 2, 4, 'z').shaft(4, 2, 5, 'z')
+    s.entity((3, 1, 2), ('minecraft:comparator', {'facing': 'south', 'mode': 'compare', 'powered': 'false'}), 'minecraft:comparator')
+    s.entity((3, 1, 1), ('create:nixie_tube', {'face': 'floor', 'facing': 'west', 'waterlogged': 'false'}), 'create:nixie_tube')
+    return power(s, 4, 6, 2)
+
+
+def radiation():
+    s = lab()
+    s.machine(4, 1, 3, 'fission_core', glow=3)
+    for pos in ((5, 1, 3), (4, 1, 4)):
+        s.set(*pos, 'atomworks:graphite_moderator')
+    for z in (2, 3, 4):
+        s.set(2, 1, z, 'atomworks:lead_block')
+        s.set(2, 2, z, 'atomworks:lead_glass')
+    return s
+
+
+def particle_accelerator():
+    """Smallest ring that fits on the plate, 16 blocks long."""
+    s = lab(3)
+    corners = {(1, 1): 'south_east', (5, 1): 'south_west', (1, 5): 'north_east', (5, 5): 'north_west'}
+    for (x, z), shape in corners.items():
+        s.set(x, 1, z, ('atomworks:beam_pipe', {'shape': shape, 'legs': 'true'}))
+    for i in (2, 4):
+        for z in (1, 5):
+            s.set(i, 1, z, ('atomworks:beam_pipe', {'shape': 'east_west', 'legs': 'true'}))
+        for x in (1, 5):
+            s.machine(x, 1, i, 'superconducting_magnet', axis='z', cold='false')
+    for x in (1, 5):
+        s.set(x, 1, 3, ('atomworks:beam_pipe', {'shape': 'north_south', 'legs': 'true'}))
+    s.machine(3, 1, 1, 'collision_chamber', axis='x', lit='false')
+    s.machine(3, 1, 5, 'ion_injector', 'north', 'south', lit='false')
+    return power(s, 3, speed=256)
+
+
+def fusion_reactor():
+    """Loose blocks of the reactor from fusion.json, three pumps for fuel and coolant and a flywheel on the middle column."""
+    s = lab(6, 11)
+    names = {'V': 'fusion_vessel', 'G': 'fusion_glass', 'C': 'fusion_coil'}
+    layers = json.loads((ROOT / 'common/src/main/resources/atomworks/fusion.json').read_text())['layers']
+    for y, rows in enumerate(layers):
+        for z, row in enumerate(rows):
+            for x, key in enumerate(row):
+                if key == 'K':
+                    s.machine(x + 3, y + 1, z + 2, 'fusion_controller', 'north', 'north', formed='false')
+                elif key in names:
+                    s.set(x + 3, y + 1, z + 2, rl(names[key]))
+    s.shaft(7, 2, 1, 'z').cog(7, 2, 0, 'z').large(8, 1, 0, 'z').drive(7, 2, 0, 128)
+    s.shaft(7, 4, 6, 'y').flywheel(7, 5, 6, 'y').drive(7, 4, 6, 256)
+    for z, fluid in ((4, 'deuterium'), (6, 'tritium'), (8, 'liquid_helium')):
+        s.pump(2, 1, z, 'east').tank(1, 1, z, 2, fluid=fluid, amount=16000)
+        s.pipes((1, 1, z), (2, 1, z), (3, 1, z))
+        s.cog(2, 1, z + 1, 'x')
+    s.shaft(1, 1, 9, 'x').cog(0, 1, 9, 'x').large(0, 0, 10, 'x')
+    return s.drive(0, 1, 9, 64)
+
+
+def bunsen_burner():
+    s = lab(4, 3)
+    s.machine(2, 1, 2, 'bunsen_burner', 'north', lit='true')
+    s.set(3, 1, 2, ('minecraft:lever', {'face': 'floor', 'facing': 'north', 'powered': 'false'}))
+    return s
+
+
+def element_display():
+    s = lab(5)
+    for x in range(1, 6):
+        for y in range(1, 4):
+            s.set(x, y, 4, 'atomworks:lab_tiles')
+    for x in (2, 3, 4):
+        for y in (2, 3):
+            s.machine(x, y, 3, 'element_display', 'north', face='wall', lit='false')
+    return s
+
+
+def canister():
+    s = lab(5)
+    s.depot(3, 1, 3).spout(3, 3, 3)
+    s.pump(3, 3, 4, 'north').tank(3, 1, 5, 3, fluid='neon', amount=20000)
+    s.pipes((3, 3, 3), (3, 3, 4), (3, 3, 5))
+    s.cog(4, 3, 4, 'z').shaft(4, 3, 5, 'z')
+    for z, gas in enumerate(('helium', 'neon', 'argon', 'krypton', 'xenon')):
+        s.set(1, 1, z + 1, ('atomworks:%s_lamp' % gas, {'axis': 'y', 'lit': 'true', 'waterlogged': 'false'}))
+    return power(s, 4, 6, 3)
+
+
 STAGES = [atmospheric_intake, intake_sources, cryocooler, distillation_column, electrolyzer, centrifuge, chemical_reactor, arc_furnace, crystal_puller, laser_etcher,
-          gas_turbine, accumulator, solar_array, radioisotope_generator]
+          gas_turbine, accumulator, solar_array, radioisotope_generator, fission_reactor, fission_control, radiation, particle_accelerator, fusion_reactor,
+          bunsen_burner, element_display, canister]
 
 
 def texts(g):
