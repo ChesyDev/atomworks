@@ -35,36 +35,39 @@ What the comparison of ten mods showed:
 - **No letters on blocks.** Storage blocks use known patterns: frame with a shine, bars, bolts, a sunken field, soft copper bands, a glowing middle.
 - **Ore, raw item, dust and block share their colours.**
 
+Put both at 12 times the size next to each other and compare pixel by pixel. At normal size mistakes hide, at large size you see them at once.
+
+## Paint, do not construct
+
+The most common reason for "it looks weird" is a texture that was built with a ruler: straight lines of one tone, flat fills, a white bevel all around. That is a button from a user interface, not a block. Textures of the game look painted:
+
+- **Uneven strokes.** Bands 2 to 3 pixels wide with wobbly edges, in 5 or 6 close tones (0.03 to 0.05 lightness between them). On metal they run from the lower left to the upper right.
+- **Broken frames.** A frame line changes between two tones in runs of 2 to 4 pixels.
+- **White is rare.** One to three pixels at the corner that faces the light. The rest of a lit edge is only one tone lighter than the face.
+- **Dark front, light top.** On an ingot the front is 4 to 5 pixels high and clearly darker (about 0.6 lightness when the top has 0.9).
+
+`tools/art/brush.py` paints strokes like this: a random field made of waves, sorted into tones with fixed shares. Try 10 to 30 seeds, look at all of them, pick by eye.
+
 ## Items
 
 | Rule | Measured in the game |
 |---|---|
-| Free space | Gems, dusts and balls use pixels 2 to 13. Ingots are 16 wide but only 12 high. Nuggets are about 7 by 7. |
+| Free space | Gems, dusts and raw ores use pixels 1 to 14. Ingots are 16 wide but only 12 high. Nuggets are about 7 by 8. |
 | Filled share of the slot | Gem or dust 0.34 to 0.48, ingot 0.53, raw ore up to 0.66 |
 | Colours | 5 to 10 |
-| Outline | One closed line, tinted like the material, never black. Lit side about 0.65 of the lightness of the item, shadow side about 0.45. |
-| Inside | Lightness range 0.2 to 0.5. Flat planes, not gradients. |
+| Outline | One closed line, tinted like the material, never black. Light above and left, dark below and right. |
 
-1. Draw the silhouette in the midtone. If you cannot name it as a silhouette, change it.
-2. Split it into planes: top light, left middle, right dark. Each plane gets one tone.
-3. Edges between planes catch the light. One pixel wide, brightest at the corner that points to the top left.
-4. Put one soft reflection on the dark side.
-5. Close it with the outline, light above and left, dark below and right.
-
-Materials:
-
-- **Smooth metal:** flat planes and hard bright edges, no dithering.
-- **Gem and crystal:** flat facets with strong steps between them, one or two glints.
-- **Rough ore:** two or three crystals that overlap, each with its own outline.
-- **Dust:** a heap in the middle of the slot. Single light and dark grains are wanted here.
-- **Round rod:** dark, light, mid, dark across it. The highlight sits next to the lit edge, not on it.
-- **Glow:** bright core in a strong colour. No half transparent halo.
+- **Ingot, plate, nugget, dust:** one fixed shape for all metals, see `sprites.py`. Polished metals get two light strokes across the top, rough ones a few dents, radioactive ones glowing grains.
+- **Raw ore:** two or three lumps with a dark gap between them. Every lump is light at its upper left, the brush breaks up the light. Grains of a second colour tell the minerals apart. Smooth shading looks like a potato.
+- **Crystal:** build it from facets with one tone each, points at the top, uneven feet. Neighbour crystals have different heights. A flat bottom looks like a skyline, round tips like candles.
+- **Chip and board:** tilted, with legs on the front edge. Flat from above looks like an icon.
+- **Tools:** the size of the game's tools. A head that touches the border looks swollen.
 
 ## Blocks
 
 L is OKLab lightness from 0 to 1. "Range" is the distance between the 5th and 95th percentile, "step" the average colour distance of neighbour pixels.
 
-| Kind | Colours | L range | Step | Examples in the game |
+| Kind | Colours | L range | Step | Examples |
 |---|---|---|---|---|
 | Metal and storage blocks | 4 to 14 | up to 0.48 | up to 0.11 | iron 0.18, gold 0.28, 45 blocks of other mods 0.38 on average |
 | Crystals and raw blocks | 4 to 9 | up to 0.40 | up to 0.10 | amethyst 0.30, raw iron 0.40 |
@@ -72,11 +75,14 @@ L is OKLab lightness from 0 to 1. "Range" is the distance between the 5th and 95
 | Tiles, bricks | 3 to 14 | up to 0.30 | up to 0.065 | quartz 0.07, Create industrial iron 0.23 |
 | Casings with a frame, glowing marks | 3 to 18 | up to 0.50 | up to 0.085 | Create andesite casing 0.30, brass casing 0.68 |
 
-- **Metal:** a frame, a bright bevel inside its top and left edge, two broad diagonal bands of light.
-- **Crystal:** six to eight flat pieces, each with a lit edge at the top left and a dark edge at the bottom right, or steps like a cut gem.
-- **Ore:** five to eight crystals that cover 20 to 38 % of the face. The stone stays the main thing.
-- **Tile it.** Look at a 3 by 3 wall. Nothing may jump out as a grid except a wanted panel edge.
+- **Ore:** the pieces sit in a hollow of the rock. The rock is darker right above a piece and lighter right below it, with gaps. The piece itself is dark at the top edge and light in the lower middle. Six to nine separate pieces, 25 to 30 % of the face. Balls with a light upper left and a dark lower right look like stickers. No bright dot in the middle, that looks like an eye.
+- **Crystal block:** strokes or clumps of 5 to 7 tones, no outlines between pieces.
 - **Family:** the pattern shows the group, the colour shows the material. With 70 metals use five or six patterns.
+- **Tile it.** Look at a 3 by 3 wall. Nothing may jump out as a grid except a wanted panel edge.
+
+## Machines
+
+Median lightness 0.52, darkest 2 % at 0.27, lightest 2 % below 0.80, those are the numbers of Create. Nearly white edges next to nearly black holes look like plastic toys. Two or three materials per machine, loud colours only on small parts.
 
 ## Fluids
 
