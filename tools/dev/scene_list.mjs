@@ -62,9 +62,9 @@ scenes.gear = async game => {
     const stand = (at, turn, set, hand) => game.command(`summon minecraft:armor_stand ${x + at} ${FLOOR} ${z + 0.1} {ShowArms:1b,NoBasePlate:1b,Rotation:[${turn}f,0f],`
         + 'Pose:{RightArm:[-20f,0f,8f],LeftArm:[-5f,0f,-6f]},HandItems:[{id:"' + hand + '",count:1},{}],'
         + 'ArmorItems:[' + ['boots', 'leggings', 'chestplate', 'helmet'].map(piece => `{id:"${set}_${piece}",count:1}`).join(',') + ']}');
-    await stand(9.2, 160, 'atomworks:titanium', 'atomworks:titanium_sword');
-    await stand(7.6, 160, 'atomworks:hazmat', 'atomworks:tungsten_carbide_pickaxe');
-    await stand(6.0, 20, 'atomworks:titanium', 'atomworks:titanium_axe');
+    await stand(8.9, 160, 'atomworks:titanium', 'atomworks:titanium_sword');
+    await stand(7.4, 160, 'atomworks:hazmat', 'atomworks:tungsten_carbide_pickaxe');
+    await stand(5.9, 20, 'atomworks:titanium', 'atomworks:titanium_axe');
     await game.ticks(10);
     await game.view([x + 5.3, FLOOR + 0.1, z - 3.6], [x + 5.3, FLOOR + 1.5, z + 1]);
     await game.shot('gear');

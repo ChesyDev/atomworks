@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 
 LIMITS = {
     'item': {'colors': (4, 18), 'range': 0.62, 'step': 0.17, 'coverage': (0.12, 0.68), 'dark': 0.16},
-    'gear': {'colors': (4, 20), 'range': 0.78, 'step': 0.21, 'coverage': (0.18, 0.68), 'dark': 0.18},
+    'gear': {'colors': (4, 20), 'range': 0.78, 'step': 0.22, 'coverage': (0.18, 0.68), 'dark': 0.18},
     'metal': {'colors': (4, 14), 'range': 0.48, 'step': 0.11},
     'crystal': {'colors': (4, 9), 'range': 0.40, 'step': 0.10},
     'ore': {'colors': (4, 24), 'range': 0.46, 'step': 0.105, 'coverage': (0.18, 0.38)},

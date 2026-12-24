@@ -52,13 +52,13 @@ def key(index, step):
     return chr(ord(FIRST[index]) + step)
 
 
-def in_shade(char):
+def in_shade(char, steps=1):
     """The same pixel on the side that turns away from the light."""
     found = tone(char)
     if not found:
         return char
     index, step = found
-    return key(index, max(3, step - 1) if step > 2 else 0)
+    return key(index, max(3, step - steps) if step > 2 else 0)
 
 
 def grid(text, width=16):
@@ -90,7 +90,7 @@ def folded(text):
     for y in range(16):
         for x in range(15 - y):
             if rows[y][x] != '.':
-                cells[15 - x][15 - y] = in_shade(rows[y][x])
+                cells[15 - x][15 - y] = in_shade(rows[y][x], 2)
     return [''.join(row) for row in cells]
 
 
@@ -146,12 +146,12 @@ SPRITES = {
         .......00055....
     '''))),
     'titanium_axe': titanium(over(handle(6), grid('''
-        .........222....
-        .......22882....
-        ......2877662...
-        .....287665540..
-        ....28765544540.
-        ....27650004550.
+        .......222......
+        ......28872.....
+        .....287762.....
+        ....28776652....
+        ....277665540...
+        ....27650005540.
         ....250....0440.
         .....0......00..
     '''))),
@@ -166,12 +166,12 @@ SPRITES = {
     '''))),
     'titanium_hoe': titanium(over(handle(5), grid('''
         ................
-        ......2222......
-        ....22877662....
-        ...2876555662...
-        ...11000005540..
-        .........00440..
-        ...........00...
+        .....22222......
+        ....2877662.....
+        .....0055662....
+        .......005560...
+        .........0440...
+        ..........00....
     '''))),
     'tungsten_carbide_sword': carbide(over(handle(10), folded('''
         ............2222
@@ -234,8 +234,8 @@ SPRITES = {
         .276662.
         .2766652
         .2665567
-        .1554c78
-        .144c677
+        .1554178
+        .1441677
         ..100676
         ....2566
         ....1ddq
@@ -252,7 +252,7 @@ SPRITES = {
         ...1dddq
         ...26666
         ...26655
-        ...2660.
+        ...26600
         ...2650.
         ...1dd0.
         ...2870.
@@ -279,19 +279,19 @@ SPRITES = {
     '''), TITANIUM, UNDERSUIT, ANODIZED),
     'hazmat_helmet': draw(mirrored('''
         ........
+        ........
         .....222
         ...22667
         ..266778
         ..266666
-        .265bbbb
-        .26bqqpp
-        .26bpooo
-        .25bonnn
-        .255bbbb
-        .12555bG
-        ..1244bF
-        ...100bE
-        ......00
+        ..25bbbb
+        ..2bqqpp
+        ..2bpooo
+        ..25bnnn
+        ..155bbb
+        ..1245bG
+        ...124bF
+        ....000b
     '''), HAZMAT, UNDERSUIT, VISOR, STEEL),
     'hazmat_chestplate': draw(mirrored('''
         ........
@@ -317,7 +317,7 @@ SPRITES = {
         ...26666
         ...26666
         ...26655
-        ...2660.
+        ...26600
         ...2650.
         ...1GF0.
         ...1ED0.
@@ -332,13 +332,13 @@ SPRITES = {
         ........
         ...2222.
         ...2660.
-        ...cfe0.
-        ...bed0.
-        ...bed0.
-        ...bed0.
-        ..bfed0.
-        .bfeed0.
-        .beeda0.
+        ...cfea.
+        ...beda.
+        ...beda.
+        ...beda.
+        ..bfeda.
+        .bfeeda.
+        .beedda.
         .176650.
         ..0000..
     '''), HAZMAT, UNDERSUIT, VISOR, STEEL),
@@ -406,25 +406,24 @@ class Layer:
 def titanium_layer_1():
     a = Layer(TITANIUM, COMPOSITE, ANODIZED)
     a.draw('head', 'front', '66777666 67877665 67766665 56666655 bqqpppob bponnnmb 66cbbc65 55cbbc54')
-    a.sides('head', '66666666 66787666 66777665 56666665 566665on 555665nm 45555566 44455555')
+    a.sides('head', '66666666 66787666 66777665 566dc665 566cb6on 555665nm 45555566 44455555')
     a.draw('head', 'back', '66666665 67876665 67776665 66766665 66666655 56666555 45555554 4cbbbbc4')
     a.draw('head', 'top', '66666666 66777666 67787666 67777666 66777766 66777666 66666666 66777666')
     a.draw('head', 'bottom', 'bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb')
-    a.sides('hat', '..676... ..6c5... ..454...', 3)
-    a.draw('body', 'front', '66cbbc65 67766665 78766765 77666665 667qp655 56666555 45555544 c676655c c566654c c455544c b455544b bbbbbbbb')
-    a.draw('body', 'back', '66666665 67776665 67766665 66666655 56666555 55665554 45555544 c566655c c556554c c455544c b444444b bbbbbbbb')
-    a.sides('body', '5666 5676 5676 5666 4555 4554 2442 cddc cddc bccb bccb abba')
+    a.draw('body', 'front', '55cbbc55 57876665 58777665 57766655 566qp655 55666555 45555544 bc4554cb bc6665cb bc4554cb bc6655cb bb4444bb')
+    a.draw('body', 'back', '55555555 56777665 57766655 56666655 56666555 55666555 45555544 bc4554cb bc6655cb bc4554cb bc6655cb bb4444bb')
+    a.sides('body', '4555 5665 5665 5665 4555 4554 4444 bccb bccb bccb bccb bbbb')
     a.draw('body', 'top', '66666666 67cccc76 67cbbc76 66cbbc66')
     a.draw('body', 'bottom', 'bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb')
-    a.draw('arm', 'front', '6776 6876 7766 6665 5655 2442 cddc bccb 6776 6665 5554 bccb')
-    a.draw('arm', 'back', '6665 6776 6765 5665 5554 2442 cddc bccb 5665 5655 5554 bccb')
-    a.draw('arm', 'right', '6666 6876 7776 6765 5665 2442 cddc bccb 6766 5665 5554 bccb')
-    a.draw('arm', 'left', '5555 5555 5555 4554 4444 2222 bccb bccb 4554 4554 4444 abba')
+    a.draw('arm', 'front', '5665 6876 6776 6665 4554 cddc cddc bccb 5665 6765 5655 4444')
+    a.draw('arm', 'back', '5555 6766 6665 5665 4444 cddc cddc bccb 5555 6655 5554 4444')
+    a.draw('arm', 'right', '5665 6876 6776 5665 4554 cddc cddc bccb 5665 6765 5655 4444')
+    a.draw('arm', 'left', '4444 5555 5555 4555 3444 bccb bccb bbbb 4444 5554 4444 3333')
     a.draw('arm', 'top', '6666 6776 6876 6776')
-    a.draw('arm', 'bottom', 'bccb bccb bccb bccb')
-    a.draw('leg', 'front', 'cddc 6766 6876 6665 5555 bccb', 6)
-    a.draw('leg', 'back', 'cddc 5665 6665 5655 5554 bccb', 6)
-    a.draw('leg', 'right', 'cddc 5666 6676 5666 5555 bccb', 6)
+    a.draw('arm', 'bottom', '3333 3443 3443 3333')
+    a.draw('leg', 'front', 'cddc 6876 6766 5665 4554 bccb', 6)
+    a.draw('leg', 'back', 'cddc 6665 5655 5554 4444 bccb', 6)
+    a.draw('leg', 'right', 'cddc 5676 6766 5666 4455 bccb', 6)
     a.draw('leg', 'left', 'bccb 5554 5555 5554 4444 abba', 6)
     a.draw('leg', 'bottom', 'abba abba abba abba')
     return a.canvas
@@ -435,9 +434,9 @@ def titanium_layer_2():
     a.draw('body', 'front', 'cccccccc 56666655 cddqpddc 45555544', 8)
     a.draw('body', 'back', 'cccccccc 56666655 cddddddc 45555544', 8)
     a.sides('body', 'cccc 5665 cddc 4554', 8)
-    a.draw('leg', 'front', '6766 6876 7766 6765 6655 5554 2442 cddc 6766 6665 5655 5554')
-    a.draw('leg', 'back', '5665 6666 6665 5665 5555 4554 cddc cddc 5665 5665 5555 4444')
-    a.draw('leg', 'right', '5666 6766 6776 5666 5665 5555 2442 cddc 5666 5665 5555 4554')
+    a.draw('leg', 'front', '5665 6876 6766 6665 5554 4444 cddc cddc 6766 6665 5554 4444')
+    a.draw('leg', 'back', '5555 6665 6655 5554 5544 4444 cddc cddc 6655 5554 4444 4444')
+    a.draw('leg', 'right', '5665 6776 6766 5665 5555 4444 cddc cddc 6766 5665 4554 4444')
     a.draw('leg', 'left', '5555 5555 5555 4554 4554 4444 bccb bccb 4554 4554 4444 4444')
     a.draw('leg', 'top', '5555 5555 5555 5555')
     return a.canvas
@@ -450,15 +449,15 @@ def hazmat_layer_1():
     a.draw('head', 'back', '66666666 67766666 67776666 66766665 66666665 56666655 55665555 45555554')
     a.draw('head', 'top', '66666666 66766666 67776666 67876666 66776666 66666766 66666666 66666666')
     a.draw('head', 'bottom', '44444444 44444444 44444444 44444444 44444444 44444444 44444444 44444444')
-    a.draw('body', 'front', '6cbbbbc6 67cbbc66 677cc665 67666665 66666655 HHGGGGFF FFEEEEDD 66666655 edddGddc dcccFccb 66655554 55555444')
-    a.draw('body', 'back', '66666666 66776666 67766665 66666665 66666655 GGGGGGFF EEEEEEDD 66666655 eddddddc dccccccb 66555554 55555444')
-    a.sides('body', '5666 6676 6676 5666 5666 FGGF DEED 5665 dddd cccc 5555 4444')
+    a.draw('body', 'front', '6cbbbbc6 67cbbc66 677cc665 66666655 HHGGGGFF FFEEEEDD 66666655 eddHGddc dccGFccb 66666655 66655554 55555444')
+    a.draw('body', 'back', '66666666 66776666 67766665 66666655 GGGGGGFF EEEEEEDD 66666655 eddddddc dccccccb 66666555 66555554 55555444')
+    a.sides('body', '5666 6676 6666 5665 FGGF DEED 5665 dddd cccc 5665 5555 4444')
     a.draw('body', 'top', '66666666 67cccc76 67cbbc76 66cbbc66')
     a.draw('body', 'bottom', '44444444 44444444 44444444 44444444')
-    a.draw('arm', 'front', '6766 6776 6766 6665 6665 HGGF FEED 6655 5554 cddc deed cddc')
-    a.draw('arm', 'back', '5665 6776 6766 6665 5665 GGFF EEDD 5665 5554 cddc cddc bccb')
-    a.draw('arm', 'right', '6666 6776 6766 6665 5665 GHHG EFFE 5665 5555 cddc deed cddc')
-    a.draw('arm', 'left', '5555 5555 5555 5555 4554 FFFF DDDD 4554 4444 bccb cddc bccb')
+    a.draw('arm', 'front', '6766 6776 6766 6665 HGGF FEED 6665 6655 5554 cddc deed cddc')
+    a.draw('arm', 'back', '5665 6776 6766 5665 GGFF EEDD 5665 5655 5554 cddc cddc bccb')
+    a.draw('arm', 'right', '6666 6776 6766 5665 GHHG EFFE 5665 5665 5555 cddc deed cddc')
+    a.draw('arm', 'left', '5555 5555 5555 4554 FFFF DDDD 5555 4554 4444 bccb cddc bccb')
     a.draw('arm', 'top', '6666 6776 6766 6666')
     a.draw('arm', 'bottom', 'cddc cddc cddc cddc')
     a.draw('leg', 'front', '6765 dddc deed cddc cddc 6765', 6)
