@@ -6,9 +6,15 @@ A tech addon for [Create](https://modrinth.com/mod/create). It brings all 118 el
 
 Minecraft 1.21.1, NeoForge and Fabric.
 
+![Burning fusion reactor](docs/images/fusion.jpg)
+
+![Machines at work](docs/images/machines.jpg)
+
 ## What is in it
 
 **All 118 elements.** Metals, crystals, gases, liquids and, for the last nineteen, a few atoms in an ion trap. Every element can be made in survival and every one has a use.
+
+![Handbook page of titanium](docs/images/element.jpg)
 
 **Item processing.** 24 minerals hide the elements. Crush them for the easy part, or leach them in acid and split the slurry in a centrifuge for the rare traces.
 
@@ -35,6 +41,14 @@ Minecraft 1.21.1, NeoForge and Fabric.
 
 **And more.** A periodic table handbook that fills up as you find elements, an element display wall, gas discharge lamps, a Bunsen burner with real flame colours, radiation with a hazmat suit and a Geiger counter, canisters, a hydrogen jetpack, a plasma cutter, titanium and tungsten carbide gear, connected casings, Ponder scenes, and advancements.
 
+| | |
+|---|---|
+| ![Items](docs/images/inventory.jpg) | ![Periodic Handbook](docs/images/handbook.jpg) |
+| ![Storage blocks with the element symbol](docs/images/blocks.jpg) | ![Ores](docs/images/ores.jpg) |
+| ![Particle accelerator](docs/images/accelerator.jpg) | ![Gas lamps](docs/images/lamps.jpg) |
+
+![Ponder scenes](docs/images/ponder.jpg)
+
 ## Requirements
 
 | Loader | Needs |
@@ -42,7 +56,7 @@ Minecraft 1.21.1, NeoForge and Fabric.
 | NeoForge 21.1 | [Create](https://modrinth.com/mod/create) 6.0.6 or newer |
 | Fabric | Fabric API and the unofficial Fabric port of Create 6.0.6 ([source](https://github.com/Bomb-Shelter/Create), [jar](https://mvn.devos.one/snapshots/com/simibubi/create/create-fucked-up-1.21.1/)). There is no official Create for Fabric on 1.21.1 |
 
-Optional: JEI, EMI or REI for recipes, Jade for tooltips.
+Optional: JEI, EMI or REI for recipes, Jade for tooltips. NEI has no version for 1.21.1.
 
 ## How to start
 
@@ -76,13 +90,13 @@ Run headless game tests:
 tools/dev/gametest.sh centrifuge,electrolyzer neoforge
 ```
 
-Start a client with the [MCTest](https://mctest.coolerpromc.com/) control API:
+Start a client with the [MCTest](https://mctest.coolerpromc.com/) control API, with another recipe viewer if you like:
 
 ```bash
-./gradlew :neoforge:runClient -Pmctest
+./gradlew :neoforge:runClient -Pmctest -Pviewer=emi
 ```
 
-More: [design](docs/DESIGN.md), [Java guide](docs/JAVA.md), [art guide](tools/art/STYLE.md).
+More: [design](docs/DESIGN.md), [Java guide](docs/JAVA.md), [machine art guide](tools/art/STYLE.md), [texture rules](.claude/skills/minecraft-textures/SKILL.md).
 
 ## License
 
