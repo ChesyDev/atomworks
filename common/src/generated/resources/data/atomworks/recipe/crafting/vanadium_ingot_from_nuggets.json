@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:nuggets/vanadium"
+    }
+  },
+  "result": {
+    "id": "atomworks:vanadium_ingot",
+    "count": 1
+  }
+}

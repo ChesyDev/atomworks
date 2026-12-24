@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/berkelium",
+    "#c:nuggets/berkelium",
+    "#c:dusts/berkelium"
+  ]
+}

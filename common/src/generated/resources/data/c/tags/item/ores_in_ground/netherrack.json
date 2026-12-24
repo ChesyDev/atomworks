@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:nether_cinnabar_ore",
+    "atomworks:nether_sulfur_ore"
+  ]
+}

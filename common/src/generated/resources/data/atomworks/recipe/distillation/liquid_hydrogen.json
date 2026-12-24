@@ -1,0 +1,20 @@
+{
+  "type": "atomworks:distillation",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:liquid_hydrogen",
+      "amount": 250
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:deuterium",
+      "amount": 10
+    },
+    {
+      "id": "atomworks:hydrogen",
+      "amount": 980
+    }
+  ],
+  "duration": 200
+}

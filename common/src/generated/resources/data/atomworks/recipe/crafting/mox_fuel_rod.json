@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "atomworks:empty_fuel_rod"
+    },
+    {
+      "tag": "c:dusts/plutonium"
+    },
+    {
+      "item": "atomworks:depleted_uranium"
+    },
+    {
+      "item": "atomworks:depleted_uranium"
+    },
+    {
+      "item": "atomworks:depleted_uranium"
+    }
+  ],
+  "result": {
+    "id": "atomworks:mox_fuel_rod",
+    "count": 1
+  }
+}

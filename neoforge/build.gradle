@@ -56,7 +56,25 @@ dependencies {
 
     compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
-    localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
+    compileOnly("maven.modrinth:emi:${emi_version}+neoforge")
+    compileOnly("maven.modrinth:jade:${jade_version}+neoforge")
+    compileOnly("me.shedaniel:RoughlyEnoughItems-api-neoforge:${rei_api_version}")
+    compileOnly("me.shedaniel:RoughlyEnoughItems-default-plugin-neoforge:${rei_api_version}")
+    compileOnly("me.shedaniel.cloth:cloth-config-neoforge:${cloth_config_version}")
+    compileOnly("dev.architectury:architectury-neoforge:${architectury_version}")
+
+    // Pick the recipe viewer of the dev client with -Pviewer=jei, emi or rei
+    localRuntime("maven.modrinth:jade:${jade_version}+neoforge")
+    def viewer = project.findProperty('viewer') ?: 'jei'
+    if (viewer == 'jei') {
+        localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
+    } else if (viewer == 'emi') {
+        localRuntime("maven.modrinth:emi:${emi_version}+neoforge")
+    } else if (viewer == 'rei') {
+        localRuntime("maven.modrinth:rei:${rei_version}+neoforge")
+        localRuntime("maven.modrinth:architectury-api:${architectury_version}+neoforge")
+        localRuntime("maven.modrinth:cloth-config:${cloth_config_version}+neoforge")
+    }
 
     if (project.hasProperty('mctest')) {
         localRuntime("com.coolerpromc.mctest:mctest-neoforge-${minecraft_version}:${mctest_version}") { transitive = false }

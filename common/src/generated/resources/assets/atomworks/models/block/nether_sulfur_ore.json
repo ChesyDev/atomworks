@@ -1,0 +1,9 @@
+{
+  "parent": "atomworks:block/template/ore",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "minecraft:block/netherrack",
+    "end": "minecraft:block/netherrack",
+    "overlay": "atomworks:block/ore/native_sulfur"
+  }
+}

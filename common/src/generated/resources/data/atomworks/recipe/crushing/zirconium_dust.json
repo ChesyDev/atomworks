@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/zirconium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:zirconium_dust"
+    }
+  ],
+  "processing_time": 200
+}

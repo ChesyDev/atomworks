@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "item": "atomworks:oganesson_ion_trap"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:livermorium_ion_trap"
+    }
+  ],
+  "duration": 200,
+  "energy": 65536,
+  "speed": 128
+}

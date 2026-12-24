@@ -9,7 +9,7 @@ which means its item model. Placement is optional and in pixels, 16 pixels are o
     atomworks:block/centrifuge/rotor~y30          turned by 30 degrees around the block center
     atomworks:block/centrifuge/rotor~y30@16,0,0   turned first, then moved
 
-Views: iso iso2 front back left right top below below2 item. Pick them with --views.
+Views: iso iso2 iso3 iso4 game high front back left right top bottom below below2 item. Pick them with --views.
 Assets are read from this repo, then from the Create and Minecraft jars in the Gradle cache.
 Set ATOMWORKS_ASSETS to a list of folders with an assets directory to add more sources.
 """
@@ -41,7 +41,7 @@ CORNERS = {
 VIEWS = {
     'iso': (30, 225), 'iso2': (30, 45), 'iso3': (30, 135), 'iso4': (30, 315),
     'front': (0, 180), 'back': (0, 0), 'left': (0, 270), 'right': (0, 90),
-    'top': (90, 180), 'bottom': (-90, 180), 'below': (-30, 225), 'below2': (-30, 45), 'high': (55, 225),
+    'game': (24, 222), 'top': (90, 180), 'bottom': (-90, 180), 'below': (-30, 225), 'below2': (-30, 45), 'high': (55, 225),
 }
 BACKGROUND = (0x4c, 0x51, 0x5e)
 BLOCK_DISPLAY = {'gui': {'rotation': [30, 225, 0], 'translation': [0, 0, 0], 'scale': [0.625, 0.625, 0.625]}}
@@ -210,8 +210,26 @@ def place(specs):
             normal = m @ normal
             if shade is not None:
                 shade = SHADE[nearest_face(normal)]
-            scene.append((points, uv, texture, 1.0 if shade is None else shade, glow, layer))
+            scene.append((points, uv, texture, 1.0 if shade is None else shade, glow, layer, normal))
     return scene
+
+
+def _gui_lights():
+    turn = lambda y, x: rotation_matrix('y', math.degrees(y)) @ rotation_matrix('x', math.degrees(x))
+    m = turn(1.0821041, 3.2375858) @ turn(-math.pi / 8, math.pi * 3 / 4)
+    return [m @ (np.array(v) / np.linalg.norm(v)) for v in ((0.2, 1.0, -0.7), (-0.2, 1.0, 0.7))]
+
+
+def gui_shaded(scene, matrix):
+    """Replaces the world shading by the two lights that Minecraft uses for block items."""
+    lights = _gui_lights()
+    result = []
+    for q in scene:
+        n = matrix @ q[6]
+        n = n / np.linalg.norm(n)
+        light = min(1.0, 0.4 + 0.6 * sum(max(0.0, float(np.dot(v, n))) for v in lights))
+        result.append(q[:3] + (light, False) + q[5:])
+    return result
 
 
 def camera(pitch, yaw):
@@ -240,7 +258,7 @@ def draw(scene, matrix, scale, size, center, background=None, light=1.0):
 
 
 def _quad(q, p, scale, center, color, alpha, depth, light):
-    _, uv, texture, shade, glow, layer = q
+    _, uv, texture, shade, glow, layer, _ = q
     h, w = alpha.shape
     sx = (p[:, 0] - center[0]) * scale + w / 2
     sy = h / 2 - (p[:, 1] - center[1]) * scale
@@ -262,7 +280,7 @@ def _quad(q, p, scale, center, color, alpha, depth, light):
         return
     z = p[0, 2] + s * (p[1, 2] - p[0, 2]) + t * (p[3, 2] - p[0, 2])
     area = depth[y0:y1, x0:x1]
-    inside &= z > area + 1e-6
+    inside &= z >= area - 1e-6
     th, tw = texture.shape[:2]
     u = uv[0, 0] + s * (uv[1, 0] - uv[0, 0]) + t * (uv[3, 0] - uv[0, 0])
     v = uv[0, 1] + s * (uv[1, 1] - uv[0, 1]) + t * (uv[3, 1] - uv[0, 1])
@@ -294,17 +312,21 @@ def bounds(scene, matrix):
     return points.min(axis=0), points.max(axis=0)
 
 
-def backdrop(w, h):
+def backdrop(w, h, style='slate'):
     ramp = np.linspace(1.12, 0.82, h)[:, None, None]
-    return np.clip(np.array(BACKGROUND, dtype=float)[None, None] * np.repeat(ramp, w, axis=1), 0, 255)
+    image = np.array(BACKGROUND, dtype=float)[None, None] * np.repeat(ramp, w, axis=1)
+    if style == 'day':
+        image[:] = (176, 206, 255)
+        image[int(h * 0.42):] = (82, 108, 48)
+    return np.clip(image, 0, 255)
 
 
-def view_image(scene, name, scale, samples=2, pad=14):
+def view_image(scene, name, scale, samples=2, pad=14, style='slate'):
     matrix = camera(*VIEWS[name])
     low, high = bounds(scene, matrix)
     w, h = (int(math.ceil((high[i] - low[i]) * scale)) + pad * 2 for i in (0, 1))
     big = (w * samples, h * samples)
-    color, _ = draw(scene, matrix, scale * samples, big, (low + high) / 2, backdrop(*big))
+    color, _ = draw(scene, matrix, scale * samples, big, (low + high) / 2, backdrop(*big, style))
     small = color.reshape(h, samples, w, samples, 3).mean(axis=(1, 3))
     return Image.fromarray(np.clip(small + 0.5, 0, 255).astype(np.uint8))
 
@@ -321,7 +343,7 @@ def item_image(specs, pixels=64, zoom=5):
     size = pixels * samples
     slot = np.zeros((size, size, 3))
     slot[:] = (139, 139, 139)
-    color, _ = draw(place(specs), matrix, size / 16, (size, size), (-move[0], -move[1]), slot)
+    color, _ = draw(gui_shaded(place(specs), matrix), matrix, size / 16, (size, size), (-move[0], -move[1]), slot)
     small = color.reshape(pixels, samples, pixels, samples, 3).mean(axis=(1, 3))
     icon = Image.fromarray(np.clip(small + 0.5, 0, 255).astype(np.uint8))
     board = Image.new('RGB', (pixels * zoom, pixels * zoom + pixels + 8), BACKGROUND)
@@ -331,7 +353,7 @@ def item_image(specs, pixels=64, zoom=5):
     return board
 
 
-def render(specs, out, views=('iso', 'iso2', 'front'), scale=None, columns=None, title=None):
+def render(specs, out, views=('iso', 'iso2', 'front'), scale=None, columns=None, title=None, style='slate'):
     """Draws one image with all wanted views. Specs use the same syntax as the command line."""
     specs = [specs] if isinstance(specs, str) else list(specs)
     scene = place(specs)
@@ -340,7 +362,7 @@ def render(specs, out, views=('iso', 'iso2', 'front'), scale=None, columns=None,
     if scale is None:
         low, high = bounds(scene, camera(*VIEWS['iso']))
         scale = max(4, min(22, int(480 / max(high[0] - low[0], (high[1] - low[1])))))
-    panels = [(v, item_image(specs) if v == 'item' else view_image(scene, v, scale)) for v in views]
+    panels = [(v, item_image(specs) if v == 'item' else view_image(scene, v, scale, style=style)) for v in views]
     columns = columns or len(panels)
     rows = [panels[i:i + columns] for i in range(0, len(panels), columns)]
     label, gap = 14, 6
@@ -380,6 +402,7 @@ def main():
     parser.add_argument('-v', '--views', default='iso,iso2,front', help='comma separated, all for every useful view')
     parser.add_argument('-s', '--scale', type=int, help='screen pixels per texture pixel')
     parser.add_argument('-c', '--columns', type=int)
+    parser.add_argument('-b', '--back', default='slate', choices=('slate', 'day'), help='day shows sky and grass, good to judge glass')
     parser.add_argument('-t', '--texture', action='store_true', help='show textures instead of models')
     args = parser.parse_args()
     if args.texture:
@@ -389,7 +412,7 @@ def main():
     if args.views == 'all':
         views = ['iso', 'iso2', 'front', 'below', 'top', 'item']
         args.columns = args.columns or 3
-    print('%s %dx%d' % ((args.out,) + render(args.models, args.out, views, args.scale, args.columns)))
+    print('%s %dx%d' % ((args.out,) + render(args.models, args.out, views, args.scale, args.columns, style=args.back)))
 
 
 if __name__ == '__main__':

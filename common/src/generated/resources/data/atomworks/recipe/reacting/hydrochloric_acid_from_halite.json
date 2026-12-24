@@ -1,0 +1,28 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/halite",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:sodium_dust"
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:hydrochloric_acid",
+      "amount": 500
+    }
+  ],
+  "duration": 200,
+  "heat": "heated"
+}

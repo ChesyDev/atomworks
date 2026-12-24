@@ -1,0 +1,15 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "type": "fluid_stack",
+      "fluid": "atomworks:polymer_resin",
+      "amount": 20250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:polymer_sheet"
+    }
+  ]
+}

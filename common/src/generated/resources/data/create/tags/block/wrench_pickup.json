@@ -1,0 +1,181 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "atomworks:atmospheric_intake",
+      "required": false
+    },
+    {
+      "id": "atomworks:cryocooler",
+      "required": false
+    },
+    {
+      "id": "atomworks:distillation_base",
+      "required": false
+    },
+    {
+      "id": "atomworks:distillation_tray",
+      "required": false
+    },
+    {
+      "id": "atomworks:electrolyzer",
+      "required": false
+    },
+    {
+      "id": "atomworks:centrifuge",
+      "required": false
+    },
+    {
+      "id": "atomworks:chemical_reactor",
+      "required": false
+    },
+    {
+      "id": "atomworks:arc_furnace",
+      "required": false
+    },
+    {
+      "id": "atomworks:crystal_puller",
+      "required": false
+    },
+    {
+      "id": "atomworks:laser_etcher",
+      "required": false
+    },
+    {
+      "id": "atomworks:gas_turbine",
+      "required": false
+    },
+    {
+      "id": "atomworks:accumulator",
+      "required": false
+    },
+    {
+      "id": "atomworks:solar_array",
+      "required": false
+    },
+    {
+      "id": "atomworks:radioisotope_generator",
+      "required": false
+    },
+    {
+      "id": "atomworks:fission_core",
+      "required": false
+    },
+    {
+      "id": "atomworks:graphite_moderator",
+      "required": false
+    },
+    {
+      "id": "atomworks:control_rod_drive",
+      "required": false
+    },
+    {
+      "id": "atomworks:ion_injector",
+      "required": false
+    },
+    {
+      "id": "atomworks:beam_pipe",
+      "required": false
+    },
+    {
+      "id": "atomworks:superconducting_magnet",
+      "required": false
+    },
+    {
+      "id": "atomworks:collision_chamber",
+      "required": false
+    },
+    {
+      "id": "atomworks:fusion_controller",
+      "required": false
+    },
+    {
+      "id": "atomworks:fusion_vessel",
+      "required": false
+    },
+    {
+      "id": "atomworks:fusion_coil",
+      "required": false
+    },
+    {
+      "id": "atomworks:fusion_glass",
+      "required": false
+    },
+    {
+      "id": "atomworks:element_display",
+      "required": false
+    },
+    {
+      "id": "atomworks:bunsen_burner",
+      "required": false
+    },
+    {
+      "id": "atomworks:empty_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:helium_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:neon_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:argon_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:krypton_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:xenon_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:radon_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:hydrogen_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:nitrogen_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:mercury_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:sodium_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:server_rack",
+      "required": false
+    },
+    {
+      "id": "atomworks:vent_grate",
+      "required": false
+    },
+    {
+      "id": "atomworks:red_led_panel",
+      "required": false
+    },
+    {
+      "id": "atomworks:green_led_panel",
+      "required": false
+    },
+    {
+      "id": "atomworks:blue_led_panel",
+      "required": false
+    },
+    {
+      "id": "atomworks:white_led_panel",
+      "required": false
+    }
+  ]
+}

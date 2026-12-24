@@ -1,0 +1,27 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:deepslate_sylvite_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:sylvite",
+      "count": 6
+    },
+    {
+      "id": "atomworks:sylvite",
+      "chance": 0.75
+    },
+    {
+      "id": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "id": "minecraft:cobbled_deepslate",
+      "chance": 0.125
+    }
+  ],
+  "processing_time": 350
+}

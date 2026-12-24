@@ -1,0 +1,28 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ores/bauxite",
+    "#c:ores/cassiterite",
+    "#c:ores/galena",
+    "#c:ores/ilmenite",
+    "#c:ores/chromite",
+    "#c:ores/pentlandite",
+    "#c:ores/wolframite",
+    "#c:ores/molybdenite",
+    "#c:ores/monazite",
+    "#c:ores/pitchblende",
+    "#c:ores/coltan",
+    "#c:ores/zircon",
+    "#c:ores/lepidolite",
+    "#c:ores/barite",
+    "#c:ores/halite",
+    "#c:ores/sylvite",
+    "#c:ores/fluorite",
+    "#c:ores/borax",
+    "#c:ores/apatite",
+    "#c:ores/stibnite",
+    "#c:ores/cinnabar",
+    "#c:ores/native_sulfur",
+    "#c:ores/iridosmine"
+  ]
+}

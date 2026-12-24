@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "atomworks:sulfur_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:phosphorus_block",
+      "required": false
+    }
+  ]
+}

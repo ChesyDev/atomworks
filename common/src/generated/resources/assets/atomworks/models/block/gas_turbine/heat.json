@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "atomworks:block/gas_turbine_particle",
+    "0": "atomworks:block/gas_turbine"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        3,
+        13.05
+      ],
+      "to": [
+        13,
+        13,
+        13.05
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "south": {
+          "uv": [
+            8.5,
+            2.75,
+            11,
+            5.25
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "atomworks:graphite"
+    },
+    {
+      "item": "atomworks:graphite"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:graphite_electrode"
+    }
+  ],
+  "heat_requirement": "heated"
+}

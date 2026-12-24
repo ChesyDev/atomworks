@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/europium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:europium_dust"
+    }
+  ],
+  "processing_time": 200
+}

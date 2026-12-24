@@ -1,0 +1,7 @@
+{
+  "parent": "atomworks:block/template/crossed_stack",
+  "textures": {
+    "side": "atomworks:block/calcium_block",
+    "top": "atomworks:block/calcium_block_top"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "RWB",
+    " V "
+  ],
+  "key": {
+    "G": {
+      "tag": "c:glass_panes/colorless"
+    },
+    "R": {
+      "item": "atomworks:red_phosphor"
+    },
+    "W": {
+      "item": "atomworks:gallium_arsenide_wafer"
+    },
+    "B": {
+      "item": "atomworks:blue_phosphor"
+    },
+    "V": {
+      "item": "atomworks:green_phosphor"
+    }
+  },
+  "result": {
+    "id": "atomworks:white_led_panel",
+    "count": 8
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "atomworks:block/collision_chamber/block"
+    },
+    "axis=x": {
+      "model": "atomworks:block/collision_chamber/block",
+      "y": 90
+    }
+  }
+}

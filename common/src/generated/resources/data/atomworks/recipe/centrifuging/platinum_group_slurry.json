@@ -1,0 +1,36 @@
+{
+  "type": "atomworks:centrifuging",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:platinum_group_slurry",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:platinum_dust",
+      "chance": 0.6
+    },
+    {
+      "id": "atomworks:palladium_dust",
+      "chance": 0.6
+    },
+    {
+      "id": "atomworks:rhodium_dust",
+      "chance": 0.2
+    },
+    {
+      "id": "atomworks:ruthenium_dust",
+      "chance": 0.2
+    },
+    {
+      "id": "atomworks:iridium_dust",
+      "chance": 0.08
+    },
+    {
+      "id": "atomworks:osmium_dust",
+      "chance": 0.06
+    }
+  ],
+  "duration": 240
+}

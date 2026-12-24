@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/hafnium",
+    "#c:nuggets/hafnium",
+    "#c:dusts/hafnium",
+    "#c:storage_blocks/hafnium"
+  ]
+}

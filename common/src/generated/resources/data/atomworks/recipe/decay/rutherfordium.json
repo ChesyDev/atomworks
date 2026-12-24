@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "item": "atomworks:rutherfordium_ion_trap"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:nobelium_ion_trap"
+    }
+  ],
+  "duration": 4000,
+  "energy": 10240,
+  "speed": 128
+}

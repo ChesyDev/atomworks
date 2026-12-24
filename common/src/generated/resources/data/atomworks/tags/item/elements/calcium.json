@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/calcium",
+    "#c:nuggets/calcium",
+    "#c:dusts/calcium",
+    "#c:storage_blocks/calcium"
+  ]
+}

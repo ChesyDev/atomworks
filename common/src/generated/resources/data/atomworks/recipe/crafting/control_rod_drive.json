@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BKB",
+    "NCN",
+    "PRP"
+  ],
+  "key": {
+    "B": {
+      "item": "atomworks:basic_circuit"
+    },
+    "K": {
+      "item": "create:mechanical_piston"
+    },
+    "N": {
+      "item": "atomworks:neodymium_magnet"
+    },
+    "C": {
+      "item": "atomworks:lead_lined_casing"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "R": {
+      "item": "atomworks:control_rod"
+    }
+  },
+  "result": {
+    "id": "atomworks:control_rod_drive",
+    "count": 1
+  }
+}

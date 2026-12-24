@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "tag": "c:ingots/einsteinium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:berkelium_ingot"
+    }
+  ],
+  "duration": 12000,
+  "energy": 16384,
+  "speed": 64
+}

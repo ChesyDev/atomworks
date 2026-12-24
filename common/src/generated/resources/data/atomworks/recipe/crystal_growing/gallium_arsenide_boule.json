@@ -1,0 +1,28 @@
+{
+  "type": "atomworks:crystal_growing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/gallium",
+      "count": 3
+    },
+    {
+      "item": "atomworks:arsenic",
+      "count": 3
+    },
+    {
+      "tag": "c:dusts/boron"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:nitrogen",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:gallium_arsenide_boule"
+    }
+  ],
+  "duration": 1600
+}

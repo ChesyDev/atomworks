@@ -105,6 +105,13 @@ class Gen:
     def drop_self(self, id):
         self.loot(id, [{'item': rl(id)}])
 
+    def drop_tall(self, id):
+        """Two blocks tall machines only drop from the lower half."""
+        self.data('loot_table/blocks/' + id, {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{
+            'type': 'minecraft:item', 'name': rl(id),
+            'conditions': [{'condition': 'minecraft:block_state_property', 'block': rl(id), 'properties': {'half': 'lower'}}]}],
+            'conditions': [{'condition': 'minecraft:survives_explosion'}]}], 'random_sequence': rl('blocks/' + id)})
+
     def loot(self, block, drops, silk=None):
         pools = []
         for d in drops:

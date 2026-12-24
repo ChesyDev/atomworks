@@ -1,0 +1,19 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:ingots/neodymium_alloy"
+    },
+    {
+      "tag": "c:nuggets/nickel"
+    },
+    {
+      "tag": "c:nuggets/nickel"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:neodymium_magnet"
+    }
+  ]
+}

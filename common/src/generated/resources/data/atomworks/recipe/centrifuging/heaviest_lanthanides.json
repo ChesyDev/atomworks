@@ -1,0 +1,41 @@
+{
+  "type": "atomworks:centrifuging",
+  "ingredients": [
+    {
+      "item": "atomworks:heavy_lanthanide_concentrate"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:nitric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:terbium_dust",
+      "chance": 0.25
+    },
+    {
+      "id": "atomworks:holmium_dust",
+      "chance": 0.25
+    },
+    {
+      "id": "atomworks:ytterbium_dust",
+      "chance": 0.25
+    },
+    {
+      "id": "atomworks:thulium_dust",
+      "chance": 0.2
+    },
+    {
+      "id": "atomworks:lutetium_dust",
+      "chance": 0.15
+    },
+    {
+      "id": "atomworks:scandium_dust",
+      "chance": 0.2
+    }
+  ],
+  "duration": 240
+}

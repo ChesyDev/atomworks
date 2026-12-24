@@ -1,0 +1,20 @@
+{
+  "type": "atomworks:electrolysis",
+  "ingredients": [
+    {
+      "tag": "c:dusts/titanium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:molten_salt",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:titanium_ingot"
+    }
+  ],
+  "duration": 600
+}

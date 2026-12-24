@@ -1,0 +1,18 @@
+{
+  "type": "atomworks:laser_etching",
+  "ingredients": [
+    {
+      "item": "atomworks:gallium_arsenide_wafer"
+    }
+  ],
+  "catalyst": {
+    "item": "atomworks:garnet_lens"
+  },
+  "results": [
+    {
+      "id": "atomworks:solar_cell",
+      "count": 3
+    }
+  ],
+  "duration": 200
+}

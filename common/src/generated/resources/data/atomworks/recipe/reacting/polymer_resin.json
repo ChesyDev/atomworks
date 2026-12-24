@@ -1,0 +1,32 @@
+{
+  "type": "atomworks:reacting",
+  "catalyst": {
+    "tag": "c:dusts/bismuth"
+  },
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:methane",
+      "amount": 500
+    },
+    {
+      "fluid": "atomworks:ammonia",
+      "amount": 250
+    },
+    {
+      "fluid": "atomworks:oxygen",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:polymer_resin",
+      "amount": 500
+    },
+    {
+      "id": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "duration": 300,
+  "heat": "heated"
+}

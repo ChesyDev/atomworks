@@ -1,0 +1,24 @@
+{
+  "type": "atomworks:reacting",
+  "catalyst": {
+    "tag": "c:dusts/iron"
+  },
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:nitrogen",
+      "amount": 250
+    },
+    {
+      "fluid": "atomworks:hydrogen",
+      "amount": 750
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:ammonia",
+      "amount": 500
+    }
+  ],
+  "duration": 300,
+  "heat": "heated"
+}

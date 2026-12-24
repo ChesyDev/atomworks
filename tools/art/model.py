@@ -17,7 +17,7 @@ import sys
 import numpy as np
 
 from .core import Canvas
-from .materials import Edges, Material, Paint, brass, copper, dark_steel, shifted, steel, void, windings, wood
+from .materials import Edges, Material, Paint, brass, copper, cut, dark_steel, rounded, shifted, steel, void, windings, wood
 from .preview import CORNERS, NORMAL, bounds, camera, element_transform, rotation_matrix
 
 FACES = ('down', 'up', 'north', 'south', 'west', 'east')
@@ -77,6 +77,7 @@ class Box:
         self.shade = shade if shade is not None else not self.glow
         self.clear = bool(used) and all(p.clear for p in used)
         self.solid = solid and not self.clear
+        self.keep = False
         self.link()
 
     def link(self):
@@ -103,7 +104,7 @@ class Box:
 
     def _copy(self, a, b, paints, rot, turns):
         other = Box(a, b, paints, rot, self.seed, self.glow, self.shade, True, turns, self.ao, self.edges)
-        other.solid, other.clear = self.solid, self.clear
+        other.solid, other.clear, other.keep = self.solid, self.clear, self.keep
         return other
 
     def turned(self, steps, center=(8, 8, 8)):
@@ -165,8 +166,6 @@ class Part:
         self.boxes = []
         self.faces = None
 
-    # basic shapes
-
     def box(self, a, b, paint=None, rot=None, seed=0, glow=None, shade=None, solid=True, turns=None, ao=True, axis='y', edges=None, **faces):
         """Box from corner a to corner b. Override faces by name, or with sides and ends. None leaves a face out.
 
@@ -194,12 +193,12 @@ class Part:
         return a, b
 
     def _turns(self, axis):
-        """Turns the paint so its upper end points along the axis and its left side points up."""
+        """Turns the paint so its rows run along the axis in the same direction on all four long faces."""
         if axis == 'y':
             return {}
         if axis == 'x':
             return {'north': 270, 'south': 90, 'up': 90, 'down': 90}
-        return {'west': 270, 'east': 90, 'up': 0, 'down': 0}
+        return {'west': 270, 'east': 90, 'up': 0, 'down': 180}
 
     def rod(self, axis, center, size, start, end, paint, ends=None, **options):
         """Square bar along x, y or z. The paint is made for a standing bar and gets turned with the axis."""
@@ -234,13 +233,13 @@ class Part:
             result.append(self.box(a, b, paint, rot=(axis, angle, middle) if angle else None, turns=turns, seed=seed, edges='tb', **faces, **options))
         return result
 
-    def _cap_turn(self, face, along):
-        """Picks the turn that makes the paint of a cap run along the given axis."""
-        box = Box((0, 0, 0), (1, 1, 1), {})
-        ring = box.ring(face)
-        for turn in (0, 90):
+    def _cap_turn(self, face, along, sign=0):
+        """Picks the turn that makes the paint of a cap run along the given axis, with a sign from top to bottom."""
+        ring = Box((0, 0, 0), (1, 1, 1), {}).ring(face)
+        for turn in (0, 90, 180, 270):
             i = (4 - turn // 90) % 4
-            if abs((ring[(i + 1) % 4] - ring[i])[AXES.index(along)]) > 0.5:
+            step = (ring[(i + 1) % 4] - ring[i])[AXES.index(along)]
+            if step * sign > 0.5 or (not sign and abs(step) > 0.5):
                 return turn
         return 0
 
@@ -249,7 +248,7 @@ class Part:
         paint = as_paint(paint)
         inner = as_paint(inner) if inner is not None else paint
         material = getattr(paint, 'material', None)
-        ends = as_paint(ends) if ends is not None else (material.plate(bevel=1) if material else paint)
+        ends = as_paint(ends) if ends is not None else (material.lip() if material else paint)
         side = w * OCT
         i = AXES.index(axis)
         others = [k for k in range(3) if k != i]
@@ -270,11 +269,48 @@ class Part:
                 back = names[AXES[others[k]]][1 if sign < 0 else 0]
                 flat = names[AXES[others[1 - k]]]
                 faces = {out: paint, back: inner, flat[0]: None, flat[1]: None, names[axis][0]: ends if close[0] else None, names[axis][1]: ends if close[1] else None}
-                result.append(self.box(a, b, None, rot=(axis, angle, middle) if angle else None, turns=dict(self._turns(axis)), seed=seed, edges=options.get('edges', 'tb'), **faces,
+                turns = dict(self._turns(axis))
+                for name in names[axis]:
+                    turns[name] = self._cap_turn(name, AXES[others[k]], -sign)
+                result.append(self.box(a, b, None, rot=(axis, angle, middle) if angle else None, turns=turns, seed=seed, edges=options.get('edges', 'tb'), **faces,
                                        **{n: v for n, v in options.items() if n != 'edges'}))
         return result
 
-    # shapes from Create
+    def disc(self, w, at, paint, axis='y', center=(8, 8), side=None, rim=0, seed=0):
+        """Flat round face, one quad with cut corners. Side is the direction it looks, up by default."""
+        side = side or {'x': 'east', 'y': 'up', 'z': 'south'}[axis]
+        a, b = self._rod(axis, center, w, w, at, at)
+        return self.box(a, b, None, seed=seed, solid=False, ao=False, **{side: rounded(as_paint(paint), rim)})
+
+    def bore(self, box, face='down', size=6, depth=2, x=None, y=None, wall=None, floor=None, round=False):
+        """Real hole in a face of an unrotated box, by default 6 by 6 pixels on the center line of the block for a Create shaft."""
+        ring = box.ring(face)
+        p0, du, dv = ring[0], ring[3] - ring[0], ring[1] - ring[0]
+        fw, fh = np.linalg.norm(du), np.linalg.norm(dv)
+        du, dv, n = du / fw, dv / fh, np.array(NORMAL[face], dtype=float)
+        middle = np.array([8.0, 8.0, 8.0]) - p0
+        x = float(middle @ du) - size / 2 if x is None else (fw - size + x + 1 if x < 0 else x)
+        y = float(middle @ dv) - size / 2 if y is None else (fh - size + y + 1 if y < 0 else y)
+        if x != int(x) or y != int(y) or x < 0 or y < 0 or x + size > fw or y + size > fh:
+            raise ValueError('hole at %s, %s with size %s does not fit on whole pixels of a %s by %s face' % (x, y, size, fw, fh))
+        box.paints[face] = box.paints[face] + cut(size, int(x), int(y), round)
+        wall, floor = as_paint(wall or dark_steel.dark(-3)), as_paint(floor or void())
+        corner = p0 + du * x + dv * y
+        name = lambda v: next(f for f in FACES if np.allclose(NORMAL[f], v))
+        deep = -n * depth
+        quads = [(corner + deep, corner + deep + du * size + dv * size, n, floor)]
+        quads += [(corner, corner + deep + dv * size, du, wall), (corner + du * size, corner + du * size + deep + dv * size, -du, wall)]
+        quads += [(corner, corner + deep + du * size, dv, wall), (corner + dv * size, corner + dv * size + deep + du * size, -dv, wall)]
+        for a, b, look, paint in quads:
+            new = self.box(a, b, None, solid=False, ao=False, **{name(look): paint})
+            new.keep = True
+
+    def facet(self, boxes, direction):
+        """Box and face of one side of an upright octagon or ring, for decals. Directions are n ne e se s sw w nw."""
+        solid = {'n': (0, 'north'), 's': (0, 'south'), 'w': (1, 'west'), 'e': (1, 'east'), 'nw': (2, 'north'), 'se': (2, 'south'), 'ne': (3, 'east'), 'sw': (3, 'west')}
+        hollow = {'w': (0, 'west'), 'e': (1, 'east'), 'n': (2, 'north'), 's': (3, 'south'), 'sw': (4, 'west'), 'ne': (5, 'east'), 'nw': (6, 'north'), 'se': (7, 'south')}
+        index, face = (solid if len(boxes) == 4 else hollow)[direction]
+        return boxes[index], face
 
     def shaft(self, axis='y', start=0, end=16, center=(8, 8)):
         """Create shaft, 4 by 4 pixels, textured by id. Use it in item models and for fixed shaft stubs."""
@@ -317,9 +353,9 @@ class Part:
         far = side in ('east', 'up', 'south')
         end = end if end is not None else (16 if far else 0)
         lip = end - length if far else end + length
-        wall = 1.5 if collar >= 8 else 1
-        self.octagon(w, min(start, lip), max(start, lip), material.round(rims=0), axis, center, close=(False, False))
-        self.ring(collar, wall, min(lip, end), max(lip, end), material.plate(), axis, center, inner=material.dark(-2), ends=material.plate(1))
+        wall = 1.5
+        self.octagon(w, min(start, lip), max(start, lip), material.facet(0), axis, center, close=(far, not far))
+        self.ring(collar, wall, min(lip, end), max(lip, end), material.plate(), axis, center, inner=material.dark(-2))
         a, b = self._rod(axis, center, collar - wall * 2, collar - wall * 2, lip, lip)
         self.box(a, b, None, solid=False, ao=False, **{side: inside or void()})
 
@@ -400,8 +436,6 @@ class Part:
         self.boxes.append(new)
         return new
 
-    # repeats
-
     def around(self, build, times=4, start=0):
         """Calls build(part) once and repeats the new boxes around the block center in steps of 90 degrees."""
         before = len(self.boxes)
@@ -416,7 +450,16 @@ class Part:
         """Moves all boxes, or only those added after an index from len(part.boxes)."""
         self.boxes[since:] = [box.moved(offset) for box in self.boxes[since:]]
 
-    # baking
+    def radius(self, axis='y', center=(8, 8)):
+        """Largest distance of any corner from a spin axis. A spinning part must fit into its housing at every angle."""
+        i = AXES.index(axis)
+        others = [k for k in range(3) if k != i]
+        reach = 0
+        for box in self.boxes:
+            corners = np.array([[(box.a, box.b)[p][0], (box.a, box.b)[q][1], (box.a, box.b)[r][2]] for p in (0, 1) for q in (0, 1) for r in (0, 1)])
+            flat = box.world(corners)[:, others] - np.array(center, dtype=float)
+            reach = max(reach, float(np.sqrt((flat ** 2).sum(axis=1)).max()))
+        return reach
 
     def _near(self, points, boxes):
         low, high = points.min(axis=0) - 2.6, points.max(axis=0) + 2.6
@@ -435,6 +478,7 @@ class Part:
             return self.faces
         self.faces = []
         solids = [b for b in self.boxes if b.solid]
+        self.air = self._air(solids)
         for box in self.boxes:
             for name in FACES:
                 paint = box.paints.get(name)
@@ -444,7 +488,76 @@ class Part:
                 if face:
                     self.faces.append(face)
         self._lint()
+        self._leaks(solids)
         return self.faces
+
+    def _air(self, solids, cell=0.5):
+        """Flood fill from outside. Returns a test for points that can be seen, closed cavities are not."""
+        if not solids:
+            return lambda points: np.ones(points.shape[:-1], dtype=bool)
+        low = np.floor(np.min([b.low for b in solids], axis=0)) - 1.5 - np.array([0.137, 0.113, 0.159])
+        size = np.ceil((np.max([b.high for b in solids], axis=0) + 1.8 - low) / cell).astype(int)
+        full = np.zeros(size, dtype=bool)
+        for box in solids:
+            a = np.clip(np.floor((box.low - low) / cell).astype(int), 0, size)
+            b = np.clip(np.ceil((box.high - low) / cell).astype(int), 0, size)
+            axes = [low[k] + (np.arange(a[k], b[k]) + 0.5) * cell for k in range(3)]
+            spots = np.stack(np.meshgrid(*axes, indexing='ij'), axis=-1)
+            full[a[0]:b[0], a[1]:b[1], a[2]:b[2]] |= box.holds(spots)
+        free = np.zeros(size, dtype=bool)
+        free[0], free[-1], free[:, 0], free[:, -1], free[:, :, 0], free[:, :, -1] = (True,) * 6
+        count = 0
+        while free.sum() != count:
+            count = free.sum()
+            for _ in range(6):
+                free = self._grow(free) & ~full
+        free = self._grow(free, True)
+
+        def seen(points):
+            index = np.floor((points - low) / cell).astype(int)
+            inside = np.all((index >= 0) & (index < size), axis=-1)
+            index = np.clip(index, 0, size - 1)
+            return ~inside | free[index[..., 0], index[..., 1], index[..., 2]]
+        return seen
+
+    @staticmethod
+    def _grow(grid, corners=False):
+        out = grid.copy()
+        for axis in range(3):
+            source = out.copy() if corners else grid
+            first, last = [slice(None)] * 3, [slice(None)] * 3
+            first[axis], last[axis] = slice(1, None), slice(None, -1)
+            first, last = tuple(first), tuple(last)
+            out[first] |= source[last]
+            out[last] |= source[first]
+        return out
+
+    def _leaks(self, solids):
+        """Finds left out faces that are still visible, you would look into the box through them."""
+        patches = [Box(o.a - 0.04, o.b + 0.04, {}, o.rot) for o in self.boxes if not o.solid and not o.clear]
+        for i, box in enumerate(self.boxes):
+            if not box.solid or box.keep:
+                continue
+            for name in FACES:
+                if box.paints.get(name) is not None:
+                    continue
+                ring = box.ring(name)
+                p0, pu, pv = ring[0], ring[3], ring[1]
+                w, h = float(np.linalg.norm(pu - p0)), float(np.linalg.norm(pv - p0))
+                if w < 0.05 or h < 0.05:
+                    continue
+                us, vs = (np.linspace(0.06, n - 0.06, max(2, int(n / 0.45))) if n > 0.12 else np.array([n / 2]) for n in (w, h))
+                uu, vv = np.meshgrid(us, vs)
+                spots = box.world(p0 + uu[..., None] * (pu - p0) / w + vv[..., None] * (pv - p0) / h)
+                n = box.matrix @ np.array(NORMAL[name], dtype=float)
+                spots = spots + n / np.linalg.norm(n) * 0.03
+                others = [o for o in solids if o is not box] + patches
+                open_spots = ~self._any(spots, self._near(spots.reshape(-1, 3), others)) & self.air(spots)
+                if name == 'down' and box.rot is None and abs(box.a[1]) < 1e-6 and not self.moving:
+                    continue
+                if open_spots.sum() >= max(1, 0.02 * open_spots.size):
+                    print('WARNING %s/%s: %s of box %d at %s is left out but visible, let the builder hide faces for you'
+                          % (self.machine.id, self.name, name, i, [round(float(v), 1) for v in np.concatenate([box.a, box.b])]), file=sys.stderr)
 
     def _bake(self, box, name, paint, solids):
         face = Face(box, name, paint)
@@ -473,6 +586,9 @@ class Part:
             for sv in (-0.3, 0.3):
                 spot = point(np.clip(uu + su, 0.02, max(0.02, w - 0.02)), np.clip(vv + sv, 0.02, max(0.02, h - 0.02)))
                 covered &= self._any(spot + n * 0.03, near)
+        covered |= ~self.air(grid + n * 0.3)
+        if box.keep:
+            covered[:] = False
         if covered.all():
             return None
         face.normal, face.grid, face.covered = n, grid, covered
@@ -496,7 +612,7 @@ class Part:
             }
             for mask, points in rims.values():
                 mask &= ~(self._any(points - n * 0.5, same) | self._any(points + n * 0.5, solid))
-        canvas = paint(cw, ch, box.seed, edges)
+        canvas = paint(cw, ch, box.seed, edges, mirror=tu[1] > 0.6)
         if box.ao and self.ao and paint.ao and solid:
             self._contact(canvas, grid, covered, n, tu, tv, solid)
         face.canvas = canvas
@@ -561,7 +677,8 @@ class Machine:
         self.items = None
         self.item_shape = None
         self.states = None
-        self.texture = '%s:%s' % ('atomworks', self.folder)
+        self.texture = 'atomworks:' + self.folder
+        self.particle = particle
 
     def part(self, name='block', render_type=None, moving=None, ao=True):
         """New model file. Render_type is cutout or translucent. Everything except block and glass counts as moving."""
@@ -595,13 +712,39 @@ class Machine:
                 everything.append(merged)
         faces = [f for p in everything for f in p.bake()]
         size = self._pack(faces)
+        self._crumbs()
         for p in self.parts.values():
             self.g.asset('models/%s/%s' % (self.folder, p.name), self._model(p.bake(), size, p.render_type))
         if self.items:
             self._item(merged, extra, size, scale, rotation)
         if self.states:
             self._state()
+        print('  %s: sheet %d, %d%% used' % (self.id, size, math.ceil(self.used * 100)))
+        for p in self.parts.values():
+            layer = self.layer(p.bake(), p.render_type) or 'solid'
+            swing = ', swing radius x %.1f y %.1f z %.1f' % (p.radius('x'), p.radius('y'), p.radius('z')) if p.moving else ''
+            print('    %s: %d boxes, %d faces, %s%s' % (p.name, len({id(f.box) for f in p.bake()}), len(p.bake()), layer, swing))
         return size
+
+    def _crumbs(self):
+        """Tile for the particles of a broken block, taken from the first material."""
+        if self.particle is None:
+            paints = [p for part in self.parts.values() for box in part.boxes for p in box.paints.values() if p is not None]
+            first = next((p for p in paints if isinstance(p, Ref) or p.material), None)
+            self.particle = first.material.plate(bevel=0) if isinstance(first, Paint) else first
+        paint = as_paint(self.particle)
+        if isinstance(paint, Ref):
+            return
+        if paint is None:
+            paint = steel.plate(bevel=0)
+        self.g.texture(self.folder + '_particle', paint(16, 16))
+
+    def _crumb_id(self):
+        paint = as_paint(self.particle)
+        return paint.texture if isinstance(paint, Ref) else self.texture + '_particle'
+
+    def _textures(self):
+        return {'particle': self._crumb_id(), **({'0': self.texture} if self.painted else {})}
 
     def _pack(self, faces):
         islands = {}
@@ -616,7 +759,7 @@ class Machine:
             if size < self.min_sheet or area > size * size:
                 continue
             spots = self._fit(order, size)
-            if spots:
+            if spots is not None:
                 break
         else:
             raise ValueError('%s needs more than one sheet of 128 pixels, use fewer unique faces' % self.id)
@@ -630,8 +773,9 @@ class Machine:
                 f.uv = [_number((x + ox) * k), _number((y + oy) * k), _number((x + ox + w) * k), _number((y + oy + h) * k)]
         self.used = area / (size * size)
         self._bleed(sheet, spots)
-        self.sheet = sheet
-        self.g.texture(self.folder, sheet)
+        self.sheet, self.painted = sheet, bool(islands)
+        if islands:
+            self.g.texture(self.folder, sheet)
         return size
 
     @staticmethod
@@ -656,16 +800,16 @@ class Machine:
 
     @staticmethod
     def _bleed(sheet, spots):
-        """Fills unused pixels with the next island color, so distant mipmaps stay clean."""
+        """Repeats island borders into two unused pixels, so mipmaps stay clean at a distance."""
         used = np.zeros((sheet.h, sheet.w), dtype=bool)
         for key, (x, y) in spots.items():
             used[y:y + key[1], x:x + key[0]] = True
         filled = used & (sheet.px[..., 3] == 255)
         blocked = used & ~filled
-        while not (filled | blocked).all():
-            grown = False
+        for _ in range(2):
+            before = filled.copy()
             for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
-                source = np.roll(filled, (dy, dx), axis=(0, 1))
+                source = np.roll(before, (dy, dx), axis=(0, 1))
                 if dy == 1:
                     source[0] = False
                 elif dy == -1:
@@ -675,12 +819,8 @@ class Machine:
                 else:
                     source[:, -1] = False
                 fresh = source & ~filled & ~blocked
-                if fresh.any():
-                    sheet.px[fresh] = np.roll(sheet.px, (dy, dx), axis=(0, 1))[fresh]
-                    filled = filled | fresh
-                    grown = True
-            if not grown:
-                break
+                sheet.px[fresh] = np.roll(sheet.px, (dy, dx), axis=(0, 1))[fresh]
+                filled = filled | fresh
 
     def _elements(self, faces, textures, offset=(0, 0, 0)):
         elements, index = [], {}
@@ -720,9 +860,26 @@ class Machine:
             e['faces'][f.name] = face
         return elements
 
+    @staticmethod
+    def layer(faces, render_type=None):
+        """Picks cutout or translucent from the alpha of the painted faces."""
+        if render_type:
+            return render_type
+        found = None
+        for f in faces:
+            if f.canvas is None:
+                continue
+            alpha = f.canvas.px[..., 3]
+            if ((alpha > 0) & (alpha < 255)).any():
+                return 'translucent'
+            if (alpha == 0).any():
+                found = 'cutout_mipped'
+        return found
+
     def _model(self, faces, size, render_type):
-        textures = {'particle': self.texture, '0': self.texture}
+        textures = self._textures()
         elements = self._elements(faces, textures)
+        render_type = self.layer(faces, render_type)
         model = {'parent': 'minecraft:block/block'}
         if render_type:
             model['render_type'] = 'minecraft:' + render_type
@@ -730,13 +887,14 @@ class Machine:
         return model
 
     def _item(self, merged, extra, size, scale, rotation):
-        textures = {'particle': self.texture, '0': self.texture}
+        textures = self._textures()
         elements, kind = [], None
         for name, offset in self.items:
             part = self.parts[name]
             elements += [e for e in self._elements(part.bake(), textures, offset)]
-            if part.render_type and kind != 'translucent':
-                kind = part.render_type
+            layer = self.layer(part.bake(), part.render_type)
+            if layer and kind != 'translucent':
+                kind = layer
         if extra:
             elements = self._elements(merged.bake(), textures) + elements
         for e in elements:

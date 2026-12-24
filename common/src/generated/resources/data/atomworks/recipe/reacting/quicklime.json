@@ -1,0 +1,21 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:carbonates"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:calcium_dust"
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:carbon_dioxide",
+      "amount": 250
+    }
+  ],
+  "duration": 200,
+  "heat": "heated"
+}

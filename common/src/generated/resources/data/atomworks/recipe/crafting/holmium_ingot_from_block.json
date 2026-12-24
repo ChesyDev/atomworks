@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/holmium"
+    }
+  ],
+  "result": {
+    "id": "atomworks:holmium_ingot",
+    "count": 9
+  }
+}

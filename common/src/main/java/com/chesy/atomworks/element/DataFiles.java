@@ -1,6 +1,8 @@
 package com.chesy.atomworks.element;
 
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import java.io.IOException;
@@ -14,13 +16,21 @@ public final class DataFiles {
     }
 
     public static JsonArray array(String name) {
+        return read(name).getAsJsonArray();
+    }
+
+    public static JsonObject object(String name) {
+        return read(name).getAsJsonObject();
+    }
+
+    private static JsonElement read(String name) {
         String path = "/atomworks/" + name + ".json";
         try (InputStream stream = DataFiles.class.getResourceAsStream(path)) {
             if (stream == null) {
                 throw new IllegalStateException("Missing " + path);
             }
             try (Reader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
-                return JsonParser.parseReader(reader).getAsJsonArray();
+                return JsonParser.parseReader(reader);
             }
         } catch (IOException e) {
             throw new IllegalStateException("Could not read " + path, e);

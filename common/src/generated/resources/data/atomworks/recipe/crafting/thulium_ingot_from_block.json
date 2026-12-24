@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/thulium"
+    }
+  ],
+  "result": {
+    "id": "atomworks:thulium_ingot",
+    "count": 9
+  }
+}

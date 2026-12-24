@@ -1,0 +1,18 @@
+{
+  "type": "atomworks:fusion",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:deuterium",
+      "amount": 100
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:tritium",
+      "amount": 25
+    }
+  ],
+  "duration": 100,
+  "min_speed": 192,
+  "energy": 262144
+}

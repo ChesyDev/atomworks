@@ -1,0 +1,114 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "shape": "north_south"
+      },
+      "apply": {
+        "model": "atomworks:block/beam_pipe/straight"
+      }
+    },
+    {
+      "when": {
+        "shape": "north_south",
+        "legs": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/beam_pipe/legs"
+      }
+    },
+    {
+      "when": {
+        "shape": "east_west"
+      },
+      "apply": {
+        "model": "atomworks:block/beam_pipe/straight",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "shape": "east_west",
+        "legs": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/beam_pipe/legs",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "shape": "north_east"
+      },
+      "apply": {
+        "model": "atomworks:block/beam_pipe/corner"
+      }
+    },
+    {
+      "when": {
+        "shape": "north_east",
+        "legs": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/beam_pipe/corner_legs"
+      }
+    },
+    {
+      "when": {
+        "shape": "south_east"
+      },
+      "apply": {
+        "model": "atomworks:block/beam_pipe/corner",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "shape": "south_east",
+        "legs": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/beam_pipe/corner_legs",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "shape": "south_west"
+      },
+      "apply": {
+        "model": "atomworks:block/beam_pipe/corner",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "shape": "south_west",
+        "legs": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/beam_pipe/corner_legs",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "shape": "north_west"
+      },
+      "apply": {
+        "model": "atomworks:block/beam_pipe/corner",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "shape": "north_west",
+        "legs": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/beam_pipe/corner_legs",
+        "y": 270
+      }
+    }
+  ]
+}

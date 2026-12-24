@@ -1,0 +1,15 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "tag": "c:dusts/cadmium"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:yellow_dye",
+      "count": 4
+    }
+  ],
+  "processing_time": 100
+}

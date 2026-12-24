@@ -1,0 +1,21 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/wolframite"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:tungsten_dust"
+    },
+    {
+      "id": "atomworks:manganese_dust",
+      "chance": 0.3
+    },
+    {
+      "id": "atomworks:cassiterite",
+      "chance": 0.1
+    }
+  ]
+}

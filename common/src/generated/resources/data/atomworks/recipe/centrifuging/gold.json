@@ -1,0 +1,31 @@
+{
+  "type": "atomworks:centrifuging",
+  "ingredients": [
+    {
+      "item": "create:crushed_raw_gold"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:mercury",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:gold_dust",
+      "count": 2
+    },
+    {
+      "id": "atomworks:silver_dust",
+      "chance": 0.3
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:mercury",
+      "amount": 40
+    }
+  ],
+  "duration": 240
+}

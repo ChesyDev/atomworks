@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:fluorite",
+    {
+      "id": "#c:gems/fluorite",
+      "required": false
+    }
+  ]
+}

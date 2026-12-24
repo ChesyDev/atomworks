@@ -1,0 +1,29 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 6
+    },
+    {
+      "tag": "c:dusts/chromium",
+      "count": 2
+    },
+    {
+      "tag": "c:dusts/nickel"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:argon",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:stainless_steel_ingot",
+      "count": 9
+    }
+  ],
+  "duration": 400
+}

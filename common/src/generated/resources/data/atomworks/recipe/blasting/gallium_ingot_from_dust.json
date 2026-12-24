@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "c:dusts/gallium"
+  },
+  "result": {
+    "id": "atomworks:gallium_ingot"
+  },
+  "experience": 0,
+  "cookingtime": 100
+}

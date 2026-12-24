@@ -3,6 +3,7 @@ package com.chesy.atomworks.registry;
 import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.platform.Services;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ItemStack;
 
@@ -20,11 +21,13 @@ public final class ModComponents {
         return stack.getOrDefault(FLUID_CONTENTS.get(), FluidAmount.EMPTY);
     }
 
+    /** Filled containers do not stack. */
     public static void setFluid(ItemStack stack, FluidAmount contents) {
         if (contents.isEmpty()) {
             stack.remove(FLUID_CONTENTS.get());
         } else {
             stack.set(FLUID_CONTENTS.get(), contents);
         }
+        stack.set(DataComponents.MAX_STACK_SIZE, contents.isEmpty() ? stack.getItem().components().getOrDefault(DataComponents.MAX_STACK_SIZE, 1) : 1);
     }
 }

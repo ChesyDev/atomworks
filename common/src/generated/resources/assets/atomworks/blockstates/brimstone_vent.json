@@ -1,0 +1,14 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "atomworks:block/brimstone_vent/block"
+      }
+    },
+    {
+      "apply": {
+        "model": "atomworks:block/brimstone_vent/embers"
+      }
+    }
+  ]
+}

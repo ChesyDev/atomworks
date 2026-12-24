@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:collision",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/lead"
+    },
+    {
+      "tag": "c:dusts/nickel"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:darmstadtium_ion_trap",
+      "chance": 0.44
+    }
+  ],
+  "duration": 400,
+  "energy": 120,
+  "container": {
+    "item": "atomworks:empty_ion_trap"
+  }
+}

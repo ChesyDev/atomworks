@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/actinium",
+    "#c:nuggets/actinium",
+    "#c:dusts/actinium"
+  ]
+}

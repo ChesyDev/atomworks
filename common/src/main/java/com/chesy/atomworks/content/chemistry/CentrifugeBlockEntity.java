@@ -13,7 +13,7 @@ import java.util.List;
 
 public class CentrifugeBlockEntity extends MachineBlockEntity {
     private float spin;
-    private float previousSpin;
+    private float previousAngle;
     private float angle;
 
     public CentrifugeBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -39,12 +39,19 @@ public class CentrifugeBlockEntity extends MachineBlockEntity {
     @Override
     protected void clientTick() {
         super.clientTick();
-        previousSpin = angle;
+        previousAngle = angle;
         spin = Mth.lerp(0.08f, spin, getSpeed() == 0 ? 0 : running ? 48 : 12);
         angle += spin;
+        if (angle > 360) {
+            angle -= 360;
+            previousAngle -= 360;
+        }
+        if (running) {
+            ChemistryEffects.centrifuge(this);
+        }
     }
 
     public float rotorAngle(float partialTicks) {
-        return Mth.lerp(partialTicks, previousSpin, angle);
+        return Mth.lerp(partialTicks, previousAngle, angle);
     }
 }

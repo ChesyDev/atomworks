@@ -1,0 +1,20 @@
+{
+  "type": "atomworks:reacting",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:nitric_acid",
+      "amount": 100
+    },
+    {
+      "fluid": "atomworks:hydrochloric_acid",
+      "amount": 300
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:aqua_regia",
+      "amount": 400
+    }
+  ],
+  "duration": 100
+}

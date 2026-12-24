@@ -1,0 +1,14 @@
+{
+  "type": "atomworks:irradiation",
+  "ingredients": [
+    {
+      "item": "atomworks:depleted_uranium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:plutonium_ingot"
+    }
+  ],
+  "duration": 16000
+}

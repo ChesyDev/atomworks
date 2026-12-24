@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "atomworks:block/blue_led_panel"
+    }
+  }
+}

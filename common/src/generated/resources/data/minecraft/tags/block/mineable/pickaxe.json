@@ -1,0 +1,697 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "atomworks:lithium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:beryllium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:boron_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:graphite_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:sodium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:magnesium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:aluminum_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:silicon_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:phosphorus_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:sulfur_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:potassium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:calcium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:scandium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:titanium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:vanadium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:chromium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:manganese_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:cobalt_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:nickel_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:gallium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:germanium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:arsenic_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:selenium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:rubidium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:strontium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:yttrium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:zirconium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:niobium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:molybdenum_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:technetium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:ruthenium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:rhodium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:palladium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:silver_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:cadmium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:indium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:tin_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:antimony_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:tellurium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:iodine_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:cesium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:barium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:lanthanum_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:cerium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:praseodymium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:neodymium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:promethium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:samarium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:europium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:gadolinium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:terbium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:dysprosium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:holmium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:erbium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:thulium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:ytterbium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:lutetium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:hafnium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:tantalum_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:tungsten_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:rhenium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:osmium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:iridium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:platinum_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:thallium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:lead_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:bismuth_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:thorium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:protactinium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:uranium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:neptunium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:steel_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:stainless_steel_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:superalloy_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:tungsten_carbide_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:bauxite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_bauxite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:cassiterite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_cassiterite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:galena_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_galena_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:ilmenite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_ilmenite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:chromite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_chromite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:pentlandite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_pentlandite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:wolframite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_wolframite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:molybdenite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_molybdenite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:monazite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_monazite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:pitchblende_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_pitchblende_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:coltan_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_coltan_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:zircon_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_zircon_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:lepidolite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_lepidolite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:barite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_barite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:halite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_halite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:sylvite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_sylvite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:fluorite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_fluorite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:borax_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_borax_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:apatite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_apatite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:stibnite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_stibnite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:nether_cinnabar_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:nether_sulfur_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:end_iridosmine_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:manganese_nodule",
+      "required": false
+    },
+    {
+      "id": "atomworks:atmospheric_intake",
+      "required": false
+    },
+    {
+      "id": "atomworks:cryocooler",
+      "required": false
+    },
+    {
+      "id": "atomworks:distillation_base",
+      "required": false
+    },
+    {
+      "id": "atomworks:distillation_tray",
+      "required": false
+    },
+    {
+      "id": "atomworks:electrolyzer",
+      "required": false
+    },
+    {
+      "id": "atomworks:centrifuge",
+      "required": false
+    },
+    {
+      "id": "atomworks:chemical_reactor",
+      "required": false
+    },
+    {
+      "id": "atomworks:arc_furnace",
+      "required": false
+    },
+    {
+      "id": "atomworks:crystal_puller",
+      "required": false
+    },
+    {
+      "id": "atomworks:laser_etcher",
+      "required": false
+    },
+    {
+      "id": "atomworks:gas_turbine",
+      "required": false
+    },
+    {
+      "id": "atomworks:accumulator",
+      "required": false
+    },
+    {
+      "id": "atomworks:solar_array",
+      "required": false
+    },
+    {
+      "id": "atomworks:radioisotope_generator",
+      "required": false
+    },
+    {
+      "id": "atomworks:fission_core",
+      "required": false
+    },
+    {
+      "id": "atomworks:graphite_moderator",
+      "required": false
+    },
+    {
+      "id": "atomworks:control_rod_drive",
+      "required": false
+    },
+    {
+      "id": "atomworks:ion_injector",
+      "required": false
+    },
+    {
+      "id": "atomworks:beam_pipe",
+      "required": false
+    },
+    {
+      "id": "atomworks:superconducting_magnet",
+      "required": false
+    },
+    {
+      "id": "atomworks:collision_chamber",
+      "required": false
+    },
+    {
+      "id": "atomworks:fusion_controller",
+      "required": false
+    },
+    {
+      "id": "atomworks:fusion_vessel",
+      "required": false
+    },
+    {
+      "id": "atomworks:fusion_coil",
+      "required": false
+    },
+    {
+      "id": "atomworks:fusion_glass",
+      "required": false
+    },
+    {
+      "id": "atomworks:element_display",
+      "required": false
+    },
+    {
+      "id": "atomworks:bunsen_burner",
+      "required": false
+    },
+    {
+      "id": "atomworks:natural_gas_vent",
+      "required": false
+    },
+    {
+      "id": "atomworks:brimstone_vent",
+      "required": false
+    },
+    {
+      "id": "atomworks:stainless_steel_casing",
+      "required": false
+    },
+    {
+      "id": "atomworks:titanium_casing",
+      "required": false
+    },
+    {
+      "id": "atomworks:lead_lined_casing",
+      "required": false
+    },
+    {
+      "id": "atomworks:lab_tiles",
+      "required": false
+    },
+    {
+      "id": "atomworks:dark_lab_tiles",
+      "required": false
+    },
+    {
+      "id": "atomworks:hazard_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:reinforced_glass",
+      "required": false
+    },
+    {
+      "id": "atomworks:lead_glass",
+      "required": false
+    },
+    {
+      "id": "atomworks:server_rack",
+      "required": false
+    },
+    {
+      "id": "atomworks:vent_grate",
+      "required": false
+    },
+    {
+      "id": "atomworks:red_led_panel",
+      "required": false
+    },
+    {
+      "id": "atomworks:green_led_panel",
+      "required": false
+    },
+    {
+      "id": "atomworks:blue_led_panel",
+      "required": false
+    },
+    {
+      "id": "atomworks:white_led_panel",
+      "required": false
+    },
+    {
+      "id": "atomworks:empty_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:helium_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:neon_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:argon_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:krypton_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:xenon_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:radon_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:hydrogen_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:nitrogen_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:mercury_lamp",
+      "required": false
+    },
+    {
+      "id": "atomworks:sodium_lamp",
+      "required": false
+    }
+  ]
+}

@@ -2,11 +2,15 @@ package com.chesy.atomworks;
 
 import com.chesy.atomworks.content.accelerator.AcceleratorContent;
 import com.chesy.atomworks.content.chemistry.ChemistryContent;
+import com.chesy.atomworks.content.decor.DecorContent;
 import com.chesy.atomworks.content.equipment.EquipmentContent;
+import com.chesy.atomworks.content.fusion.FusionContent;
 import com.chesy.atomworks.content.gas.GasContent;
 import com.chesy.atomworks.content.heat.HeatContent;
 import com.chesy.atomworks.content.knowledge.KnowledgeContent;
+import com.chesy.atomworks.content.nuclear.NuclearContent;
 import com.chesy.atomworks.content.power.PowerContent;
+import com.chesy.atomworks.machine.UpperHalfBlockEntity;
 import com.chesy.atomworks.registry.ModRegistries;
 
 public final class Atomworks {
@@ -20,9 +24,13 @@ public final class Atomworks {
         ChemistryContent.init();
         HeatContent.init();
         PowerContent.init();
+        NuclearContent.init();
         AcceleratorContent.init();
+        FusionContent.init();
         EquipmentContent.init();
+        DecorContent.init();
         KnowledgeContent.init();
+        UpperHalfBlockEntity.register();
         ModRegistries.initTabs();
     }
 }

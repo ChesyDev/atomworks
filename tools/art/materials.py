@@ -56,8 +56,10 @@ class Edges:
         self.l = np.full(h, 'l' in sides)
         self.r = np.full(h, 'r' in sides)
 
-    def key(self):
-        return tuple(tuple(bool(v) for v in s) for s in (self.t, self.b, self.l, self.r))
+    def mirrored(self):
+        other = Edges(len(self.t), len(self.l))
+        other.t, other.b, other.l, other.r = self.t[::-1].copy(), self.b[::-1].copy(), self.r.copy(), self.l.copy()
+        return other
 
 
 class Paint:
@@ -67,10 +69,12 @@ class Paint:
         self.name, self.fn, self.decos = name, fn, tuple(decos)
         self.clear, self.glow, self.ao, self.material = clear, glow, ao, material
 
-    def __call__(self, w, h, seed=0, edges=None):
+    def __call__(self, w, h, seed=0, edges=None, mirror=False):
+        """Mirror flips the light of the base paint for faces whose right side points up. Decorations stay in place."""
         w, h = max(1, int(math.ceil(w - 1e-6))), max(1, int(math.ceil(h - 1e-6)))
         rnd = random.Random(_seed(self.name, w, h, seed))
-        canvas = self.fn(w, h, rnd, edges or Edges(w, h))
+        edges = edges or Edges(w, h)
+        canvas = self.fn(w, h, rnd, edges.mirrored()).flip_x() if mirror else self.fn(w, h, rnd, edges)
         for deco in self.decos:
             deco(canvas, rnd)
         return canvas
@@ -128,6 +132,8 @@ class Material:
         sheen = self.sheen if sheen is None else sheen
         yy, xx = np.mgrid[0:h, 0:w]
         value = np.full((h, w), float(mid))
+        small = min(w, h)
+        streak *= 0.55 if small <= 4 else (0.72 if small <= 6 else 1.0)
         if grain == 'v':
             value += streak * _noise(rnd, w, h, 1.3, self.length)
         elif grain == 'h':
@@ -237,7 +243,7 @@ class Material:
             if across >= 6:
                 profile[0] = min(profile[0], mid - 0.8)
             field = np.repeat(profile[:, None], along, axis=1)
-            field = field + 0.42 * _noise(rnd, along, across, 4.5, 1.2)
+            field = field + (0.42 if across > 6 else 0.2) * _noise(rnd, along, across, 4.5, 1.2)
             ix = np.floor(field + 0.5).astype(int)
             start, end = (edges.t, edges.b) if axis == 'v' else (edges.l, edges.r)
             if rims and along >= 4:
@@ -251,6 +257,26 @@ class Material:
             ix = np.clip(ix, 0, None)
             return self.canvas(ix.T if axis == 'v' else ix)
         return self._paint('round%s%s%s%s%s' % (axis, rims, tone, low, high), fn)
+
+    def facet(self, rims=1, tone=0):
+        """Side of an eight sided tank: calm, light on the left edge and dark on the right one. Rims adds collars at both ends."""
+        mid = self.mid + tone
+
+        def fn(w, h, rnd, edges):
+            ix = self._body(w, h, rnd, mid, 'v', 0.62, 0.5, 0)
+            if w >= 3:
+                ix[:, 0] = mid + 1
+                ix[:, -1] = mid - 1
+            if h >= 3 and rims:
+                ix[0] = np.where(edges.t, ix[0] + 1, ix[0])
+                ix[-1] = np.where(edges.b, ix[-1] - 1, ix[-1])
+            if rims >= 2 and h >= 8:
+                ix[1] = np.where(edges.t, ix[1] + 1, ix[1])
+                ix[2] = np.where(edges.t, ix[2] - 2, ix[2])
+                ix[-2] = np.where(edges.b, ix[-2] + 1, ix[-2])
+                ix[-3] = np.where(edges.b, ix[-3] - 1, ix[-3])
+            return self.canvas(np.clip(ix, 0, None))
+        return self._paint('facet%s%s' % (rims, tone), fn)
 
     def cap(self, rings=2, tone=0):
         """Concentric steps for the end of a round or square body."""
@@ -271,6 +297,25 @@ class Material:
             return self.canvas(ix)
         return self._paint('cap%s%s' % (rings, tone), fn)
 
+    def lathe(self, rings=2, tone=0, step=2):
+        """Turned round face with concentric grooves, for discs and end caps. Use it with rounded or Part.disc."""
+        mid = self.mid + tone
+
+        def fn(w, h, rnd, edges):
+            ix = self._body(w, h, rnd, mid, 'd', 0.35, 0.5, 0)
+            r = min(w, h) / 2
+            for y in range(h):
+                for x in range(w):
+                    dx, dy = abs(x + 0.5 - w / 2), abs(y + 0.5 - h / 2)
+                    d = int(r - max(dx, dy, (dx + dy) * 0.7072) + 0.35)
+                    light = 1 if (x + 0.5 - w / 2) + (y + 0.5 - h / 2) < -0.4 else -1
+                    if d <= 0:
+                        ix[y, x] = mid + (1 if light > 0 else -2)
+                    elif d % step == 0 and d // step <= rings and r - d > 0.8:
+                        ix[y, x] = mid - light
+            return self.canvas(np.clip(ix, 0, None))
+        return self._paint('lathe%s%s%s' % (rings, tone, step), fn)
+
     def lid(self, rim=1, groove=1, tone=0):
         """Slab of an eight sided cap. The light rim is at the upper and lower end, a groove follows inside."""
         mid = self.mid + tone
@@ -281,12 +326,22 @@ class Material:
                 if h < 3:
                     break
                 for k in range(rim):
-                    ix[row + k * step] = np.where(end, mid + 2 - (k > 0), ix[row + k * step])
+                    ix[row + k * step] = np.where(end, mid + 1, ix[row + k * step])
                 for k in range(groove):
                     if h > (rim + groove) * 2:
                         ix[row + (rim + k) * step] = np.where(end, mid - 1, ix[row + (rim + k) * step])
             return self.canvas(np.clip(ix, 0, None))
         return self._paint('lid%s%s%s' % (rim, groove, tone), fn)
+
+    def lip(self, tone=0):
+        """End face of a hollow wall, light on the outer side and darker toward the opening."""
+        mid = self.mid + tone
+
+        def fn(w, h, rnd, edges):
+            rows = {1: [1], 2: [2, -1], 3: [2, 0, -2]}.get(h) or [2] + [0] * (h - 3) + [-1, -2]
+            worn = _noise(rnd, w, h, 2.6, 1) > 0.5
+            return self.canvas(np.clip(mid + np.array(rows)[:, None] - worn, 0, None))
+        return self._paint('lip%s' % tone, fn)
 
     def mouth(self, wall=2, inside=None):
         """Open end of a pipe: a bevelled flange with a dark hole in the middle."""
@@ -405,36 +460,82 @@ def lamp_off():
     return Paint('lampoff', fn, ao=False)
 
 
-def glass(tint=None, alpha=70, rim=True, streaks=True, cutout=False):
-    """Translucent glass with a light rim and diagonal streaks. Use cutout for the style of Create's tank windows."""
+def glass(tint=None, alpha=30, rim=True, streaks=True, cutout=False, flat=False):
+    """Clear glass with a light rim and diagonal glints. Use flat for horizontal panes and cutout for the style of Create's tank windows.
+
+    Rim can be False, or 'post' for a soft light on the left edge only, made for the facets of a round dome.
+    """
     shades = GLASS if tint is None else register([mix(c, tint, 0.45) for c in GLASS])
 
     def fn(w, h, rnd, edges):
         out = Canvas(w, h)
         if not cutout:
             out.rect(0, 0, w, h, shades[2], alpha)
-        if streaks and min(w, h) >= 4:
-            start = 2 + rnd.randrange(0, 2) + max(0, (w + h) // 5 - 2)
-            reach = max(3, int(min(w, h) * 0.55))
-            for band, (offset, strength) in enumerate(((0, 185), (1, 150), (4, 120))):
-                for y in range(1, h - 1):
-                    x = start + offset - y
-                    if 1 <= x < w - 1 and y <= reach + 1:
-                        out.set(x, y, shades[4 if band != 2 else 3], strength if not cutout else 255)
-        if rim:
-            strong, soft = (235, 205) if not cutout else (255, 255)
+        full = lambda a: 255 if cutout else a
+        if streaks and flat and min(w, h) >= 5:
+            for i in range(max(2, w // 2 - 1)):
+                out.set(2 + i, 2, shades[5], full(170))
+            for i in range(max(1, h // 3)):
+                out.set(2, 3 + i, shades[5 if i < 2 else 4], full(150))
+            out.set(w - 3, h - 3, shades[4], full(120))
+            out.set(w - 4, h - 3, shades[4], full(120))
+        elif streaks and min(w, h) >= 3:
+            small = min(w, h) < 7
+            first = (w + h) // 4 + rnd.randrange(0, 2)
+            for offset, strength in ((0, 150),) if small else ((0, 215), (1, 180), (3, 115)):
+                for y in range(h):
+                    x = first + offset - y
+                    if 0 <= x < w and y < h * 0.62:
+                        out.set(x, y, shades[5 if offset == 0 else 4], full(strength))
+            if not small:
+                x, y = w - 3, h - 3
+                out.set(x, y, shades[4], full(150))
+                out.set(x - 1, y + 1, shades[4], full(110))
+        if rim == 'post':
+            for y in range(h):
+                out.set(0, y, shades[4], full(120))
+        elif rim:
             for x in range(w):
                 if edges.t[x]:
-                    out.set(x, 0, shades[4 if x < w * 0.6 else 3], strong)
+                    out.set(x, 0, shades[5 if x < w * 0.55 else 4], full(225))
                 if edges.b[x] and h > 1:
-                    out.set(x, h - 1, shades[1], soft)
+                    out.set(x, h - 1, shades[1], full(170))
             for y in range(h):
                 if edges.l[y] and not (y == h - 1 and edges.b[0]):
-                    out.set(0, y, shades[4 if y < h * 0.6 else 3], strong)
+                    out.set(0, y, shades[5 if y < h * 0.55 else 4], full(225))
                 if edges.r[y] and w > 1 and not (y == 0 and edges.t[-1]):
-                    out.set(w - 1, y, shades[1], soft)
+                    out.set(w - 1, y, shades[1], full(170))
         return out
-    return Paint('glass%s%s%s%s%s' % (tint, alpha, rim, streaks, cutout), fn, clear=True, ao=False)
+    return Paint('glass%s%s%s%s%s%s' % (tint, alpha, rim, streaks, cutout, flat), fn, clear=True, ao=False)
+
+
+def glass_lid(alpha=78, rim=215):
+    """Round closed top of a dome, with a light rim and a curved highlight. Use it with Part.disc."""
+    def fn(w, h, rnd, edges):
+        out = Canvas(w, h, GLASS[3])
+        out.px[..., 3] = alpha
+        inner = lambda x, y: 0 <= x < w and 0 <= y < h and inside_octagon(x, y, w, h)
+        ring = lambda x, y, k: inner(x, y) and not all(inner(x + dx, y + dy) for dx, dy in ((k, 0), (-k, 0), (0, k), (0, -k)))
+        for y in range(h):
+            for x in range(w):
+                lit = x + y < (w + h) / 2 - 1
+                if ring(x, y, 1):
+                    out.set(x, y, GLASS[5 if lit else 4], rim if lit else rim - 45)
+                elif w >= 8 and not ring(x, y, 2) and ring(x, y, 3) and (x + 0.5 < w * 0.5 and y + 0.5 < h * 0.62 or x + 0.5 < w * 0.62 and y + 0.5 < h * 0.5) and lit:
+                    out.set(x, y, GLASS[5], 200)
+        return out
+    return Paint('glasslid%s%s' % (alpha, rim), fn, clear=True, ao=False)
+
+
+def glass_edge(alpha=190):
+    """Cut edge of thick glass, for the top of glass walls."""
+    def fn(w, h, rnd, edges):
+        out = Canvas(w, h, GLASS[3])
+        for x in range(w):
+            out.set(x, 0, GLASS[5 if (x + 1) % 4 else 4])
+        out.px[..., 3] = alpha
+        return out
+    return Paint('glassedge%s' % alpha, fn, clear=True, ao=False)
 
 
 def liquid(color, alpha=255):
@@ -443,7 +544,7 @@ def liquid(color, alpha=255):
 
     def fn(w, h, rnd, edges):
         out = Canvas(w, h)
-        body = np.floor(2.7 + 0.8 * _noise(rnd, w, h, 2.5, 3) - 0.9 * (np.arange(h)[:, None] / max(1, h)) + 0.5).astype(int)
+        body = np.floor(3.2 + 0.7 * _noise(rnd, w, h, 2.5, 3) - 0.9 * (np.arange(h)[:, None] / max(1, h)) + 0.5).astype(int)
         for y in range(h):
             for x in range(w):
                 i = 5 if y == 0 and h > 2 else int(body[y, x]) + (1 if x == 0 and w > 1 else 0) - (1 if x == w - 1 and w > 2 else 0)
@@ -493,10 +594,12 @@ def screen(color='green', content='wave'):
         for y in range(1, h, 2):
             out.hline(0, y, w, line)
         if content == 'wave' and h >= 4:
-            wave = [0, -1, -1, 0, 1, 1]
+            swing = (h - 3) / 2
+            level = lambda x: int(round((h - 1) / 2 + swing * math.sin((x + 0.5) * math.pi / 4)))
             for x in range(1, w - 1):
-                y = h // 2 + wave[x % 6] * (1 if h < 8 else 2)
-                out.set(x, y, shades[3 if x % 6 in (1, 4) else 4])
+                y, last = level(x), level(x - 1) if x > 1 else level(x)
+                for yy in range(min(y, last), max(y, last) + 1):
+                    out.set(x, yy, shades[4 if yy == y else 3])
         elif content == 'bars':
             for x in range(1, w - 1, 2):
                 tall = rnd.randrange(1, max(2, h - 1))
@@ -522,6 +625,34 @@ def screen(color='green', content='wave'):
             out.set(1, 1, mix(shades[0], '#ffffff', 0.35))
         return out
     return Paint('screen%s%s' % (color, content), fn, glow=content != 'off', ao=False)
+
+
+def inside_octagon(x, y, w, h):
+    """True for pixels that belong to a round shape of this size."""
+    cut = min(w, h) * (1 - 1 / math.sqrt(2))
+    near = min(x + 0.5, w - x - 0.5) + min(y + 0.5, h - y - 0.5)
+    return near >= cut + 0.001
+
+
+def rounded(paint, rim=0):
+    """Cuts the corners off, so a flat face looks like a round disc. Rim adds a light and dark border by that many shades."""
+    paint = paint.plate() if isinstance(paint, Material) else paint
+
+    def fn(w, h, rnd, edges):
+        out = paint(w, h, rnd.randrange(9999), Edges(w, h, ''))
+        inner = lambda x, y: 0 <= x < w and 0 <= y < h and inside_octagon(x, y, w, h)
+        for y in range(h):
+            for x in range(w):
+                if not inner(x, y):
+                    continue
+                if rim and not all(inner(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                    shift(out, x, y, rim if x + y < (w + h) / 2 - 0.6 else -rim)
+        for y in range(h):
+            for x in range(w):
+                if not inner(x, y):
+                    out.px[y, x] = 0
+        return out
+    return Paint('round' + paint.name + str(rim), fn, paint.decos and (), paint.clear, paint.glow, paint.ao, paint.material)
 
 
 def void():
@@ -707,7 +838,7 @@ def louvre(x, y, w, h):
             k = yy % 3
             for xx in range(px, px + w):
                 if k == 0:
-                    shift(c, xx, py + yy, 2)
+                    shift(c, xx, py + yy, 1)
                 elif k == 1:
                     shift(c, xx, py + yy, -1)
                 else:
@@ -775,6 +906,24 @@ def led(x, y, color='green', size=1, lit=True):
     return Deco(fn, size, size, x, y)
 
 
+def lamps(color='green', gap=0, dim=()):
+    """Row of lamps for a small emissive decal. Gap leaves dark pixels between them, dim lists lamps that are off."""
+    shades = GLOW[color]
+
+    def fn(w, h, rnd, edges):
+        out = Canvas(w, h)
+        along = max(w, h)
+        for i in range(along):
+            off = gap and i % (gap + 1) == gap
+            k = i // (gap + 1)
+            tone = OFF[0] if off else (shades[1] if k in dim else shades[4 if k % 2 == 0 else 3])
+            for j in range(min(w, h)):
+                x, y = (i, j) if w >= h else (j, i)
+                out.set(x, y, tone)
+        return out
+    return Paint('lamps%s%s%s' % (color, gap, dim), fn, glow=True, ao=False)
+
+
 def led_strip(x, y, length, color='cyan', axis='h', lit=None):
     """Row of lamps in a dark channel. Lit is the number of lamps that are on."""
     def fn(c, rnd, px, py):
@@ -797,10 +946,10 @@ SIGNS = {
     'warning': ['...3...', '..343..', '..3k3..', '.33k33.', '.33333.', '333k333', '2222222'],
     'small': ['..3..', '.3k3.', '.3k3.', '33333', '32k22'],
     'bolt': ['...3...', '..34k..', '..3k3..', '.3kkk3.', '.33k33.', '33k3333', '2222222'],
-    'nuclear': ['.33333.', '3kk4kk3', '33k4k33', '334k433', '3344433', '33kkk33', '.22222.'],
-    'cold': ['.bwb.b.', '..www..', 'bwwbwwb', '.wwwww.', 'bwwbwwb', '..www..', '.b.w.b.'],
+    'nuclear': ['.33333.', '3kk3kk3', '3kk3kk3', '333k333', '3333333', '33kkk32', '.2kkk2.'],
+    'cold': ['...w...', '.w.w.w.', '..www..', 'wwwbwww', '..www..', '.w.w.w.', '...w...'],
     'heat': ['...r...', '..rr.r.', '.rror..', '.roorr.', 'rooyor.', 'royyor.', '.ryyr..'],
-    'magnet': ['rr...rr', 'rr...rr', 'rr...rr', 'rr...rr', 'rrr.rrr', '.rrrrr.', '..rrr..'],
+    'magnet': ['ww...ww', 'ww...ww', 'rr...rr', 'rr...rr', 'rrr.rrr', '.rrrrr.', '..rrr..'],
 }
 
 
@@ -881,6 +1030,45 @@ def shaft_hole(size=6):
                 else:
                     c.set(px + xx, py + yy, VOID[0 if yy < size - 1 else 1])
     return Deco(fn, size, size, None, None)
+
+
+def cut(size=6, x=None, y=None, round=False, lip=True):
+    """Punches a see through hole into a face. The model needs something dark behind it, Part.bore does both."""
+    def fn(c, rnd, px, py):
+        for yy in range(-1, size + 1):
+            for xx in range(-1, size + 1):
+                if _ring(xx + 1, yy + 1, size + 2, size + 2) == 0:
+                    if lip:
+                        shift(c, px + xx, py + yy, -2 if xx + yy < size - 1 else 1)
+                elif not round or inside_octagon(xx, yy, size, size):
+                    if 0 <= px + xx < c.w and 0 <= py + yy < c.h:
+                        c.px[py + yy, px + xx] = 0
+    return Deco(fn, size, size, x, y)
+
+
+def sight_glass(x, y, w, h, color, level=0.6, rim=None):
+    """Upright window that shows a liquid level, framed by two end caps."""
+    rim = rim or brass
+    shades = register(ramp(color, 6, mid=3, contrast=0.85))
+
+    def fn(c, rnd, px, py):
+        for xx in range(w):
+            t = 1 if xx == 0 else (-1 if xx == w - 1 else 0)
+            c.set(px + xx, py, rim.shade(2 + min(0, t)))
+            c.set(px + xx, py + h - 1, rim.shade(-1 + min(0, t)))
+        top = py + 1 + round((h - 2) * (1 - level))
+        for yy in range(py + 1, py + h - 1):
+            for xx in range(w):
+                if yy < top:
+                    c.set(px + xx, yy, GLASS[2 if xx else 4])
+                else:
+                    k = 5 if yy == top else (4 if xx == 0 else (3 if xx < w - 1 else 2))
+                    c.set(px + xx, yy, shades[k])
+            shift(c, px - 1, yy, -2)
+            shift(c, px + w, yy, -1)
+        for xx in range(w):
+            shift(c, px + xx, py + h, -2)
+    return Deco(fn, w, h, x, y)
 
 
 def port(x, y, sign='+', size=5):

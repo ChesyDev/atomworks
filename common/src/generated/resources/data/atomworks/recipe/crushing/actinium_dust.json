@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/actinium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:actinium_dust"
+    }
+  ],
+  "processing_time": 200
+}

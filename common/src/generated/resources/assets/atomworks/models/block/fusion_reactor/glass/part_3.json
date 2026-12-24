@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "atomworks:block/fusion_reactor/glass_particle",
+    "0": "atomworks:block/fusion_reactor/glass"
+  },
+  "elements": []
+}

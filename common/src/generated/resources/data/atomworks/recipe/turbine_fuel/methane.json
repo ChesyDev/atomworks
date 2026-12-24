@@ -1,0 +1,18 @@
+{
+  "type": "atomworks:turbine_fuel",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:methane",
+      "amount": 80
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:carbon_dioxide",
+      "amount": 80
+    }
+  ],
+  "duration": 20,
+  "energy": 8192,
+  "speed": 128
+}

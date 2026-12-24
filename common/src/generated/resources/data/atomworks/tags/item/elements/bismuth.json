@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/bismuth",
+    "#c:nuggets/bismuth",
+    "#c:dusts/bismuth",
+    "#c:storage_blocks/bismuth"
+  ]
+}

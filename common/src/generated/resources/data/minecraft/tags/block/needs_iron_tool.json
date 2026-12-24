@@ -1,0 +1,121 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "atomworks:ilmenite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_ilmenite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:chromite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_chromite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:pentlandite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_pentlandite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:wolframite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_wolframite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:molybdenite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_molybdenite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:monazite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_monazite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:pitchblende_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_pitchblende_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:coltan_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_coltan_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:zircon_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_zircon_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:lepidolite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:deepslate_lepidolite_ore",
+      "required": false
+    },
+    {
+      "id": "atomworks:titanium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:chromium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:tantalum_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:tungsten_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:rhenium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:osmium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:iridium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:superalloy_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:tungsten_carbide_block",
+      "required": false
+    }
+  ]
+}

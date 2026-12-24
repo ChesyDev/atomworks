@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "item": "atomworks:nihonium_ion_trap"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:roentgenium_ion_trap"
+    }
+  ],
+  "duration": 600,
+  "energy": 40960,
+  "speed": 128
+}

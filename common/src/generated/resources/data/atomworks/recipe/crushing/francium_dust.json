@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/francium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:francium_dust"
+    }
+  ],
+  "processing_time": 200
+}

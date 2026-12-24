@@ -14,6 +14,9 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /** Right click behaviour shared by all machines: fill and drain with containers, insert items, take results with an empty hand. */
 public final class MachineUse {
+    private static final MachineInventory.Role[] TAKE = {MachineInventory.Role.OUTPUT, MachineInventory.Role.INPUT};
+    private static final MachineInventory.Role[] TAKE_SNEAKING = {MachineInventory.Role.CATALYST, MachineInventory.Role.INPUT, MachineInventory.Role.OUTPUT};
+
     private MachineUse() {
     }
 
@@ -38,10 +41,10 @@ public final class MachineUse {
         return ItemInteractionResult.SUCCESS;
     }
 
-    /** Results first. When there are none, or while sneaking, the inputs come back. */
+    /** Results first, then the inputs. While sneaking the catalyst comes back, then the inputs. */
     private static boolean takeItems(Level level, Player player, MachineBlockEntity machine) {
         MachineInventory inventory = machine.inventory();
-        for (MachineInventory.Role role : new MachineInventory.Role[]{MachineInventory.Role.OUTPUT, MachineInventory.Role.INPUT, MachineInventory.Role.CATALYST}) {
+        for (MachineInventory.Role role : player.isShiftKeyDown() ? TAKE_SNEAKING : TAKE) {
             boolean taken = false;
             for (int slot : inventory.slots(role)) {
                 ItemStack stack = inventory.getItem(slot);

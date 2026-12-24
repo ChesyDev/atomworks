@@ -1,0 +1,15 @@
+{
+  "type": "atomworks:fission",
+  "ingredients": [
+    {
+      "item": "atomworks:thorium_fuel_rod"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:spent_fuel_rod"
+    }
+  ],
+  "duration": 48000,
+  "energy": 3
+}

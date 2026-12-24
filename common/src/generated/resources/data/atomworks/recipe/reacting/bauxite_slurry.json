@@ -1,0 +1,26 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/bauxite",
+      "count": 2
+    },
+    {
+      "item": "atomworks:caustic_soda"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:bauxite_slurry",
+      "amount": 1000
+    }
+  ],
+  "duration": 300,
+  "heat": "heated"
+}

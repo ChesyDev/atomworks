@@ -1,0 +1,14 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "c:dusts/rhodium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:rhodium_ingot"
+    }
+  ],
+  "duration": 200
+}

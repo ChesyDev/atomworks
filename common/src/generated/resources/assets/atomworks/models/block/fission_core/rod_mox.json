@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "atomworks:block/fission_core_particle",
+    "0": "atomworks:block/fission_core"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        3,
+        2
+      ],
+      "to": [
+        4,
+        15.8,
+        4
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            9.5,
+            7.75,
+            10,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            9.5,
+            8.25,
+            10,
+            8.75
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            5,
+            5.275,
+            5.5,
+            8.475
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5,
+            5.275,
+            5.5,
+            8.475
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5,
+            5.275,
+            5.5,
+            8.475
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5,
+            5.275,
+            5.5,
+            8.475
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

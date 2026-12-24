@@ -1,0 +1,27 @@
+{
+  "type": "atomworks:centrifuging",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:uranium_hexafluoride",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:depleted_uranium",
+      "count": 3
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:enriched_uranium_hexafluoride",
+      "amount": 250
+    },
+    {
+      "id": "atomworks:hydrofluoric_acid",
+      "amount": 500
+    }
+  ],
+  "duration": 600,
+  "min_speed": 128
+}

@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "tag": "c:ingots/curium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:plutonium_ingot"
+    }
+  ],
+  "duration": 72000,
+  "energy": 4096,
+  "speed": 32
+}

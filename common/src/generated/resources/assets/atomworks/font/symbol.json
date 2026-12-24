@@ -1,0 +1,21 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        " ": 4
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "atomworks:font/symbol.png",
+      "height": 18,
+      "ascent": 14,
+      "chars": [
+        "ABCDEFGHIKLMNOPR",
+        "STUVWXYZabcdefgh",
+        "iklmnoprstuvy\u0000\u0000\u0000"
+      ]
+    }
+  ]
+}

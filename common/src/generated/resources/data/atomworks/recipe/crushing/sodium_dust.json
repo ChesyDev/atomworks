@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/sodium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:sodium_dust"
+    }
+  ],
+  "processing_time": 200
+}

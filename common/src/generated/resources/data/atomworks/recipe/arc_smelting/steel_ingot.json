@@ -1,0 +1,28 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "item": "create:crushed_raw_iron",
+      "count": 4
+    },
+    {
+      "tag": "minecraft:coals"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:oxygen",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:steel_ingot",
+      "count": 4
+    },
+    {
+      "id": "atomworks:slag"
+    }
+  ],
+  "duration": 400
+}

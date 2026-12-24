@@ -1,0 +1,18 @@
+{
+  "type": "atomworks:turbine_fuel",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:ammonia",
+      "amount": 100
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:nitrogen",
+      "amount": 50
+    }
+  ],
+  "duration": 20,
+  "energy": 4096,
+  "speed": 64
+}

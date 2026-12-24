@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "atomworks:block/zirconium_block",
+    "end": "atomworks:block/zirconium_block_top"
+  }
+}

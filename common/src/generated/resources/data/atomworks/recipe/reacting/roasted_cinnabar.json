@@ -1,0 +1,27 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/cinnabar",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:oxygen",
+      "amount": 250
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:mercury",
+      "amount": 500
+    },
+    {
+      "id": "atomworks:sulfur_dioxide",
+      "amount": 250
+    }
+  ],
+  "duration": 300,
+  "heat": "heated"
+}

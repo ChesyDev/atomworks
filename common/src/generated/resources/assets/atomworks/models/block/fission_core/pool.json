@@ -1,0 +1,298 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "atomworks:block/fission_core_particle",
+    "0": "atomworks:block/fission_core"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        4,
+        12
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            10,
+            10.25,
+            12,
+            12.25
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        6.3431
+      ],
+      "to": [
+        4.02,
+        14.5,
+        9.6569
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            9.5858,
+            0.0625,
+            10.4142,
+            2.6875
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        11.98,
+        4,
+        6.3431
+      ],
+      "to": [
+        12,
+        14.5,
+        9.6569
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "west": {
+          "uv": [
+            9.5858,
+            0.0625,
+            10.4142,
+            2.6875
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        6.3431,
+        4,
+        4
+      ],
+      "to": [
+        9.6569,
+        14.5,
+        4.02
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "south": {
+          "uv": [
+            9.5858,
+            0.0625,
+            10.4142,
+            2.6875
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        6.3431,
+        4,
+        11.98
+      ],
+      "to": [
+        9.6569,
+        14.5,
+        12
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            9.5858,
+            0.0625,
+            10.4142,
+            2.6875
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        6.3431
+      ],
+      "to": [
+        4.02,
+        14.5,
+        9.6569
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          9.25,
+          8
+        ]
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            9.5858,
+            0.0625,
+            10.4142,
+            2.6875
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        11.98,
+        4,
+        6.3431
+      ],
+      "to": [
+        12,
+        14.5,
+        9.6569
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          9.25,
+          8
+        ]
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "west": {
+          "uv": [
+            9.5858,
+            0.0625,
+            10.4142,
+            2.6875
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        6.3431,
+        4,
+        4
+      ],
+      "to": [
+        9.6569,
+        14.5,
+        4.02
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          9.25,
+          8
+        ]
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "south": {
+          "uv": [
+            9.5858,
+            0.0625,
+            10.4142,
+            2.6875
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        6.3431,
+        4,
+        11.98
+      ],
+      "to": [
+        9.6569,
+        14.5,
+        12
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          9.25,
+          8
+        ]
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            9.5858,
+            0.0625,
+            10.4142,
+            2.6875
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

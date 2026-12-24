@@ -1,0 +1,18 @@
+{
+  "type": "atomworks:turbine_fuel",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:liquid_hydrogen",
+      "amount": 120
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "minecraft:water",
+      "amount": 480
+    }
+  ],
+  "duration": 20,
+  "energy": 16384,
+  "speed": 256
+}

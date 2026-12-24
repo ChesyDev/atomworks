@@ -1,0 +1,17 @@
+{
+  "type": "atomworks:laser_etching",
+  "ingredients": [
+    {
+      "item": "atomworks:silicon_wafer"
+    }
+  ],
+  "catalyst": {
+    "item": "atomworks:excimer_cell"
+  },
+  "results": [
+    {
+      "id": "atomworks:empty_ion_trap"
+    }
+  ],
+  "duration": 400
+}

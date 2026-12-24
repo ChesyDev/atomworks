@@ -1,6 +1,5 @@
 package com.chesy.atomworks.platform;
 
-import com.chesy.atomworks.machine.TallMachineBlock;
 import com.chesy.atomworks.platform.services.IStorageHelper;
 import com.chesy.atomworks.platform.storage.ContainerHandler;
 import com.chesy.atomworks.platform.storage.TankHandler;
@@ -13,10 +12,9 @@ import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.neoforge.capabilities.BlockCapability;
+import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.FluidUtil;
@@ -25,6 +23,7 @@ import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 public class NeoForgeStorageHelper implements IStorageHelper {
@@ -49,20 +48,8 @@ public class NeoForgeStorageHelper implements IStorageHelper {
     }
 
     @Override
-    public void registerUpperHalf(Supplier<? extends Block> block) {
-        PENDING.add(event -> {
-            forward(event, Capabilities.ItemHandler.BLOCK, block.get());
-            forward(event, Capabilities.FluidHandler.BLOCK, block.get());
-        });
-    }
-
-    private static <T> void forward(RegisterCapabilitiesEvent event, BlockCapability<T, Direction> capability, Block block) {
-        event.registerBlock(capability, (level, pos, state, entity, side) -> TallMachineBlock.isUpper(state) ? level.getCapability(capability, pos.below(), side) : null, block);
-    }
-
-    @Override
-    public void registerFluidContainer(Supplier<? extends Item> item, int capacity) {
-        PENDING.add(event -> event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new ContainerHandler(stack, capacity), item.get()));
+    public void registerFluidContainer(Supplier<? extends Item> item, int capacity, Predicate<Fluid> filter) {
+        PENDING.add(event -> event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new ContainerHandler(stack, capacity, filter), item.get()));
     }
 
     @Override

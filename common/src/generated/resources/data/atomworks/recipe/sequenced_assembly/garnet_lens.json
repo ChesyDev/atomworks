@@ -1,0 +1,61 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "atomworks:garnet_boule"
+  },
+  "transitional_item": {
+    "id": "atomworks:garnet_boule"
+  },
+  "loops": 1,
+  "sequence": [
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "atomworks:garnet_boule"
+        }
+      ],
+      "results": [
+        {
+          "id": "atomworks:garnet_boule"
+        }
+      ],
+      "processing_time": 200
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "atomworks:garnet_boule"
+        },
+        {
+          "tag": "c:dusts/cerium"
+        }
+      ],
+      "results": [
+        {
+          "id": "atomworks:garnet_boule"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "atomworks:garnet_boule"
+        }
+      ],
+      "results": [
+        {
+          "id": "atomworks:garnet_boule"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:garnet_lens",
+      "count": 2
+    }
+  ]
+}

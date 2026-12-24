@@ -1,0 +1,31 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "item": "atomworks:spent_fuel_rod"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:nitric_acid",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:zirconium_dust"
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:spent_fuel_slurry",
+      "amount": 1000
+    },
+    {
+      "id": "atomworks:krypton",
+      "amount": 50
+    }
+  ],
+  "duration": 400,
+  "heat": "heated"
+}

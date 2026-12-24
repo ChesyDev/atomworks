@@ -86,6 +86,33 @@ repositories {
     exclusiveContent {
         forRepository {
             maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter { includeGroup('maven.modrinth') }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Shedaniel'
+                url = 'https://maven.shedaniel.me/'
+            }
+        }
+        filter { includeGroupAndSubgroups('me.shedaniel') }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Architectury'
+                url = 'https://maven.architectury.dev/'
+            }
+        }
+        filter { includeGroup('dev.architectury') }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
                 name = 'CurseMaven'
                 url = 'https://www.cursemaven.com'
             }

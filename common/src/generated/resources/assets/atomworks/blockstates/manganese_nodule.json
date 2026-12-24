@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "atomworks:block/manganese_nodule"
+      },
+      {
+        "model": "atomworks:block/manganese_nodule",
+        "y": 90
+      },
+      {
+        "model": "atomworks:block/manganese_nodule",
+        "y": 180
+      },
+      {
+        "model": "atomworks:block/manganese_nodule",
+        "y": 270
+      },
+      {
+        "model": "atomworks:block/manganese_nodule_1"
+      },
+      {
+        "model": "atomworks:block/manganese_nodule_1",
+        "y": 90
+      },
+      {
+        "model": "atomworks:block/manganese_nodule_1",
+        "y": 180
+      },
+      {
+        "model": "atomworks:block/manganese_nodule_1",
+        "y": 270
+      }
+    ]
+  }
+}

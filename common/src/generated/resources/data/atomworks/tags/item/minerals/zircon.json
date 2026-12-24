@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:zircon",
+    {
+      "id": "#c:gems/zircon",
+      "required": false
+    }
+  ]
+}

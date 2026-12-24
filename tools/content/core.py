@@ -26,5 +26,10 @@ def build(g):
     for id, name in {'none': 'No Heat', 'heated': 'Heated', 'superheated': 'Super-Heated'}.items():
         g.lang('heat.atomworks.' + id, name)
     g.lang('goggles.atomworks.empty', 'Empty')
+    g.lang('goggles.atomworks.needs_heat', 'Needs heat from below: %s')
+    g.lang('goggles.atomworks.needs_speed', 'Needs at least %s RPM')
+    g.lang('goggles.atomworks.output_full', 'Output is full')
+    g.lang('goggles.atomworks.missing_catalyst', 'Missing catalyst: %s')
+    g.lang('goggles.atomworks.catalyst', 'Catalyst: %s')
     room = Structure(9, 7, 9).fill(0, 0, 0, 8, 0, 8, 'minecraft:smooth_stone').fill(0, 1, 0, 8, 6, 8, 'minecraft:air')
     g.binary('data/atomworks/structure/room.nbt', room.bytes())

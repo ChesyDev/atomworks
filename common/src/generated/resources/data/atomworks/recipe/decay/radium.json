@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "tag": "c:ingots/radium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:lead_ingot"
+    }
+  ],
+  "duration": 288000,
+  "energy": 256,
+  "speed": 16
+}

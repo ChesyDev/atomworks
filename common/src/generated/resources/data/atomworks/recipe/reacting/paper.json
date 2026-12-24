@@ -1,0 +1,25 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "item": "atomworks:caustic_soda"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:paper",
+      "count": 12
+    }
+  ],
+  "duration": 200,
+  "heat": "heated"
+}

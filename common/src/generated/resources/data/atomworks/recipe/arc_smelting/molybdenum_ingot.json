@@ -1,0 +1,21 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "c:dusts/molybdenum"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:hydrogen",
+      "amount": 125
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:molybdenum_ingot"
+    }
+  ],
+  "duration": 200,
+  "min_speed": 64
+}

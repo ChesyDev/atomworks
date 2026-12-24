@@ -8,9 +8,12 @@ import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
+
+import java.util.function.Predicate;
 
 /** Item that keeps its fluid in the fluid_contents component. */
-public record ContainerStorage(ContainerItemContext context, int capacity) implements SingleSlotStorage<FluidVariant> {
+public record ContainerStorage(ContainerItemContext context, int capacity, Predicate<Fluid> filter) implements SingleSlotStorage<FluidVariant> {
     private FluidAmount contents() {
         return context.getItemVariant().isBlank() ? FluidAmount.EMPTY : ModComponents.fluid(context.getItemVariant().toStack());
     }
@@ -24,7 +27,7 @@ public record ContainerStorage(ContainerItemContext context, int capacity) imple
     @Override
     public long insert(FluidVariant resource, long maxAmount, TransactionContext transaction) {
         FluidAmount contents = contents();
-        if (context.getAmount() < 1 || !resource.getComponents().isEmpty() || !contents.isEmpty() && contents.fluid() != resource.getFluid()) {
+        if (context.getAmount() < 1 || !resource.getComponents().isEmpty() || !filter.test(resource.getFluid()) || !contents.isEmpty() && contents.fluid() != resource.getFluid()) {
             return 0;
         }
         int filled = (int) Math.min(capacity - contents.amount(), maxAmount / TankStorage.DROPLETS);

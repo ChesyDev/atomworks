@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/technetium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:technetium_dust"
+    }
+  ],
+  "processing_time": 200
+}

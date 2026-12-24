@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "atomworks:block/cryocooler/block"
+    },
+    "facing=east": {
+      "model": "atomworks:block/cryocooler/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "atomworks:block/cryocooler/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "atomworks:block/cryocooler/block",
+      "y": 270
+    }
+  }
+}

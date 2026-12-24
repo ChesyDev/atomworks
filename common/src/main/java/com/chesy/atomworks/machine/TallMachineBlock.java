@@ -1,13 +1,17 @@
 package com.chesy.atomworks.machine;
 
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -16,6 +20,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -29,8 +34,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.function.Supplier;
 
 /**
- * Two blocks tall machine with a front. The lower half has the block entity, the shaft at the back and the whole model,
- * the upper half is invisible and forwards clicks, items and fluids to the lower one.
+ * Two blocks tall machine with a front. The lower half has the machine, the shaft at the back and the whole model, the upper half is
+ * invisible and forwards clicks, items and fluids to the lower one. Every tall block has to be added with UpperHalfBlockEntity.add.
  */
 public class TallMachineBlock<T extends BlockEntity> extends HorizontalMachineBlock<T> {
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
@@ -74,6 +79,25 @@ public class TallMachineBlock<T extends BlockEntity> extends HorizontalMachineBl
         return super.updateShape(state, direction, neighbour, level, pos, neighbourPos);
     }
 
+    /** Turns both halves, no matter which one was clicked. */
+    @Override
+    public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+        Level level = context.getLevel();
+        BlockPos lower = isUpper(state) ? context.getClickedPos().below() : context.getClickedPos();
+        BlockState current = level.getBlockState(lower);
+        if (!current.is(this)) {
+            return InteractionResult.PASS;
+        }
+        BlockState turned = getRotatedBlockState(current, context.getClickedFace());
+        if (turned == current) {
+            return InteractionResult.PASS;
+        }
+        KineticBlockEntity.switchToBlockState(level, lower, turned);
+        level.setBlock(lower.above(), turned.setValue(HALF, DoubleBlockHalf.UPPER), Block.UPDATE_ALL);
+        IWrenchable.playRotateSound(level, lower);
+        return InteractionResult.SUCCESS;
+    }
+
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (!level.isClientSide && isUpper(state)) {
@@ -107,6 +131,11 @@ public class TallMachineBlock<T extends BlockEntity> extends HorizontalMachineBl
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return isUpper(state) ? null : super.newBlockEntity(pos, state);
+        return isUpper(state) ? UpperHalfBlockEntity.create(pos, state) : super.newBlockEntity(pos, state);
+    }
+
+    @Override
+    public <S extends BlockEntity> BlockEntityTicker<S> getTicker(Level level, BlockState state, BlockEntityType<S> type) {
+        return isUpper(state) ? null : super.getTicker(level, state, type);
     }
 }

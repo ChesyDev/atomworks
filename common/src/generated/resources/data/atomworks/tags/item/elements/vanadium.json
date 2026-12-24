@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/vanadium",
+    "#c:nuggets/vanadium",
+    "#c:dusts/vanadium",
+    "#c:storage_blocks/vanadium"
+  ]
+}

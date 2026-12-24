@@ -1,0 +1,36 @@
+{
+  "type": "atomworks:centrifuging",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:pitchblende_slurry",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:yellowcake",
+      "count": 2
+    },
+    {
+      "id": "atomworks:lead_dust",
+      "chance": 0.4
+    },
+    {
+      "id": "atomworks:radium_dust",
+      "chance": 0.05
+    },
+    {
+      "id": "atomworks:protactinium_dust",
+      "chance": 0.03
+    },
+    {
+      "id": "atomworks:actinium_dust",
+      "chance": 0.025
+    },
+    {
+      "id": "atomworks:polonium_dust",
+      "chance": 0.02
+    }
+  ],
+  "duration": 240
+}

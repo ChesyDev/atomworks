@@ -42,7 +42,8 @@ public final class ModBlocks {
         for (Element element : Element.ALL) {
             if (element.hasBlock) {
                 String id = (element.kind == Element.Kind.CRYSTAL ? element.crystalId() : element.id) + "_block";
-                RegistryHandler<Block> block = Services.REGISTRY.register(Registries.BLOCK, id, () -> new Block(metal()));
+                int light = element.radioactivity > 0 ? 4 : 0;
+                RegistryHandler<Block> block = Services.REGISTRY.register(Registries.BLOCK, id, () -> new Block(metal().lightLevel(state -> light)));
                 Tab.ELEMENTS.add(Services.REGISTRY.register(Registries.ITEM, id, () -> new ElementBlockItem(element, block.get(), new Item.Properties())));
             }
         }

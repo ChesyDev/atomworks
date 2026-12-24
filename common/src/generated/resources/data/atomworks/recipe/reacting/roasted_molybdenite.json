@@ -1,0 +1,33 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/molybdenite",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:oxygen",
+      "amount": 750
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:molybdenum_dust",
+      "count": 3
+    },
+    {
+      "id": "atomworks:rhenium_dust",
+      "chance": 0.15
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:sulfur_dioxide",
+      "amount": 500
+    }
+  ],
+  "duration": 300,
+  "heat": "heated"
+}

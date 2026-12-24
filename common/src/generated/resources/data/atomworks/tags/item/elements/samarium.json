@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/samarium",
+    "#c:nuggets/samarium",
+    "#c:dusts/samarium",
+    "#c:storage_blocks/samarium"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "atomworks:irradiation",
+  "ingredients": [
+    {
+      "tag": "c:ingots/plutonium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:americium_ingot"
+    }
+  ],
+  "duration": 20000
+}

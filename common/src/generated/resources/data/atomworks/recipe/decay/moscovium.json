@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "item": "atomworks:moscovium_ion_trap"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:nihonium_ion_trap"
+    }
+  ],
+  "duration": 400,
+  "energy": 49152,
+  "speed": 128
+}

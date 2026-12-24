@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/plutonium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:plutonium_dust"
+    }
+  ],
+  "processing_time": 200
+}

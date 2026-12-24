@@ -1,0 +1,30 @@
+{
+  "type": "atomworks:electrolysis",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:seawater",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:caustic_soda",
+      "chance": 0.25
+    },
+    {
+      "id": "atomworks:magnesium_dust",
+      "chance": 0.1
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:hydrogen",
+      "amount": 250
+    },
+    {
+      "id": "atomworks:chlorine",
+      "amount": 100
+    }
+  ],
+  "duration": 400
+}

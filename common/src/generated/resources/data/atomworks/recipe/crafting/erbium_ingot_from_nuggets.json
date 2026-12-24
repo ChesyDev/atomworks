@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:nuggets/erbium"
+    }
+  },
+  "result": {
+    "id": "atomworks:erbium_ingot",
+    "count": 1
+  }
+}

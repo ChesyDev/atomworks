@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BMB",
+    "RCR",
+    "KQK"
+  ],
+  "key": {
+    "B": {
+      "item": "atomworks:basic_circuit"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "R": {
+      "item": "atomworks:reinforced_glass"
+    },
+    "C": {
+      "item": "atomworks:titanium_casing"
+    },
+    "K": {
+      "tag": "c:plates/molybdenum"
+    },
+    "Q": {
+      "item": "minecraft:quartz_block"
+    }
+  },
+  "result": {
+    "id": "atomworks:crystal_puller",
+    "count": 1
+  }
+}

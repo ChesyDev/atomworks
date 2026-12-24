@@ -1,0 +1,25 @@
+{
+  "type": "atomworks:electrolysis",
+  "ingredients": [
+    {
+      "item": "create:crushed_raw_copper"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:sulfuric_acid",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:copper_ingot",
+      "count": 2
+    },
+    {
+      "id": "atomworks:anode_sludge",
+      "chance": 0.3
+    }
+  ],
+  "duration": 200
+}

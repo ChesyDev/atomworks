@@ -1,0 +1,26 @@
+{
+  "type": "atomworks:electrolysis",
+  "ingredients": [
+    {
+      "item": "atomworks:alumina"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:molten_salt",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:aluminum_ingot"
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:oxygen",
+      "amount": 125
+    }
+  ],
+  "duration": 200
+}

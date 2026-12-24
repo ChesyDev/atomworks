@@ -1,0 +1,14 @@
+{
+  "type": "atomworks:irradiation",
+  "ingredients": [
+    {
+      "tag": "c:ingots/berkelium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:californium_ingot"
+    }
+  ],
+  "duration": 24000
+}

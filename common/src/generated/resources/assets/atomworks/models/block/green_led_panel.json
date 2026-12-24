@@ -1,0 +1,6 @@
+{
+  "parent": "atomworks:block/template/glowing_cube",
+  "textures": {
+    "all": "atomworks:block/green_led_panel"
+  }
+}

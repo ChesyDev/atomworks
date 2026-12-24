@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "atomworks:titanium_shovel",
+      "required": false
+    },
+    {
+      "id": "atomworks:tungsten_carbide_shovel",
+      "required": false
+    }
+  ]
+}

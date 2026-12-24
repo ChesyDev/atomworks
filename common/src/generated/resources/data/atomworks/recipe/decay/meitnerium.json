@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "item": "atomworks:meitnerium_ion_trap"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:bohrium_ion_trap"
+    }
+  ],
+  "duration": 600,
+  "energy": 24576,
+  "speed": 128
+}

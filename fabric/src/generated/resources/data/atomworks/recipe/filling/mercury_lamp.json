@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "atomworks:empty_lamp"
+    },
+    {
+      "type": "fluid_stack",
+      "fluid": "atomworks:mercury",
+      "amount": 20250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:mercury_lamp"
+    }
+  ]
+}

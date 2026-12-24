@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:nuggets/californium"
+    }
+  },
+  "result": {
+    "id": "atomworks:californium_ingot",
+    "count": 1
+  }
+}

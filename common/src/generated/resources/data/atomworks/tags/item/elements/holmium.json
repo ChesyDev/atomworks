@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/holmium",
+    "#c:nuggets/holmium",
+    "#c:dusts/holmium",
+    "#c:storage_blocks/holmium"
+  ]
+}

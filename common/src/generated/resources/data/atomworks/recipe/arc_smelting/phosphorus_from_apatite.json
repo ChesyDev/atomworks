@@ -1,0 +1,26 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/apatite",
+      "count": 2
+    },
+    {
+      "tag": "minecraft:sand",
+      "count": 2
+    },
+    {
+      "tag": "minecraft:coals"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:phosphorus",
+      "count": 3
+    },
+    {
+      "id": "atomworks:slag"
+    }
+  ],
+  "duration": 400
+}

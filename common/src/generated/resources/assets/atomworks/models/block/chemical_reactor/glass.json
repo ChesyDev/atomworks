@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "atomworks:block/chemical_reactor_particle",
+    "0": "atomworks:block/chemical_reactor"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        10,
+        2
+      ],
+      "to": [
+        13,
+        21,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.25,
+            0,
+            6.5,
+            1.375
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.25,
+            0,
+            6.5,
+            1.375
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

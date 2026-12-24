@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SFS",
+    "SCS",
+    "PTP"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/stainless_steel"
+    },
+    "F": {
+      "item": "create:encased_fan"
+    },
+    "C": {
+      "item": "atomworks:stainless_steel_casing"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "result": {
+    "id": "atomworks:atmospheric_intake",
+    "count": 1
+  }
+}

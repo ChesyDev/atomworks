@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "atomworks:block/crystal_puller_particle",
+    "0": "atomworks:block/crystal_puller",
+    "2": "atomworks:block/arc_furnace_melt"
+  },
+  "elements": [
+    {
+      "from": [
+        4.95,
+        0,
+        4.95
+      ],
+      "to": [
+        11.05,
+        0,
+        11.05
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            4.95,
+            4.95,
+            11.05,
+            11.05
+          ],
+          "texture": "#2"
+        }
+      }
+    }
+  ]
+}

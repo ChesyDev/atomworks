@@ -1,0 +1,41 @@
+{
+  "type": "atomworks:centrifuging",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/manganese_nodule"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:sulfuric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:manganese_dust",
+      "count": 3
+    },
+    {
+      "id": "atomworks:nickel_dust",
+      "chance": 0.5
+    },
+    {
+      "id": "atomworks:copper_dust",
+      "chance": 0.5
+    },
+    {
+      "id": "atomworks:cobalt_dust",
+      "chance": 0.4
+    },
+    {
+      "id": "atomworks:molybdenum_dust",
+      "chance": 0.1
+    },
+    {
+      "id": "atomworks:cerium_dust",
+      "chance": 0.08
+    }
+  ],
+  "duration": 240
+}

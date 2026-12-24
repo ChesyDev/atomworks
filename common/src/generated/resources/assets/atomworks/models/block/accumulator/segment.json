@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "atomworks:block/accumulator_particle",
+    "0": "atomworks:block/accumulator"
+  },
+  "elements": [
+    {
+      "from": [
+        0.4,
+        2.25,
+        6.5
+      ],
+      "to": [
+        0.75,
+        3.25,
+        9.5
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "down": {
+          "uv": [
+            6.0812,
+            7.75,
+            6.1688,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.0812,
+            7.75,
+            6.1688,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            6.5812,
+            10.75,
+            6.6688,
+            11
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.5812,
+            10.75,
+            6.6688,
+            11
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            12.75,
+            12.75,
+            13
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            12.75,
+            12.75,
+            13
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

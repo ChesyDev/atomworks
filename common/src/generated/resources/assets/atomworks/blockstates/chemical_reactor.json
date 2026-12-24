@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "atomworks:block/chemical_reactor/block"
+    },
+    "facing=east": {
+      "model": "atomworks:block/chemical_reactor/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "atomworks:block/chemical_reactor/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "atomworks:block/chemical_reactor/block",
+      "y": 270
+    }
+  }
+}

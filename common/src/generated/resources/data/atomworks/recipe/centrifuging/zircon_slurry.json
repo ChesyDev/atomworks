@@ -1,0 +1,32 @@
+{
+  "type": "atomworks:centrifuging",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:zircon_slurry",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:zirconium_dust",
+      "count": 2
+    },
+    {
+      "id": "atomworks:silicon_dust",
+      "chance": 0.75
+    },
+    {
+      "id": "atomworks:hafnium_dust",
+      "chance": 0.25
+    },
+    {
+      "id": "atomworks:yttrium_dust",
+      "chance": 0.05
+    },
+    {
+      "id": "atomworks:thorium_dust",
+      "chance": 0.03
+    }
+  ],
+  "duration": 240
+}

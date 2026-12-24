@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "tag": "c:ingots/polonium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:lead_ingot"
+    }
+  ],
+  "duration": 24000,
+  "energy": 2048,
+  "speed": 32
+}

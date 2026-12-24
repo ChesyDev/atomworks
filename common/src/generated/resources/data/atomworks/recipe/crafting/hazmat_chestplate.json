@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "P P",
+    "PLP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "atomworks:polymer_sheet"
+    },
+    "L": {
+      "tag": "c:plates/lead"
+    }
+  },
+  "result": {
+    "id": "atomworks:hazmat_chestplate",
+    "count": 1
+  }
+}

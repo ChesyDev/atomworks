@@ -1,0 +1,24 @@
+{
+  "type": "atomworks:distillation",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:natural_gas",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:carbon_dioxide",
+      "amount": 80
+    },
+    {
+      "id": "atomworks:methane",
+      "amount": 880
+    },
+    {
+      "id": "atomworks:helium",
+      "amount": 40
+    }
+  ],
+  "duration": 200
+}

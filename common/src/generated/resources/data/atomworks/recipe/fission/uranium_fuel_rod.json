@@ -1,0 +1,15 @@
+{
+  "type": "atomworks:fission",
+  "ingredients": [
+    {
+      "item": "atomworks:uranium_fuel_rod"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:spent_fuel_rod"
+    }
+  ],
+  "duration": 24000,
+  "energy": 4
+}

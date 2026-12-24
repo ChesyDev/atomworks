@@ -1,0 +1,9 @@
+{
+  "parent": "atomworks:block/template/ore",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "minecraft:block/stone",
+    "end": "minecraft:block/stone",
+    "overlay": "atomworks:block/ore/halite"
+  }
+}

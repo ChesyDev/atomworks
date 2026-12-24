@@ -1,0 +1,14 @@
+{
+  "type": "atomworks:irradiation",
+  "ingredients": [
+    {
+      "tag": "c:ingots/thorium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:protactinium_ingot"
+    }
+  ],
+  "duration": 12000
+}

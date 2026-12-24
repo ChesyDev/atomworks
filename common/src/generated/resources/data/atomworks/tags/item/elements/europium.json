@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/europium",
+    "#c:nuggets/europium",
+    "#c:dusts/europium",
+    "#c:storage_blocks/europium"
+  ]
+}

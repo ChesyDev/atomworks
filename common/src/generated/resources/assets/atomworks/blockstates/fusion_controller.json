@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "atomworks:block/fusion_controller/block"
+    },
+    "part=1,facing=north": {
+      "model": "atomworks:block/fusion_reactor/controller/part_1"
+    },
+    "part=1,facing=east": {
+      "model": "atomworks:block/fusion_reactor/controller/part_1",
+      "y": 90
+    },
+    "part=1,facing=south": {
+      "model": "atomworks:block/fusion_reactor/controller/part_1",
+      "y": 180
+    },
+    "part=1,facing=west": {
+      "model": "atomworks:block/fusion_reactor/controller/part_1",
+      "y": 270
+    }
+  }
+}

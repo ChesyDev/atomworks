@@ -1,0 +1,28 @@
+{
+  "type": "atomworks:distillation",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:liquid_air",
+      "amount": 250
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:oxygen",
+      "amount": 210
+    },
+    {
+      "id": "atomworks:argon",
+      "amount": 40
+    },
+    {
+      "id": "atomworks:nitrogen",
+      "amount": 730
+    },
+    {
+      "id": "atomworks:noble_gas_mix",
+      "amount": 20
+    }
+  ],
+  "duration": 100
+}

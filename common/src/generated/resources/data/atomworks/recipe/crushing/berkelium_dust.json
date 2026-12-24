@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/berkelium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:berkelium_dust"
+    }
+  ],
+  "processing_time": 200
+}

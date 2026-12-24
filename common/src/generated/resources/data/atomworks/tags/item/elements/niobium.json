@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/niobium",
+    "#c:nuggets/niobium",
+    "#c:dusts/niobium",
+    "#c:plates/niobium",
+    "#c:storage_blocks/niobium"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "c:dusts/cadmium"
+  },
+  "result": {
+    "id": "atomworks:cadmium_ingot"
+  },
+  "experience": 0,
+  "cookingtime": 100
+}

@@ -5,9 +5,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
@@ -15,8 +18,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-/** Fluid or gas that only exists inside pipes, tanks and canisters. */
-public class ChemicalFluid extends Fluid {
+/** Fluid or gas that only exists inside pipes, tanks and canisters. Create only lets flowing fluids out of open pipe ends. */
+public class ChemicalFluid extends FlowingFluid {
     private final FluidDefinition definition;
 
     public ChemicalFluid(FluidDefinition definition) {
@@ -37,6 +40,35 @@ public class ChemicalFluid extends Fluid {
     }
 
     @Override
+    public Fluid getFlowing() {
+        return this;
+    }
+
+    @Override
+    public Fluid getSource() {
+        return this;
+    }
+
+    @Override
+    protected boolean canConvertToSource(Level level) {
+        return false;
+    }
+
+    @Override
+    protected void beforeDestroyingBlock(LevelAccessor level, BlockPos pos, BlockState state) {
+    }
+
+    @Override
+    protected int getSlopeFindDistance(LevelReader level) {
+        return 0;
+    }
+
+    @Override
+    protected int getDropOff(LevelReader level) {
+        return 8;
+    }
+
+    @Override
     public Item getBucket() {
         return Items.AIR;
     }
@@ -47,7 +79,7 @@ public class ChemicalFluid extends Fluid {
     }
 
     @Override
-    protected Vec3 getFlow(BlockGetter level, BlockPos pos, FluidState state) {
+    public Vec3 getFlow(BlockGetter level, BlockPos pos, FluidState state) {
         return Vec3.ZERO;
     }
 

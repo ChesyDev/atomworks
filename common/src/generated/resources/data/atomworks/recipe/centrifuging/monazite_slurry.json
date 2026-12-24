@@ -1,0 +1,32 @@
+{
+  "type": "atomworks:centrifuging",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:monazite_slurry",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:light_lanthanide_concentrate",
+      "count": 2
+    },
+    {
+      "id": "atomworks:heavy_lanthanide_concentrate",
+      "chance": 0.5
+    },
+    {
+      "id": "atomworks:phosphorus_dust",
+      "chance": 0.5
+    },
+    {
+      "id": "atomworks:thorium_dust",
+      "chance": 0.4
+    },
+    {
+      "id": "atomworks:uranium_dust",
+      "chance": 0.05
+    }
+  ],
+  "duration": 240
+}

@@ -15,6 +15,6 @@ public class CentrifugeRenderer extends MachineRenderer<CentrifugeBlockEntity> {
     @Override
     protected void renderParts(CentrifugeBlockEntity entity, float partialTicks, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         draw(partial(ChemistryClient.CENTRIFUGE_ROTOR, entity.getBlockState())
-            .rotateCentered((float) Math.toRadians(entity.rotorAngle(partialTicks) % 360), Direction.UP), pose, buffers, RenderType.cutout(), light);
+            .rotateCentered((float) Math.toRadians(entity.rotorAngle(partialTicks)), Direction.UP), pose, buffers, RenderType.cutout(), light);
     }
 }

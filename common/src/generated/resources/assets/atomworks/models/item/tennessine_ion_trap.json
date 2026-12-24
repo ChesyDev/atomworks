@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "atomworks:item/tennessine_ion_trap"
+  }
+}

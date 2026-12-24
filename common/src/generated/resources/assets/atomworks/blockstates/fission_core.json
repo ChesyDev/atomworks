@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "atomworks:block/fission_core/block"
+    }
+  }
+}

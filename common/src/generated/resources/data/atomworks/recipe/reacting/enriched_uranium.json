@@ -1,0 +1,29 @@
+{
+  "type": "atomworks:reacting",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:enriched_uranium_hexafluoride",
+      "amount": 250
+    },
+    {
+      "fluid": "atomworks:ammonia",
+      "amount": 100
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:enriched_uranium"
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:hydrofluoric_acid",
+      "amount": 250
+    }
+  ],
+  "duration": 200
+}

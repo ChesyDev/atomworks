@@ -1,0 +1,28 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/fluorite"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:calcium_dust",
+      "chance": 0.75
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:hydrofluoric_acid",
+      "amount": 500
+    }
+  ],
+  "duration": 200,
+  "heat": "heated"
+}

@@ -1,0 +1,28 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/apatite"
+    },
+    {
+      "tag": "atomworks:minerals/sylvite"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:ammonia",
+      "amount": 250
+    },
+    {
+      "fluid": "atomworks:carbon_dioxide",
+      "amount": 125
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:fertilizer",
+      "count": 8
+    }
+  ],
+  "duration": 200
+}

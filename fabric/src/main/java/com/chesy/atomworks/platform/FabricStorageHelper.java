@@ -1,6 +1,5 @@
 package com.chesy.atomworks.platform;
 
-import com.chesy.atomworks.machine.TallMachineBlock;
 import com.chesy.atomworks.platform.services.IStorageHelper;
 import com.chesy.atomworks.platform.storage.ContainerStorage;
 import com.chesy.atomworks.platform.storage.TankStorage;
@@ -20,11 +19,12 @@ import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.material.Fluid;
 
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 public class FabricStorageHelper implements IStorageHelper {
@@ -41,14 +41,8 @@ public class FabricStorageHelper implements IStorageHelper {
     }
 
     @Override
-    public void registerUpperHalf(Supplier<? extends Block> block) {
-        ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> TallMachineBlock.isUpper(state) ? ItemStorage.SIDED.find(level, pos.below(), side) : null, block.get());
-        FluidStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> TallMachineBlock.isUpper(state) ? FluidStorage.SIDED.find(level, pos.below(), side) : null, block.get());
-    }
-
-    @Override
-    public void registerFluidContainer(Supplier<? extends Item> item, int capacity) {
-        FluidStorage.ITEM.registerForItems((stack, context) -> new ContainerStorage(context, capacity), item.get());
+    public void registerFluidContainer(Supplier<? extends Item> item, int capacity, Predicate<Fluid> filter) {
+        FluidStorage.ITEM.registerForItems((stack, context) -> new ContainerStorage(context, capacity, filter), item.get());
     }
 
     @Override

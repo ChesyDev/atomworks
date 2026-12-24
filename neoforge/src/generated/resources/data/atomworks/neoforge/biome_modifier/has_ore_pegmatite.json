@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#atomworks:has_ore/pegmatite",
+  "features": [
+    "atomworks:ore_lepidolite",
+    "atomworks:ore_coltan",
+    "atomworks:ore_monazite",
+    "atomworks:ore_zircon"
+  ],
+  "step": "underground_ores"
+}

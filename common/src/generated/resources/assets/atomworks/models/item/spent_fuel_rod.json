@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "atomworks:item/spent_fuel_rod"
+  }
+}

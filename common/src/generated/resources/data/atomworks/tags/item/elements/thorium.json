@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/thorium",
+    "#c:nuggets/thorium",
+    "#c:dusts/thorium",
+    "#c:storage_blocks/thorium"
+  ]
+}

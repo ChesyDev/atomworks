@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "atomworks:titanium_sword",
+      "required": false
+    },
+    {
+      "id": "atomworks:tungsten_carbide_sword",
+      "required": false
+    }
+  ]
+}

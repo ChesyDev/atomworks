@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "item": "atomworks:livermorium_ion_trap"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:flerovium_ion_trap"
+    }
+  ],
+  "duration": 300,
+  "energy": 57344,
+  "speed": 128
+}

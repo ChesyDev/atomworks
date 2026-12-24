@@ -6,6 +6,7 @@ import com.chesy.atomworks.storage.MachineInventory;
 import com.chesy.atomworks.storage.MachineTank;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -62,16 +63,34 @@ public record MachineRecipe(MachineRecipeType kind, List<CountedIngredient> item
     /** Checks slots and tanks. Heat, speed and free output space are checked by the machine. */
     @Nullable
     public Match match(Input input) {
-        MachineInventory inventory = input.inventory;
-        if (catalyst.isPresent()) {
-            boolean found = false;
-            for (int slot : inventory.slots(MachineInventory.Role.CATALYST)) {
-                found |= catalyst.get().test(inventory.getItem(slot));
-            }
-            if (!found) {
-                return null;
+        return hasCatalyst(input.inventory) ? matchInputs(input) : null;
+    }
+
+    /** True if everything is there except the catalyst. */
+    public boolean lacksCatalyst(Input input) {
+        return !hasCatalyst(input.inventory) && matchInputs(input) != null;
+    }
+
+    private boolean hasCatalyst(MachineInventory inventory) {
+        if (catalyst.isEmpty()) {
+            return true;
+        }
+        for (int slot : inventory.slots(MachineInventory.Role.CATALYST)) {
+            if (catalyst.get().test(inventory.getItem(slot))) {
+                return true;
             }
         }
+        return false;
+    }
+
+    /** Name of the first item that works as the catalyst. */
+    public Component catalystName() {
+        return catalyst.map(CountedIngredient::displayStacks).filter(stacks -> !stacks.isEmpty()).map(stacks -> stacks.get(0).getHoverName()).orElse(Component.empty());
+    }
+
+    @Nullable
+    private Match matchInputs(Input input) {
+        MachineInventory inventory = input.inventory;
         int[] taken = new int[inventory.getContainerSize()];
         if (!assignItems(inventory, inventory.slots(MachineInventory.Role.INPUT), taken, 0)) {
             return null;

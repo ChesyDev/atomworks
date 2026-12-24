@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BMB",
+    "ACA",
+    "TNT"
+  ],
+  "key": {
+    "B": {
+      "item": "atomworks:basic_circuit"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "A": {
+      "tag": "c:plates/silver"
+    },
+    "C": {
+      "item": "atomworks:titanium_casing"
+    },
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "N": {
+      "item": "atomworks:neodymium_magnet"
+    }
+  },
+  "result": {
+    "id": "atomworks:laser_etcher",
+    "count": 1
+  }
+}

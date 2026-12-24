@@ -1,0 +1,30 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "c:dusts/tungsten",
+      "count": 4
+    },
+    {
+      "tag": "c:dusts/graphite",
+      "count": 4
+    },
+    {
+      "tag": "c:dusts/cobalt"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:argon",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:tungsten_carbide_ingot",
+      "count": 4
+    }
+  ],
+  "duration": 400,
+  "min_speed": 64
+}

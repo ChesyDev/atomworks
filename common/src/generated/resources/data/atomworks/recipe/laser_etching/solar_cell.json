@@ -1,0 +1,17 @@
+{
+  "type": "atomworks:laser_etching",
+  "ingredients": [
+    {
+      "item": "atomworks:silicon_wafer"
+    }
+  ],
+  "catalyst": {
+    "item": "atomworks:garnet_lens"
+  },
+  "results": [
+    {
+      "id": "atomworks:solar_cell"
+    }
+  ],
+  "duration": 200
+}

@@ -1,0 +1,14 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "c:dusts/osmium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:osmium_ingot"
+    }
+  ],
+  "duration": 200
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/lead",
+    "#c:nuggets/lead",
+    "#c:dusts/lead",
+    "#c:plates/lead",
+    "#c:storage_blocks/lead"
+  ]
+}

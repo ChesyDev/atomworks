@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "atomworks:stainless_steel_casing",
+      "required": false
+    },
+    {
+      "id": "atomworks:titanium_casing",
+      "required": false
+    },
+    {
+      "id": "atomworks:lead_lined_casing",
+      "required": false
+    }
+  ]
+}

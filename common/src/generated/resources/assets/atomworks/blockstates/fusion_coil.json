@@ -1,0 +1,112 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "atomworks:block/fusion_coil/block"
+    },
+    "part=1,facing=north": {
+      "model": "atomworks:block/fusion_reactor/solenoid/part_1"
+    },
+    "part=1,facing=east": {
+      "model": "atomworks:block/fusion_reactor/solenoid/part_1",
+      "y": 90
+    },
+    "part=1,facing=south": {
+      "model": "atomworks:block/fusion_reactor/solenoid/part_1",
+      "y": 180
+    },
+    "part=1,facing=west": {
+      "model": "atomworks:block/fusion_reactor/solenoid/part_1",
+      "y": 270
+    },
+    "part=2,facing=north": {
+      "model": "atomworks:block/fusion_reactor/solenoid/part_2"
+    },
+    "part=2,facing=east": {
+      "model": "atomworks:block/fusion_reactor/solenoid/part_2",
+      "y": 90
+    },
+    "part=2,facing=south": {
+      "model": "atomworks:block/fusion_reactor/solenoid/part_2",
+      "y": 180
+    },
+    "part=2,facing=west": {
+      "model": "atomworks:block/fusion_reactor/solenoid/part_2",
+      "y": 270
+    },
+    "part=3,facing=north": {
+      "model": "atomworks:block/fusion_reactor/coil/part_3"
+    },
+    "part=3,facing=east": {
+      "model": "atomworks:block/fusion_reactor/coil/part_3",
+      "y": 90
+    },
+    "part=3,facing=south": {
+      "model": "atomworks:block/fusion_reactor/coil/part_3",
+      "y": 180
+    },
+    "part=3,facing=west": {
+      "model": "atomworks:block/fusion_reactor/coil/part_3",
+      "y": 270
+    },
+    "part=4,facing=north": {
+      "model": "atomworks:block/fusion_reactor/coil/part_4"
+    },
+    "part=4,facing=east": {
+      "model": "atomworks:block/fusion_reactor/coil/part_4",
+      "y": 90
+    },
+    "part=4,facing=south": {
+      "model": "atomworks:block/fusion_reactor/coil/part_4",
+      "y": 180
+    },
+    "part=4,facing=west": {
+      "model": "atomworks:block/fusion_reactor/coil/part_4",
+      "y": 270
+    },
+    "part=5,facing=north": {
+      "model": "atomworks:block/fusion_reactor/solenoid/part_5"
+    },
+    "part=5,facing=east": {
+      "model": "atomworks:block/fusion_reactor/solenoid/part_5",
+      "y": 90
+    },
+    "part=5,facing=south": {
+      "model": "atomworks:block/fusion_reactor/solenoid/part_5",
+      "y": 180
+    },
+    "part=5,facing=west": {
+      "model": "atomworks:block/fusion_reactor/solenoid/part_5",
+      "y": 270
+    },
+    "part=6,facing=north": {
+      "model": "atomworks:block/fusion_reactor/coil/part_6"
+    },
+    "part=6,facing=east": {
+      "model": "atomworks:block/fusion_reactor/coil/part_6",
+      "y": 90
+    },
+    "part=6,facing=south": {
+      "model": "atomworks:block/fusion_reactor/coil/part_6",
+      "y": 180
+    },
+    "part=6,facing=west": {
+      "model": "atomworks:block/fusion_reactor/coil/part_6",
+      "y": 270
+    },
+    "part=7,facing=north": {
+      "model": "atomworks:block/fusion_reactor/coil/part_7"
+    },
+    "part=7,facing=east": {
+      "model": "atomworks:block/fusion_reactor/coil/part_7",
+      "y": 90
+    },
+    "part=7,facing=south": {
+      "model": "atomworks:block/fusion_reactor/coil/part_7",
+      "y": 180
+    },
+    "part=7,facing=west": {
+      "model": "atomworks:block/fusion_reactor/coil/part_7",
+      "y": 270
+    }
+  }
+}

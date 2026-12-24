@@ -1,0 +1,14 @@
+{
+  "type": "atomworks:irradiation",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/cinnabar"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gold_nugget"
+    }
+  ],
+  "duration": 32000
+}

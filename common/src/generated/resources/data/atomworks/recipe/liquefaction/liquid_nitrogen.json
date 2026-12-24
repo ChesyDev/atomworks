@@ -1,0 +1,17 @@
+{
+  "type": "atomworks:liquefaction",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:nitrogen",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:liquid_nitrogen",
+      "amount": 250
+    }
+  ],
+  "duration": 100,
+  "min_speed": 32
+}

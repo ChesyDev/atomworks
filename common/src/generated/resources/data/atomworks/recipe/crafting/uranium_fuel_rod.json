@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "atomworks:empty_fuel_rod"
+    },
+    {
+      "item": "atomworks:enriched_uranium"
+    },
+    {
+      "item": "atomworks:enriched_uranium"
+    },
+    {
+      "item": "atomworks:enriched_uranium"
+    }
+  ],
+  "result": {
+    "id": "atomworks:uranium_fuel_rod",
+    "count": 1
+  }
+}

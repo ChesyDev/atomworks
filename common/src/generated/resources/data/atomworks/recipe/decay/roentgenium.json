@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "item": "atomworks:roentgenium_ion_trap"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:meitnerium_ion_trap"
+    }
+  ],
+  "duration": 1200,
+  "energy": 32768,
+  "speed": 128
+}

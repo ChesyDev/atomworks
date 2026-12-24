@@ -1,0 +1,21 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "c:dusts/technetium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:hydrogen",
+      "amount": 125
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:technetium_ingot"
+    }
+  ],
+  "duration": 200,
+  "min_speed": 64
+}

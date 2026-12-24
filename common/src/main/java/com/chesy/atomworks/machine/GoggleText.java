@@ -29,6 +29,11 @@ public final class GoggleText {
         lang().add(Component.translatable("goggles.atomworks." + key, args).withStyle(style)).forGoggles(tooltip, 1);
     }
 
+    /** Text for a machine that waits for something, see MachineBlockEntity.addWaitReasons. */
+    public static Component reason(String key, Object... args) {
+        return Component.translatable("goggles.atomworks." + key, args).withStyle(ChatFormatting.GOLD);
+    }
+
     public static void line(List<Component> tooltip, Component text) {
         lang().add(text.copy()).forGoggles(tooltip, 1);
     }
@@ -43,7 +48,10 @@ public final class GoggleText {
         }
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
             ItemStack stack = inventory.getItem(slot);
-            if (!stack.isEmpty()) {
+            if (!stack.isEmpty() && inventory.role(slot) == MachineInventory.Role.CATALYST) {
+                line(tooltip, "catalyst", ChatFormatting.GRAY, stack.getHoverName().copy().withStyle(ChatFormatting.AQUA));
+                empty = false;
+            } else if (!stack.isEmpty()) {
                 line(tooltip, stack.getHoverName().copy().withStyle(ChatFormatting.GRAY).append(Component.literal(" x" + stack.getCount()).withStyle(ChatFormatting.GREEN)));
                 empty = false;
             }

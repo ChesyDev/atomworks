@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/manganese",
+    "#c:nuggets/manganese",
+    "#c:dusts/manganese",
+    "#c:storage_blocks/manganese"
+  ]
+}

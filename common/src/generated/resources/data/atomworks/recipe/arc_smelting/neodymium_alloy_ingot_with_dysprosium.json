@@ -1,0 +1,32 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "c:ingots/neodymium",
+      "count": 2
+    },
+    {
+      "tag": "c:ingots/iron",
+      "count": 8
+    },
+    {
+      "tag": "c:dusts/boron"
+    },
+    {
+      "tag": "c:nuggets/dysprosium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:argon",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:neodymium_alloy_ingot",
+      "count": 10
+    }
+  ],
+  "duration": 400
+}

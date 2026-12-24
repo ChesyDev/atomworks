@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "atomworks:block/arc_furnace_particle",
+    "0": "atomworks:block/arc_furnace"
+  },
+  "elements": [
+    {
+      "from": [
+        6.46,
+        17.45,
+        6.46
+      ],
+      "to": [
+        9.54,
+        22.45,
+        9.54
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "down": {
+          "uv": [
+            6.8075,
+            8.9325,
+            7.1925,
+            9.3175
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            8.1825,
+            6,
+            8.5675,
+            6.625
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8.1825,
+            6,
+            8.5675,
+            6.625
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.1825,
+            6,
+            8.5675,
+            6.625
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8.1825,
+            6,
+            8.5675,
+            6.625
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

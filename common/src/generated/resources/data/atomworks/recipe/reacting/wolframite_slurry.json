@@ -1,0 +1,27 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/wolframite",
+      "count": 2
+    },
+    {
+      "item": "atomworks:caustic_soda",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:wolframite_slurry",
+      "amount": 1000
+    }
+  ],
+  "duration": 300,
+  "heat": "heated"
+}
