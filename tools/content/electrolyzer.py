@@ -2,8 +2,8 @@
 from art.materials import *
 from art.model import Machine
 
-MINUS = Material('minus_enamel', ['#131a47', '#1a2c78', '#2342ab', '#2e5fd8', '#4884f1', '#74aef9', '#a9d3fd', '#e2f3ff'], 3, 'd', 0.5, 0.8, 0.0)
-PLUS = Material('plus_enamel', ['#3a0d1c', '#64121f', '#931c22', '#c22f2b', '#de4b36', '#ef7350', '#f9a47d', '#ffdcc2'], 3, 'd', 0.5, 0.8, 0.0)
+MINUS = Material('minus_enamel', ['#1a2145', '#233368', '#2f4890', '#3d61b8', '#5680cf', '#7c9fdd', '#a9c0ea', '#dbe6f6'], 3, 'd', 0.5, 0.8, 0.0)
+PLUS = Material('plus_enamel', ['#3d1520', '#5f1f27', '#872d2e', '#b04137', '#c95d48', '#dc8064', '#ecab8c', '#f8dcc6'], 3, 'd', 0.5, 0.8, 0.0)
 CATHODE, ANODE = 11, 5
 GRATE = ['7776', '6665', '3223', '7776', '6665', '3223', '7765']
 RODS = ['6545', '4123', '4123', '4123', '4123', '4123', '3012']
