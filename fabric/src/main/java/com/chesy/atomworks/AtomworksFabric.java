@@ -2,6 +2,7 @@ package com.chesy.atomworks;
 
 import com.chesy.atomworks.event.CommonEvents;
 import com.chesy.atomworks.gametest.ModGameTests;
+import com.chesy.atomworks.worldgen.FabricWorldgen;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -13,6 +14,7 @@ public class AtomworksFabric implements ModInitializer {
     @Override
     public void onInitialize() {
         Atomworks.init();
+        FabricWorldgen.register();
         if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
             GameTestRegistry.register(ModGameTests.class);
         }
