@@ -23,6 +23,6 @@ public abstract class HumanoidArmorLayerMixin<T extends LivingEntity, M extends 
     @Inject(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V", at = @At("TAIL"))
     private void atomworks$renderWornParts(PoseStack pose, MultiBufferSource buffers, int light, T entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks,
                                            float netHeadYaw, float headPitch, CallbackInfo info) {
-        WornParts.render(getParentModel(), pose, buffers, light, entity, partialTicks);
+        WornParts.render(getParentModel(), pose, buffers, light, entity);
     }
 }

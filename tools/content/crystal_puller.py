@@ -52,9 +52,9 @@ def drive(b):
     b.octagon(10, 13.6, 14.75, windings(), 'z', ends=dark_steel.lid())
     b.octagon(9.5, 14.75, 15.75, dark_steel, 'z')
     b.octagon(6, 15.5, 15.85, dark_steel.dark(-3), 'z', ends=dark_steel.dark(-3), close=(False, True))
-    b.box((6, 11.5, 13), (10, 26.5, 15.65), dark_steel, south=dark_steel.panel(1) + rivets(1, 5))
+    b.box((6, 11.5, 13), (10, 26.5, 15.65), dark_steel, south=dark_steel.panel(1) + band(1, 1, brass) + band(-2, 1, brass))
     b.box((7, 13, 12.5), (9, 25.5, 13), brass + vent(0, 0, 2, 12))
-    b.box((5.5, 26, 10.5), (10.5, 30, 15.75), dark_steel.panel(1))
+    b.box((5.5, 26, 10.5), (10.5, 30, 15.75), dark_steel.panel(1), south=dark_steel.plate() + vent(1, 1, 3, 3))
 
 
 def moving(m):
@@ -73,10 +73,11 @@ def moving(m):
 
 
 def boule(p, crystal, dy=0):
-    p.column(1.5, 22.75 + dy, 23.75 + dy, crystal.facet(0, 1))
-    p.octagon(2.75, 22 + dy, 22.75 + dy, crystal.facet(0, 1))
-    p.octagon(4, 21.25 + dy, 22 + dy, crystal.facet(0, 1))
-    p.octagon(5, 15 + dy, 21.25 + dy, crystal.facet(0))
+    """Hangs below the seed: thin neck, round shoulder, long body and a short tail. The renderer knows this shape too."""
+    p.column(1.5, 23 + dy, 23.75 + dy, crystal.facet(0, 1))
+    for w, y in ((2.5, 22.5), (3.4, 22), (4.2, 21.5)):
+        p.octagon(w, y + dy, y + 0.5 + dy, crystal.facet(0, 1))
+    p.octagon(5, 15 + dy, 21.5 + dy, crystal.facet(0))
     p.octagon(3.5, 14.25 + dy, 15 + dy, crystal.facet(0, -1))
 
 
@@ -95,7 +96,7 @@ def build(g):
     moving(m)
     coils = m.part('coils')
     for y in (4.75, 6.75, 8.75):
-        pieces = coils.ring(10.5, 1.25, y, y + 1.25, HOT.plate(), inner=HOT.dark(-1), glow=True)
+        pieces = coils.ring(10.5, 1.25, y, y + 1.25, HOT.plate(), inner=HOT.dark(-1))
         for piece in pieces:
             for face in ('west', 'south', 'north', 'east'):
                 if piece.paints.get(face) is None:
@@ -103,7 +104,7 @@ def build(g):
         for i in (4, 7, 3, 0, 1):
             coils.boxes.remove(pieces[i])
     melt = m.part('melt')
-    melt.box((4.95, 0, 4.95), (11.05, 0, 11.05), None, glow=True, solid=False, up=Ref('atomworks:block/arc_furnace_melt', [4.95, 4.95, 11.05, 11.05]))
+    melt.box((4.95, 0, 4.95), (11.05, 0, 11.05), None, solid=False, up=Ref('atomworks:block/arc_furnace_melt', [4.95, 4.95, 11.05, 11.05]))
 
     def extra(i):
         i.shaft('z', 14, 16)

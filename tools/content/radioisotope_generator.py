@@ -1,8 +1,11 @@
 """Radioisotope generator, one block. A hot core behind graphite fins, four windows and a shaft through the middle."""
+from art.core import Canvas
 from art.materials import *
+from art.materials import Paint, _noise
 from art.model import Machine
 
 CENTER = (8, 8, 8)
+PELLETS = (4.5, 7, 9.5)
 
 
 def ends(b):
@@ -10,7 +13,7 @@ def ends(b):
     b.ring(13, 3.5, 2, 3, brass, inner=dark_steel.dark(-3))
     b.ring(13, 3.5, 13, 14, brass, inner=dark_steel.dark(-3))
     b.ring(12, 3, 14, 15, dark_steel, inner=dark_steel.dark(-3))
-    b.ring(8, 1.5, 15, 16, steel, inner=dark_steel.dark(-3))
+    b.ring(8, 1, 15, 16, steel, inner=dark_steel.dark(-3))
 
 
 def body(b):
@@ -31,11 +34,29 @@ def fins(b):
     b.around(quarter, 4)
 
 
+def hot_spots():
+    """White patches on see through ground, they lie over the coloured core and keep their colour."""
+    def fn(w, h, rnd, edges):
+        out = Canvas(w, h)
+        heat = _noise(rnd, w, h, 2.4, 1.5)
+        for y in range(h):
+            for x in range(w):
+                if heat[y, x] > -0.05:
+                    out.set(x, y, '#fffaf0', 215 if heat[y, x] > 0.3 else 120)
+        return out
+    return Paint('hotspots', fn, clear=True, glow=True, ao=False)
+
+
 def core(p, color='white', power=0):
     """Three hot pellets. White in the game, where the renderer gives them the colour of the element."""
     paint = glow(color, 'plasma', power)
-    for y in (4.5, 7, 9.5):
+    for y in PELLETS:
         p.octagon(8, y, y + 2, paint, ends=paint)
+
+
+def embers(p):
+    for i, y in enumerate(PELLETS):
+        p.octagon(8.1, y, y + 2, hot_spots(), seed=i, close=(False, False))
 
 
 def build(g):
@@ -45,6 +66,7 @@ def build(g):
     body(b)
     fins(b)
     core(m.part('core'))
+    embers(m.part('embers'))
     m.part('window').around(lambda p: p.box((6.4, 5, 2.7), (9.6, 11, 2.8), None, north=glass(rim=False)), 4)
     m.item('block', 'window', extra=lambda i: (i.shaft('y', 0, 16), core(i, 'orange', 1)))
     m.state()

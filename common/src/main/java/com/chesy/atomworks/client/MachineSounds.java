@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -43,22 +42,30 @@ public final class MachineSounds {
             return;
         }
         List<Loop> voices = LOOPS.computeIfAbsent(sound.get(), key -> new ArrayList<>());
-        voices.removeIf(voice -> !minecraft.getSoundManager().isActive(voice));
+        voices.removeIf(voice -> voice.isStopped() || !minecraft.getSoundManager().isActive(voice));
+        int playing = 0;
+        Loop farthest = null;
         for (Loop voice : voices) {
             if (voice.pos.equals(pos)) {
                 voice.refresh(volume, pitch);
                 return;
             }
+            if (!voice.released) {
+                playing++;
+                if (farthest == null || voice.distance(ear) > farthest.distance(ear)) {
+                    farthest = voice;
+                }
+            }
         }
-        if (voices.size() < VOICES) {
-            Loop voice = new Loop(sound.get(), pos, volume, pitch);
-            voices.add(voice);
-            minecraft.getSoundManager().play(voice);
-            return;
+        if (playing >= VOICES) {
+            if (farthest.distance(ear) <= distance + SWAP_DISTANCE) {
+                return;
+            }
+            farthest.released = true;
         }
-        voices.stream().max(Comparator.comparingDouble(voice -> voice.distance(ear)))
-            .filter(voice -> voice.distance(ear) > distance + SWAP_DISTANCE)
-            .ifPresent(Loop::release);
+        Loop voice = new Loop(sound.get(), pos, volume, pitch);
+        voices.add(voice);
+        minecraft.getSoundManager().play(voice);
     }
 
     private static class Loop extends AbstractTickableSoundInstance {
@@ -70,6 +77,7 @@ public final class MachineSounds {
         private float wantedVolume;
         private float wantedPitch;
         private int remaining = PATIENCE;
+        /** A nearer machine took the place, this one fades out and can not come back. */
         private boolean released;
 
         Loop(SoundEvent sound, BlockPos pos, float volume, float pitch) {
@@ -89,10 +97,6 @@ public final class MachineSounds {
             wantedVolume = Mth.clamp(volume, 0, 1);
             wantedPitch = Mth.clamp(pitch * detune, 0.5f, 2);
             remaining = PATIENCE;
-        }
-
-        void release() {
-            released = true;
         }
 
         double distance(Vec3 ear) {

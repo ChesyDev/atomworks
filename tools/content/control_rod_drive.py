@@ -6,7 +6,7 @@ Parts for the renderer: carriage in its upper position with the rods, gear, lamp
 from art.core import Canvas
 from art.materials import *
 from art.model import Machine
-from content.fission_core import chassis, plain, sockets
+from content.fission_core import chassis, sockets
 
 TOP = 9.8
 STROKE = 6.4
@@ -36,7 +36,7 @@ def absorber():
 
 
 def lamp_strip():
-    """Dark channel on a post with five lamp holes."""
+    """Dark channel on a post with five lamps, the renderer lights the one next to the carriage."""
     def fn(w, h, rnd, edges):
         out = Canvas(w, h, dark_steel.shade(-2))
         for y in range(h):
@@ -56,7 +56,8 @@ def build(g):
     b.octagon(7.4, 5, 9, windings(), close=(False, False))
     b.octagon(8, 9, 11, dark_steel)
     b.octagon(9, 15, 15.9, dark_steel, ends=dark_steel.lid())
-    b.disc(5, 15.99, brass.lathe(), rim=1)
+    b.disc(6, 15.96, brass.plate(-1, bevel=0, streak=0.4, sheen=0), rim=1)
+    b.column(2, 15.9, 16, brass.plate(1))
     b.around(lambda p: p.box((7.5, 3, 2.4), (8.5, 13, 3.4), thread()))
 
     c = m.part('carriage')
@@ -71,10 +72,13 @@ def build(g):
     k = m.part('gear')
     k.cog(center=(8, 12, 8), w=11, thickness=1, paint=brass)
 
-    b.around(lambda p: p.box((14, 3.5, -0.02), (16, 12.5, -0.02), None, north=lamp_strip(), solid=False, ao=False))
-    m.part('lamp').around(lambda p: p.box((14.5, 4, -0.03), (15.5, 5, -0.03), None, north=glow('orange'), solid=False, ao=False))
+    b.around(lambda p: p.box((14, 3.5, -0.04), (16, 12.5, -0.04), None, north=lamp_strip(), solid=False, ao=False))
+    m.part('lamp').around(lambda p: p.box((15, 3.5, -0.1), (16, 4.5, -0.1), None, north=glow('white', power=1), solid=False, ao=False))
 
-    m.item('block', 'carriage', 'gear')
+    def lit(i):
+        i.around(lambda p: p.box((15, 11.5, -0.1), (16, 12.5, -0.1), None, north=glow('red', power=1), solid=False, ao=False))
+
+    m.item('block', 'carriage', 'gear', extra=lit)
     m.state()
     m.save()
     g.drop_self('control_rod_drive')

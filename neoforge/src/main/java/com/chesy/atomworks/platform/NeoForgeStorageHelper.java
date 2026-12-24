@@ -53,6 +53,11 @@ public class NeoForgeStorageHelper implements IStorageHelper {
     }
 
     @Override
+    public void sidesChanged(BlockEntity entity) {
+        entity.invalidateCapabilities();
+    }
+
+    @Override
     public boolean useFluidContainer(Level level, BlockPos pos, Player player, InteractionHand hand, Direction side) {
         if (!isFluidContainer(player, hand) || level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side) == null) {
             return false;

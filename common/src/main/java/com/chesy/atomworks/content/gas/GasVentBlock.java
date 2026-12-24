@@ -33,7 +33,7 @@ public class GasVentBlock extends Block {
         return ModFluids.get(gas);
     }
 
-    /** This runs only about once in two seconds per block, so every call draws a whole plume. */
+    /** Runs at random moments, more often close to the player. Every call draws a whole plume, so it also looks alive from far away. */
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         BlockPos above = pos.above();
@@ -56,9 +56,11 @@ public class GasVentBlock extends Block {
             }
         } else {
             particle(level, pos, random, ParticleTypes.BUBBLE_POP, 0.2f, 1.02f, 0);
-            sound(level, pos, SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, 0.2f, 0.4f + random.nextFloat() * 0.3f);
+            if (random.nextInt(3) == 0) {
+                sound(level, pos, SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, 0.2f, 0.4f + random.nextFloat() * 0.3f);
+            }
         }
-        if (random.nextInt(8) == 0) {
+        if (random.nextInt(12) == 0) {
             sound(level, pos, ModSounds.GAS_HISS.get(), 0.12f, 0.6f + random.nextFloat() * 0.2f);
         }
     }

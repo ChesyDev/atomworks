@@ -108,7 +108,7 @@ def lamps(g):
 
 
 def components(g):
-    g.create_recipe('graphite_electrode', 'compacting', [('graphite', 2)], out=['graphite_electrode'], heat='heated')
+    g.create_recipe('graphite_electrode', 'cutting', ['#c:storage_blocks/graphite'], out=[('graphite_electrode', 4)], time=200)
     g.shaped('basic_circuit', ['TET', 'CPC'], {'T': '#c:nuggets/tin', 'E': 'create:electron_tube', 'C': '#c:plates/copper', 'P': 'polymer_sheet'}, 'basic_circuit')
     g.shaped('empty_excimer_cell', ['NFN', ' P ', 'NFN'], {'N': '#c:plates/nickel', 'F': '#atomworks:minerals/fluorite', 'P': 'create:fluid_pipe'}, 'empty_excimer_cell')
     g.shaped('empty_ion_trap', [' G ', 'MCM', ' G '], {'G': '#c:plates/gold', 'M': 'samarium_magnet', 'C': 'basic_circuit'}, 'empty_ion_trap', 2)

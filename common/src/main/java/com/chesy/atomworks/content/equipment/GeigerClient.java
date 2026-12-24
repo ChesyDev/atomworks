@@ -2,6 +2,7 @@ package com.chesy.atomworks.content.equipment;
 
 import com.chesy.atomworks.Constants;
 import com.chesy.atomworks.content.nuclear.Radiation;
+import com.chesy.atomworks.event.ClientEvents;
 import com.chesy.atomworks.registry.ModSounds;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -20,6 +21,8 @@ public final class GeigerClient {
     private static final float CLICKS_PER_DOSE = 0.22F;
     private static final float FULL_SCALE = 10;
     private static final float SWING = 50;
+    private static final float PIVOT_X = 8 / 16F;
+    private static final float PIVOT_Z = 8.6F / 16F;
 
     private static float needle;
     private static float lastNeedle;
@@ -29,12 +32,20 @@ public final class GeigerClient {
     private GeigerClient() {
     }
 
-    static float localDose() {
+    static void init() {
+        ClientEvents.TICK.add(GeigerClient::tick);
+        ClientEvents.SETUP.add(() -> {
+            GeigerCounterItem.localDose = GeigerClient::localDose;
+            ItemParts.register(EquipmentContent.GEIGER_COUNTER.get(), GeigerClient::renderParts);
+        });
+    }
+
+    private static float localDose() {
         LocalPlayer player = Minecraft.getInstance().player;
         return player == null ? -1 : Radiation.exposure(player);
     }
 
-    static void tick(Minecraft minecraft) {
+    private static void tick(Minecraft minecraft) {
         LocalPlayer player = minecraft.player;
         if (player == null || minecraft.isPaused()) {
             return;
@@ -65,16 +76,16 @@ public final class GeigerClient {
         return false;
     }
 
-    /** The needle turns around the lower middle of the dial. */
-    static void renderParts(ItemParts.Context context) {
+    /** The needle turns around a point below the middle of the dial. */
+    private static void renderParts(ItemParts.Context context) {
         PoseStack pose = context.pose();
         float value = Mth.lerp(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false), lastNeedle, needle);
         if (glow > 0) {
             context.draw(LAMP, true);
         }
-        pose.translate(8 / 16F, 8 / 16F, 8 / 16F);
+        pose.translate(PIVOT_X, 0, PIVOT_Z);
         pose.mulPose(Axis.YP.rotationDegrees(SWING - value * SWING * 2));
-        pose.translate(-8 / 16F, -8 / 16F, -8 / 16F);
+        pose.translate(-PIVOT_X, 0, -PIVOT_Z);
         context.draw(NEEDLE, false);
     }
 }

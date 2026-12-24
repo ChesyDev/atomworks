@@ -40,7 +40,7 @@ Minecraft 1.21.1, NeoForge and Fabric.
 | Loader | Needs |
 |---|---|
 | NeoForge 21.1 | [Create](https://modrinth.com/mod/create) 6.0.6 or newer |
-| Fabric | Fabric API and the unofficial [Fabric port of Create 6.0.6](https://github.com/Bomb-Shelter/Create). There is no official Create for Fabric on 1.21.1 |
+| Fabric | Fabric API and the unofficial Fabric port of Create 6.0.6 ([source](https://github.com/Bomb-Shelter/Create), [jar](https://mvn.devos.one/snapshots/com/simibubi/create/create-fucked-up-1.21.1/)). There is no official Create for Fabric on 1.21.1 |
 
 Optional: JEI, EMI or REI for recipes, Jade for tooltips.
 

@@ -25,6 +25,7 @@ public final class ChemistryClient {
     public static final PartialModel REACTOR_HEAT = part("chemical_reactor/heat");
 
     public static final PartialModel CENTRIFUGE_ROTOR = part("centrifuge/rotor");
+    public static final PartialModel CENTRIFUGE_LAMP = part("centrifuge/lamp");
 
     private ChemistryClient() {
     }

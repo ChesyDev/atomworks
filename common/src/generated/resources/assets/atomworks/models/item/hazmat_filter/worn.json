@@ -2,8 +2,8 @@
   "parent": "minecraft:block/block",
   "gui_light": "front",
   "textures": {
-    "particle": "atomworks:item/hazmat_helmet_particle",
-    "0": "atomworks:item/hazmat_helmet"
+    "particle": "atomworks:item/hazmat_filter_particle",
+    "0": "atomworks:item/hazmat_filter"
   },
   "elements": [
     {

@@ -5,7 +5,7 @@ from art.model import Machine
 MINUS = Material('minus_enamel', ['#131a47', '#1a2c78', '#2342ab', '#2e5fd8', '#4884f1', '#74aef9', '#a9d3fd', '#e2f3ff'], 3, 'd', 0.5, 0.8, 0.0)
 PLUS = Material('plus_enamel', ['#3a0d1c', '#64121f', '#931c22', '#c22f2b', '#de4b36', '#ef7350', '#f9a47d', '#ffdcc2'], 3, 'd', 0.5, 0.8, 0.0)
 CATHODE, ANODE = 11, 5
-MESH = ['7776', '7272', '6727', '7272', '6727', '7262', '5555']
+GRATE = ['7776', '6665', '3223', '7776', '6665', '3223', '7765']
 RODS = ['6545', '4123', '4123', '4123', '4123', '4123', '3012']
 GLINT = ((1, 3, 90), (2, 2, 120), (3, 1, 90), (1, 5, 60), (2, 4, 90), (3, 3, 120), (4, 2, 90), (5, 1, 60), (8, 6, 70), (7, 7, 60))
 
@@ -44,7 +44,7 @@ def dynamo(b):
 
 
 def terminals(b):
-    b.box((7, 13, 3), (9, 15.5, 8), ceramic)
+    b.box((7, 13, 3), (9, 15.5, 8), fins(ceramic), up=ceramic)
     for x, enamel, sign in ((CATHODE, MINUS, '-'), (ANODE, PLUS, '+')):
         a, c, e = (9, 14.5, x - 1.5) if x > 8 else (1.5, 7, x - 3.5)
         b.box((a, 13, 4), (c, 14.5, 7), copper)
@@ -53,7 +53,7 @@ def terminals(b):
 
 
 def electrodes(b):
-    b.box((CATHODE - 2, 5, 3.5), (CATHODE + 2, 12, 4.5), steel.plate(1), north=steel.plate(1) + picture(MESH, steel))
+    b.box((CATHODE - 2, 5, 3.5), (CATHODE + 2, 12, 4.5), steel.plate(1), north=steel.plate(1) + picture(GRATE, steel))
     b.box((ANODE - 2, 5, 3.5), (ANODE + 2, 12, 5.5), graphite, north=graphite.plate() + picture(RODS, graphite))
     for x in (CATHODE, ANODE):
         b.box((x - 1, 12, 4), (x + 1, 13, 6), copper)
@@ -77,10 +77,10 @@ def panes(p):
 
 def effects(m):
     """Small parts that the renderer tints and moves. The lamp is the first of five, the bubble sits in the corner of the block."""
-    m.part('lamp').box((9.5, 1, -0.06), (10.5, 2, 0.5), glow('white'), south=None, glow=True)
+    m.part('lamp').box((9.62, 1, -0.06), (10.38, 2, 0.5), glow('white'), south=None, solid=False)
     m.part('bubble').box((0, 0, 0), (1, 1, 1), ceramic.plate(2, bevel=0))
     for name, x, depth in (('cathode_glow', CATHODE, 4.5), ('anode_glow', ANODE, 5.5)):
-        m.part(name).box((x - 2.03, 4.97, 3.47), (x + 2.03, 12.03, depth + 0.03), glow('white', 'plasma'), up=None, down=None)
+        m.part(name).box((x - 2.03, 4.97, 3.47), (x + 2.03, 12.03, depth + 0.03), glow('white', 'plasma'), up=None, down=None, solid=False)
 
 
 def build(g):
@@ -103,3 +103,8 @@ def build(g):
     m.save()
     g.drop_self('electrolyzer')
     g.name('block', 'electrolyzer', 'Electrolyzer')
+    g.lang('block.atomworks.electrolyzer.tooltip.summary', 'Splits _fluids_ into their parts with _electricity_ from its own dynamo.')
+    g.lang('block.atomworks.electrolyzer.tooltip.condition1', 'When powered from the back')
+    g.lang('block.atomworks.electrolyzer.tooltip.behaviour1', 'The _blue_ port on the _left_ gives the gas of the _cathode_, the _red_ port on the _right_ the gas of the _anode_. The fluid goes in on any other side.')
+    g.lang('goggles.atomworks.cathode', 'Left side: %s')
+    g.lang('goggles.atomworks.anode', 'Right side: %s')

@@ -68,6 +68,7 @@ def build(g):
 Parts: `block` is the static model, `glass` is a static see through layer, every other name is a moving part that a renderer draws (`block/<id>/<part>` as PartialModel).
 Draw moving parts at their place in the block, in their rest position. Use `m.part('lit', moving=False)` for more static models and `m.model_id('lit')` in your own blockstate.
 `m.state(kind)`: `single`, `horizontal` (facing), `facing` (six sides), `axis`, `horizontal_axis`. `parts=` picks the models.
+Status lamps show the real state if the machine has a renderer: `block` has dark sockets with `lamp_off()`, the part `lamp` is only the first lamp in `glow('white')`, the renderer tints and repeats it. `extra` puts lit lamps on the item. See the centrifuge.
 `m.item(...)` merges parts, `('fan', (0, 2, 0))` moves one, `extra` adds things that only the item needs, like the shaft.
 
 ### Shapes (all on a part)

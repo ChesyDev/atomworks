@@ -1,0 +1,28 @@
+{
+  "parent": "atomworks:hazmat",
+  "display": {
+    "icon": {
+      "id": "atomworks:fission_core"
+    },
+    "title": {
+      "translate": "advancement.atomworks.fission_core"
+    },
+    "description": {
+      "translate": "advancement.atomworks.fission_core.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:fission_core"
+          }
+        ]
+      }
+    }
+  }
+}

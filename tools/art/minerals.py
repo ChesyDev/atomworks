@@ -41,8 +41,8 @@ def cassiterite():
     """Two stubby crystals grown together like a knee."""
     form = Form()
     gem = planes((0.52, *ring(4)[:2]), (0.86, *ring(4, 0.8)))
-    solid(form, gem, 10.9, 8.2, 6.0, 32, 16, 32)
-    solid(form, gem, 5.3, 8.6, 6.0, 26, 16, -26)
+    solid(form, gem, 10.4, 8.2, 5.5, 32, 16, 32)
+    solid(form, gem, 5.8, 8.4, 5.6, 26, 16, -26)
     return form.paint(shades('#7a5237', gloss=0.85, sat=1.15))
 
 
@@ -50,7 +50,7 @@ def galena():
     """Metallic cubes grown into each other."""
     form = Form()
     solid(form, BOX, 11.6, 5.2, 2.5, 38, 28)
-    solid(form, BOX, 6.4, 8.8, 4.3, 45, 30)
+    solid(form, BOX, 6.7, 8.8, 4.1, 45, 30)
     solid(form, BOX, 12.6, 12.0, 1.8, 50, 28)
     form.line(1, 9, 3, 10, 3).line(2, 12, 5, 13, 5).line(9, 12, 11, 11, 1).line(8, 5, 10, 6, 5)
     return form.paint(shades('#6f7789'))
@@ -63,8 +63,8 @@ def ilmenite():
     for x, y, size in ((11.4, 6.2, 5.0), (7.8, 7.6, 6.0), (4.4, 10.2, 4.6)):
         solid(form, slab, x, y, size, 10, 30, -58, bias=-1.2)
     for x, y in form.spots('f'):
-        if form.ix[y, x] == 3 and (x - y) % 7 < 4:
-            form.put(x, y, 4 if (x - y) % 7 < 2 else 3, 1)
+        if form.ix[y, x] == 3 and (x - y) % 7 < 3:
+            form.put(x, y, 4 if (x - y) % 7 == 0 else 3, 1)
     return form.paint(shades('#666d84', gloss=0.95), shades('#6f63a0', gloss=0.95))
 
 
@@ -94,9 +94,9 @@ def wolframite():
     """Dark blades that stand in white quartz."""
     form = Form()
     blade = planes((0.3, (1, 0, 0)), (0.16, (0, 0, 1)), (0.9, (0.4, 1, 0)), (0.28, (1, 0, 1), (1, 0, -1)))
-    solid(form, blade, 11.6, 7.0, 6.2, 35, 12, 24)
+    solid(form, blade, 11.6, 7.4, 5.8, 35, 12, 24)
     solid(form, blade, 4.4, 7.4, 5.8, 25, 12, -20)
-    solid(form, blade, 8.0, 6.8, 7.6, 30, 10, 3)
+    solid(form, blade, 8.0, 8.0, 7.0, 30, 10, 3)
     for x0, y0, x1, y1, width in ((3.6, 15, 2.2, 10.4, 1.7), (12.6, 15, 13.8, 10.6, 1.7), (9.6, 15.2, 10.4, 11.4, 1.6), (6.4, 15.2, 5.8, 9.8, 1.9)):
         form.prism(x0, y0, x1, y1, width, light=6, front=5, side=4, tip=1.1, mat=1)
     return form.paint(shades('#5e4f44', gloss=0.95), shades('#d3d8dc', gloss=0.9))
@@ -116,7 +116,7 @@ def monazite():
     """Resin colored wedges."""
     form = Form()
     gem = planes((0.42, (1, 0, 0)), (0.75, (0, 0, 1)), (0.85, (0.5, 0, 1), (-0.5, 0, 1)), (0.85, (0.35, 1, 0)), (0.8, (-0.8, 1, 0.3)))
-    solid(form, gem, 11.6, 9.6, 4.2, 50, 20, 25)
+    solid(form, gem, 11.4, 9.8, 3.9, 50, 20, 25)
     solid(form, gem, 6.0, 7.8, 6.0, 40, 24, -18)
     return form.paint(shades('#c57d3a', gloss=0.8))
 
@@ -134,8 +134,8 @@ def coltan():
     """Ribbed black tablets with a rainbow tarnish."""
     form = Form()
     slab = planes((0.62, (1, 0, 0)), (0.88, (0, 1, 0)), (0.3, (0, 0, 1)), (0.62, (1, 0, 0.9), (1, 0, -0.9)), (0.98, (0, 1, 0.8), (0, 1, -0.8)))
-    solid(form, slab, 11.2, 8.6, 5.6, -34, 18, 34, bias=-0.6)
-    solid(form, slab, 5.8, 7.8, 7.0, 34, 18, -14, bias=-0.6)
+    solid(form, slab, 10.8, 8.8, 5.0, -34, 18, 34, bias=-0.6)
+    solid(form, slab, 6.2, 7.8, 6.6, 34, 18, -14, bias=-0.6)
     for x, y in form.spots('f'):
         if form.ix[y, x] in (2, 3) and x < 11:
             form.shift(x, y, 1 if (x * 4 - y) % 12 < 4 else 0)
@@ -151,7 +151,7 @@ def zircon():
     form = Form()
     gem = planes((0.4, *ring(4)[:2]), (0.72, *ring(4, 0.78)))
     solid(form, gem, 12.2, 11.4, 4.4, 36, 14, 28)
-    solid(form, gem, 6.8, 7.4, 8.0, 40, 14, -30)
+    solid(form, gem, 6.8, 7.6, 7.4, 40, 14, -30)
     return form.paint(shades('#b8603c', gloss=0.9))
 
 
@@ -171,7 +171,7 @@ def barite():
     """Crest of thin pale blades."""
     form = Form()
     blade = planes((0.2, (0, 0, 1)), (0.8, (1, 0.9, 0), (-1, 0.9, 0)), (0.86, (0, 0.4, 1), (0, -0.4, 1)))
-    for x, y, size, yaw, roll in ((12.0, 8.4, 5.4, -54, 26), (4.0, 8.6, 5.4, 56, -24), (8.2, 7.8, 7.2, 60, 4)):
+    for x, y, size, yaw, roll in ((11.6, 8.4, 4.9, -54, 26), (4.3, 8.6, 4.9, 56, -24), (8.2, 8.0, 6.3, 60, 4)):
         solid(form, blade, x, y, size, yaw, 14, roll, bias=0.6)
     form.line(10, 5, 8, 9, 5).line(11, 7, 9, 11, 5).line(3, 10, 2, 12, 5)
     return form.paint(shades('#bccdda'))
@@ -213,7 +213,7 @@ def borax():
     """Short white prisms with a chalky skin."""
     form = Form()
     gem = planes((0.62, (1, 0, 0)), (0.5, (0, 0, 1)), (0.66, (1, 0, 1), (1, 0, -1)), (0.82, (0.15, 1, 0.1)), (0.9, (0.7, 1, 0.8), (-0.7, 1, 0.8)))
-    solid(form, gem, 11.8, 9.8, 4.6, 40, 24, 24, contrast=0.8, bias=0.4)
+    solid(form, gem, 11.4, 9.8, 4.3, 40, 24, 24, contrast=0.8, bias=0.4)
     solid(form, gem, 5.8, 8.2, 6.4, 28, 26, -12, contrast=0.8, bias=0.4)
     form.line(6, 7, 6, 10, 5).line(8, 9, 8, 12, 3).line(12, 9, 12, 11, 5)
     form.stamp('55\n.5', 3, 11).stamp('3', 7, 6).stamp('5.\n55', 9, 12)

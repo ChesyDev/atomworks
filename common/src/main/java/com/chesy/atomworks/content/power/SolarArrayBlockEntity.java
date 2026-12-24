@@ -29,10 +29,17 @@ public class SolarArrayBlockEntity extends GeneratingKineticBlockEntity {
     private boolean covered;
     private float tilt;
     private float previousTilt;
+    /** Set by Ponder scenes, which have no sun of their own. */
+    private float sceneSun = Float.NaN;
 
     public SolarArrayBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
         setLazyTickRate(CHECK_INTERVAL);
+    }
+
+    /** Position of the sun in degrees, zero at noon and positive in the west. */
+    private float sun() {
+        return isVirtual() && !Float.isNaN(sceneSun) ? sceneSun : Mth.wrapDegrees(level.getTimeOfDay(1) * 360);
     }
 
     /** Light on the panel from 0 to 1, highest at noon. Rain takes half of it, a thunderstorm half of the rest. */
@@ -40,14 +47,14 @@ public class SolarArrayBlockEntity extends GeneratingKineticBlockEntity {
         if (covered) {
             return 0;
         }
-        float height = Math.max(0, Mth.cos(level.getSunAngle(1)));
+        float height = Math.max(0, Mth.cos(sun() * Mth.DEG_TO_RAD));
         return height * (1 - 0.5f * level.getRainLevel(1)) * (1 - 0.5f * level.getThunderLevel(1));
     }
 
     @Override
     public void lazyTick() {
         super.lazyTick();
-        covered = !level.dimensionType().hasSkyLight() || !level.canSeeSky(worldPosition.above());
+        covered = !isVirtual() && (!level.dimensionType().hasSkyLight() || !level.canSeeSky(worldPosition.above()));
         if (level.isClientSide) {
             return;
         }
@@ -73,7 +80,7 @@ public class SolarArrayBlockEntity extends GeneratingKineticBlockEntity {
 
     /** The panel follows the sun from east to west, lies flat in the dark and looks east again before the morning. */
     private float targetTilt() {
-        float sun = Mth.wrapDegrees(level.getTimeOfDay(1) * 360);
+        float sun = sun();
         if (covered || sun > 110 || sun < -120) {
             return 0;
         }
@@ -125,6 +132,9 @@ public class SolarArrayBlockEntity extends GeneratingKineticBlockEntity {
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         step = tag.getInt("Step");
         direction = tag.getFloat("Direction") < 0 ? -1 : 1;
+        if (clientPacket && tag.contains("Sun")) {
+            sceneSun = tag.getFloat("Sun");
+        }
         super.read(tag, registries, clientPacket);
     }
 

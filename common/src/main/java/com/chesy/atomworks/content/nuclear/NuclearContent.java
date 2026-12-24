@@ -23,8 +23,8 @@ public final class NuclearContent {
     public static final RegistryHandler<FissionCoreBlock> FISSION_CORE = ModBlocks.register("fission_core",
         () -> new FissionCoreBlock(ModBlocks.machine().strength(5, 9).lightLevel(FissionCoreBlock::light)), Tab.MACHINES);
     public static final RegistryHandler<BlockEntityType<FissionCoreBlockEntity>> FISSION_CORE_ENTITY = ModBlocks.storageBlockEntity("fission_core", FissionCoreBlockEntity::new, FISSION_CORE);
-    public static final RegistryHandler<Block> GRAPHITE_MODERATOR = ModBlocks.register("graphite_moderator",
-        () -> new Block(ModBlocks.machine().mapColor(MapColor.COLOR_BLACK).sound(SoundType.DEEPSLATE_BRICKS)), Tab.MACHINES);
+    public static final RegistryHandler<ReactorBlock> GRAPHITE_MODERATOR = ModBlocks.register("graphite_moderator",
+        () -> new ReactorBlock(ModBlocks.machine().mapColor(MapColor.COLOR_BLACK).sound(SoundType.DEEPSLATE_BRICKS)), Tab.MACHINES);
     public static final RegistryHandler<ControlRodDriveBlock> CONTROL_ROD_DRIVE = ModBlocks.register("control_rod_drive",
         () -> new ControlRodDriveBlock(ModBlocks.machine()), Tab.MACHINES);
     public static final RegistryHandler<BlockEntityType<ControlRodDriveBlockEntity>> CONTROL_ROD_DRIVE_ENTITY = ModBlocks.blockEntity("control_rod_drive", ControlRodDriveBlockEntity::new, CONTROL_ROD_DRIVE);

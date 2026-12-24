@@ -6,14 +6,17 @@ import com.chesy.atomworks.recipe.MachineRecipe;
 import com.chesy.atomworks.recipe.MachineRecipeType;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.content.logistics.funnel.FunnelBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestSequence;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -22,7 +25,9 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
@@ -47,6 +52,7 @@ final class PowerTests {
         ModGameTests.add("accumulator_limits", 400, PowerTests::accumulatorLimits);
         ModGameTests.add("accumulator_item", 200, PowerTests::accumulatorItem);
         ModGameTests.add("radioisotope_generator_decays", 700, PowerTests::generatorDecays);
+        ModGameTests.add("radioisotope_generator_funnel", 700, PowerTests::generatorFunnel);
         ModGameTests.add("radioisotope_generator_reload", 300, PowerTests::generatorReload);
         ModGameTests.add("radioisotope_generator_burns", 300, PowerTests::generatorBurns);
         ModGameTests.add("solar_array_day", 700, PowerTests::solarDay);
@@ -304,10 +310,11 @@ final class PowerTests {
             .findFirst().orElse(ItemStack.EMPTY);
         helper.assertTrue(drop.getOrDefault(PowerContent.STORED_ROTATION.get(), 0) == charge, "The dropped item has no charge: " + drop);
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        helper.placeAt(player, drop.copy(), line(1).below(), Direction.UP);
+        player.setItemInHand(InteractionHand.MAIN_HAND, drop.copy());
+        helper.placeAt(player, player.getMainHandItem(), line(1).below(), Direction.UP);
         AccumulatorBlockEntity placed = helper.getBlockEntity(line(1));
         helper.assertTrue(placed.charge() == charge, "The placed accumulator has no charge");
-        helper.killAllEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class);
+        helper.killAllEntitiesOfClass(ItemEntity.class);
         helper.succeed();
     }
 
@@ -335,6 +342,22 @@ final class PowerTests {
             .thenWaitUntil(() -> assertAbsoluteSpeed(helper, pos.above(), 0))
             .thenExecute(() -> helper.assertTrue(generator.inventory().getItem(0).isEmpty(), "The isotope is still there"))
             .thenSucceed();
+    }
+
+    /** Isotope in with a hopper on one side, daughter product out with a funnel on the other. */
+    private static void generatorFunnel(GameTestHelper helper) {
+        MachineRecipe recipe = recipe(helper, MachineRecipeType.DECAY, r -> true);
+        BlockPos pos = MachineTests.MACHINE;
+        helper.setBlock(pos, PowerContent.RADIOISOTOPE_GENERATOR.get());
+        helper.setBlock(pos.west(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.EAST));
+        helper.setBlock(pos.east(), AllBlocks.ANDESITE_FUNNEL.get().defaultBlockState().setValue(FunnelBlock.FACING, Direction.EAST).setValue(FunnelBlock.EXTRACTING, true));
+        HopperBlockEntity hopper = helper.getBlockEntity(pos.west());
+        hopper.setItem(0, recipe.items().get(0).displayStacks().get(0).copy());
+        hopper.setItem(1, new ItemStack(Items.COBBLESTONE));
+        helper.succeedWhen(() -> {
+            helper.assertItemEntityPresent(recipe.results().get(0).stack().getItem(), pos.east(), 2);
+            helper.assertTrue(hopper.getItem(1).is(Items.COBBLESTONE), "The generator took cobblestone");
+        });
     }
 
     /** A decay takes hours, so its progress has to survive when the chunk is loaded again. */

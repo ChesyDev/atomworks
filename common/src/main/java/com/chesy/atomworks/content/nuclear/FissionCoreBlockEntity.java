@@ -90,6 +90,7 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
     private final MachineTank coolant = new MachineTank(4000, true, false, this::contentsChanged).filter(FissionCoreBlockEntity::isCoolant);
     private final List<MachineTank> tanks = List.of(coolant);
     private final LerpedFloat glow = LerpedFloat.linear();
+    private final LerpedFloat shownTemperature = LerpedFloat.linear().startWithValue(ReactorRules.AMBIENT);
 
     private float flux;
     private float temperature = ReactorRules.AMBIENT;
@@ -145,6 +146,8 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
         }
         glow.chase(flux, 0.07, LerpedFloat.Chaser.EXP);
         glow.tickChaser();
+        shownTemperature.chase(temperature, 0.1, LerpedFloat.Chaser.EXP);
+        shownTemperature.tickChaser();
         ReactorEffects.tick(this);
     }
 
@@ -370,6 +373,10 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
 
     float glow(float partialTicks) {
         return glow.getValue(partialTicks);
+    }
+
+    float shownTemperature(float partialTicks) {
+        return shownTemperature.getValue(partialTicks);
     }
 
     /** For tests. */

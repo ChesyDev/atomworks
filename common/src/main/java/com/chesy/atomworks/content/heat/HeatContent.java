@@ -21,8 +21,7 @@ public final class HeatContent {
     private static final VoxelShape PULLER_LOWER = Shapes.or(Block.box(0, 0, 0, 16, 2, 16), Block.box(1, 2, 0.5, 15, 13.5, 16), Block.box(2.5, 13.5, 2.5, 13.5, 16, 15.5));
     private static final VoxelShape PULLER_UPPER = Shapes.or(Block.box(2.75, 0, 2.75, 13.25, 9.5, 13.25), Block.box(2, 9.5, 2, 14, 16, 14), Block.box(5.5, 0, 12.5, 10.5, 14, 15.75));
 
-    public static final RegistryHandler<GlowingMachineBlock<ArcFurnaceBlockEntity>> ARC_FURNACE = ModBlocks.register("arc_furnace",
-        () -> new GlowingMachineBlock<>(ModBlocks.machine(), 13, ArcFurnaceBlockEntity.class, () -> HeatContent.ARC_FURNACE_ENTITY.get(), FURNACE_LOWER, FURNACE_UPPER), Tab.MACHINES);
+    public static final RegistryHandler<ArcFurnaceBlock> ARC_FURNACE = ModBlocks.register("arc_furnace", () -> new ArcFurnaceBlock(ModBlocks.machine(), FURNACE_LOWER, FURNACE_UPPER), Tab.MACHINES);
     public static final RegistryHandler<BlockEntityType<ArcFurnaceBlockEntity>> ARC_FURNACE_ENTITY = ModBlocks.storageBlockEntity("arc_furnace", ArcFurnaceBlockEntity::new, ARC_FURNACE);
 
     public static final RegistryHandler<GlowingMachineBlock<CrystalPullerBlockEntity>> CRYSTAL_PULLER = ModBlocks.register("crystal_puller",

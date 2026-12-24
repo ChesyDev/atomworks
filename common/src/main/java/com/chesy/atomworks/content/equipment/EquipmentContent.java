@@ -26,13 +26,13 @@ import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.DispenserBlock;
 
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiFunction;
 import java.util.function.Supplier;
 
 /** Canister, tools, armour and gadgets. */
@@ -66,22 +66,22 @@ public final class EquipmentContent {
     public static final RegistryHandler<Item> HAZMAT_LEGGINGS = armor("hazmat", HAZMAT, ArmorItem.Type.LEGGINGS, 18, ArmorItem::new);
     public static final RegistryHandler<Item> HAZMAT_BOOTS = armor("hazmat", HAZMAT, ArmorItem.Type.BOOTS, 18, ArmorItem::new);
 
-    public static final RegistryHandler<Item> TITANIUM_SWORD = item("titanium_sword", () -> new SwordItem(EquipmentTiers.TITANIUM, tool(SwordItem.createAttributes(EquipmentTiers.TITANIUM, 3, -2.2F))));
-    public static final RegistryHandler<Item> TITANIUM_PICKAXE = item("titanium_pickaxe", () -> new PickaxeItem(EquipmentTiers.TITANIUM, digger(EquipmentTiers.TITANIUM, 1, -2.6F)));
-    public static final RegistryHandler<Item> TITANIUM_AXE = item("titanium_axe", () -> new AxeItem(EquipmentTiers.TITANIUM, digger(EquipmentTiers.TITANIUM, 5, -2.8F)));
-    public static final RegistryHandler<Item> TITANIUM_SHOVEL = item("titanium_shovel", () -> new ShovelItem(EquipmentTiers.TITANIUM, digger(EquipmentTiers.TITANIUM, 1.5F, -2.8F)));
-    public static final RegistryHandler<Item> TITANIUM_HOE = item("titanium_hoe", () -> new HoeItem(EquipmentTiers.TITANIUM, digger(EquipmentTiers.TITANIUM, -3.5F, 0)));
+    public static final RegistryHandler<Item> TITANIUM_SWORD = tool("sword", EquipmentTiers.TITANIUM, SwordItem::new, 3, -2.2F);
+    public static final RegistryHandler<Item> TITANIUM_PICKAXE = tool("pickaxe", EquipmentTiers.TITANIUM, PickaxeItem::new, 1, -2.6F);
+    public static final RegistryHandler<Item> TITANIUM_AXE = tool("axe", EquipmentTiers.TITANIUM, AxeItem::new, 5, -2.8F);
+    public static final RegistryHandler<Item> TITANIUM_SHOVEL = tool("shovel", EquipmentTiers.TITANIUM, ShovelItem::new, 1.5F, -2.8F);
+    public static final RegistryHandler<Item> TITANIUM_HOE = tool("hoe", EquipmentTiers.TITANIUM, HoeItem::new, -3.5F, 0);
     public static final RegistryHandler<Item> TITANIUM_HELMET = armor("titanium", TITANIUM, ArmorItem.Type.HELMET, 35, TitaniumArmorItem::new);
     public static final RegistryHandler<Item> TITANIUM_CHESTPLATE = armor("titanium", TITANIUM, ArmorItem.Type.CHESTPLATE, 35, TitaniumArmorItem::new);
     public static final RegistryHandler<Item> TITANIUM_LEGGINGS = armor("titanium", TITANIUM, ArmorItem.Type.LEGGINGS, 35, TitaniumArmorItem::new);
     public static final RegistryHandler<Item> TITANIUM_BOOTS = armor("titanium", TITANIUM, ArmorItem.Type.BOOTS, 35, TitaniumArmorItem::new);
 
-    public static final RegistryHandler<Item> TUNGSTEN_CARBIDE_PICKAXE = item("tungsten_carbide_pickaxe", () -> new PickaxeItem(EquipmentTiers.TUNGSTEN_CARBIDE, digger(EquipmentTiers.TUNGSTEN_CARBIDE, 1, -3)));
-    public static final RegistryHandler<Item> TUNGSTEN_CARBIDE_AXE = item("tungsten_carbide_axe", () -> new AxeItem(EquipmentTiers.TUNGSTEN_CARBIDE, digger(EquipmentTiers.TUNGSTEN_CARBIDE, 6, -3.2F)));
-    public static final RegistryHandler<Item> TUNGSTEN_CARBIDE_SHOVEL = item("tungsten_carbide_shovel", () -> new ShovelItem(EquipmentTiers.TUNGSTEN_CARBIDE, digger(EquipmentTiers.TUNGSTEN_CARBIDE, 1.5F, -3.1F)));
-    public static final RegistryHandler<Item> TUNGSTEN_CARBIDE_SWORD = item("tungsten_carbide_sword", () -> new SwordItem(EquipmentTiers.TUNGSTEN_CARBIDE, tool(SwordItem.createAttributes(EquipmentTiers.TUNGSTEN_CARBIDE, 4, -2.7F))));
+    public static final RegistryHandler<Item> TUNGSTEN_CARBIDE_SWORD = tool("sword", EquipmentTiers.TUNGSTEN_CARBIDE, SwordItem::new, 4, -2.7F);
+    public static final RegistryHandler<Item> TUNGSTEN_CARBIDE_PICKAXE = tool("pickaxe", EquipmentTiers.TUNGSTEN_CARBIDE, PickaxeItem::new, 1, -3);
+    public static final RegistryHandler<Item> TUNGSTEN_CARBIDE_AXE = tool("axe", EquipmentTiers.TUNGSTEN_CARBIDE, AxeItem::new, 6, -3.2F);
+    public static final RegistryHandler<Item> TUNGSTEN_CARBIDE_SHOVEL = tool("shovel", EquipmentTiers.TUNGSTEN_CARBIDE, ShovelItem::new, 1.5F, -3.1F);
 
-    public static final RegistryHandler<Item> PLASMA_CUTTER = item("plasma_cutter", () -> new PlasmaCutterItem(new Item.Properties().attributes(DiggerItem.createAttributes(EquipmentTiers.TITANIUM, 3.5F, -2.4F))));
+    public static final RegistryHandler<Item> PLASMA_CUTTER = item("plasma_cutter", () -> new PlasmaCutterItem(attack(EquipmentTiers.TITANIUM, 3.5F, -2.4F)));
     public static final RegistryHandler<Item> HYDROGEN_JETPACK = item("hydrogen_jetpack", () -> new HydrogenJetpackItem(holder(JETPACK), single()));
     public static final RegistryHandler<Item> FERTILIZER = ModItems.register("fertilizer", () -> new FertilizerItem(new Item.Properties()), Tab.MATERIALS);
     public static final RegistryHandler<Item> IODINE_TABLETS = ModItems.register("iodine_tablets", () -> new IodineTabletsItem(new Item.Properties().stacksTo(16)), Tab.MATERIALS);
@@ -106,12 +106,12 @@ public final class EquipmentContent {
         return new Item.Properties().stacksTo(1);
     }
 
-    private static Item.Properties tool(ItemAttributeModifiers attributes) {
-        return new Item.Properties().attributes(attributes);
+    private static Item.Properties attack(Tier tier, float damage, float speed) {
+        return new Item.Properties().attributes(DiggerItem.createAttributes(tier, damage, speed));
     }
 
-    private static Item.Properties digger(Tier tier, float damage, float speed) {
-        return tool(DiggerItem.createAttributes(tier, damage, speed));
+    private static RegistryHandler<Item> tool(String kind, EquipmentTiers tier, BiFunction<Tier, Item.Properties, Item> factory, float damage, float speed) {
+        return item(tier.metal + "_" + kind, () -> factory.apply(tier, attack(tier, damage, speed)));
     }
 
     private static RegistryHandler<Item> item(String id, Supplier<Item> item) {

@@ -65,7 +65,7 @@ def crucible(b):
         ring[2].link()
         ring[5].paints['north'], ring[6].paints['east'] = cheek.flat(), cheek.flat()
     b.ring(13.5, 0.75, 6, 7, brass.facet(0), inner=dark_steel.dark())
-    b.box((5.5, 8, 0), (10.5, 9.5, 3), steel.plate(), up=LINING)
+    b.box((5.5, 8, 0), (10.5, 9.5, 3.55), steel.plate(), up=LINING, south=SOOT)
     for x in (4.5, 10.5):
         b.box((x, 8, 0), (x + 1, 11, 2.75), steel.plate())
 
@@ -80,9 +80,10 @@ def base(b):
 
 def leg_frame(b, x, side):
     for z, angle in ((3.6, 22.5), (12.4, -22.5)):
-        b.box((x, 0.6, z - 1), (x + 2, 14, z + 1), dark_steel, rot=('x', angle))
-    for z in (0.5, 11.5):
-        b.box((x + 0.05, 2, z), (x + 1.95, 2.5, z + 4), steel.plate(-1))
+        b.box((x + 0.1, 0.6, z - 1), (x + 1.9, 14, z + 1), dark_steel, rot=('x', angle))
+    low, high = (0, 2.25) if side == 'west' else (13.75, 16)
+    for z in (0.5, 12):
+        b.box((low, 2, z), (high, 3, z + 3.5), steel.plate(-1))
     for z in (6, 9):
         b.box((x, 13, z), (x + 2, 20, z + 1), dark_steel)
     b.box((x + 0.5, 13, 7), (x + 1.5, 20, 9), dark_steel.dark(-2))
@@ -104,8 +105,8 @@ def gantry(b):
 
 
 def dynamo(b):
-    b.octagon(11, 12.5, 13.5, dark_steel, 'z')
-    b.octagon(10, 13.5, 15, windings(), 'z', ends=dark_steel.lid())
+    b.octagon(11, 13, 13.75, dark_steel, 'z')
+    b.octagon(10, 13.75, 15, windings(), 'z', ends=dark_steel.lid())
     b.octagon(9.5, 15, 15.75, dark_steel, 'z')
     b.octagon(6, 15.5, 15.85, dark_steel.dark(-3), 'z', ends=dark_steel.dark(-3), close=(False, True))
     b.box((5, 2, 12.75), (11, 4, 15.5), dark_steel.plate(-1))
@@ -151,7 +152,7 @@ def build(g):
     yoke(m.part('yoke'))
     electrode(m.part('electrode'))
     tip(m.part('tip'))
-    m.part('melt').box((3.45, 0, 3.45), (12.55, 0, 12.55), None, glow=True, solid=False, up=Ref('atomworks:block/arc_furnace_melt', [3.45, 3.45, 12.55, 12.55]))
+    m.part('melt').box((3.45, 0, 3.45), (12.55, 0, 12.55), None, solid=False, up=Ref('atomworks:block/arc_furnace_melt', [3.45, 3.45, 12.55, 12.55]))
     m.part('shaft').shaft('z', 13, 16)
     m.part('window').box((0.25, 14, 4), (1.75, 19, 5.5), pane(True), up=None, down=None)
     g.animated('block/arc_furnace_melt', melt_frames(), 3, True)

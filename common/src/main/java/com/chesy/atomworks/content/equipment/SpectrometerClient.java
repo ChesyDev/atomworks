@@ -1,6 +1,7 @@
 package com.chesy.atomworks.content.equipment;
 
 import com.chesy.atomworks.element.Element;
+import com.chesy.atomworks.event.ClientEvents;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -34,6 +35,11 @@ public final class SpectrometerClient {
     private SpectrometerClient() {
     }
 
+    static void init() {
+        ClientEvents.TICK.add(SpectrometerClient::tick);
+        ClientEvents.HUD.add(SpectrometerClient::renderHud);
+    }
+
     static void show(BlockState state) {
         show(state.getBlock().getName(), Compositions.of(state));
     }
@@ -53,13 +59,13 @@ public final class SpectrometerClient {
         minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BIT.value(), 1.6F, 0.3F));
     }
 
-    static void tick(Minecraft minecraft) {
+    private static void tick(Minecraft minecraft) {
         if (result != null && !minecraft.isPaused() && ++age > SHOW_TICKS || minecraft.level == null) {
             result = null;
         }
     }
 
-    static void renderHud(GuiGraphics graphics, DeltaTracker delta) {
+    private static void renderHud(GuiGraphics graphics, DeltaTracker delta) {
         Minecraft minecraft = Minecraft.getInstance();
         if (result == null || minecraft.options.hideGui) {
             return;

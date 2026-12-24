@@ -55,9 +55,7 @@ public class AtmosphericIntakeBlockEntity extends KineticBlockEntity implements 
     private float pending;
     private int batch;
 
-    private float spin;
-    private float angle;
-    private float previousAngle;
+    private final Spin fan = new Spin(0.12f);
     private float needle;
     private float previousNeedle;
 
@@ -167,15 +165,8 @@ public class AtmosphericIntakeBlockEntity extends KineticBlockEntity implements 
     }
 
     private void clientTick() {
-        previousAngle = angle;
+        fan.tick(getSpeed() * 0.3f);
         previousNeedle = needle;
-        spin = Mth.lerp(0.12f, spin, getSpeed() * 0.3f);
-        angle += spin;
-        if (Math.abs(angle) > 3600) {
-            float turns = Math.round(angle / 360) * 360f;
-            angle -= turns;
-            previousAngle -= turns;
-        }
         needle = Mth.lerp(0.1f, needle, tank.fill());
         if (running) {
             float power = Math.min(1, Math.abs(getSpeed()) / 128);
@@ -191,9 +182,9 @@ public class AtmosphericIntakeBlockEntity extends KineticBlockEntity implements 
         }
         Vec3 forward = Vec3.atLowerCornerOf(facing().getNormal());
         Vec3 side = new Vec3(forward.z, 0, forward.x);
-        Vec3 fan = Vec3.atCenterOf(worldPosition).add(forward.scale(0.4)).add(side.scale(random.triangle(0, 0.25))).add(0, random.triangle(-0.06, 0.25), 0);
-        Vec3 start = fan.add(forward.scale(0.7 + random.nextFloat() * 1.3)).add(side.scale(random.triangle(0, 0.7))).add(0, random.triangle(0, 0.7), 0);
-        Vec3 way = fan.subtract(start);
+        Vec3 target = Vec3.atCenterOf(worldPosition).add(forward.scale(0.4)).add(side.scale(random.triangle(0, 0.25))).add(0, random.triangle(-0.06, 0.25), 0);
+        Vec3 start = target.add(forward.scale(0.7 + random.nextFloat() * 1.3)).add(side.scale(random.triangle(0, 0.7))).add(0, random.triangle(0, 0.7), 0);
+        Vec3 way = target.subtract(start);
         ParticleOptions particle = new AirParticleData(1.8f, 0.08f + 0.12f * power);
         if (product == Fluids.WATER || product == ModFluids.get("seawater")) {
             particle = ParticleTypes.BUBBLE;
@@ -206,7 +197,7 @@ public class AtmosphericIntakeBlockEntity extends KineticBlockEntity implements 
 
     /** Turn of the fan in degrees. */
     public float fanAngle(float partialTicks) {
-        return Mth.lerp(partialTicks, previousAngle, angle);
+        return fan.angle(partialTicks);
     }
 
     /** Position of the gauge needle from 0 to 1. */

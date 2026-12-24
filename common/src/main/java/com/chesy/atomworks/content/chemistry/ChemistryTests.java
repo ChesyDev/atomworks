@@ -13,6 +13,10 @@ import com.chesy.atomworks.registry.ModFluids;
 import com.chesy.atomworks.registry.ModItems;
 import com.chesy.atomworks.storage.MachineInventory;
 import com.chesy.atomworks.storage.MachineTank;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.fluids.pump.PumpBlock;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestAssertException;
@@ -24,6 +28,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
@@ -45,6 +50,7 @@ final class ChemistryTests {
         ModGameTests.add("electrolyzer_two_gases", 400, helper -> products(helper, "electrolysis/water", "hydrogen", "oxygen"));
         ModGameTests.add("electrolyzer_one_gas", 400, helper -> products(helper, "electrolysis/bittern", null, "chlorine"));
         ModGameTests.add("electrolyzer_light", 400, ChemistryTests::light);
+        ModGameTests.add("electrolyzer_pump", 800, ChemistryTests::pump);
         ModGameTests.add("chemical_reactor_catalyst", 400, ChemistryTests::catalyst);
         ModGameTests.add("chemical_reactor_upper_half", 40, ChemistryTests::upperHalf);
         ModGameTests.add("chemical_reactor_waits", 200, ChemistryTests::reactorWaits);
@@ -141,6 +147,38 @@ final class ChemistryTests {
             .thenWaitUntil(() -> helper.assertBlockProperty(POS, ElectrolyzerBlock.LIT, true))
             .thenWaitUntil(() -> helper.assertBlockProperty(POS, ElectrolyzerBlock.LIT, false))
             .thenExecute(() -> helper.assertTrue(Math.abs(machine.getSpeed()) == 256, "Lost the rotation"))
+            .thenSucceed();
+    }
+
+    /** A Create pump on the left side gets hydrogen. After the machine was turned around it sits on the other port and gets chlorine. */
+    private static void pump(GameTestHelper helper) {
+        BlockPos pump = POS.east();
+        BlockPos target = pump.east();
+        BlockState north = ChemistryContent.ELECTROLYZER.get().defaultBlockState().setValue(ElectrolyzerBlock.HORIZONTAL_FACING, Direction.NORTH);
+        helper.setBlock(POS, north);
+        helper.setBlock(target, AllBlocks.FLUID_TANK.get());
+        helper.setBlock(pump, AllBlocks.MECHANICAL_PUMP.get().defaultBlockState().setValue(PumpBlock.FACING, Direction.EAST));
+        helper.setBlock(pump.above(), AllBlocks.COGWHEEL.get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        MachineTests.motor(helper, POS.above(), Direction.EAST, 64);
+        ElectrolyzerBlockEntity machine = helper.getBlockEntity(POS);
+        var tank = ((FluidTankBlockEntity) helper.getBlockEntity(target)).getTankInventory();
+        var nothing = tank.getFluid();
+        Runnable fill = () -> {
+            machine.tanks().get(1).set(ModFluids.get("hydrogen"), 1000);
+            machine.tanks().get(2).set(ModFluids.get("chlorine"), 1000);
+        };
+        fill.run();
+        helper.startSequence()
+            .thenWaitUntil(() -> helper.assertTrue(tank.getFluid().getFluid() == ModFluids.get("hydrogen"), "No hydrogen on the left side"))
+            .thenExecute(() -> {
+                KineticBlockEntity.switchToBlockState(helper.getLevel(), helper.absolutePos(POS), north.setValue(ElectrolyzerBlock.HORIZONTAL_FACING, Direction.SOUTH));
+                machine.tanks().get(1).set(Fluids.EMPTY, 0);
+                tank.setFluid(nothing);
+            })
+            .thenIdle(20)
+            .thenExecute(fill)
+            .thenWaitUntil(() -> helper.assertTrue(!tank.getFluid().isEmpty(), "Nothing flows after turning"))
+            .thenExecute(() -> helper.assertTrue(tank.getFluid().getFluid() == ModFluids.get("chlorine"), "The pump still draws from the old port"))
             .thenSucceed();
     }
 

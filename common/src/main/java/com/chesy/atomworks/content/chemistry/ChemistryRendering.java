@@ -1,5 +1,8 @@
 package com.chesy.atomworks.content.chemistry;
 
+import com.chesy.atomworks.fluid.ChemicalFluid;
+import com.chesy.atomworks.fluid.FluidDefinition;
+import com.chesy.atomworks.fluid.FluidKind;
 import com.chesy.atomworks.machine.MachineBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -18,6 +21,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
 
 /** Helpers for the renderers of the chemistry machines. Coordinates are pixels of a model that looks north. */
 final class ChemistryRendering {
@@ -106,6 +110,12 @@ final class ChemistryRendering {
     /** Raises the block light, so that a working machine is easy to see in the dark. */
     static int glow(int light, float blockLight) {
         return LightTexture.pack(Math.max(LightTexture.block(light), Math.round(Mth.clamp(blockLight, 0, 15))), LightTexture.sky(light));
+    }
+
+    /** Alpha that keeps things inside a fluid visible. Molten fluids, metals and slurries have opaque textures and need less. */
+    static float clearness(Fluid fluid) {
+        FluidDefinition definition = ChemicalFluid.definitionOf(fluid);
+        return definition != null && (definition.kind() == FluidKind.MOLTEN || definition.kind() == FluidKind.METAL || definition.kind() == FluidKind.SLURRY) ? 0.64f : 0.8f;
     }
 
     /** Mixes two RGB colours. */

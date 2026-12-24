@@ -22,14 +22,16 @@ public enum EquipmentTiers implements Tier {
     private final float damage;
     private final int enchantmentValue;
     private final Supplier<Ingredient> repair;
+    final String metal;
 
-    EquipmentTiers(TagKey<Block> incorrectBlocks, int uses, float speed, float damage, int enchantmentValue, String ingot) {
+    EquipmentTiers(TagKey<Block> incorrectBlocks, int uses, float speed, float damage, int enchantmentValue, String metal) {
         this.incorrectBlocks = incorrectBlocks;
         this.uses = uses;
         this.speed = speed;
         this.damage = damage;
         this.enchantmentValue = enchantmentValue;
-        repair = Suppliers.memoize(() -> ingot(ingot));
+        this.metal = metal;
+        repair = Suppliers.memoize(() -> ingot(metal));
     }
 
     public static Ingredient ingot(String metal) {

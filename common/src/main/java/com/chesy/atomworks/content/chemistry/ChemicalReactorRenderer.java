@@ -67,7 +67,7 @@ public class ChemicalReactorRenderer extends MachineRenderer<ChemicalReactorBloc
 
     private static void needle(ChemicalReactorBlockEntity entity, float partialTicks, BlockState state, PoseStack pose, MultiBufferSource buffers, int light) {
         float tremble = entity.isRunning() ? 2.5f * Mth.sin(time(entity) * 0.9f) : 0;
-        float turn = (0.5f - entity.pressure(partialTicks)) * NEEDLE_RANGE + tremble;
+        float turn = (entity.pressure(partialTicks) - 0.5f) * NEEDLE_RANGE + tremble;
         SuperByteBuffer needle = partial(ChemistryClient.REACTOR_NEEDLE, state);
         needle.translate(NEEDLE_X * PIXEL, NEEDLE_Y * PIXEL, 0).rotateZDegrees(turn).translate(-NEEDLE_X * PIXEL, -NEEDLE_Y * PIXEL, 0);
         draw(needle, pose, buffers, RenderType.solid(), light);
@@ -114,8 +114,9 @@ public class ChemicalReactorRenderer extends MachineRenderer<ChemicalReactorBloc
         Mixture gases = entity.gases();
         boolean wet = liquids.main() != Fluids.EMPTY;
         if (wet) {
-            surface(liquids.main(), argb(liquids.color(), 0.86f, 1), surface, pose, buffers, glowing(liquids.main(), light));
-            front(liquids.main(), argb(liquids.color(), 0.74f, 0.86f), BOTTOM, surface, pose, buffers, glowing(liquids.main(), light));
+            float alpha = ChemistryRendering.clearness(liquids.main());
+            surface(liquids.main(), argb(liquids.color(), Math.min(1, alpha * 1.15f), 1), surface, pose, buffers, glowing(liquids.main(), light));
+            front(liquids.main(), argb(liquids.color(), alpha, 0.88f), BOTTOM, surface, pose, buffers, glowing(liquids.main(), light));
         }
         if (gases.main() != Fluids.EMPTY) {
             float density = 0.14f + 0.4f * Math.min(1, gases.amount(partialTicks) / 6000);

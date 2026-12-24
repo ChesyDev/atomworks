@@ -58,6 +58,9 @@ public class IonInjectorBlockEntity extends MachineBlockEntity {
     private float previousGlow;
     private double travel;
     private double previousTravel;
+    private int pulseIn;
+    @Nullable
+    private BeamTrack track;
 
     public IonInjectorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -276,6 +279,15 @@ public class IonInjectorBlockEntity extends MachineBlockEntity {
         }
     }
 
+    /** True when it is time for the next pulse sound, a strong beam pulses faster. */
+    boolean nextPulse() {
+        if (--pulseIn > 0) {
+            return false;
+        }
+        pulseIn = Math.round(Mth.lerp(energyFraction(), 44, 22));
+        return true;
+    }
+
     /** Brightness of the beam from 0 to 1. */
     public float glow(float partialTicks) {
         return Mth.lerp(partialTicks, previousGlow, glow);
@@ -284,6 +296,23 @@ public class IonInjectorBlockEntity extends MachineBlockEntity {
     /** Way of the first particle bunch in blocks since the beam started. */
     public double travel(float partialTicks) {
         return Mth.lerp(partialTicks, previousTravel, travel);
+    }
+
+    /** Points along the ring for the renderer, null as long as the ring is not complete. */
+    @Nullable
+    BeamTrack track() {
+        if (track == null && ring.isClosed() && level != null) {
+            track = new BeamTrack(ring, level);
+        }
+        return track;
+    }
+
+    BeamLight light(float partialTicks) {
+        return new BeamLight(ring.size(), travel(partialTicks), getSpeed() < 0, glow(partialTicks));
+    }
+
+    AABB renderBounds() {
+        return ring.size() == 0 ? new AABB(worldPosition) : ring.bounds();
     }
 
     private boolean isFree(@Nullable Direction side) {
@@ -305,7 +334,7 @@ public class IonInjectorBlockEntity extends MachineBlockEntity {
     /** The whole ring is drawn from here. */
     @Override
     protected AABB createRenderBoundingBox() {
-        return ring.size() == 0 ? new AABB(worldPosition) : ring.bounds().inflate(1);
+        return renderBounds().inflate(1);
     }
 
     @Override
@@ -328,6 +357,7 @@ public class IonInjectorBlockEntity extends MachineBlockEntity {
             BeamRing next = BeamRing.load(worldPosition, tag.getCompound("Ring"));
             if (!next.isSame(ring)) {
                 ring = next;
+                track = null;
                 invalidateRenderBoundingBox();
             }
             needed = tag.getInt("Needed");

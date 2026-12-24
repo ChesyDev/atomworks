@@ -1,0 +1,46 @@
+package com.chesy.atomworks.compat.layout;
+
+import com.chesy.atomworks.Constants;
+import com.chesy.atomworks.registry.ModFluids;
+import com.chesy.atomworks.registry.ModItems;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
+
+import java.util.List;
+import java.util.stream.Stream;
+
+/** Texts for things that no recipe explains, such as gases from the atmospheric intake. */
+public final class InfoPages {
+    /** The page belongs to all items and fluids of its lists. */
+    public record Page(String id, List<ItemStack> items, List<Fluid> fluids) {
+        public ResourceLocation location() {
+            return Constants.id("info/" + id);
+        }
+
+        public Component text() {
+            return ViewerText.of("info." + id);
+        }
+    }
+
+    private InfoPages() {
+    }
+
+    public static List<Page> all() {
+        return List.of(
+            page("air", List.of("atmospheric_intake"), "air"),
+            page("nether_air", List.of(), "nether_air"),
+            page("end_air", List.of(), "end_air"),
+            page("seawater", List.of(), "seawater"),
+            page("natural_gas", List.of("natural_gas_vent"), "natural_gas"),
+            page("sulfur_dioxide", List.of("brimstone_vent"), "sulfur_dioxide"),
+            page("accelerator", List.of("ion_injector", "beam_pipe", "superconducting_magnet", "collision_chamber")),
+            page("fission", List.of("fission_core", "graphite_moderator", "control_rod_drive")),
+            page("fusion", List.of("fusion_controller", "fusion_vessel", "fusion_coil", "fusion_glass")));
+    }
+
+    private static Page page(String id, List<String> items, String... fluids) {
+        return new Page(id, items.stream().map(ModItems::stack).filter(stack -> !stack.isEmpty()).toList(), Stream.of(fluids).<Fluid>map(ModFluids::get).toList());
+    }
+}

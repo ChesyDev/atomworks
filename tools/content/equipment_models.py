@@ -122,13 +122,13 @@ def fluid_column():
     return tinted(Paint('fluidcolumn', fn, ao=False))
 
 
-def tube(part, box, face, x, y, h, name):
-    """Sight tube on a face plus one part per fluid level."""
-    part.decal(box, face, x, y, 3, h, sight_tube(), depth=0.35)
+def tube(part, box, face, y, h, name, w=3):
+    """Sight tube in the middle of a face plus one part per fluid level."""
+    part.decal(box, face, None, y, w, h, sight_tube(), depth=0.35)
     for n in range(1, STEPS + 1):
         level = part.machine.parts.get('%s_%d' % (name, n)) or part.machine.part('%s_%d' % (name, n))
         tall = (h - 2) * n / STEPS
-        level.decal(box, face, x, y + h - 1 - tall, 3, tall, fluid_column(), lift=0.38)
+        level.decal(box, face, None, y + h - 1 - tall, w, tall, fluid_column(), lift=0.38)
 
 
 def canister(g):
@@ -146,7 +146,7 @@ def canister(g):
     b.column(1, 13.4, 14, steel.round())
     b.octagon(5, 13.8, 14.6, red.facet(), ends=red.lid())
     for side in ('ne', 'sw'):
-        tube(b, *b.facet(tank, side), None, 2.25, 7, 'level')
+        tube(b, *b.facet(tank, side), 2.25, 7, 'level')
     display = {
         'gui': m.view(['body'], (22, 225, 0)),
         'ground': hold((0, 0, 0), (0, 3, 0), 0.5),
@@ -252,7 +252,7 @@ def spectrometer(g):
     b.box((4.6, 6.6, 9.1), (11.4, 13.4, 10.4), brass.plate())
     b.octagon(6, 2, 4, dark_steel.facet(), axis='z', center=(8, 10), ends=dark_steel.lid())
     b.octagon(5, 0.6, 2, brass.facet(), axis='z', center=(8, 10), ends=brass.lid())
-    b.disc(3.6, 0.56, glow('cyan', 'core'), axis='z', center=(8, 10), side='north')
+    b.disc(3.6, 0.5, glow('cyan', 'core'), axis='z', center=(8, 10), side='north')
     # prism on top, the light path runs through it
     b.box((6, 13, 4.7), (10, 13.6, 8.6), dark_steel)
     b.box((6.6, 13.2, 5.2), (9.4, 16, 8), prism(), rot=('y', 45))
@@ -273,7 +273,7 @@ def spectrometer(g):
         'ground': hold((0, 0, 0), (0, 2.5, 0), 0.45),
         'fixed': hold((0, 90, 0), (0, 0, 0), 0.8),
         'head': hold((0, 180, 0), (0, 12, 0), 0.8),
-        'thirdperson_righthand': hold((0, 0, 0), (0, 1.5, 1), 0.5, (8, 4, 11)),
+        'thirdperson_righthand': hold((58, 0, 0), (0, 2, 1), 0.5, (8, 4, 11)),
         'firstperson_righthand': hold((6, 10, 0), (-0.8, 4.4, -1), 0.5, (8, 9, 12)),
         'firstperson_lefthand': hold((6, 10, 0), (-0.8, 4.4, -1), 0.5, (8, 9, 12)),
     }
@@ -335,8 +335,8 @@ def plasma_cutter(g):
         'fixed': hold((0, 90, 0), (0, 0, 0), 0.75, (8, 6, 7)),
         'head': hold((0, 180, 0), (0, 12, 0), 0.8),
         'thirdperson_righthand': hold((0, 0, 0), (0, 0.6, 1.2), 0.62, (8, 2, 14)),
-        'firstperson_righthand': hold((6, 11, 0), (-0.6, 3.2, -1.5), 0.55, (8, 7, 12)),
-        'firstperson_lefthand': hold((6, 11, 0), (-0.6, 3.2, -1.5), 0.55, (8, 7, 12)),
+        'firstperson_righthand': hold((8, 17, 0), (-0.2, 3, -2), 0.6, (8, 7, 11)),
+        'firstperson_lefthand': hold((8, 17, 0), (-0.2, 3, -2), 0.6, (8, 7, 11)),
     }
     m.model('', ['body'], display, levels('plasma_cutter'))
     for n in range(1, STEPS + 1):
@@ -386,7 +386,7 @@ def hydrogen_jetpack(g):
         b.octagon(2.6, 1, 2, copper.facet(), center=spot, ends=copper.lid())
         b.ring(3.8, 0.8, -1, 1, dark_steel.facet(tone=1), center=spot, inner=dark_steel.dark(-2))
         side = 'nw' if x < 8 else 'ne'
-        tube(b, *b.facet(tank, side), None, 2.6, 6, 'level')
+        tube(b, *b.facet(tank, side), 2.6, 6, 'level', 2.4)
     # crossfeed on top and controls in the middle
     b.rod('x', (13.6, 7), 1.2, 4, 12, copper.round())
     b.box((6.9, 12.6, 6), (9.1, 14.8, 8.4), brass, up=brass.cap(1))
@@ -440,7 +440,7 @@ def fire():
 
 def mask_filter(g):
     """Solid part of the hazmat mask, its front points to the north."""
-    m = Gadget(g, 'hazmat_helmet')
+    m = Gadget(g, 'hazmat_filter')
     b = m.part('filter')
     b.box((5, 5.4, 7), (11, 9.4, 8.6), rubber.plate())
     b.box((5.8, 9.2, 7.2), (10.2, 10.2, 8.4), rubber.plate())
@@ -449,7 +449,7 @@ def mask_filter(g):
     b.disc(3, 4.14, dark_steel.dark() + grille(0, 0, 3, 3), axis='z', center=(8, 7), side='north')
     for x in (4.9, 11.1):
         b.octagon(2.2, x - 0.8, x + 0.8, dark_steel.facet(), axis='x', center=(7.6, 7.8), ends=dark_steel.lid())
-    m.model('filter', ['filter'])
+    m.model('worn', ['filter'])
     m.save()
 
 

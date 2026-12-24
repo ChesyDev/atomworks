@@ -15,6 +15,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -62,16 +63,26 @@ public class DistillationTrayBlock extends Block implements IBE<DistillationTray
             }
             return null;
         }
-        return defaultBlockState().setValue(LEVEL, levelAbove(below)).setValue(CAP, !level.getBlockState(context.getClickedPos().above()).is(this));
+        return connect(defaultBlockState(), level, context.getClickedPos());
+    }
+
+    private BlockState connect(BlockState state, LevelReader level, BlockPos pos) {
+        return state.setValue(LEVEL, levelAbove(level.getBlockState(pos.below()))).setValue(CAP, !level.getBlockState(pos.above()).is(this));
     }
 
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
-        return switch (direction) {
-            case DOWN -> state.setValue(LEVEL, levelAbove(neighbour));
-            case UP -> state.setValue(CAP, !neighbour.is(this));
-            default -> state;
-        };
+        return direction.getAxis().isVertical() ? connect(state, level, pos) : state;
+    }
+
+    /** Commands, schematics and structures place the block without asking for its number. */
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
+        super.onPlace(state, level, pos, oldState, isMoving);
+        BlockState connected = connect(state, level, pos);
+        if (connected != state) {
+            level.setBlockAndUpdate(pos, connected);
+        }
     }
 
     @Override

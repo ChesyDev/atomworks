@@ -28,9 +28,15 @@ def trefoil(x=None, y=None):
     return art(TREFOIL, {'y': YELLOW[3], 'o': YELLOW[1]}, x, y)
 
 
-def light(shape, color='blue'):
-    """Paint for additive drawing. Shape gives the brightness from 0 to 1 at a point, both coordinates go from -1 to 1."""
-    shades = GLOW[color]
+CHERENKOV = ('#0b1c86', '#1a44e6', '#3f74ff')
+POOL = (GLOW['blue'][1], GLOW['blue'][2], GLOW['blue'][3])
+
+
+def light(shape, shades=CHERENKOV):
+    """Paint for additive drawing. Shape gives the brightness from 0 to 1 at a point, both coordinates go from -1 to 1.
+
+    It is added to pale steel in the slits, so the colour has to be deeper there than on the dark floor of the channel.
+    """
 
     def fn(w, h, rnd, edges):
         out = Canvas(w, h, '#000000')
@@ -38,10 +44,10 @@ def light(shape, color='blue'):
             for x in range(w):
                 k = max(0.0, min(1.0, shape((x + 0.5) / w * 2 - 1, (y + 0.5) / h * 2 - 1)))
                 k = round(k * 6) / 6
-                tone = mix(shades[1], shades[2], min(1, k * 1.5)) if k < 0.7 else mix(shades[2], shades[3], (k - 0.7) * 2)
+                tone = mix(shades[0], shades[1], min(1, k * 1.5)) if k < 0.7 else mix(shades[1], shades[2], (k - 0.7) * 3)
                 out.set(x, y, mix('#000000', tone, k))
         return out
-    return Paint('light%s%s' % (shape.__name__, color), fn, glow=True, ao=False)
+    return Paint('light%s%s' % (shape.__name__, shades), fn, glow=True, ao=False)
 
 
 def slit_light(x, y):
@@ -140,20 +146,20 @@ def build(g):
         m.part('rod_' + fuel).column(2, 3, 15.8, side, at=(3, 3), up=plug)
 
     pool = m.part('pool')
-    pool.disc(8, 4, light(pool_light))
-    pool.ring(8, 0.02, 4, 14.5, None, inner=light(channel_light), close=(False, False), ao=False, solid=False)
+    pool.disc(8, 4, light(pool_light, POOL))
+    pool.ring(7.9, 0.02, 4, 14.5, None, inner=light(channel_light, POOL), close=(False, False), ao=False, solid=False)
 
     def rays(p):
         for x in (SLIT, 16 - SHIELD):
-            p.box((x, 3, 1.08), (x + SHIELD - SLIT, 13, 1.08), None, north=light(slit_light), solid=False, ao=False)
-        for x, z0, z1, face in ((SHIELD - 0.02, 0.35, 1.05, 'west'), (16 - SHIELD + 0.02, 0.35, 1.05, 'east'), (SLIT + 0.02, 0, 1.05, 'east'), (16 - SLIT - 0.02, 0, 1.05, 'west')):
+            p.box((x, 3, 1.1), (x + SHIELD - SLIT, 13, 1.1), None, north=light(slit_light), solid=False, ao=False)
+        for x, z0, z1, face in ((SHIELD - 0.06, 0.35, 1, 'west'), (16 - SHIELD + 0.06, 0.35, 1, 'east'), (SLIT + 0.06, 0, 1, 'east'), (16 - SLIT - 0.06, 0, 1, 'west')):
             p.box((x, 3, z0), (x, 13, z1), None, solid=False, ao=False, **{face: light(spill_light)})
     m.part('glow').around(rays)
 
     m.part('window').around(lambda p: [p.box((x, 3, 1), (x + SHIELD - SLIT, 13, 1), None, north=glass(rim=False), solid=False) for x in (SLIT, 16 - SHIELD)])
     m.part('alarm').around(lambda p: p.decal(top, 'north', None, None, 4, 1, glow('red'), lift=0.05))
-    m.part('needle').box((7.75, 8.1, 0.18), (8.25, 11.1, 0.26), plain('needle', RED[2]), ao=False)
-    m.part('heat').around(lambda p: p.box((SHIELD, 3, 0.27), (16 - SHIELD, 13, 0.27), None, north=hot_metal(), solid=False, ao=False))
+    m.part('needle').box((7.75, 8.1, 0.05), (8.25, 11.1, 0.15), plain('needle', RED[2]), ao=False)
+    m.part('heat').around(lambda p: p.box((SHIELD, 3, 0.21), (16 - SHIELD, 13, 0.21), None, north=hot_metal(), solid=False, ao=False))
 
     def lit(i):
         """The item shows a running core. At its angle the walls of the slits are what catches the eye."""

@@ -1,6 +1,7 @@
 package com.chesy.atomworks.machine;
 
 import com.chesy.atomworks.fluid.FluidAmount;
+import com.chesy.atomworks.platform.Services;
 import com.chesy.atomworks.recipe.HeatRequirement;
 import com.chesy.atomworks.recipe.ItemResult;
 import com.chesy.atomworks.recipe.MachineRecipe;
@@ -30,6 +31,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.Property;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -342,6 +345,20 @@ public abstract class MachineBlockEntity extends GeneratingKineticBlockEntity im
 
     public List<MachineTank> tanks() {
         return tanks;
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void setBlockState(BlockState state) {
+        BlockState old = getBlockState();
+        super.setBlockState(state);
+        if (level != null && !level.isClientSide && !(sameValue(BlockStateProperties.HORIZONTAL_FACING, old, state) && sameValue(BlockStateProperties.FACING, old, state))) {
+            Services.STORAGE.sidesChanged(this);
+        }
+    }
+
+    private static boolean sameValue(Property<?> property, BlockState one, BlockState other) {
+        return one.getOptionalValue(property).equals(other.getOptionalValue(property));
     }
 
     @Override

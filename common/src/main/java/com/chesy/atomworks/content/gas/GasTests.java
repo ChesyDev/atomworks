@@ -3,8 +3,8 @@ package com.chesy.atomworks.content.gas;
 import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.gametest.MachineTests;
 import com.chesy.atomworks.gametest.ModGameTests;
+import com.chesy.atomworks.machine.GoggleText;
 import com.chesy.atomworks.recipe.MachineRecipe;
-import com.chesy.atomworks.recipe.MachineRecipeType;
 import com.chesy.atomworks.registry.ModFluids;
 import com.chesy.atomworks.storage.MachineTank;
 import com.simibubi.create.AllBlocks;
@@ -25,8 +25,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 final class GasTests {
     private static final BlockPos INTAKE = MachineTests.MACHINE;
@@ -92,7 +94,7 @@ final class GasTests {
         });
     }
 
-    private static void intake(String name, Consumer<GameTestHelper> scene, java.util.function.Supplier<Fluid> expected) {
+    private static void intake(String name, Consumer<GameTestHelper> scene, Supplier<Fluid> expected) {
         ModGameTests.add("intake_" + name, 200, helper -> {
             scene.accept(helper);
             AtmosphericIntakeBlockEntity intake = placeIntake(helper);
@@ -130,7 +132,7 @@ final class GasTests {
 
     /** Every output has to be in the tray with its number and nowhere else. */
     private static void runColumn(GameTestHelper helper, Fluid fluid) {
-        MachineRecipe recipe = Hints.recipeFor(helper.getLevel(), MachineRecipeType.DISTILLATION, fluid);
+        MachineRecipe recipe = DistillationBaseBlockEntity.recipeFor(helper.getLevel(), fluid);
         if (recipe == null) {
             helper.fail("No distillation recipe for " + BuiltInRegistries.FLUID.getKey(fluid));
             return;
@@ -152,6 +154,7 @@ final class GasTests {
         base.tanks().get(0).set(ModFluids.get("natural_gas"), 1000);
         helper.runAfterDelay(100, () -> {
             helper.assertTrue(base.tanks().get(0).amount() == 1000 && tray(helper, 1).tank().isEmpty(), "Two trays are not enough for three outputs");
+            helper.assertTrue(base.waitReasons().equals(List.of(GoggleText.reason("column_missing", 1))), "Goggles show " + base.waitReasons());
             helper.setBlock(BASE.above(3), GasContent.DISTILLATION_TRAY.get());
             helper.succeedWhen(() -> assertTank(helper, tray(helper, 3).tank(), ModFluids.get("helium"), 1));
         });

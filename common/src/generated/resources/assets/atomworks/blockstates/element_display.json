@@ -1,0 +1,403 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "face": "wall",
+        "facing": "north",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/block"
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "north",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/lit"
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/glass"
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "east",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/block",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "east",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/lit",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/glass",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "south",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/block",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "south",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/lit",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/glass",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "west",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/block",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "west",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/lit",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/glass",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "south",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/block",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "south",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/lit",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/glass",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "west",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/block",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "west",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/lit",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/glass",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "north",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/block",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "north",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/lit",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/glass",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "east",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/block",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "east",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/lit",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/glass",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "north",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/block",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "north",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/lit",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/glass",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "east",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/block",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "east",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/lit",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/glass",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "south",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/block",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "south",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/lit",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/glass",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "west",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/block",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "west",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/lit",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "atomworks:block/element_display/glass",
+        "x": 90,
+        "y": 270
+      }
+    }
+  ]
+}

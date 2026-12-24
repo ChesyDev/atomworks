@@ -84,6 +84,3 @@ def build(g):
     g.lang(tip + 'summary', 'Cools _gas_ until it turns into a _cold liquid_.')
     g.lang(tip + 'condition1', 'When powered from the back')
     g.lang(tip + 'behaviour1', 'Fills the _frosted glass_ with liquid from the _copper glass_. Colder liquids need _more speed_.')
-    g.lang('goggles.atomworks.hint_speed', 'Needs %s RPM')
-    g.lang('goggles.atomworks.hint_heat', 'Needs heat: %s')
-    g.lang('goggles.atomworks.hint_output', 'The output is full')

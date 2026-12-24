@@ -4,12 +4,12 @@ RODS = {'uranium': (24000, 4), 'mox': (24000, 6), 'thorium': (48000, 3)}
 
 # Target in the core, product, flux ticks.
 IRRADIATION = (
-    ('#c:ingots/bismuth', 'polonium_ingot', 16000), ('#c:ingots/thorium', 'protactinium_ingot', 12000), ('#c:ingots/uranium', 'neptunium_ingot', 12000),
-    ('depleted_uranium', 'plutonium_ingot', 16000), ('#c:ingots/neptunium', 'plutonium_ingot', 12000), ('#c:ingots/plutonium', 'americium_ingot', 20000),
-    ('#c:ingots/americium', 'curium_ingot', 20000), ('#c:ingots/curium', ('berkelium_nugget', 3), 24000), ('#c:ingots/berkelium', 'californium_ingot', 24000),
-    ('#c:ingots/californium', ('einsteinium_nugget', 3), 32000), ('#c:ingots/radium', 'actinium_ingot', 12000),
-    ('#c:ingots/molybdenum', ('technetium_nugget', 3), 16000), ('#c:ingots/technetium', 'ruthenium_ingot', 16000),
-    ('#c:ingots/tungsten', ('rhenium_nugget', 3), 16000), ('#atomworks:minerals/cinnabar', 'minecraft:gold_nugget', 32000),
+    ('#c:ingots/bismuth', 'polonium_ingot', 12000), ('#c:ingots/thorium', 'protactinium_ingot', 9000), ('#c:ingots/uranium', 'neptunium_ingot', 9000),
+    ('depleted_uranium', 'plutonium_ingot', 12000), ('#c:ingots/neptunium', 'plutonium_ingot', 9000), ('#c:ingots/plutonium', 'americium_ingot', 15000),
+    ('#c:ingots/americium', 'curium_ingot', 15000), ('#c:ingots/curium', ('berkelium_nugget', 3), 18000), ('#c:ingots/berkelium', 'californium_ingot', 18000),
+    ('#c:ingots/californium', ('einsteinium_nugget', 3), 24000), ('#c:ingots/radium', 'actinium_ingot', 9000),
+    ('#c:ingots/molybdenum', ('technetium_nugget', 3), 12000), ('#c:ingots/technetium', 'ruthenium_ingot', 12000),
+    ('#c:ingots/tungsten', ('rhenium_nugget', 3), 12000), ('#atomworks:minerals/cinnabar', 'minecraft:gold_nugget', 24000),
 )
 
 # Isotope, daughter, stress units, ticks, RPM.

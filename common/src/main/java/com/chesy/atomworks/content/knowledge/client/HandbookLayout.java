@@ -2,6 +2,7 @@ package com.chesy.atomworks.content.knowledge.client;
 
 import com.chesy.atomworks.content.knowledge.PeriodicTable;
 import com.chesy.atomworks.element.Element;
+import org.jetbrains.annotations.Nullable;
 
 /** Position and size of the window and its tiles. The tiles grow with the space, from 14 by 15 up to 40 by 38 pixels. */
 public record HandbookLayout(int x, int y, int width, int height, int tileWidth, int tileHeight) {
@@ -56,6 +57,7 @@ public record HandbookLayout(int x, int y, int width, int height, int tileWidth,
         return y + height - HandbookSprites.FRAME.bottom() + 6;
     }
 
+    @Nullable
     public Element elementAt(double mouseX, double mouseY) {
         int column = (int) Math.floor((mouseX - left()) / tileWidth);
         double dy = mouseY - top();

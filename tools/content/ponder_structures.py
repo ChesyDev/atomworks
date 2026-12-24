@@ -85,7 +85,7 @@ class Stage(Structure):
             properties['facing'] = facing
         if tall:
             properties['half'] = 'lower'
-            self.set(x, y + 1, z, (rl(id), {**properties, 'half': 'upper'}))
+            self.entity((x, y + 1, z), (rl(id), {**properties, 'half': 'upper'}), 'upper_half')
         self.entity((x, y, z), (rl(id), properties), id, **(nbt or {}))
         if shaft:
             faces = list(AXES[shaft]) if shaft in AXES else [shaft] if isinstance(shaft, str) else list(shaft)
@@ -125,7 +125,7 @@ class Stage(Structure):
                     raise ValueError('rotation conflict at %s: %s and %s' % (pos, seen[pos], value))
                 continue
             seen[pos] = value
-            for other in self.wheels:
+            for other in self.wheels.keys() - {source}:
                 ratio = self._ratio(pos, other, source)
                 if ratio:
                     queue.append((other, value * ratio, pos))
@@ -249,15 +249,177 @@ def level(value):
     return {'Speed': Float(0.25), 'Target': Float(value), 'Value': Float(value), 'Force': Byte(1)}
 
 
+def lab(height=4, plate=5):
+    """Base plate with one free row around it for the cogwheels that bring the power."""
+    return Stage(plate + 2, height, plate + 2, plate, (1, 1))
+
+
+def power(s, x, z=6, y=1, side=1, speed=64):
+    """Cogwheel behind the plate, driven by a large one that is half below the ground."""
+    return s.cog(x, y, z, 'z').large(x + side, y - 1, z, 'z').drive(x, y, z, speed)
+
+
+def back_shaft(s, x=3, z=3, y=1, end=6, speed=64):
+    """Shaft from the back to a machine. The first part is a cogwheel that can drive pumps around it."""
+    s.cog(x, y, z, 'z')
+    if end - z > 1:
+        s.shaft(x, y, z + 1, 'z', end - z - 1)
+    return power(s, x, end, y, speed=speed)
+
+
+def side_line(s, x, y, z, flow, fluid=None, amount=0, height=2, to=(3, 1, 2)):
+    """Pump next to the cogwheel behind a machine, with an elbow to the side of the machine and a tank at the end."""
+    s.pump(x, y, z + 1, flow)
+    s.tank(x, y, z + 3, height, fluid=fluid, amount=amount)
+    return s.pipes(to, (x, y, z), (x, y, z + 1), (x, y, z + 2), (x, y, z + 3), glass=(3,))
+
+
+def atmospheric_intake():
+    s = lab()
+    s.machine(3, 1, 2, 'atmospheric_intake', 'north', 'south')
+    side_line(s, 2, 1, 2, 'south')
+    return back_shaft(s)
+
+
+def intake_sources():
+    s = lab()
+    s.machine(3, 1, 3, 'atmospheric_intake', 'north', 'south')
+    s.set(3, 0, 2, 'atomworks:natural_gas_vent')
+    s.pump(2, 1, 4, 'south').tank(2, 1, 5, 2)
+    s.pipes((3, 1, 3), (2, 1, 3), (2, 1, 4), (2, 1, 5))
+    return back_shaft(s, z=4)
+
+
+def cryocooler():
+    s = lab()
+    s.machine(3, 1, 2, 'cryocooler', 'north', 'south')
+    side_line(s, 4, 1, 2, 'north', 'air', 16000)
+    side_line(s, 2, 1, 2, 'south')
+    return back_shaft(s)
+
+
+def distillation_column():
+    s = lab(7)
+    s.machine(3, 1, 2, 'distillation_base', 'north', 'south')
+    for i in range(4):
+        s.machine(3, 2 + i, 2, 'distillation_tray', level=i + 1, cap=str(i == 3).lower())
+    side_line(s, 4, 1, 2, 'north', 'liquid_air', 14000)
+    s.pump(3, 2, 3, 'south').tank(3, 2, 5, 2)
+    s.pipes((3, 2, 2), (3, 2, 3), (3, 2, 4), (3, 2, 5), glass=(2,))
+    return back_shaft(s)
+
+
+def electrolyzer():
+    s = lab(5)
+    s.machine(3, 1, 2, 'electrolyzer', 'north', 'south', lit='false')
+    side_line(s, 4, 1, 2, 'south')
+    side_line(s, 2, 1, 2, 'south')
+    s.pump(3, 2, 3, 'north').tank(3, 2, 5, 2, fluid='minecraft:water', amount=14000)
+    s.pipes((3, 1, 2), (3, 2, 2), (3, 2, 3), (3, 2, 4), (3, 2, 5), glass=(3,))
+    return back_shaft(s)
+
+
 def centrifuge():
-    s = Stage(6, 4, 6, 5)
-    s.machine(2, 2, 2, 'centrifuge', shaft='down')
-    s.cog(2, 1, 2, 'y').large(3, 1, 3, 'y').large(3, 0, 4, 'z')
-    s.drive(2, 1, 2, 64)
-    return s
+    s = lab(5)
+    s.machine(3, 2, 3, 'centrifuge', shaft='down')
+    s.gearbox(3, 1, 3, 'x')
+    s.pump(3, 2, 4, 'north').tank(5, 1, 5, 2, fluid='bauxite_slurry', amount=12000)
+    s.pipes((3, 2, 3), (3, 2, 4), (3, 2, 5), (4, 2, 5), (5, 2, 5), glass=(3,))
+    s.funnel(2, 2, 3, 'west', belt='pushing')
+    s.belt((2, 1, 5), (2, 1, 1))
+    s.shaft(1, 1, 5, 'x').cog(0, 1, 5, 'x').large(0, 0, 4, 'x').drive(0, 1, 5, -32)
+    return back_shaft(s, z=4)
 
 
-STAGES = [centrifuge]
+def chemical_reactor():
+    s = lab(6)
+    s.machine(3, 2, 2, 'chemical_reactor', 'north', 'south', tall=True)
+    s.set(3, 1, 2, 'atomworks:stainless_steel_casing')
+    for x, fluid in ((4, 'nitrogen'), (2, 'hydrogen')):
+        s.pump(x, 2, 3, 'north').tank(x, 1, 5, 2, fluid=fluid, amount=14000)
+        s.pipes((3, 2, 2), (x, 2, 2), (x, 2, 3), (x, 2, 4), (x, 2, 5), glass=(3,))
+    s.pump(3, 3, 3, 'south').tank(3, 3, 5, 2)
+    s.pipes((3, 3, 2), (3, 3, 3), (3, 3, 4), (3, 3, 5), glass=(2,))
+    return back_shaft(s, y=2)
+
+
+def hot_machine(id):
+    """Two blocks tall machine with argon from behind."""
+    s = lab(5)
+    s.machine(3, 1, 2, id, 'north', 'south', tall=True, lit='false')
+    s.pump(3, 2, 3, 'north').tank(3, 2, 5, 2, fluid='argon', amount=14000)
+    s.pipes((3, 2, 2), (3, 2, 3), (3, 2, 4), (3, 2, 5), glass=(2,))
+    return s.cog(2, 1, 3, 'z')
+
+
+def arc_furnace():
+    return back_shaft(hot_machine('arc_furnace').belt((1, 1, 2), (2, 1, 2)))
+
+
+def crystal_puller():
+    s = hot_machine('crystal_puller').cog(1, 1, 3, 'z')
+    s.entity((1, 1, 2), ('create:mechanical_saw', {'facing': 'up', 'axis_along_first': 'false', 'flipped': 'false'}), 'create:saw')
+    s._wheel((1, 1, 2), 'shaft', 'z')
+    return back_shaft(s)
+
+
+def laser_etcher():
+    s = lab(5)
+    s.machine(3, 3, 3, 'laser_etcher', 'north', 'z')
+    s.depot(3, 1, 1)
+    s.belt((5, 1, 3), (1, 1, 3)).shaft(5, 1, 4, 'z', 2).cog(5, 1, 6, 'z')
+    s.cog(3, 3, 4, 'z').cog(3, 2, 4, 'z').cog(3, 1, 4, 'z').shaft(3, 1, 5, 'z')
+    return power(s, 3)
+
+
+def gas_turbine():
+    s = lab()
+    s.machine(3, 1, 2, 'gas_turbine', 'north', 'south', lit='false')
+    side_line(s, 4, 1, 2, 'north', 'hydrogen', 16000)
+    side_line(s, 2, 1, 2, 'south')
+    s.set(3, 2, 2, ('minecraft:lever', {'face': 'floor', 'facing': 'north', 'powered': 'false'}))
+    s.cog(3, 1, 3, 'z').gauge(3, 1, 4, 'speedometer', 'up').gauge(3, 1, 5, 'stressometer', 'up')
+    return power(s, 3, speed=128)
+
+
+def accumulator():
+    s = lab()
+    s.machine(3, 1, 3, 'accumulator', shaft='x', axis='x')
+    s.set(3, 2, 3, ('minecraft:lever', {'face': 'floor', 'facing': 'north', 'powered': 'false'}))
+    s.shaft(4, 1, 3, 'x', 2).cog(6, 1, 3, 'x').large(6, 0, 4, 'x')
+    s.shaft(2, 1, 3, 'x')
+    s.entity((1, 1, 3), ('create:encased_fan', {'facing': 'west'}), 'create:encased_fan')
+    s._wheel((1, 1, 3), 'shaft', 'x', ['east'])
+    s.set(3, 1, 2, ('minecraft:comparator', {'facing': 'south', 'mode': 'compare', 'powered': 'false'}))
+    s.set(3, 1, 1, ('minecraft:redstone_lamp', {'lit': 'false'}))
+    return s.drive(6, 1, 3, 64)
+
+
+def solar_array():
+    s = lab()
+    for x in (2, 4):
+        s.gearbox(x, 1, 3, 'z')
+        s.machine(x, 2, 3, 'solar_array', shaft='down')
+    s.shaft(3, 1, 3, 'x')
+    s.entity((1, 1, 3), ('create:cuckoo_clock', {'facing': 'west'}), 'create:cuckoo_clock')
+    s._wheel((1, 1, 3), 'shaft', 'x', ['east'])
+    return s.drive(3, 1, 3, 16)
+
+
+def radioisotope_generator():
+    s = lab(5)
+    s.gearbox(3, 1, 3, 'z')
+    for y in (2, 3):
+        s.machine(3, y, 3, 'radioisotope_generator', shaft='y', heat=0)
+    s.shaft(4, 1, 3, 'x', 2).cog(6, 1, 3, 'x').large(6, 0, 4, 'x')
+    s.gauge(2, 1, 3, 'speedometer', 'north', along_first=True)
+    s.entity((1, 1, 3), ('create:encased_fan', {'facing': 'west'}), 'create:encased_fan')
+    s._wheel((1, 1, 3), 'shaft', 'x', ['east'])
+    return s.drive(3, 1, 3, 32)
+
+
+STAGES = [atmospheric_intake, intake_sources, cryocooler, distillation_column, electrolyzer, centrifuge, chemical_reactor, arc_furnace, crystal_puller, laser_etcher,
+          gas_turbine, accumulator, solar_array, radioisotope_generator]
 
 
 def texts(g):

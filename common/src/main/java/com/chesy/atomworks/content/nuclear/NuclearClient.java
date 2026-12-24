@@ -8,12 +8,18 @@ import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.client.renderer.RenderType;
 
 public final class NuclearClient {
-    static final PartialModel CORE_ROD = partial("fission_core/rod");
+    static final PartialModel URANIUM_ROD = partial("fission_core/rod_uranium");
+    static final PartialModel MOX_ROD = partial("fission_core/rod_mox");
+    static final PartialModel THORIUM_ROD = partial("fission_core/rod_thorium");
+    static final PartialModel SPENT_ROD = partial("fission_core/rod_spent");
+    static final PartialModel CORE_POOL = partial("fission_core/pool");
     static final PartialModel CORE_GLOW = partial("fission_core/glow");
+    static final PartialModel CORE_HEAT = partial("fission_core/heat");
     static final PartialModel CORE_ALARM = partial("fission_core/alarm");
+    static final PartialModel CORE_NEEDLE = partial("fission_core/needle");
     static final PartialModel CORE_WINDOW = partial("fission_core/window");
-    static final PartialModel DRIVE_ROD = partial("control_rod_drive/rod");
-    static final PartialModel DRIVE_SCREW = partial("control_rod_drive/screw");
+    static final PartialModel DRIVE_CARRIAGE = partial("control_rod_drive/carriage");
+    static final PartialModel DRIVE_GEAR = partial("control_rod_drive/gear");
     static final PartialModel DRIVE_LAMP = partial("control_rod_drive/lamp");
 
     private NuclearClient() {

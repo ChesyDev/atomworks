@@ -2,6 +2,7 @@ package com.chesy.atomworks.content.power;
 
 import com.chesy.atomworks.client.render.MachineRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -24,8 +25,9 @@ public class RadioisotopeGeneratorRenderer extends MachineRenderer<RadioisotopeG
         BlockState state = entity.getBlockState();
         float glow = entity.glow(partialTicks);
         if (glow > 0.02f) {
-            float breath = 1 + 0.06f * Mth.sin(time(entity) * 0.09f);
-            AccumulatorRenderer.glow(partial(PowerClient.GENERATOR_CORE, state), vivid(entity.glowColor()), Mth.clamp(glow * breath, 0, 1), pose, buffers);
+            float wave = Mth.sin(time(entity) * 0.09f);
+            AccumulatorRenderer.glow(partial(PowerClient.GENERATOR_CORE, state), vivid(entity.glowColor()), Mth.clamp(glow * (1 + 0.06f * wave), 0, 1), pose, buffers);
+            draw(partial(PowerClient.GENERATOR_EMBERS, state).color(255, 255, 255, (int) (glow * (170 + 60 * wave))).disableDiffuse(), pose, buffers, RenderType.translucent(), LightTexture.FULL_BRIGHT);
         }
         draw(partial(PowerClient.GENERATOR_WINDOW, state), pose, buffers, RenderType.translucent(), light);
     }

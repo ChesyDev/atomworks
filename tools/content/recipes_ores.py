@@ -98,7 +98,7 @@ def minerals(g):
         g.create_recipe(mineral, 'splashing', ['#atomworks:minerals/' + mineral], out=out)
     for mineral, ingot in SMELTING.items():
         g.smelting(ingot + '_from_' + mineral, '#atomworks:minerals/' + mineral, ingot, xp=0.7)
-    g.create_recipe('mercury', 'mixing', ['cinnabar'], out=[('sulfur_dust', 1, 0.4)], fluids_out=[('mercury', 100)], heat='heated')
+    g.create_recipe('mercury', 'mixing', ['#atomworks:minerals/cinnabar'], out=[('sulfur_dust', 1, 0.4)], fluids_out=[('mercury', 100)], heat='heated')
     g.create_recipe('slag', 'crushing', ['slag'], out=['minecraft:gravel', ('minecraft:iron_nugget', 2, 0.5), ('calcium_dust', 1, 0.1)], time=250)
 
 

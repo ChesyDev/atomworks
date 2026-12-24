@@ -15,6 +15,7 @@ from art.materials import *
 from art.model import FACES, Box, Face, Machine, Part, as_paint
 from art.preview import rotation_matrix
 from gen.generator import ROOT
+from gen.nbt import Structure
 
 DATA = json.loads((ROOT / 'common/src/main/resources/atomworks/fusion.json').read_text())
 LAYERS, COIL_PATH = DATA['layers'], DATA['coil']
@@ -209,25 +210,27 @@ def torus(r, front=False):
         up = 0.02 if coil else 0
         r.at(*OUTER[a])
         if coil:
-            r.seg(a, (58, 64), (-64 * ROUND, 64 * ROUND), (13, 36), armor([('h', 8), ('h', 16)]), south=graphite.panel(1))
+            r.seg(a, (58, 64), (-64 * ROUND, 64 * ROUND), (13, 33), armor([('h', 6), ('h', 13)]), south=graphite.panel(1))
             for s in (-1, 1) if a or not front else ():
-                r.seg(a, (64, 66), tuple(sorted((s * 8.5, s * 10.5))), (13, 35), rubber.round() if s < 0 else copper.round())
-                for y in (18, 29):
+                r.seg(a, (64, 66), tuple(sorted((s * 8.5, s * 10.5))), (13, 32), rubber.round() if s < 0 else copper.round())
+                for y in (17, 27):
                     r.seg(a, (64, 66.5), tuple(sorted((s * 8, s * 11))), (y, y + 1.5), brass)
         else:
             for s in (-1, 1):
-                r.seg(a, (58, 65), tuple(sorted((s * 9.5, s * 65 * ROUND))), (13, 36), titanium + rivets(1, 7, sides='lr'), south=graphite)
+                r.seg(a, (58, 65), tuple(sorted((s * 9.5, s * 65 * ROUND))), (13, 33), titanium + rivets(1, 6, sides='lr'), south=graphite)
             r.seg(a, (58, 65), (-9.5, 9.5), (13, 16), armor(), south=graphite, up=dark_steel)
-            r.seg(a, (61, 61.5), (-9.5, 9.5), (16, 36), None, north=pane(), solid=False, ao=False)
-        r.seg(a, (57, 63), (-63 * ROUND, 63 * ROUND), (36, 40 + up), armor([('v', None)] if not coil else []), south=graphite, down=dark_steel)
+            r.seg(a, (61, 61.5), (-9.5, 9.5), (16, 33), None, north=pane(), solid=False, ao=False)
+        r.seg(a, (58, 63), (-63 * ROUND, 63 * ROUND), (33, 37 + up), armor([('v', None)] if not coil else []), south=graphite, down=dark_steel)
         r.at(*TOP[a])
         if coil:
-            r.seg(a, (36, 58), (-8.5, 8.5), (37, 41), armor([('h', 7), ('h', 14)]), down=graphite)
+            r.seg(a, (36, 59), (-8.5, 8.5), (34, 38.5), armor([('h', 7), ('h', 15)]), down=graphite)
+            for rr in ((39, 43), (50, 54)):
+                r.seg(a, rr, (-4, 4), (38.5, 43.6), titanium + rivets(1))
         else:
-            r.seg(a, (37, 57), (-14.5, 14.5), (38.5, 39), None, up=pane('flat'), solid=False, ao=False)
-        r.seg(a, (32, 37), (-37 * ROUND, 37 * ROUND), (36, 40 + up), titanium, north=graphite, down=graphite)
+            r.seg(a, (37, 58), (-15, 15), (35.5, 36), None, up=pane('flat'), solid=False, ao=False)
+        r.seg(a, (32, 37), (-37 * ROUND, 37 * ROUND), (33, 37 + up), titanium, north=graphite, down=graphite)
         r.at(*INNER[a])
-        r.seg(a, (30, 35), (-35 * ROUND, 35 * ROUND), (13, 36), titanium.panel(1), north=graphite.panel(1))
+        r.seg(a, (30, 35), (-35 * ROUND, 35 * ROUND), (13, 33), titanium.panel(1), north=graphite.panel(1))
 
 
 def straps(r, front=False):
@@ -495,6 +498,64 @@ def scene(front=False):
     return ring.settle({OUTER[0]} if front else None)
 
 
+TOOLTIPS = {
+    'fusion_controller': ('The heart of the _fusion reactor_. Click it with an _empty hand_ to see which blocks are missing.',
+                          ('When the ring is complete', 'An _empty hand_ builds the reactor. Give it fuel, _Liquid Helium_ and _128 RPM_ to heat the plasma. After the ignition the plasma burns on its own.')),
+    'fusion_vessel': ('_Heat shield_ of the fusion reactor.', ('In the finished reactor', 'Pipes can bring _fuel_ and _coolant_ to every vessel block and take the _exhaust_ out again.')),
+    'fusion_coil': ('_Magnet_ that holds the plasma of the fusion reactor.', ('In the finished reactor', 'The top of the _middle column_ gives rotation while the plasma burns.')),
+    'fusion_glass': ('_Window_ of the fusion reactor. It shines with the plasma behind it.', None),
+}
+GOGGLES = {
+    'reactor': 'Fusion Reactor',
+    'complete': 'Complete, click with an empty hand to build it',
+    'incomplete': '%s of %s blocks are in place',
+    'missing': 'Still missing:',
+    'wrong': '%s blocks are in the wrong place',
+    'blocked': '%s blocks are in the way inside the ring',
+    'show': 'Click with an empty hand to see where',
+    'needs_coolant': 'Needs %s to cool the magnets',
+    'needs_fuel': 'Needs fuel, such as Deuterium and Tritium',
+    'needs_rotation': 'Needs %s RPM to heat the plasma',
+    'heating': 'Heating the plasma',
+    'burning': 'The plasma burns on its own',
+    'unstable': 'The plasma is failing!',
+    'cooldown': 'Plasma lost, cooling down',
+    'temperature': '%s million \u00b0C',
+    'temperature_short': '%s M\u00b0C',
+    'fuel': 'Fuel: ',
+    'coolant': 'Coolant: ',
+    'exhaust': 'Exhaust: ',
+    'output': 'Middle column: %s su',
+    'screen_blocks': 'BLOCKS',
+    'screen_cold': 'STANDBY',
+    'screen_heating': 'HEATING',
+    'screen_burning': 'FUSION',
+    'screen_cooldown': 'COOLDOWN',
+}
+
+
+def words(g):
+    for id, (summary, more) in TOOLTIPS.items():
+        g.lang('block.atomworks.%s.tooltip.summary' % id, summary)
+        if more:
+            g.lang('block.atomworks.%s.tooltip.condition1' % id, more[0])
+            g.lang('block.atomworks.%s.tooltip.behaviour1' % id, more[1])
+    for key, text in GOGGLES.items():
+        g.lang('goggles.atomworks.fusion_' + key, text)
+
+
+def structures(g):
+    """Empty room for the game tests and a loose reactor for /place template atomworks:fusion_reactor."""
+    size = 13
+    room = Structure(size, 8, size).fill(0, 0, 0, size - 1, 0, size - 1, 'minecraft:smooth_stone').fill(0, 1, 0, size - 1, 7, size - 1, 'minecraft:air')
+    g.binary('data/atomworks/structure/fusion_room.nbt', room.bytes())
+    kit = Structure(9, 3, 9)
+    for (x, y, z), key, _ in pattern():
+        state = {'K': ('atomworks:fusion_controller', {'facing': 'north', 'formed': 'false'}), ' ': 'minecraft:air'}.get(key) or 'atomworks:' + KINDS[key]
+        kit.set(x + 4, y, z + 4, state)
+    g.binary('data/atomworks/structure/fusion_reactor.nbt', kit.bytes())
+
+
 def build(g):
     g.texture('effect/fusion_plasma', plasma_texture())
     g.texture('effect/fusion_glow', glow_texture())
@@ -505,14 +566,31 @@ def build(g):
     ring, face = scene(), scene(True)
     shells = {}
     for key, id in KINDS.items():
-        rules = {'part=0': {'model': 'atomworks:block/%s/block' % id}}
+        loose = {'model': 'atomworks:block/%s/block' % id}
+        rules = {}
+        if key == 'C':
+            rules.update({'part=0,facing=' + f: dict(loose, **turn) for f, turn in {
+                'up': {}, 'down': {}, 'north': {'x': 90}, 'south': {'x': 90}, 'east': {'x': 90, 'y': 90}, 'west': {'x': 90, 'y': 90}}.items()})
+        elif key != 'K':
+            rules['part=0'] = loose
         for index, cell in enumerate(PARTS[key]):
             sheet = 'solenoid' if not cell[1] else id.split('_')[1]
             shell = shells.setdefault(sheet, Shell(g, 'fusion_reactor/' + sheet))
             shell.adopt('part_%d' % (index + 1), cell, (face if key == 'K' else ring).get(cell, []))
-            for turn, facing in enumerate(FACINGS):
-                rules['part=%d,facing=%s' % (index + 1, facing)] = {'model': shell.model_id('part_%d' % (index + 1)), **({'y': turn * 90} if turn else {})}
+            model = {'model': shell.model_id('part_%d' % (index + 1))}
+            for step, facing in enumerate(FACINGS):
+                turn = {'y': step * 90} if step else {}
+                if key == 'K':
+                    rules['formed=false,facing=' + facing] = dict(loose, **turn)
+                    rules['formed=true,facing=' + facing] = dict(model, **turn)
+                else:
+                    rules['part=%d,facing=%s' % (index + 1, facing)] = dict(model, **turn)
+            if key == 'C':
+                rules.update({'part=%d,facing=%s' % (index + 1, f): model for f in ('up', 'down')})
         g.blockstate(id, rules)
+        g.drop_self(id)
     rotor(shells['solenoid'])
     for shell in shells.values():
         shell.save()
+    words(g)
+    structures(g)

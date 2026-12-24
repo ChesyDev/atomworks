@@ -179,7 +179,7 @@ def vent(g, id, name, rock, seed, hot):
     if hot:
         glowing = m.part('embers', moving=False)
         for side in EXITS:
-            glowing.decal(cube, side, 0, 0, 16, 16, ember(side_cracks(side, seed)), lift=0.02)
+            glowing.decal(cube, side, 0, 0, 16, 16, ember(side_cracks(side, seed)), lift=0.06)
     m.item('block', *(['embers'] if hot else []))
     m.state(parts=['block', 'embers'] if hot else ['block'])
     m.save()

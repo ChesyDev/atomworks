@@ -1,6 +1,7 @@
 package com.chesy.atomworks.content.equipment;
 
 import com.chesy.atomworks.Constants;
+import com.chesy.atomworks.event.ClientEvents;
 import com.chesy.atomworks.mixin.equipment.LevelRendererAccessor;
 import com.chesy.atomworks.registry.ModSounds;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -15,12 +16,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.BlockDestructionProgress;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -38,10 +37,27 @@ public final class PlasmaCutterClient {
     private static final Vector3f NOZZLE = new Vector3f(8 / 16F, 8.5F / 16F, -3 / 16F);
     private static final float AXIS_Y = 8.5F / 16F;
     private static final AABB CUBE = new AABB(BlockPos.ZERO);
-    private static final int ARGON_GLOW = 0x5A7BFF;
-    private static final int HYDROGEN_GLOW = 0xFF7AC8;
+    private static final int ARGON_GLOW = 0x5F6EFF;
+    private static final int HYDROGEN_GLOW = 0x58CCFF;
+
+    private static final PlayerLoop.Source CRACKLE = new PlayerLoop.Source() {
+        @Override
+        public float volume(Player player) {
+            return target(player) != null ? 0.35F : 0;
+        }
+
+        @Override
+        public float pitch(Player player) {
+            return 1.4F;
+        }
+    };
 
     private PlasmaCutterClient() {
+    }
+
+    static void init() {
+        ClientEvents.TICK.add(PlasmaCutterClient::tick);
+        ClientEvents.SETUP.add(() -> ItemParts.register(EquipmentContent.PLASMA_CUTTER.get(), PlasmaCutterClient::renderParts));
     }
 
     /** Block the player cuts right now, null while the beam is off. */
@@ -52,7 +68,7 @@ public final class PlasmaCutterClient {
             return null;
         }
         if (player == minecraft.player) {
-            return minecraft.gameMode != null && minecraft.gameMode.isDestroying() && minecraft.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK ? hit : null;
+            return minecraft.options.keyAttack.isDown() && minecraft.screen == null && minecraft.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK ? hit : null;
         }
         BlockDestructionProgress progress = ((LevelRendererAccessor) minecraft.levelRenderer).atomworks$getDestroyingBlocks().get(player.getId());
         if (progress == null) {
@@ -63,11 +79,7 @@ public final class PlasmaCutterClient {
         return hit != null ? hit : new BlockHitResult(Vec3.atCenterOf(progress.getPos()), Direction.UP, progress.getPos(), false);
     }
 
-    private static int glow(ItemStack stack) {
-        return PlasmaCutterItem.use(stack) == 5 ? HYDROGEN_GLOW : ARGON_GLOW;
-    }
-
-    static void renderParts(ItemParts.Context context) {
+    private static void renderParts(ItemParts.Context context) {
         PoseStack pose = context.pose();
         BlockHitResult target = context.holder() == null ? null : target(context.holder());
         float time = AnimationTickHolder.getRenderTime();
@@ -93,7 +105,7 @@ public final class PlasmaCutterClient {
         Vector3f end = target.subtract(minecraft.gameRenderer.getMainCamera().getPosition()).toVector3f();
         float near = context.display().firstPerson() ? 0.45F : 1;
         VertexConsumer buffer = context.buffers().getBuffer(RenderType.dragonRays());
-        int color = glow(context.stack());
+        int color = PlasmaCutterItem.isHydrogen(context.stack()) ? HYDROGEN_GLOW : ARGON_GLOW;
         float flicker = 0.85F + 0.15F * Mth.sin(time * 2.3F) * Mth.sin(time * 1.1F + 1);
         strip(buffer, start, end, 0.13F * near * flicker, 0.10F * flicker, color, 70, time, 0);
         strip(buffer, start, end, 0.055F * near, 0.05F, color, 150, time, 0.018F * near);
@@ -141,19 +153,20 @@ public final class PlasmaCutterClient {
         buffer.addVertex(b.x, b.y, b.z).setColor(colorB);
     }
 
-    static void tick(Minecraft minecraft) {
+    private static void tick(Minecraft minecraft) {
         if (minecraft.level == null || minecraft.isPaused()) {
             return;
         }
         for (AbstractClientPlayer player : minecraft.level.players()) {
             BlockHitResult hit = player.getMainHandItem().getItem() instanceof PlasmaCutterItem ? target(player) : null;
             if (hit != null) {
-                spark(minecraft, player, hit);
+                spark(minecraft, hit);
+                PlayerLoop.play(player, ModSounds.ARC_CRACKLE.get(), CRACKLE);
             }
         }
     }
 
-    private static void spark(Minecraft minecraft, Player player, BlockHitResult hit) {
+    private static void spark(Minecraft minecraft, BlockHitResult hit) {
         RandomSource random = minecraft.level.random;
         Vec3 pos = hit.getLocation();
         Vec3 out = Vec3.atLowerCornerOf(hit.getDirection().getNormal());
@@ -167,9 +180,6 @@ public final class PlasmaCutterClient {
         }
         if (random.nextInt(9) == 0) {
             minecraft.level.addParticle(ParticleTypes.LAVA, pos.x, pos.y, pos.z, 0, 0, 0);
-        }
-        if (player.tickCount % 6 == 0) {
-            minecraft.level.playLocalSound(player.getX(), player.getY(), player.getZ(), ModSounds.ARC_CRACKLE.get(), SoundSource.PLAYERS, 0.35F, 1.3F + random.nextFloat() * 0.3F, false);
         }
     }
 }

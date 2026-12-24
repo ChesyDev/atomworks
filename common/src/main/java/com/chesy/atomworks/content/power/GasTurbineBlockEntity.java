@@ -17,6 +17,7 @@ import net.minecraft.util.StringUtil;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -113,7 +114,7 @@ public class GasTurbineBlockEntity extends RecipeGeneratorBlockEntity {
         spool = Mth.lerp(running ? 0.05f : 0.035f, spool, running ? 1 : 0);
         float driven = Math.min(12, Math.abs(getSpeed()) * 0.15f);
         previousAngle = angle;
-        angle += Math.copySign(Math.max(spool * MAX_SPIN, driven), getSpeed() == 0 ? defaultSpeed() : getSpeed());
+        angle += Math.max(spool * MAX_SPIN, driven) * direction();
         if (Math.abs(angle) > 360) {
             float turn = Math.copySign(360, angle);
             angle -= turn;
@@ -129,6 +130,11 @@ public class GasTurbineBlockEntity extends RecipeGeneratorBlockEntity {
 
     public float rotorAngle(float partialTicks) {
         return Mth.lerp(partialTicks, previousAngle, angle);
+    }
+
+    @Override
+    protected AABB createRenderBoundingBox() {
+        return new AABB(worldPosition).inflate(1);
     }
 
     @Override

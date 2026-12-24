@@ -126,3 +126,7 @@ def build(g):
     g.multipart('beam_pipe', rules)
     g.drop_self('beam_pipe')
     g.name('block', 'beam_pipe', 'Beam Pipe')
+    tip = lambda key, value: g.lang('block.atomworks.beam_pipe.tooltip.' + key, value)
+    tip('summary', 'Vacuum tube for fast particles. It connects _by itself_ and goes around corners. An accelerator ring needs at least _12 blocks_ on one level.')
+    tip('condition1', 'When wrenched')
+    tip('behaviour1', 'Changes its _shape_.')

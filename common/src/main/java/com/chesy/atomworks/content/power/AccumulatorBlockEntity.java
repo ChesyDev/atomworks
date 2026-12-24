@@ -31,7 +31,18 @@ public class AccumulatorBlockEntity extends GeneratingKineticBlockEntity {
     private static final int SWITCH_DELAY = 10;
     private static final int SYNC_INTERVAL = 10;
 
-    public enum Mode { IDLE, CHARGING, DISCHARGING }
+    public enum Mode {
+        IDLE, CHARGING, DISCHARGING;
+
+        private static Mode byName(String name) {
+            for (Mode mode : values()) {
+                if (mode.name().equals(name)) {
+                    return mode;
+                }
+            }
+            return IDLE;
+        }
+    }
 
     private final ShaftTakeover takeover = new ShaftTakeover();
     private int charge;
@@ -200,7 +211,7 @@ public class AccumulatorBlockEntity extends GeneratingKineticBlockEntity {
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         charge = Mth.clamp(tag.getInt("Charge"), 0, CAPACITY);
         flow = tag.getInt("Flow");
-        mode = tag.contains("Mode") ? Mode.valueOf(tag.getString("Mode")) : Mode.IDLE;
+        mode = Mode.byName(tag.getString("Mode"));
         direction = tag.getFloat("Direction") < 0 ? -1 : 1;
         super.read(tag, registries, clientPacket);
     }

@@ -21,6 +21,7 @@ public final class PowerClient {
     static final PartialModel SOLAR_PANEL = partial("solar_array/panel");
     static final PartialModel SOLAR_LAMP = partial("solar_array/lamp");
     static final PartialModel GENERATOR_CORE = partial("radioisotope_generator/core");
+    static final PartialModel GENERATOR_EMBERS = partial("radioisotope_generator/embers");
     static final PartialModel GENERATOR_WINDOW = partial("radioisotope_generator/window");
 
     private PowerClient() {

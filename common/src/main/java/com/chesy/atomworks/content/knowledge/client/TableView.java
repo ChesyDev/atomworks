@@ -100,17 +100,18 @@ final class TableView {
     /** Millis is the time since the book was opened. */
     void draw(GuiCanvas canvas, double mouseX, double mouseY, float millis) {
         Element hovered = elementAt(mouseX, mouseY);
+        Element marked = search.isEmpty() ? selected : firstMatch();
         Element.Category lens = lensAt(mouseX, mouseY);
         Element.Category active = lens != null ? lens : filter;
         drawTiles(canvas, active, millis);
         drawPlaceholders(canvas);
-        if (selected != null) {
-            drawRing(canvas, HandbookSprites.RING_SELECT, selected);
+        if (marked != null) {
+            drawRing(canvas, HandbookSprites.RING_SELECT, marked);
         }
         if (hovered != null) {
             drawRing(canvas, HandbookSprites.RING_HOVER, hovered);
         }
-        drawCard(canvas, hovered != null ? hovered : selected, active);
+        drawCard(canvas, hovered != null ? hovered : lens != null ? null : marked, active);
         drawLenses(canvas, lens, active);
     }
 

@@ -305,6 +305,18 @@ def check_conflicts(data, recipes):
                     data.problem('recipes %s and %s have the same input' % (a.id, b.id))
 
 
+def check_packing(data):
+    """A press over a basin packs nine or four equal items first, so compacting recipes must not use items with such a recipe."""
+    packed = set()
+    for r in data.files['recipe'].values():
+        if r['type'] == 'minecraft:crafting_shaped' and len(r['key']) == 1 and ''.join(r['pattern']) in [next(iter(r['key'])) * n for n in (4, 9)]:
+            packed |= data.options(next(iter(r['key'].values())))
+    for id, r in data.own['recipe'].items():
+        if r['type'] == 'create:compacting':
+            for item in sorted(packed & set().union(*(data.options(e) for e in r['ingredients'] if 'amount' not in e))):
+                data.problem('compacting recipe %s uses %s, the press would pack it instead' % (id, item))
+
+
 def world_drops(data):
     """Blocks that generate in the world and what they drop. Both loaders have to add the same features to the same biomes."""
     added = {(m['biomes'], m['step'], *m['features']) for m in data.modifiers.values()}
@@ -489,6 +501,7 @@ def check(loader, target=None):
     check_ids(data)
     check_limits(data)
     check_conflicts(data, recipes)
+    check_packing(data)
     blocks, drops = world_drops(data)
     start = {i for i in data.known['item'] if not i.startswith('atomworks:') and not UNOBTAINABLE.fullmatch(i)} | {'~minecraft:water', '~minecraft:lava'} | drops
     found = reach(recipes, start, blocks)

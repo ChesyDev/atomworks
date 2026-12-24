@@ -43,11 +43,12 @@ def base(b):
     b.studs([(3, 3), (13, 3), (3, 13), (13, 13)], 2, brass, size=1)
     b.box((4, 2, 4), (12, 6, 12), steel)
     b.around(lambda p: [lamp_box(p, i, lamp_off(), 0.25) for i in range(4)], 4)
-    b.ring(7, 1.5, 6, 7, brass)
+    b.octagon(7, 6, 7, brass)
 
 
 def post(b):
-    b.octagon(4, 6, 10, dark_steel.facet(2))
+    b.octagon(6, 7, 8.25, dark_steel)
+    b.octagon(4, 8.25, 10, dark_steel.facet(1))
     b.box((7, 10, 4.5), (9, 11, 11.5), dark_steel)
     for z in (4.5, 10.5):
         b.box((7, 11, z), (9, PIVOT + 1, z + 1), dark_steel)

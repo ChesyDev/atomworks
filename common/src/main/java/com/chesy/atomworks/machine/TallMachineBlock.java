@@ -98,6 +98,20 @@ public class TallMachineBlock<T extends BlockEntity> extends HorizontalMachineBl
         return InteractionResult.SUCCESS;
     }
 
+    /** Picks up the whole machine. Only the lower half has the drop and the contents. */
+    @Override
+    public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
+        BlockPos lower = context.getClickedPos().below();
+        if (!isUpper(state)) {
+            return super.onSneakWrenched(state, context);
+        }
+        BlockState current = context.getLevel().getBlockState(lower);
+        if (context.getPlayer() == null || !current.is(this)) {
+            return InteractionResult.PASS;
+        }
+        return super.onSneakWrenched(current, new UseOnContext(context.getPlayer(), context.getHand(), new BlockHitResult(context.getClickLocation(), context.getClickedFace(), lower, context.isInside())));
+    }
+
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (!level.isClientSide && isUpper(state)) {

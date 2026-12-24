@@ -29,6 +29,7 @@ neoForge {
         }
         gameTestServer {
             type = 'gameTestServer'
+            jvmArguments.addAll('-Xmx1500m', '-XX:TieredStopAtLevel=1', '-XX:+UseSerialGC')
             systemProperty('atomworks.tests', System.getProperty('atomworks.tests', ''))
             gameDirectory = this.mkdir(this.file('runs/gametest'))
         }

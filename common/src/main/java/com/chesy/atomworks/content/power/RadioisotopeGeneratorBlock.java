@@ -19,8 +19,8 @@ public class RadioisotopeGeneratorBlock extends VerticalMachineBlock<Radioisotop
     public static final int MAX_HEAT = 4;
     /** Zero is cold, higher values belong to stronger isotopes and give more light. */
     public static final IntegerProperty HEAT = IntegerProperty.create("heat", 0, MAX_HEAT);
-    /** One pixel smaller than a block, so entities that touch the side are inside the block for entityInside. */
-    private static final VoxelShape SHAPE = Shapes.or(Block.box(1, 0, 1, 15, 3, 15), Block.box(1, 3, 1, 15, 16, 15));
+    /** One pixel away from the border, otherwise entityInside would not notice somebody who touches the side. */
+    private static final VoxelShape SHAPE = Shapes.or(Block.box(3, 0, 1, 13, 16, 15), Block.box(1, 0, 3, 15, 16, 13));
 
     public RadioisotopeGeneratorBlock(Properties properties) {
         super(properties.lightLevel(state -> state.getValue(HEAT) == 0 ? 0 : 3 + 2 * state.getValue(HEAT)), RadioisotopeGeneratorBlockEntity.class,

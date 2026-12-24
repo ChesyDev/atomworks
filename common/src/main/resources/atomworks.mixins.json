@@ -12,7 +12,9 @@
         "equipment.ItemColorsMixin",
         "equipment.ItemRendererMixin",
         "equipment.LevelRendererAccessor",
-        "equipment.ParticleEngineMixin"
+        "equipment.ParticleEngineMixin",
+        "knowledge.ClientAdvancementsAccessor",
+        "knowledge.GuiGraphicsMixin"
     ],
     "server": [
     ],

@@ -9,6 +9,7 @@ import com.chesy.atomworks.recipe.MachineRecipeType;
 import com.chesy.atomworks.registry.ModItems;
 import com.chesy.atomworks.storage.MachineInventory;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour;
 import com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem;
@@ -24,6 +25,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -48,6 +50,7 @@ final class HeatTests {
         ModGameTests.add("laser_etcher_lens", 100, HeatTests::changeLens);
         ModGameTests.add("arc_furnace_light", 600, HeatTests::lightWhileRunning);
         ModGameTests.add("arc_furnace_throw", 200, HeatTests::throwItemsIn);
+        ModGameTests.add("arc_furnace_wrench", 100, HeatTests::pickUpWithWrench);
     }
 
     private static LaserEtcherBlockEntity etcher(GameTestHelper helper, String lens) {
@@ -203,5 +206,18 @@ final class HeatTests {
             ItemStack inside = furnace.inventory().getItem(furnace.inventory().slots(MachineInventory.Role.INPUT)[0]);
             helper.assertTrue(ItemStack.matches(inside, input) && item.isRemoved(), "Furnace has " + inside);
         });
+    }
+
+    private static void pickUpWithWrench(GameTestHelper helper) {
+        furnace(helper);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, AllItems.WRENCH.asStack());
+        BlockPos upper = helper.absolutePos(MachineTests.MACHINE.above());
+        UseOnContext context = new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(upper), Direction.WEST, upper, false));
+        HeatContent.ARC_FURNACE.get().onSneakWrenched(helper.getLevel().getBlockState(upper), context);
+        helper.assertTrue(player.getInventory().countItem(HeatContent.ARC_FURNACE.get().asItem()) == 1, "Player did not get the machine");
+        helper.assertBlockPresent(Blocks.AIR, MachineTests.MACHINE);
+        helper.assertBlockPresent(Blocks.AIR, MachineTests.MACHINE.above());
+        helper.succeed();
     }
 }

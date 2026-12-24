@@ -55,7 +55,7 @@ public class PlasmaCutterItem extends TankItem implements CustomArmPoseItem {
         return definition != null && (definition.id().equals("argon") || definition.id().equals("hydrogen"));
     }
 
-    private static boolean isHydrogen(ItemStack stack) {
+    static boolean isHydrogen(ItemStack stack) {
         FluidDefinition definition = ChemicalFluid.definitionOf(ModComponents.fluid(stack).fluid());
         return definition != null && definition.id().equals("hydrogen");
     }

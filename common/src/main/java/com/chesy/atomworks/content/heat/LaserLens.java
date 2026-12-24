@@ -1,6 +1,7 @@
 package com.chesy.atomworks.content.heat;
 
 import com.chesy.atomworks.registry.ModItems;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /** Colours of the light behind each lens. */
@@ -15,17 +16,21 @@ public enum LaserLens {
     public final int color;
     /** Colour in the middle of the beam. */
     public final int core;
-    private final String item;
+    private final String id;
+    private Item item;
 
-    LaserLens(String item, int color, int core) {
-        this.item = item;
+    LaserLens(String id, int color, int core) {
+        this.id = id;
         this.color = color;
         this.core = core;
     }
 
     public static LaserLens of(ItemStack stack) {
         for (LaserLens lens : values()) {
-            if (lens != OTHER && stack.is(ModItems.get(lens.item))) {
+            if (lens != OTHER && lens.item == null) {
+                lens.item = ModItems.get(lens.id);
+            }
+            if (stack.getItem() == lens.item) {
                 return lens;
             }
         }

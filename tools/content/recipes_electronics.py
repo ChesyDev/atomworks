@@ -39,7 +39,7 @@ def phosphors(g):
 
 
 def magnets(g):
-    g.create_recipe('neodymium_magnet', 'compacting', ['#c:ingots/neodymium_alloy', ('#c:nuggets/nickel', 2)], out=['neodymium_magnet'])
+    g.create_recipe('neodymium_magnet', 'compacting', [('#c:ingots/neodymium_alloy', 2), '#c:plates/nickel'], out=[('neodymium_magnet', 2)])
     g.machine_recipe('samarium_magnet', 'arc_smelting', items=['#c:ingots/samarium', ('#c:ingots/cobalt', 5)], fluids=[('argon', 100)],
                      out=[('samarium_magnet', 3)], duration=400)
     g.create_recipe('superconducting_wire', 'deploying', ['#c:ingots/niobium_titanium', '#c:plates/copper'], out=[('superconducting_wire', 2)])

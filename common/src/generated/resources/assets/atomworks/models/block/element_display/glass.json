@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "atomworks:block/element_display_particle",
+    "0": "atomworks:block/element_display"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        2,
+        13.5
+      ],
+      "to": [
+        14,
+        14,
+        13.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

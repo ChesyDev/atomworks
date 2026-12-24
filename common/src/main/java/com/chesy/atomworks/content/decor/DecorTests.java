@@ -7,6 +7,7 @@ import com.chesy.atomworks.registry.ModComponents;
 import com.chesy.atomworks.registry.ModFluids;
 import com.chesy.atomworks.registry.ModItems;
 import com.chesy.atomworks.registry.RegistryHandler;
+import com.simibubi.create.content.kinetics.fan.AirCurrent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -17,12 +18,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -40,6 +43,8 @@ final class DecorTests {
         ModGameTests.add("decor_burner_off", 100, DecorTests::burnerOff);
         ModGameTests.add("decor_burner_touch", 200, DecorTests::burnerTouch);
         ModGameTests.add("decor_grate_water", 100, DecorTests::grateWater);
+        ModGameTests.add("decor_grate_air", 40, DecorTests::grateAir);
+        ModGameTests.add("decor_glass_blast", 40, DecorTests::glassBlast);
         ModGameTests.add("decor_nodule", 100, DecorTests::nodule);
     }
 
@@ -185,6 +190,25 @@ final class DecorTests {
         helper.assertBlockProperty(grate, BlockStateProperties.WATERLOGGED, true);
         helper.assertTrue(helper.getBlockState(grate).isFaceSturdy(helper.getLevel(), helper.absolutePos(grate), Direction.UP), "Blocks can stand on a grate");
         helper.succeedWhen(() -> helper.assertBlockPresent(Blocks.WATER, grate.below()));
+    }
+
+    private static void grateAir(GameTestHelper helper) {
+        BlockPos fan = helper.absolutePos(POS.west(3));
+        helper.setBlock(POS, DecorContent.STAINLESS_STEEL_CASING.get());
+        helper.assertTrue(AirCurrent.getFlowLimit(helper.getLevel(), fan, 5, Direction.EAST) < 5, "A casing has to stop the air");
+        helper.setBlock(POS, DecorContent.VENT_GRATE.get());
+        helper.assertTrue(AirCurrent.getFlowLimit(helper.getLevel(), fan, 5, Direction.EAST) == 5, "Air has to pass the grate");
+        helper.succeed();
+    }
+
+    private static void glassBlast(GameTestHelper helper) {
+        helper.setBlock(POS.east(), DecorContent.REINFORCED_GLASS.get());
+        helper.setBlock(POS.west(), Blocks.GLASS);
+        Vec3 center = Vec3.atCenterOf(helper.absolutePos(POS));
+        helper.getLevel().explode(null, center.x, center.y, center.z, 4, Level.ExplosionInteraction.TNT);
+        helper.assertBlockPresent(DecorContent.REINFORCED_GLASS.get(), POS.east());
+        helper.assertBlockNotPresent(Blocks.GLASS, POS.west());
+        helper.succeed();
     }
 
     private static void nodule(GameTestHelper helper) {

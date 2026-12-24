@@ -2,6 +2,7 @@
 from art.materials import *
 from art.model import Machine
 
+SIDES = ('north', 'south', 'west', 'east')
 SAMPLES = ('#d8432f', '#3b8ee0', '#f0b52a', '#4fb84a', '#a65ad6', '#2fc4b8')
 
 
@@ -9,8 +10,8 @@ def housing(b):
     base = b.box((0, 0, 0), (16, 3, 16), dark_steel, down=dark_steel.panel(2))
     b.bore(base, 'down', depth=3)
     b.studs([(1.5, 1.5), (14.5, 1.5), (1.5, 14.5), (14.5, 14.5)], 3, brass, size=2)
-    for face in ('north', 'south', 'west', 'east'):
-        b.decal(base, face, None, 1, 5, 1, lamps('green', dim=(4,)))
+    for face in SIDES:
+        b.decal(base, face, None, 1, 5, 1, lamp_off())
 
     b.octagon(15, 3, 4, steel.plate(-1), ends=steel.lid(groove=0, tone=-1))
     body = b.ring(13, 1.25, 4, 9, steel, inner=dark_steel.dark())
@@ -23,6 +24,7 @@ def housing(b):
     for side in ('nw', 'se'):
         b.decal(*b.facet(body, side), None, None, 4, 5, steel.plate(1) + vent(1, 1, 2, 3), depth=0.4)
     b.octagon(3, 15.5, 16, brass)
+    return base
 
 
 def dome(d):
@@ -46,11 +48,13 @@ def rotor(r):
 
 
 def build(g):
+    """The lamp is the first of five on the north side in white, the renderer tints it and repeats it on all sides. The item shows them lit."""
     m = Machine(g, 'centrifuge')
-    housing(m.part('block'))
+    base = housing(m.part('block'))
     dome(m.part('glass'))
     rotor(m.part('rotor'))
-    m.item('block', 'rotor', 'glass')
+    m.part('lamp').box((9.62, 1, -0.06), (10.38, 2, 0.5), glow('white'), south=None, solid=False)
+    m.item('block', 'rotor', 'glass', extra=lambda i: [i.decal(base, face, None, 1, 5, 1, lamps('green', dim=(4,)), lift=0.06) for face in SIDES])
     m.state()
     m.save()
     g.drop_self('centrifuge')

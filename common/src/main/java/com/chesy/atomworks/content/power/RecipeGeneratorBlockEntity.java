@@ -65,9 +65,14 @@ public abstract class RecipeGeneratorBlockEntity extends MachineBlockEntity {
         reActivateSource = false;
     }
 
+    /** Direction the shaft turns or turned last, 1 or minus 1. */
+    protected float direction() {
+        return direction == 0 ? Math.signum(defaultSpeed()) : direction;
+    }
+
     @Override
     public float getGeneratedSpeed() {
-        return rpm == 0 ? 0 : rpm * (direction == 0 ? Math.signum(defaultSpeed()) : direction);
+        return rpm == 0 ? 0 : rpm * direction();
     }
 
     @Override

@@ -73,7 +73,7 @@ public class ElectrolyzerRenderer extends MachineRenderer<ElectrolyzerBlockEntit
         }
         if (filled) {
             boolean gas = ChemicalFluid.isGas(fluid);
-            box(fluid, 2.55f, BOTTOM, 1.85f, 13.45f, surface, 9.95f, gas ? 0.2f + 0.5f * entity.shownLevel(0, partialTicks) : 0.62f, pose, buffers, inside);
+            box(fluid, 2.55f, BOTTOM, 1.85f, 13.45f, surface, 9.95f, gas ? 0.2f + 0.5f * entity.shownLevel(0, partialTicks) : ChemistryRendering.clearness(fluid), pose, buffers, inside);
         }
         tube(entity, 1, 13.25f, partialTicks, pose, buffers, light);
         tube(entity, 2, 1.25f, partialTicks, pose, buffers, light);
@@ -93,13 +93,13 @@ public class ElectrolyzerRenderer extends MachineRenderer<ElectrolyzerBlockEntit
             return;
         }
         float level = Math.max(0.06f, entity.shownLevel(tank, partialTicks));
-        box(fluid, x, TUBE_BOTTOM, 1.25f, x + 1.5f, Mth.lerp(level, TUBE_BOTTOM, TUBE_TOP), 2.75f, 0.9f, pose, buffers, light);
+        box(fluid, x, TUBE_BOTTOM, 1.25f, x + 1.5f, Mth.lerp(level, TUBE_BOTTOM, TUBE_TOP), 2.75f, 1, pose, buffers, light);
     }
 
     /** Bubbles rise in front of an electrode and grow on the way. An electrode that only makes a solid has a few pale ones. */
     private static void bubbles(ElectrolyzerBlockEntity entity, Port port, float center, float surface, float activity, float partialTicks, PoseStack pose, MultiBufferSource buffers, int light) {
         Fluid product = entity.product(port);
-        int color = product == Fluids.EMPTY ? PALE : ChemistryRendering.mix(Mixture.color(product), PALE, 0.35f);
+        int color = product == Fluids.EMPTY ? PALE : ChemistryRendering.mix(Mixture.color(product), PALE, 0.5f);
         float clock = entity.bubbleTime(partialTicks);
         int count = product == Fluids.EMPTY ? FEW_BUBBLES : GAS_BUBBLES;
         for (int i = 0; i < count; i++) {
@@ -131,10 +131,10 @@ public class ElectrolyzerRenderer extends MachineRenderer<ElectrolyzerBlockEntit
         ChemistryRendering.flushItems(buffers);
     }
 
-    /** Shimmer on the electrodes in the colour of their product. */
+    /** Shimmer on the electrodes in the colour of their product, weaker on the bright metal of the cathode. */
     private static void charge(ElectrolyzerBlockEntity entity, Port port, PartialModel model, float activity, BlockState state, PoseStack pose, MultiBufferSource buffers) {
         Fluid product = entity.product(port);
-        float strength = activity * (0.3f + 0.1f * Mth.sin(time(entity) * 0.35f + port.ordinal() * 2));
+        float strength = activity * (port == Port.CATHODE ? 0.14f : 0.3f) * (1 + 0.35f * Mth.sin(time(entity) * 0.35f + port.ordinal() * 2));
         int color = ChemistryRendering.mix(0, product == Fluids.EMPTY ? PALE : Mixture.color(product), strength);
         SuperByteBuffer glow = partial(model, state);
         glow.color(color).disableDiffuse().light(LightTexture.FULL_BRIGHT).renderInto(pose, buffers.getBuffer(RenderTypes.additive()));

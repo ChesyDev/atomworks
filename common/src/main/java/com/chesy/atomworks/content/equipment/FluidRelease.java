@@ -65,7 +65,7 @@ public final class FluidRelease {
         }
         float power = Mth.clamp(Mth.sqrt(amount / FULL_DOSE), 0.15F, 1);
         boolean burning = definition.flammable() && hasFlame(level, area, entities);
-        DamageSource corrosion = definition.corrosive() ? new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(CORROSION)) : null;
+        DamageSource corrosion = definition.corrosive() ? corrosion(level) : null;
         for (LivingEntity entity : entities) {
             breathe(entity, definition, power);
             if (burning || definition.temperature() > HOT || definition.hazards().contains("oxidizer") && entity.isOnFire()) {
@@ -113,6 +113,10 @@ public final class FluidRelease {
 
     public static void hiss(ServerLevel level, Vec3 pos, float volume) {
         level.playSound(null, pos.x, pos.y, pos.z, ModSounds.GAS_HISS.get(), SoundSource.BLOCKS, volume, 0.9F + level.random.nextFloat() * 0.2F);
+    }
+
+    private static DamageSource corrosion(ServerLevel level) {
+        return level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolder(CORROSION).map(DamageSource::new).orElseGet(() -> level.damageSources().magic());
     }
 
     private static void vanilla(ServerLevel level, AABB area, Fluid fluid, List<LivingEntity> entities) {

@@ -3,6 +3,8 @@
 
 stage.py [unit]   Copies the working tree, then replaces every package that does not compile by its last good version.
                   With a unit such as content/gas its errors are printed and stop the run instead.
+
+gametest.py uses build() directly.
 """
 import os
 import re
@@ -73,40 +75,45 @@ def restore(unit):
     return True
 
 
-def main():
-    wanted = sys.argv[1] if len(sys.argv) > 1 else None
+def build(loader=None):
+    """Returns (ok, {broken package: error lines}, message). Broken packages were replaced by their last good version."""
+    global LOADER, TASKS
+    if loader:
+        LOADER, TASKS = loader, [':%s:compileJava' % loader]
     sync(SOURCE, STAGE)
-    replaced = []
+    problems = {}
     for _ in range(8):
         ok, errors, text = compile_stage()
         if ok:
             # Only a build of both loaders proves that a package is good.
             for unit in units() if not LOADER else ():
-                if unit not in replaced:
+                if unit not in problems:
                     sync(STAGE / JAVA / unit, GOOD / JAVA / unit)
-            print('Stage compiles' + (', older version used for: ' + ', '.join(replaced) if replaced else ''))
-            return 0
+            return True, problems, 'Stage compiles' + (', older version used for: ' + ', '.join(problems) if problems else '')
         broken = {}
         for path, line, message in errors:
             match = UNIT.search(path)
-            broken.setdefault(match.group(1) if match else path, []).append('%s:%s %s' % (path.split('/atomworks/')[-1], line, message))
+            broken.setdefault(match.group(1) if match else path, set()).add('%s:%s %s' % (path.split('/atomworks/')[-1], line, message))
         if not broken:
-            print('\n'.join(l for l in text.splitlines() if 'duplicate input' not in l)[-3000:])
-            return 1
-        if wanted and wanted in broken:
-            print('Errors in ' + wanted)
-            print('\n'.join(sorted(set(broken[wanted]))[:60]))
-            return 1
-        candidates = [u for u in broken if u.startswith(('content/', 'mixin/', 'compat/', 'ponder')) and u not in replaced]
+            return False, problems, '\n'.join(l for l in text.splitlines() if 'duplicate input' not in l)[-3000:]
+        candidates = [u for u in broken if u.startswith(('content/', 'mixin/', 'compat/', 'ponder')) and u not in problems]
         if not candidates:
-            for unit, lines in broken.items():
-                print('Errors in ' + unit)
-                print('\n'.join(sorted(set(lines))[:20]))
-            return 1
+            return False, problems, '\n'.join('Errors in ' + unit + '\n' + '\n'.join(sorted(lines)[:20]) for unit, lines in broken.items())
         for unit in candidates:
             restore(unit)
-            replaced.append(unit)
-    return 1
+            problems[unit] = sorted(broken[unit])
+    return False, problems, 'The staging copy still does not compile'
+
+
+def main():
+    wanted = sys.argv[1] if len(sys.argv) > 1 else None
+    ok, problems, message = build()
+    if wanted in problems:
+        print('Errors in ' + wanted)
+        print('\n'.join(problems[wanted][:60]))
+        return 1
+    print(message)
+    return 0 if ok else 1
 
 
 if __name__ == '__main__':

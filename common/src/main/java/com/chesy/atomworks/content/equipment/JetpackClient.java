@@ -1,6 +1,7 @@
 package com.chesy.atomworks.content.equipment;
 
 import com.chesy.atomworks.Constants;
+import com.chesy.atomworks.event.ClientEvents;
 import com.chesy.atomworks.platform.Services;
 import com.chesy.atomworks.registry.ModSounds;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -13,11 +14,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
-import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -39,6 +37,22 @@ public final class JetpackClient {
     /** A short tap stays a normal jump, the first rise has to be over. */
     private static final double START_BELOW = 0.2;
 
+    private static final PlayerLoop.Source ROAR = new PlayerLoop.Source() {
+        @Override
+        public float volume(Player player) {
+            return switch (modeOf(player)) {
+                case LIFT -> 0.45F;
+                case HOVER -> 0.27F;
+                case OFF -> 0;
+            };
+        }
+
+        @Override
+        public float pitch(Player player) {
+            return modeOf(player) == JetpackMode.LIFT ? 1.6F : 1.25F;
+        }
+    };
+
     private static final class Flyer {
         private JetpackMode mode;
         private int silence;
@@ -54,6 +68,12 @@ public final class JetpackClient {
     private JetpackClient() {
     }
 
+    static void init() {
+        ClientEvents.TICK.add(JetpackClient::tick);
+        ClientEvents.HUD.add(JetpackClient::renderHud);
+        ClientEvents.SETUP.add(() -> ItemParts.register(EquipmentContent.HYDROGEN_JETPACK.get(), JetpackClient::renderParts));
+    }
+
     static void receive(JetpackFlight.State state) {
         if (self != null && state.entity() == self.getId()) {
             return;
@@ -66,23 +86,17 @@ public final class JetpackClient {
     }
 
     private static void show(int entity, JetpackMode mode) {
-        Flyer flyer = FLYERS.get(entity);
-        if (flyer == null) {
-            FLYERS.put(entity, flyer = new Flyer());
-            if (Minecraft.getInstance().level.getEntity(entity) instanceof Player player) {
-                Minecraft.getInstance().getSoundManager().play(new Roar(player));
-            }
-        }
+        Flyer flyer = FLYERS.computeIfAbsent(entity, id -> new Flyer());
         flyer.mode = mode;
         flyer.silence = 0;
     }
 
-    static JetpackMode modeOf(Entity entity) {
+    private static JetpackMode modeOf(Entity entity) {
         Flyer flyer = FLYERS.get(entity.getId());
         return flyer == null ? JetpackMode.OFF : flyer.mode;
     }
 
-    static void tick(Minecraft minecraft) {
+    private static void tick(Minecraft minecraft) {
         LocalPlayer player = minecraft.player;
         if (player == null || minecraft.level == null) {
             FLYERS.clear();
@@ -97,6 +111,7 @@ public final class JetpackClient {
             mode = JetpackMode.OFF;
             airborne = false;
             FLYERS.clear();
+            PlayerLoop.reset();
         }
         JetpackMode next = choose(player);
         if (next != mode) {
@@ -111,10 +126,12 @@ public final class JetpackClient {
         }
         FLYERS.values().removeIf(flyer -> ++flyer.silence > JetpackFlight.REPEAT * 3);
         for (AbstractClientPlayer other : minecraft.level.players()) {
-            JetpackMode state = modeOf(other);
-            if (state != JetpackMode.OFF) {
-                exhaust(minecraft, other, state);
+            Flyer flyer = FLYERS.get(other.getId());
+            if (flyer == null) {
+                continue;
             }
+            PlayerLoop.play(other, ModSounds.TURBINE_LOOP.get(), ROAR);
+            exhaust(minecraft, other, flyer.mode);
         }
     }
 
@@ -157,22 +174,24 @@ public final class JetpackClient {
         float yaw = player.yBodyRot * Mth.DEG_TO_RAD;
         Vec3 back = new Vec3(Mth.sin(yaw), 0, -Mth.cos(yaw));
         Vec3 right = new Vec3(-Mth.cos(yaw), 0, -Mth.sin(yaw));
-        Vec3 base = player.position().add(back.scale(0.32)).add(0, player.isCrouching() ? 0.55 : 0.68, 0);
+        Vec3 base = player.position().add(back.scale(0.36)).add(0, player.isCrouching() ? 0.4 : 0.5, 0);
         Vec3 drift = player.getDeltaMovement();
         for (int side = -1; side <= 1; side += 2) {
-            Vec3 pos = base.add(right.scale(0.19 * side));
+            Vec3 pos = base.add(right.scale(0.23 * side));
             double down = state == JetpackMode.LIFT ? -0.32 : -0.16;
             if (random.nextInt(3) != 0) {
-                minecraft.level.addParticle(ParticleTypes.SOUL_FIRE_FLAME, pos.x, pos.y - 0.15, pos.z, drift.x * 0.4 + random.triangle(0, 0.02), down * 0.6 + drift.y * 0.4, drift.z * 0.4 + random.triangle(0, 0.02));
+                Vec3 speed = drift.scale(0.4).add(random.triangle(0, 0.02), down * 0.6, random.triangle(0, 0.02));
+                minecraft.level.addParticle(ParticleTypes.SOUL_FIRE_FLAME, pos.x, pos.y - 0.2, pos.z, speed.x, speed.y, speed.z);
             }
             if (state == JetpackMode.LIFT || random.nextInt(3) == 0) {
-                minecraft.level.addParticle(VAPOUR, pos.x, pos.y - 0.55, pos.z, drift.x * 0.3 + random.triangle(0, 0.05), down + drift.y * 0.3, drift.z * 0.3 + random.triangle(0, 0.05));
+                Vec3 speed = drift.scale(0.3).add(random.triangle(0, 0.05), down, random.triangle(0, 0.05));
+                minecraft.level.addParticle(VAPOUR, pos.x, pos.y - 0.5, pos.z, speed.x, speed.y, speed.z);
             }
         }
     }
 
     /** Flame below the worn model, it flickers with the time and gets shorter while hovering. */
-    static void renderParts(ItemParts.Context context) {
+    private static void renderParts(ItemParts.Context context) {
         JetpackMode state = context.holder() == null ? JetpackMode.OFF : modeOf(context.holder());
         if (state == JetpackMode.OFF) {
             return;
@@ -187,7 +206,7 @@ public final class JetpackClient {
         context.draw(FLAME, true);
     }
 
-    static void renderHud(GuiGraphics graphics, DeltaTracker delta) {
+    private static void renderHud(GuiGraphics graphics, DeltaTracker delta) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         if (player == null || minecraft.options.hideGui || player.isSpectator()) {
@@ -200,13 +219,13 @@ public final class JetpackClient {
         int x = graphics.guiWidth() - 24;
         int y = graphics.guiHeight() - 72;
         int amount = FluidContainerItem.amount(stack);
-        int height = Math.round(36 * FluidContainerItem.fill(stack));
+        int height = Math.round(35 * FluidContainerItem.fill(stack));
         boolean low = amount < HydrogenJetpackItem.CAPACITY / 8;
         RenderSystem.enableBlend();
         graphics.blit(HUD, x, y, 0, 0, 18, 54, 64, 64);
         for (int i = 0; i < height; i++) {
             int wave = i == height - 1 ? 0xFFF4FBFF : 0xFF9CCDF0;
-            graphics.fill(x + 6, y + 47 - i, x + 12, y + 48 - i, low && player.tickCount % 10 < 5 ? 0xFFFF6A5A : wave);
+            graphics.fill(x + 6, y + 44 - i, x + 12, y + 45 - i, low && player.tickCount % 10 < 5 ? 0xFFFF6A5A : wave);
         }
         graphics.blit(HUD, x, y, 18, 0, 18, 54, 64, 64);
         if (mode != JetpackMode.OFF) {
@@ -215,43 +234,5 @@ public final class JetpackClient {
         String time = amount <= 0 ? "0s" : amount / JetpackMode.LIFT.use / 20 + "s";
         graphics.drawString(minecraft.font, time, x - 3 - minecraft.font.width(time), y + 44, low ? 0xFFFF6A5A : 0xFFE4F0F8);
         RenderSystem.disableBlend();
-    }
-
-    /** Loops while the player flies and fades out afterwards. */
-    private static final class Roar extends AbstractTickableSoundInstance {
-        private static final float VOLUME = 0.45F;
-
-        private final Player player;
-
-        private Roar(Player player) {
-            super(ModSounds.TURBINE_LOOP.get(), SoundSource.PLAYERS, SoundInstance.createUnseededRandom());
-            this.player = player;
-            looping = true;
-            delay = 0;
-            volume = 0.05F;
-            pitch = 1.4F;
-            x = player.getX();
-            y = player.getY();
-            z = player.getZ();
-        }
-
-        @Override
-        public void tick() {
-            JetpackMode state = player.isRemoved() ? JetpackMode.OFF : modeOf(player);
-            float wanted = state == JetpackMode.LIFT ? VOLUME : state == JetpackMode.HOVER ? VOLUME * 0.6F : 0;
-            volume = Mth.lerp(0.25F, volume, wanted);
-            pitch = Mth.lerp(0.2F, pitch, state == JetpackMode.LIFT ? 1.6F : 1.25F);
-            x = player.getX();
-            y = player.getY();
-            z = player.getZ();
-            if (wanted == 0 && volume < 0.02F) {
-                stop();
-            }
-        }
-
-        @Override
-        public boolean canStartSilent() {
-            return true;
-        }
     }
 }

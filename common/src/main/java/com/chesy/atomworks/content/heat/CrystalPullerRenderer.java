@@ -112,7 +112,7 @@ public class CrystalPullerRenderer extends GlowingMachineRenderer<CrystalPullerB
 
     /** Shape of the crystal model below its seed: neck, shoulder and body. */
     private static float radius(float depth) {
-        return depth < 0 ? 0 : depth < 1 ? 0.75f : depth < 1.75f ? 1.375f : depth < 2.5f ? 2 : depth < 8.75f ? 2.5f : 1.75f;
+        return depth < 0 ? 0 : depth < 0.75f ? 0.75f : depth < 1.25f ? 1.25f : depth < 1.75f ? 1.7f : depth < 2.25f ? 2.1f : depth < 8.75f ? 2.5f : 1.75f;
     }
 
     private static void renderCharge(CrystalPullerBlockEntity entity, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {

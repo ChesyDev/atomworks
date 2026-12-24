@@ -46,6 +46,8 @@ def housing(b):
         b.ring(11.5, 2.75, a, c, dark_steel.plate(1), 'z', (8, 8.5), inner=dark_steel.dark())
         flat = c - 0.1 if look == 'north' else a + 0.1
         b.box((5, 5.5, flat), (11, 11.5, flat), None, solid=False, ao=False, **{look: void()})
+    for z in (2.25, 13):
+        b.ring(11, 0.75, z, z + 0.75, titanium.plate(-1), 'z', (8, 8.5), inner=titanium.dark())
     b.box((5.5, 13, 3), (10.5, 15, 13), dark_steel.panel(1), up=dark_steel.panel(1) + vent(1, 2, 3, 6))
 
 

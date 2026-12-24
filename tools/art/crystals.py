@@ -169,7 +169,7 @@ def germanium():
     form = Form()
     gem = planes((1.02, *CUBE), (0.86, *OCTAHEDRON))
     solid(form, gem, 11.6, 11.2, 3.6, 10, 30, 14, bias=-0.4)
-    solid(form, gem, 6.8, 7.4, 6.2, 34, 30, bias=-0.6)
+    solid(form, gem, 7.0, 7.4, 5.9, 34, 30, bias=-0.6)
     for x, y in form.spots('f'):
         if form.ix[y, x] == 5 and x < 10 and 9 < x + y < 12:
             form.ix[y, x] = 6
@@ -205,7 +205,7 @@ def selenium():
 def tellurium():
     """Bundle of silvery blades that grew side by side."""
     form = Form()
-    for foot, top, bottom in ((9, 5, 13), (1, 7, 13), (5, 1, 14)):
+    for foot, top, bottom in ((9, 6, 13), (1, 8, 13), (5, 1, 14)):
         body = {}
         for y in range(top, bottom + 1):
             shine = (7, 7, 6, 4) if y == top else (7, 6, 5, 3) if (y - top) % 6 < 4 else (6, 5, 4, 2)

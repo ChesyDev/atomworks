@@ -38,7 +38,7 @@ def cells(b, axis):
         for start in (1.5, 14):
             b.rod(axis, (u, v), 1.4, start, start + 0.5, brass)
     for start in (0.5, 13.5):
-        b.ring(7, 1.25, start, start + 2, dark_steel, axis, inner=dark_steel.dark())
+        b.ring(7.6, 0.9, start, start + 2, dark_steel, axis, inner=dark_steel.dark())
 
 
 def slots(p, x, paint, first=0, last=SEGMENTS):

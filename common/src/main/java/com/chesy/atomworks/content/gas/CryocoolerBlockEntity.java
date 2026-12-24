@@ -2,18 +2,14 @@ package com.chesy.atomworks.content.gas;
 
 import com.chesy.atomworks.client.MachineSounds;
 import com.chesy.atomworks.content.equipment.GasParticleOptions;
-import com.chesy.atomworks.machine.GoggleText;
 import com.chesy.atomworks.machine.MachineBlockEntity;
-import com.chesy.atomworks.recipe.MachineRecipe;
 import com.chesy.atomworks.recipe.MachineRecipeType;
 import com.chesy.atomworks.registry.ModSounds;
 import com.chesy.atomworks.storage.MachineInventory;
 import com.chesy.atomworks.storage.MachineTank;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -29,8 +25,7 @@ public class CryocoolerBlockEntity extends MachineBlockEntity {
     private static final float GEAR = 0.15f;
     private static final GasParticleOptions MIST = new GasParticleOptions(0xE4F3FC, 0.5f, -0.0025f);
 
-    private float phase;
-    private float previousPhase;
+    private final Spin crank = new Spin(1);
     private float chill;
     private float previousChill;
 
@@ -56,14 +51,8 @@ public class CryocoolerBlockEntity extends MachineBlockEntity {
     @Override
     protected void clientTick() {
         super.clientTick();
-        previousPhase = phase;
+        crank.tick(getSpeed() * GEAR);
         previousChill = chill;
-        phase += getSpeed() * GEAR;
-        if (Math.abs(phase) > 3600) {
-            float turns = Math.round(phase / 360) * 360f;
-            phase -= turns;
-            previousPhase -= turns;
-        }
         chill = Mth.approach(chill, running ? 1 : 0, running ? 0.012f : 0.005f);
         if (running) {
             MachineSounds.loop(this, ModSounds.CRYO_PUMP, 0.45f, Math.abs(getSpeed()) * 0.02f);
@@ -90,24 +79,11 @@ public class CryocoolerBlockEntity extends MachineBlockEntity {
 
     /** Piston position from minus one to one. */
     public float stroke(float partialTicks) {
-        return Mth.sin((float) Math.toRadians(Mth.lerp(partialTicks, previousPhase, phase)));
+        return Mth.sin((float) Math.toRadians(crank.angle(partialTicks)));
     }
 
     /** How much frost is on the cold head, from 0 to 1. */
     public float chill(float partialTicks) {
         return Mth.lerp(partialTicks, previousChill, chill);
-    }
-
-    @Override
-    protected void addStatus(List<Component> tooltip) {
-        super.addStatus(tooltip);
-        MachineRecipe recipe = Hints.recipeFor(level, recipeType(), tanks.get(0).fluid());
-        if (recipe == null) {
-            return;
-        }
-        Hints.speed(tooltip, recipe, getSpeed());
-        if (!hasRoom(recipe)) {
-            GoggleText.line(tooltip, "hint_output", ChatFormatting.GOLD);
-        }
     }
 }

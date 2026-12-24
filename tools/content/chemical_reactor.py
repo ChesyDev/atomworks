@@ -3,8 +3,9 @@ from art.materials import *
 from art.model import Machine
 
 
-DIAL = ['.aaab.', 'awwwwb', 'awwwrb', 'awwwrc', 'bvwwvc', '.bccc.']
-DIAL_COLORS = {'a': brass.shade(3), 'b': brass.shade(0), 'c': brass.shade(-2), 'w': PAPER[4], 'v': PAPER[2], 'r': RED[3]}
+DIAL = ['.wkw.', 'kwwwo', 'wwwwr', 'kwwwr', '.vvv.']
+DIAL_COLORS = {'w': PAPER[4], 'v': PAPER[2], 'k': PAPER[1], 'o': YELLOW[3], 'r': RED[3]}
+GLINT = ((1, 3, 110), (2, 2, 140), (3, 1, 110), (1, 5, 60), (2, 4, 85), (3, 3, 110), (4, 2, 85), (5, 1, 60), (5, 7, 70), (6, 6, 60))
 
 
 def oval(p, half, y0, y1, c, wall, z0, z1, paint, inner=None, ends=None):
@@ -12,6 +13,7 @@ def oval(p, half, y0, y1, c, wall, z0, z1, paint, inner=None, ends=None):
     x0, x1 = 8 - half, 8 + half
     inner = inner or paint
     flat = dict(north=ends, south=ends)
+    z0, z1 = z0 - 0.02, z1 + 0.02
     p.box((x0, y0 + c, z0), (x0 + wall, y1 - c, z1), None, west=paint, east=inner, **flat)
     p.box((x1 - wall, y0 + c, z0), (x1, y1 - c, z1), None, east=paint, west=inner, **flat)
     p.box((x0 + c, y1 - wall, z0), (x1 - c, y1, z1), None, up=paint, down=inner, **flat)
@@ -22,7 +24,7 @@ def oval(p, half, y0, y1, c, wall, z0, z1, paint, inner=None, ends=None):
             mx = 8 + sx * (half - c / 2 - wall / 2 * r)
             my = (y1 if sy > 0 else y0) - sy * (c / 2 + wall / 2 * r)
             face = {'up' if sy > 0 else 'down': paint, 'down' if sy > 0 else 'up': inner}
-            p.box((mx - long / 2, my - wall / 2, z0 - 0.02), (mx + long / 2, my + wall / 2, z1 + 0.02), None, rot=('z', -45 * sx * sy), **face, **flat)
+            p.box((mx - long / 2, my - wall / 2, z0 + 0.02), (mx + long / 2, my + wall / 2, z1 - 0.02), None, rot=('z', -45 * sx * sy), **face, **flat)
 
 
 def stand(b):
@@ -33,14 +35,15 @@ def stand(b):
             if x > 8 > z:
                 b.decal(leg, 'north', 0.5, 2, 1, 5, lamp_off(), depth=0.1)
     gear = b.box((4, 3, 11.5), (12, 13, 16), dark_steel.panel(1) + rivets(0), east=dark_steel + vent(None, 3, 2, 5), west=dark_steel + vent(None, 3, 2, 5))
-    b.bore(gear, 'south', depth=2)
+    b.bore(gear, 'south', depth=1)
 
 
 def shell(b, y0, y1, sides, paint):
     """Some of the eight walls of the vessel."""
-    walls = b.ring(13, 1.25, y0, y1, paint, inner=steel.dark(-3), close=(False, False))
+    walls = b.ring(13, 1.25, y0, y1, paint, inner=steel.dark(-3), ends=steel.dark(-3))
     names = {'w': 0, 'e': 1, 'n': 2, 's': 3, 'sw': 4, 'ne': 5, 'nw': 6, 'se': 7}
     keep = [walls[names[side]] for side in sides]
+    walls[names['nw']].paints['east'] = walls[names['ne']].paints['north'] = steel.dark(-3)
     for wall in walls:
         if wall not in keep:
             b.boxes.remove(wall)
@@ -49,16 +52,14 @@ def shell(b, y0, y1, sides, paint):
 def vessel(b):
     b.octagon(8, 5, 6, copper)
     b.octagon(11, 6, 7.5, copper.facet())
-    b.ring(13.8, 1.4, 7.5, 9, steel.plate(1), inner=steel.dark(-3))
+    b.octagon(13.8, 7.5, 9, steel.plate(1), ends=steel.lid(tone=1))
+    b.disc(10.6, 9.1, steel.dark(-2))
     shell(b, 9, 23, ('w', 'e', 's', 'sw', 'se'), steel.facet(0) + weld(7))
-    shell(b, 9, 11, ('n', 'nw', 'ne'), steel.facet(0))
-    shell(b, 20, 23, ('n', 'nw', 'ne'), steel.facet(0))
-    for y0, y1 in ((11, 12.5), (18.5, 20)):
-        turn = ('y', 45, (8, y0, 8))
-        b.box((5.31, y0, 1.5), (6.8, y1, 2.75), steel.facet(0), rot=turn)
-        b.box((13.25, y0, 9.2), (14.5, y1, 10.69), steel.facet(0), rot=turn)
-    b.octagon(10.5, 9, 9.5, steel.plate(-3), close=(False, True))
+    for y0, y1, n0, n1 in ((9, 12.5, 9, 10.9), (18.5, 23, 20.1, 23)):
+        shell(b, y0, y1, ('nw', 'ne'), steel.facet(0))
+        shell(b, n0, n1, ('n',), steel.facet(0))
     b.octagon(13.8, 23, 24.5, steel.plate(1), ends=steel.lid(tone=1))
+    b.studs([(8 + x, 8 + z) for x, z in ((2.4, 5.9), (-2.4, 5.9), (2.4, -5.9), (-2.4, -5.9), (4.4, 4.4), (-4.4, 4.4), (4.4, -4.4), (-4.4, -4.4))], 24.5, dark_steel)
     b.octagon(11, 24.5, 26, steel.facet())
     b.octagon(8, 26, 27, steel.facet())
 
@@ -75,7 +76,7 @@ def manifolds(b):
 
 def window(b):
     for x in (1.4, 13.1):
-        b.box((x, 11, 4.5), (x + 1.5, 20, 5.75), dark_steel)
+        b.box((x, 10.8, 4.4), (x + 1.5, 20.2, 5.75), dark_steel)
     oval(b, 6, 9, 22, 3, 1.75, 1.75, 5.5, dark_steel.plate(), steel.dark(-2), dark_steel.plate())
     oval(b, 5.5, 9.5, 21.5, 3, 1.5, 0.75, 1.75, brass.plate(), brass.dark(-2), brass.plate())
 
@@ -85,11 +86,12 @@ def top(b):
     b.box((6.75, 28, 11), (9.25, 30, 13.5), dark_steel)
     b.octagon(7, 27, 28, brass)
     b.octagon(6, 28, 31, dark_steel.facet(2))
-    b.octagon(5, 31, 31.9, dark_steel, ends=dark_steel.lathe())
+    b.octagon(5, 31, 31.9, dark_steel)
+    b.disc(4, 31.95, dark_steel.lathe(1, step=1), rim=1)
 
     b.column(1.5, 25, 26.5, brass.round(), at=(12.5, 4))
     b.octagon(6, 3, 4.5, brass, 'z', center=(12.5, 28.5))
-    b.disc(6, 2.9, brass.plate() + art(DIAL, DIAL_COLORS, 0, 0), 'z', center=(12.5, 28.5), side='north')
+    b.disc(5, 2.9, ceramic.plate(bevel=0) + art(DIAL, DIAL_COLORS, 0, 0), 'z', center=(12.5, 28.5), side='north')
 
     b.column(1.5, 25, 26.5, steel, at=(3.75, 4.5))
     b.column(3, 26.5, 28, brass, at=(3.75, 4.5))
@@ -111,11 +113,12 @@ def agitator(a):
 
 def effects(m):
     """Small parts that the renderer tints and moves. The lamp is the lowest of five."""
-    m.part('needle').box((12.2, 28, 2.4), (12.8, 30.3, 2.75), rubber.plate(-2, bevel=0))
-    m.part('lamp').box((13.25, 2, 1.09), (14.25, 3, 1.5), glow('white'), south=None, glow=True)
+    m.part('needle').box((12.2, 28, 2.45), (12.8, 30.4, 2.8), rubber.plate(-2, bevel=0))
+    m.part('lamp').box((13.25, 2.12, 1.09), (14.25, 2.88, 1.5), glow('white'), south=None, solid=False)
     h = m.part('heat')
-    h.octagon(8.1, 4.9, 6, glow('white', 'heat'), ends=glow('white', 'heat'), close=(True, False))
-    h.octagon(11.1, 5.95, 7.5, glow('white', 'heat'), ends=glow('white', 'heat'), close=(True, False))
+    for w, y0, y1 in ((8.1, 4.93, 6), (11.1, 5.93, 7.5)):
+        h.octagon(w, y0, y1, glow('white', 'heat'), close=(False, False), solid=False)
+        h.disc(w, y0, glow('white', 'heat'), side='down')
 
 
 def build(g):
@@ -129,9 +132,15 @@ def build(g):
     agitator(m.part('agitator'))
     effects(m)
     p = m.part('glass', moving=True)
-    p.box((3, 10, 2), (13, 21, 2.5), glass(rim=False), up=None, down=None, west=None, east=None)
+    pane = glass(rim=False, streaks=False, alpha=20)
+    p.box((4, 11, 2.2), (12, 20, 2.4), None, north=pane + [dot(x, y, GLASS[4], a) for x, y, a in GLINT], south=pane)
     m.item('block', 'agitator', 'needle', 'glass')
     m.state('horizontal')
     m.save()
     g.drop_tall('chemical_reactor')
     g.name('block', 'chemical_reactor', 'Chemical Reactor')
+    g.lang('block.atomworks.chemical_reactor.tooltip.summary', 'Turns up to _three items_ and _three fluids_ into something new.')
+    g.lang('block.atomworks.chemical_reactor.tooltip.condition1', 'When powered from the back')
+    g.lang('block.atomworks.chemical_reactor.tooltip.behaviour1', 'Stirs the contents. Many reactions need the heat of a _Blaze Burner_ directly below.')
+    g.lang('block.atomworks.chemical_reactor.tooltip.condition2', 'With a catalyst inside')
+    g.lang('block.atomworks.chemical_reactor.tooltip.behaviour2', 'Starts reactions that need it. The catalyst is _not used up_, take it back with an _empty hand_ while _sneaking_.')

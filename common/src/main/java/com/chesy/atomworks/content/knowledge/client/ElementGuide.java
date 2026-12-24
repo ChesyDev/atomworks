@@ -3,6 +3,7 @@ package com.chesy.atomworks.content.knowledge.client;
 import com.chesy.atomworks.Constants;
 import com.chesy.atomworks.compat.CreateFluids;
 import com.chesy.atomworks.compat.RecipeViewer;
+import com.chesy.atomworks.compat.layout.MachineCategories;
 import com.chesy.atomworks.content.knowledge.Samples;
 import com.chesy.atomworks.element.DataFiles;
 import com.chesy.atomworks.element.Element;
@@ -10,7 +11,6 @@ import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.recipe.CountedIngredient;
 import com.chesy.atomworks.recipe.ItemResult;
 import com.chesy.atomworks.recipe.MachineRecipe;
-import com.chesy.atomworks.recipe.MachineRecipeType;
 import com.chesy.atomworks.registry.ModComponents;
 import com.chesy.atomworks.registry.ModFluids;
 import com.chesy.atomworks.registry.ModItems;
@@ -165,7 +165,7 @@ public final class ElementGuide {
                 outputs.add(Exhibit.items(List.of(result.stack()), result.chance()));
             }
             machine.fluidResults().forEach(fluid -> outputs.add(Exhibit.fluids(List.of(fluid))));
-            return new Entry(machineOf(machine.kind()), machine.kind().ordinal(), inputs, outputs, holder);
+            return new Entry(MachineCategories.machine(machine.kind()), machine.kind().ordinal(), inputs, outputs, holder);
         }
         if (recipe instanceof ProcessingRecipe<?, ?> processing) {
             addIngredients(processing.getIngredients(), inputs);
@@ -204,24 +204,6 @@ public final class ElementGuide {
                 inputs.add(Exhibit.items(List.of(ingredient.getItems()), 1));
             }
         }
-    }
-
-    static ItemStack machineOf(MachineRecipeType type) {
-        return ModItems.stack(switch (type) {
-            case LIQUEFACTION -> "cryocooler";
-            case DISTILLATION -> "distillation_base";
-            case ELECTROLYSIS -> "electrolyzer";
-            case CENTRIFUGING -> "centrifuge";
-            case REACTING -> "chemical_reactor";
-            case ARC_SMELTING -> "arc_furnace";
-            case CRYSTAL_GROWING -> "crystal_puller";
-            case LASER_ETCHING -> "laser_etcher";
-            case TURBINE_FUEL -> "gas_turbine";
-            case DECAY -> "radioisotope_generator";
-            case FISSION, IRRADIATION -> "fission_core";
-            case COLLISION -> "collision_chamber";
-            case FUSION -> "fusion_controller";
-        });
     }
 
     private static ItemStack createMachine(RecipeType<?> type) {

@@ -126,7 +126,7 @@ def number(part, plates, n, lit):
     paint = Paint('digit%d%s' % (n, lit), digit(n, (GLOW['green'][4], GLOW['green'][3]) if lit else (steel.shade(1), steel.shade(0))), glow=lit, ao=False)
     faces = ('east', 'north', 'south', 'west')
     for box, face in zip(plates, faces):
-        part.decal(box, face, None, None, 3, 5, paint, lift=0.08 if lit else 0.04)
+        part.decal(box, face, None, None, 3, 5, paint, lift=0.14 if lit else 0.06)
 
 
 def build(g):

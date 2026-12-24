@@ -1,0 +1,28 @@
+{
+  "parent": "atomworks:stainless_steel",
+  "display": {
+    "icon": {
+      "id": "atomworks:chemical_reactor"
+    },
+    "title": {
+      "translate": "advancement.atomworks.chemical_reactor"
+    },
+    "description": {
+      "translate": "advancement.atomworks.chemical_reactor.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:chemical_reactor"
+          }
+        ]
+      }
+    }
+  }
+}

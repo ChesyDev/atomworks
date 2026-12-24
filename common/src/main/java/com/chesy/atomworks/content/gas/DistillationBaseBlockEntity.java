@@ -6,6 +6,7 @@ import com.chesy.atomworks.machine.GoggleText;
 import com.chesy.atomworks.machine.MachineBlockEntity;
 import com.chesy.atomworks.recipe.MachineRecipe;
 import com.chesy.atomworks.recipe.MachineRecipeType;
+import com.chesy.atomworks.recipe.RecipeInputs;
 import com.chesy.atomworks.storage.MachineInventory;
 import com.chesy.atomworks.storage.MachineTank;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
@@ -14,10 +15,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -28,11 +31,11 @@ public class DistillationBaseBlockEntity extends MachineBlockEntity {
     private static final int CHECK_INTERVAL = 10;
     private static final GasParticleOptions VAPOR = new GasParticleOptions(0xF1F6F8, 0.7f, 0.002f);
 
+    /** Counted here and not with the game time, which stands still in Ponder. */
+    private int nextCheck;
     private int litTrays;
     private int height;
-    private float spin;
-    private float angle;
-    private float previousAngle;
+    private final Spin pump = new Spin(0.12f);
 
     public DistillationBaseBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -86,16 +89,10 @@ public class DistillationBaseBlockEntity extends MachineBlockEntity {
     @Override
     protected void clientTick() {
         super.clientTick();
-        previousAngle = angle;
-        spin = Mth.lerp(0.12f, spin, getSpeed() * 0.3f);
-        angle += spin;
-        if (Math.abs(angle) > 3600) {
-            float turns = Math.round(angle / 360) * 360f;
-            angle -= turns;
-            previousAngle -= turns;
-        }
-        if (Math.floorMod(level.getGameTime() + worldPosition.asLong(), CHECK_INTERVAL) == 0) {
-            MachineRecipe recipe = running ? Hints.recipeFor(level, recipeType(), tanks.get(0).fluid()) : null;
+        pump.tick(getSpeed() * 0.3f);
+        if (--nextCheck <= 0) {
+            nextCheck = CHECK_INTERVAL;
+            MachineRecipe recipe = running ? recipeFor(level, tanks.get(0).fluid()) : null;
             litTrays = recipe == null ? 0 : recipe.fluidResults().size();
             height = trays();
         }
@@ -117,7 +114,7 @@ public class DistillationBaseBlockEntity extends MachineBlockEntity {
 
     /** Turn of the pump wheel in degrees. */
     public float pumpAngle(float partialTicks) {
-        return Mth.lerp(partialTicks, previousAngle, angle);
+        return pump.angle(partialTicks);
     }
 
     /** Number of trays that get product right now, only known on the client. */
@@ -125,25 +122,50 @@ public class DistillationBaseBlockEntity extends MachineBlockEntity {
         return litTrays;
     }
 
+    /** Names the trays that hold the column up, the general text about a full output would not help here. */
+    @Override
+    protected void addWaitReasons(@Nullable MachineRecipe recipe, List<Component> reasons) {
+        if (recipe != null) {
+            List<FluidAmount> results = recipe.fluidResults();
+            int trays = trays();
+            if (results.size() > trays) {
+                reasons.add(GoggleText.reason("column_missing", results.size() - trays));
+            }
+            for (int i = 0; i < Math.min(trays, results.size()); i++) {
+                if (outputTankFor(i, results.get(i), true) == null) {
+                    reasons.add(GoggleText.reason("column_blocked", i + 1));
+                }
+            }
+            if (!reasons.isEmpty()) {
+                return;
+            }
+        }
+        super.addWaitReasons(recipe, reasons);
+    }
+
+    /** Missing trays are also shown before the machine has power, because that is when the column gets built. */
     @Override
     protected void addStatus(List<Component> tooltip) {
         super.addStatus(tooltip);
         int trays = trays();
         GoggleText.line(tooltip, "column_trays", ChatFormatting.GRAY, Component.literal(String.valueOf(trays)).withStyle(ChatFormatting.AQUA));
-        MachineRecipe recipe = Hints.recipeFor(level, recipeType(), tanks.get(0).fluid());
-        if (recipe == null) {
-            return;
+        MachineRecipe recipe = running || !waitReasons().isEmpty() ? null : recipeFor(level, tanks.get(0).fluid());
+        if (recipe != null && recipe.fluidResults().size() > trays) {
+            GoggleText.line(tooltip, GoggleText.reason("column_missing", recipe.fluidResults().size() - trays));
         }
-        List<FluidAmount> results = recipe.fluidResults();
-        if (results.size() > trays) {
-            GoggleText.line(tooltip, "column_missing", ChatFormatting.RED, results.size() - trays);
+    }
+
+    /** The recipe a fluid belongs to, no matter if there is enough of it. Works on both sides. */
+    @Nullable
+    static MachineRecipe recipeFor(@Nullable Level level, Fluid fluid) {
+        if (level == null || fluid == Fluids.EMPTY) {
+            return null;
         }
-        for (int i = 0; i < Math.min(trays, results.size()); i++) {
-            if (outputTankFor(i, results.get(i), true) == null) {
-                GoggleText.line(tooltip, "column_blocked", ChatFormatting.GOLD, i + 1);
+        for (MachineRecipe recipe : RecipeInputs.recipes(level, MachineRecipeType.DISTILLATION)) {
+            if (!recipe.fluids().isEmpty() && recipe.fluids().get(0).test(fluid)) {
+                return recipe;
             }
         }
-        Hints.speed(tooltip, recipe, getSpeed());
-        Hints.heat(tooltip, recipe, heatBelow());
+        return null;
     }
 }
