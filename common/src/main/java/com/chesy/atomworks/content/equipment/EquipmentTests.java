@@ -2,6 +2,7 @@ package com.chesy.atomworks.content.equipment;
 
 import com.chesy.atomworks.content.nuclear.Radiation;
 import com.chesy.atomworks.fluid.FluidAmount;
+import com.chesy.atomworks.gametest.MachineTests;
 import com.chesy.atomworks.gametest.ModGameTests;
 import com.chesy.atomworks.registry.ModComponents;
 import com.chesy.atomworks.registry.ModFluids;
@@ -105,8 +106,7 @@ final class EquipmentTests {
         BlockPos center = MIDDLE.above();
         helper.setBlock(center.offset(1, 1, 0), Blocks.OBSIDIAN);
         helper.setBlock(center.offset(-1, 1, 0), Blocks.CHEST);
-        ServerPlayer player = helper.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
+        ServerPlayer player = MachineTests.player(helper);
         Vec3 stand = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(4, 1, 1)));
         player.moveTo(stand.x, stand.y, stand.z, 0, 0);
         player.setShiftKeyDown(sneaking);
@@ -122,7 +122,6 @@ final class EquipmentTests {
         int used = PlasmaCutterItem.CAPACITY - FluidContainerItem.amount(player.getMainHandItem());
         helper.assertBlockPresent(Blocks.OBSIDIAN, center.offset(1, 1, 0));
         helper.assertBlockPresent(Blocks.CHEST, center.offset(-1, 1, 0));
-        player.discard();
         helper.assertTrue(gone == left, "Cut " + gone + " blocks instead of " + left);
         helper.assertTrue(used == left * 4, "Used " + used + " mB instead of " + left * 4);
         helper.succeed();

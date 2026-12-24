@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_column",
   "textures": {
-    "all": "atomworks:block/scandium_block"
+    "side": "atomworks:block/scandium_block",
+    "end": "atomworks:block/scandium_block_top"
   }
 }

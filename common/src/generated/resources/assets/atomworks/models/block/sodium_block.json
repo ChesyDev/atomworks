@@ -1,8 +1,7 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "minecraft:block/cube_column",
   "textures": {
     "side": "atomworks:block/sodium_block",
-    "top": "atomworks:block/sodium_block_top",
-    "bottom": "atomworks:block/alkali_tank_bottom"
+    "end": "atomworks:block/sodium_block_top"
   }
 }

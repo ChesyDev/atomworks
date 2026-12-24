@@ -8,6 +8,7 @@ import com.chesy.atomworks.recipe.MachineRecipe;
 import com.chesy.atomworks.registry.RegistryHandler;
 import com.chesy.atomworks.storage.MachineInventory;
 import com.chesy.atomworks.storage.MachineTank;
+import com.mojang.authlib.GameProfile;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
@@ -16,12 +17,21 @@ import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollVa
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ClientInformation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
+import java.util.UUID;
 
 /** Ready made tests for machines that extend {@link MachineBlockEntity}. */
 public final class MachineTests {
@@ -54,10 +64,39 @@ public final class MachineTests {
         }
         MachineRecipe recipe = recipes.get(index * recipes.size() / 4 % recipes.size()).value();
         if (recipe.heat() != HeatRequirement.NONE && shaftSide != Direction.DOWN) {
-            helper.setBlock(MACHINE.below(), AllBlocks.BLAZE_BURNER.get().defaultBlockState().setValue(BlazeBurnerBlock.HEAT_LEVEL, BlazeBurnerBlock.HeatLevel.SEETHING));
+            burner(helper, MACHINE.below());
         }
         fill(machine, recipe);
         helper.succeedWhen(() -> check(helper, machine, recipe));
+    }
+
+    /** Blaze burner with endless blaze cake, a plain one goes out in the first tick. */
+    public static void burner(GameTestHelper helper, BlockPos pos) {
+        helper.setBlock(pos, AllBlocks.BLAZE_BURNER.get().defaultBlockState().setValue(BlazeBurnerBlock.HEAT_LEVEL, BlazeBurnerBlock.HeatLevel.SEETHING));
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("fuelLevel", 2);
+        tag.putInt("burnTimeRemaining", 10000);
+        tag.putBoolean("isCreative", true);
+        helper.getBlockEntity(pos).loadCustomOnly(tag, helper.getLevel().registryAccess());
+    }
+
+    /** A survival player with a dead connection, enough for effects, items and breaking blocks. It never joins the server. */
+    public static ServerPlayer player(GameTestHelper helper) {
+        GameProfile profile = new GameProfile(UUID.randomUUID(), "test-player");
+        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), profile, ClientInformation.createDefault()) {
+            @Override
+            public boolean isCreative() {
+                return false;
+            }
+
+            @Override
+            public boolean isSpectator() {
+                return false;
+            }
+        };
+        new ServerGamePacketListenerImpl(helper.getLevel().getServer(), new Connection(PacketFlow.SERVERBOUND), player, CommonListenerCookie.createInitial(profile, false));
+        player.setPos(helper.absoluteVec(new Vec3(4.5, 2, 4.5)));
+        return player;
     }
 
     public static void motor(GameTestHelper helper, BlockPos pos, Direction facing, int speed) {

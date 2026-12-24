@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_column",
   "textures": {
-    "all": "atomworks:block/ytterbium_block"
+    "side": "atomworks:block/ytterbium_block",
+    "end": "atomworks:block/ytterbium_block_top"
   }
 }

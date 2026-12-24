@@ -1,5 +1,6 @@
 package com.chesy.atomworks.platform;
 
+import com.chesy.atomworks.machine.UpperHalfBlockEntity;
 import com.chesy.atomworks.platform.services.IStorageHelper;
 import com.chesy.atomworks.platform.storage.ContainerStorage;
 import com.chesy.atomworks.platform.storage.TankStorage;
@@ -38,6 +39,11 @@ public class FabricStorageHelper implements IStorageHelper {
             List<MachineTank> tanks = storage.getTanks(side);
             return tanks.isEmpty() ? null : TankStorage.of(tanks);
         }, type.get());
+    }
+
+    /** Fabric looks up by block, so the entry of the lower half already covers both. */
+    @Override
+    public void registerUpperHalf(Supplier<BlockEntityType<UpperHalfBlockEntity>> type) {
     }
 
     @Override

@@ -1,8 +1,8 @@
 package com.chesy.atomworks.content.chemistry;
 
 import com.chesy.atomworks.event.CommonEvents;
+import com.chesy.atomworks.machine.UpperHalfBlockEntity;
 import com.chesy.atomworks.machine.VerticalMachineBlock;
-import com.chesy.atomworks.platform.Services;
 import com.chesy.atomworks.registry.ModBlocks;
 import com.chesy.atomworks.registry.RegistryHandler;
 import com.chesy.atomworks.registry.Tab;
@@ -25,7 +25,7 @@ public final class ChemistryContent {
     }
 
     public static void init() {
-        Services.STORAGE.registerUpperHalf(CHEMICAL_REACTOR);
+        UpperHalfBlockEntity.add(CHEMICAL_REACTOR);
         CommonEvents.SETUP.add(() -> {
             BlockStressValues.IMPACTS.register(ELECTROLYZER.get(), () -> 8);
             BlockStressValues.IMPACTS.register(CHEMICAL_REACTOR.get(), () -> 8);

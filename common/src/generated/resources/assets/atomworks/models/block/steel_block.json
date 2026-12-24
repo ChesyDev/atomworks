@@ -1,7 +1,6 @@
 {
-  "parent": "atomworks:block/template/crossed_stack",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "side": "atomworks:block/steel_block",
-    "top": "atomworks:block/steel_block_top"
+    "all": "atomworks:block/steel_block"
   }
 }

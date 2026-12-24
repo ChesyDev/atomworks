@@ -1,8 +1,9 @@
 """Storage blocks, ores, manganese nodules, decor and gas lamps: textures, models, blockstates and loot."""
 from art import blocks as art
-from art.materials import dark_steel
+from art import plates
+from art.ores import ORES
 from gen import ids
-from gen.generator import ALLOY, ALLOYS, ELEMENTS, rl
+from gen.generator import ALLOYS, ELEMENTS, rl
 
 ALL_FACES = ('down', 'up', 'north', 'south', 'west', 'east')
 SIDE_FACES = ('north', 'south', 'west', 'east')
@@ -51,13 +52,6 @@ def simple(g, id):
 
 def templates(g):
     whole = (0, 0, 16, 16)
-    upper, lower = (0, 0, 16, 8), (0, 8, 16, 16)
-    model(g, 'template/crossed_stack', 'minecraft:block/block', particle='#side', elements=[
-        box((0, 8, 0), (16, 16, 16), {'up': face('#top', whole, 'up'), 'north': face('#side', upper, 'north'), 'south': face('#side', upper, 'south'),
-                                      'west': face('#side', lower, 'west'), 'east': face('#side', lower, 'east')}),
-        box((0, 0, 0), (16, 8, 16), {'down': face('#top', whole, 'down', 90), 'north': face('#side', lower, 'north'), 'south': face('#side', lower, 'south'),
-                                     'west': face('#side', upper, 'west'), 'east': face('#side', upper, 'east')}),
-    ])
     base = {f: face('#end' if f in ('up', 'down') else '#side', whole, f) for f in ALL_FACES}
     model(g, 'template/ore', 'minecraft:block/block', 'cutout', particle='#side', elements=[
         box((0, 0, 0), (16, 16, 16), base),
@@ -96,10 +90,10 @@ def lamp_templates(g):
     model(g, 'template/lamp_lit', 'minecraft:block/block', 'translucent', ao=False, particle='#tube', cap='block/lamp_cap', elements=fittings + lit)
 
 
-def stack(g, id, side, top):
+def column(g, id, side, end):
     g.texture('block/' + id, side)
-    g.texture('block/' + id + '_top', top)
-    model(g, id, 'atomworks:block/template/crossed_stack', side='block/' + id, top='block/' + id + '_top')
+    g.texture('block/' + id + '_top', end)
+    model(g, id, 'minecraft:block/cube_column', side='block/' + id, end='block/' + id + '_top')
     simple(g, id)
 
 
@@ -110,39 +104,19 @@ def cube(g, id, canvas):
 
 
 def storage_blocks(g):
+    """The sides show the element symbol, top and bottom stay plain for builders."""
     for e in ELEMENTS:
         for id in ids.element_blocks(e):
-            shades = art.metal(e['color'])
             if e['kind'] == 'crystal':
-                cube(g, id, art.CRYSTALS[ids.crystal_id(e)]())
-            elif e['shape'] == 'ingot':
-                stack(g, id, *art.ingots(shades))
-            elif e['shape'] == 'button':
-                cube(g, id, art.arc_plate(shades, e['number']))
-            elif e['shape'] == 'bar':
-                cube(g, id, art.minted(shades, e['symbol']))
-            elif e['shape'] == 'puck':
-                cube(g, id, art.drum(e['color'], dark_steel.ramp))
-            elif e['shape'] == 'rod':
-                side, top = art.big_rods(shades, dark_steel.ramp)
-                g.texture('block/' + id, side)
-                g.texture('block/' + id + '_top', top)
-                model(g, id, 'minecraft:block/cube_column', side='block/' + id, end='block/' + id + '_top')
-                simple(g, id)
+                cube(g, id, plates.CRYSTALS[ids.crystal_id(e)]())
             else:
-                g.texture('block/' + id, art.tank(e['id'], shades))
-                g.texture('block/' + id + '_top', art.tank_top(e['id']))
-                model(g, id, 'minecraft:block/cube_bottom_top', side='block/' + id, top='block/' + id + '_top', bottom='block/alkali_tank_bottom')
-                simple(g, id)
-    g.texture('block/alkali_tank_bottom', art.tank_bottom())
-    designs = {'stainless_steel': art.polished, 'superalloy': art.honeycomb, 'tungsten_carbide': art.inserts}
+                column(g, id, *(plates.metal_block(e['shape'], e['color'], symbol, e['id']) for symbol in (e['symbol'], None)))
     for a in ALLOYS:
         for id in ids.alloy_blocks(a):
-            shades = art.metal(ALLOY[a['id']]['color'])
-            if a['id'] in designs:
-                cube(g, id, designs[a['id']](shades))
+            if a['id'] == 'tungsten_carbide':
+                column(g, id, plates.carbide(a['color']), plates.carbide(a['color'], None))
             else:
-                stack(g, id, *art.beams(shades))
+                cube(g, id, plates.ALLOYS[a['id']](a['color']))
 
 
 def ore_blocks(g):
@@ -150,7 +124,7 @@ def ore_blocks(g):
     for id, (mineral, base, _) in ids.ores().items():
         if mineral not in drawn:
             drawn.add(mineral)
-            g.texture('block/ore/' + mineral, art.ORES[mineral]())
+            g.texture('block/ore/' + mineral, ORES[mineral]())
         side, end = BASES[base]
         model(g, id, 'atomworks:block/template/ore', 'cutout', side=side, end=end, overlay='block/ore/' + mineral)
         g.blockstate(id, {'': {'model': rl('block/' + id)}})
@@ -179,8 +153,8 @@ def decor(g):
     model(g, 'vent_grate', 'atomworks:block/template/grate', 'cutout', all='block/vent_grate')
     simple(g, 'vent_grate')
     g.animated('block/server_rack_front', [art.server_front(i, 16) for i in range(16)], frametime=5)
-    g.texture('block/server_rack_side', art.server_side())
-    g.texture('block/server_rack_top', art.server_top())
+    g.texture('block/server_rack_side', art.soften(art.server_side(), 0.6))
+    g.texture('block/server_rack_top', art.soften(art.server_top(), 0.6))
     model(g, 'server_rack', 'minecraft:block/orientable', front='block/server_rack_front', side='block/server_rack_side', top='block/server_rack_top')
     g.blockstate('server_rack', {'facing=' + f: {'model': rl('block/server_rack'), **({'y': y} if y else {})}
                                  for f, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))})

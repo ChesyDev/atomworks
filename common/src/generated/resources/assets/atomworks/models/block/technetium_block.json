@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_column",
   "textures": {
-    "all": "atomworks:block/technetium_block"
+    "side": "atomworks:block/technetium_block",
+    "end": "atomworks:block/technetium_block_top"
   }
 }

@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_column",
   "textures": {
-    "all": "atomworks:block/praseodymium_block"
+    "side": "atomworks:block/praseodymium_block",
+    "end": "atomworks:block/praseodymium_block_top"
   }
 }

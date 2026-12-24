@@ -2,7 +2,7 @@ package com.chesy.atomworks.content.heat;
 
 import com.chesy.atomworks.event.CommonEvents;
 import com.chesy.atomworks.gametest.MachineTests;
-import com.chesy.atomworks.platform.Services;
+import com.chesy.atomworks.machine.UpperHalfBlockEntity;
 import com.chesy.atomworks.registry.ModBlocks;
 import com.chesy.atomworks.registry.RegistryHandler;
 import com.chesy.atomworks.registry.Tab;
@@ -35,8 +35,8 @@ public final class HeatContent {
     }
 
     public static void init() {
-        Services.STORAGE.registerUpperHalf(ARC_FURNACE);
-        Services.STORAGE.registerUpperHalf(CRYSTAL_PULLER);
+        UpperHalfBlockEntity.add(ARC_FURNACE);
+        UpperHalfBlockEntity.add(CRYSTAL_PULLER);
         CommonEvents.SETUP.add(() -> {
             BlockStressValues.IMPACTS.register(ARC_FURNACE.get(), () -> 16);
             BlockStressValues.IMPACTS.register(CRYSTAL_PULLER.get(), () -> 8);

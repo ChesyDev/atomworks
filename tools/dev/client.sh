@@ -4,7 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 loader=$1
 display=${2:-:99}
-if [ ! -e "/tmp/.X11-unix/X${display#:}" ]; then
+if ! pgrep -f "Xvfb $display" >/dev/null; then
+    rm -f "/tmp/.X${display#:}-lock" "/tmp/.X11-unix/X${display#:}"
     (Xvfb "$display" -screen 0 1600x900x24 +extension GLX +render -noreset >"/tmp/atomworks-xvfb${display#:}.log" 2>&1 &)
     sleep 2
 fi

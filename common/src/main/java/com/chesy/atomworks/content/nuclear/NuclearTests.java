@@ -1,10 +1,10 @@
 package com.chesy.atomworks.content.nuclear;
 
 import com.chesy.atomworks.config.ModConfig;
+import com.chesy.atomworks.gametest.MachineTests;
 import com.chesy.atomworks.gametest.ModGameTests;
 import com.chesy.atomworks.registry.ModBlocks;
 import com.chesy.atomworks.registry.ModItems;
-import com.mojang.authlib.GameProfile;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
@@ -12,12 +12,7 @@ import com.simibubi.create.content.kinetics.steamEngine.SteamEngineBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.Connection;
-import net.minecraft.network.protocol.PacketFlow;
-import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.network.CommonListenerCookie;
-import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -27,7 +22,6 @@ import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.UUID;
 
 /** Game tests of the reactor and of radiation. */
 final class NuclearTests {
@@ -176,27 +170,8 @@ final class NuclearTests {
         helper.succeed();
     }
 
-    /** A survival player with a dead connection, enough for effects and the inventory. */
-    private static ServerPlayer player(GameTestHelper helper) {
-        GameProfile profile = new GameProfile(UUID.randomUUID(), "test-player");
-        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), profile, ClientInformation.createDefault()) {
-            @Override
-            public boolean isCreative() {
-                return false;
-            }
-
-            @Override
-            public boolean isSpectator() {
-                return false;
-            }
-        };
-        new ServerGamePacketListenerImpl(helper.getLevel().getServer(), new Connection(PacketFlow.SERVERBOUND), player, CommonListenerCookie.createInitial(profile, false));
-        player.setPos(helper.absoluteVec(new Vec3(4.5, 2, 4.5)));
-        return player;
-    }
-
     private static void playerGetsSick(GameTestHelper helper) {
-        ServerPlayer player = player(helper);
+        ServerPlayer player = MachineTests.player(helper);
         float before = RadiationSources.measure(player);
         player.getInventory().add(ModItems.stack("plutonium_ingot").copyWithCount(64));
         float exposure = RadiationSources.measure(player);

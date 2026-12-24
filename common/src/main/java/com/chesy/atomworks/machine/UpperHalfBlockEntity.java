@@ -1,5 +1,6 @@
 package com.chesy.atomworks.machine;
 
+import com.chesy.atomworks.platform.Services;
 import com.chesy.atomworks.registry.ModBlocks;
 import com.chesy.atomworks.registry.RegistryHandler;
 import com.chesy.atomworks.storage.MachineStorage;
@@ -33,7 +34,8 @@ public class UpperHalfBlockEntity extends BlockEntity implements MachineStorage 
     /** Runs after all content packages, the type needs to know every tall block. */
     @SuppressWarnings("unchecked")
     public static void register() {
-        type = ModBlocks.storageBlockEntity("upper_half", UpperHalfBlockEntity::new, BLOCKS.toArray(Supplier[]::new));
+        type = ModBlocks.blockEntity("upper_half", UpperHalfBlockEntity::new, BLOCKS.toArray(Supplier[]::new));
+        Services.STORAGE.registerUpperHalf(type);
     }
 
     static UpperHalfBlockEntity create(BlockPos pos, BlockState state) {

@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_column",
   "textures": {
-    "all": "atomworks:block/tungsten_carbide_block"
+    "side": "atomworks:block/tungsten_carbide_block",
+    "end": "atomworks:block/tungsten_carbide_block_top"
   }
 }

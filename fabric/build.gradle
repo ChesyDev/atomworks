@@ -69,8 +69,12 @@ loom {
             setConfigName('Fabric Server')
             ideConfigGenerated(true)
             runDir('runs/server')
-            vmArg("-Datomworks.tests=${System.getProperty('atomworks.tests', '')}")
-            if (System.getProperty('atomworks.tests') != null) vmArgs('-Xmx1500m', '-XX:TieredStopAtLevel=1', '-XX:+UseSerialGC')
+        }
+        gametest {
+            server()
+            setConfigName('Fabric Game Tests')
+            runDir('runs/gametest')
+            vmArgs('-Dfabric-api.gametest', "-Datomworks.tests=${System.getProperty('atomworks.tests', '')}", '-Xmx1500m', '-XX:TieredStopAtLevel=1', '-XX:+UseSerialGC')
         }
     }
 }

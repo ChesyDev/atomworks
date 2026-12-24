@@ -8,7 +8,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.Fluid;
@@ -21,9 +20,9 @@ public interface IStorageHelper {
     /** Makes slots and tanks of the block entity visible to belts, funnels, hoppers and pipes. */
     <T extends BlockEntity & MachineStorage> void registerBlockEntity(Supplier<BlockEntityType<T>> type);
 
-    /** Lets pipes and funnels use the upper half of a tall machine too. */
-    default void registerUpperHalf(Supplier<? extends Block> block) {
-        UpperHalfBlockEntity.add(block);
+    /** Lets pipes and funnels use the upper half of tall machines too. */
+    default void registerUpperHalf(Supplier<BlockEntityType<UpperHalfBlockEntity>> type) {
+        registerBlockEntity(type);
     }
 
     /** Lets pipes, spouts and drains fill and empty an item that stores its contents in the fluid_contents component. */

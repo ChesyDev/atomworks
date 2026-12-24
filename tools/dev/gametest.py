@@ -24,34 +24,19 @@ NOISE = re.compile(r'mixin|Picked up|OpenGL|conditions were not met|compat/|Pars
 SIGNS = re.compile(r'error:|Exception|Caused by|ERROR|FATAL|at com\.chesy')
 
 
-def prepare(folder, properties=None):
+def failures(text):
+    return dict(re.findall(r'ERROR\][^\n]*?atomworks\.(\w+) (failed at.*)', text))
+
+
+def run(loader, tests, log):
+    folder = stage.STAGE / loader / 'runs/gametest'
     folder.mkdir(parents=True, exist_ok=True)
     (folder / 'eula.txt').write_text('eula=true\n')
-    if properties and not (folder / 'server.properties').exists():
-        (folder / 'server.properties').write_text(properties)
-
-
-def run_neoforge(tests, log):
-    prepare(stage.STAGE / 'neoforge/runs/gametest')
+    task = ':neoforge:runGameTestServer' if loader == 'neoforge' else ':fabric:runGametest'
     with open(log, 'w') as out:
-        subprocess.run(['timeout', str(LIMIT), './gradlew', '--console=plain', '-Datomworks.tests=' + tests, ':neoforge:runGameTestServer'],
-                       cwd=stage.STAGE, stdout=out, stderr=subprocess.STDOUT)
+        subprocess.run(['timeout', str(LIMIT), './gradlew', '--console=plain', '-Datomworks.tests=' + tests, task], cwd=stage.STAGE, stdout=out, stderr=subprocess.STDOUT)
     text = Path(log).read_text(errors='replace')
-    failed = dict(re.findall(r'LogTestReporter\]: atomworks\.(\S+) (failed.*)', text))
-    return 'GAME TESTS COMPLETE' in text, failed, text
-
-
-def run_fabric(tests, log):
-    """Create and Porting Lib bring own tests that need files we do not have, so ours are picked by name through MCTest."""
-    prepare(stage.STAGE / 'fabric/runs/server', 'online-mode=false\nlevel-type=minecraft\\:flat\nmax-tick-time=-1\nspawn-protection=0\n')
-    with open(log, 'w') as out:
-        server = subprocess.Popen(['timeout', str(LIMIT), './gradlew', '--console=plain', '-Datomworks.tests=' + tests, ':fabric:runServer', '-Pmctest'],
-                                  cwd=stage.STAGE, stdout=out, stderr=subprocess.STDOUT)
-        client = subprocess.run(['node', 'tools/dev/gametest_client.mjs', str(server.pid)], cwd=stage.STAGE, capture_output=True, text=True)
-        server.wait()
-    failed = dict(re.findall(r'^FAIL atomworks\.(\S+?):? (.*)$', client.stdout.replace('\nFAIL', ' \nFAIL'), re.M))
-    done = '"success"' in client.stdout
-    return done, failed, Path(log).read_text(errors='replace') + ('' if done else client.stdout + client.stderr)
+    return 'GAME TESTS COMPLETE' in text, failures(text), text
 
 
 def owns(request, name):
@@ -81,7 +66,7 @@ def batch(own, folder, loader):
     handle, log = tempfile.mkstemp('.log', 'atomworks-gametest.', '/tmp')
     os.close(handle)
     tests = ','.join(sorted({prefix for request in requests.values() for prefix in request['tests'].split(',')}))
-    done, failed, text = (run_fabric if loader == 'fabric' else run_neoforge)(tests, log)
+    done, failed, text = run(loader, tests, log)
     listed = re.search(r'Atomworks game tests: (.*)', text)
     names = listed.group(1).split(', ') if listed else []
     signs = [line[:260] for line in text.splitlines() if SIGNS.search(line) and not NOISE.search(line)]
