@@ -5,9 +5,9 @@ python3 tools/art/preview.py <model> [<model> ...] -o out.png
 
 A model is a full id like atomworks:block/centrifuge/block or a short machine name like centrifuge,
 which means its item model. Placement is optional and in pixels, 16 pixels are one block:
-    atomworks:block/centrifuge/rotor@0,4,0        moved up by 4 pixels
-    atomworks:block/centrifuge/rotor~y30          turned by 30 degrees around the block center
-    atomworks:block/centrifuge/rotor~y30@16,0,0   turned first, then moved
+    atomworks:block/centrifuge/rotor@0,4,0: moved up by 4 pixels
+    atomworks:block/centrifuge/rotor~y30: turned by 30 degrees around the block center
+    atomworks:block/centrifuge/rotor~y30@16,0,0: turned first, then moved
 
 Views: iso iso2 iso3 iso4 game high front back left right top bottom below below2 item. Pick them with --views.
 Assets are read from this repo, then from the Create and Minecraft jars in the Gradle cache.

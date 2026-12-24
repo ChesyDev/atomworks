@@ -448,7 +448,7 @@ def fission_control():
     s.pipes((3, 1, 3), (3, 2, 3), (3, 2, 4), (3, 2, 5))
     s.cog(4, 2, 4, 'z').shaft(4, 2, 5, 'z')
     s.entity((3, 1, 2), ('minecraft:comparator', {'facing': 'south', 'mode': 'compare', 'powered': 'false'}), 'minecraft:comparator')
-    s.entity((3, 1, 1), ('create:nixie_tube', {'face': 'floor', 'facing': 'west', 'waterlogged': 'false'}), 'create:nixie_tube')
+    s.entity((3, 1, 1), ('create:nixie_tube', {'double_face': 'floor', 'facing': 'west', 'waterlogged': 'false'}), 'create:nixie_tube')
     return power(s, 4, 6, 2)
 
 
@@ -547,12 +547,15 @@ def texts(g):
             g.lang('%s.ponder.tag.%s' % (NS, name), unescape(title))
             g.lang('%s.ponder.tag.%s.description' % (NS, name), unescape(info))
         for body in re.split(r'\n    public static void ', source)[1:]:
-            title = re.search(r'\.title\(\s*%s,\s*%s\)' % (literal, literal), body)
-            if not title:
+            if not body.split('(', 1)[1].startswith('SceneBuilder'):
                 continue
+            title = re.search(r'\.title\(\s*%s,\s*%s\)' % (literal, literal), body)
+            found = re.findall(r'\.text\(\s*%s' % literal, body)
+            if not title or len(found) != body.count('.text('):
+                raise ValueError('%s: the title and all texts of %s have to be plain strings' % (path.name, body.split('(')[0]))
             key = '%s.ponder.%s.' % (NS, title.group(1))
             g.lang(key + 'header', unescape(title.group(2)))
-            for i, text in enumerate(re.findall(r'\.text\(\s*%s' % literal, body)):
+            for i, text in enumerate(found):
                 g.lang(key + 'text_%d' % (i + 1), unescape(text))
 
 

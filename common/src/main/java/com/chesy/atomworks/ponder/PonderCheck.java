@@ -30,7 +30,6 @@ import java.util.function.Consumer;
  */
 class PonderCheck implements Consumer<Minecraft> {
     private static final String[] MODE = System.getProperty("atomworks.ponder", "").split(":");
-    private static final int LONGEST_SCENE = 20 * 60 * 4;
     private static final int START_DELAY = 60;
     private static final int SETTLE = 6;
 
@@ -80,13 +79,9 @@ class PonderCheck implements Consumer<Minecraft> {
                     throw new IllegalStateException("structure is missing");
                 }
                 int total = scene.getTotalTime();
-                while (!scene.isFinished() && scene.getCurrentTime() < LONGEST_SCENE) {
+                while (!scene.isFinished() && scene.getCurrentTime() < total) {
                     place = scene.getId().getPath() + " at tick " + scene.getCurrentTime();
-                    int before = scene.getCurrentTime();
-                    scene.tick();
-                    if (scene.getCurrentTime() == before && before >= total) {
-                        break;
-                    }
+                    scene.seekToTime(scene.getCurrentTime() + 1);
                 }
                 Constants.LOG.info("Ponder scene {} is fine, {} ticks, {} key frames", scene.getId().getPath(), total, scene.getKeyframeCount());
                 plan(board, scene, total);

@@ -85,7 +85,7 @@ public final class AcceleratorScenes {
             scene.idle(6);
         }
         scene.note(70, scene.surface(MAGNETS.get(1), Direction.WEST)).colored(PonderPalette.BLUE)
-            .text("Superconducting Magnets keep fast particles on their way, so the beam gets stronger");
+            .text("Superconducting Magnets hold faster particles and make the beam stronger");
         scene.idle(80);
 
         scene.addKeyframe();

@@ -16,19 +16,12 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 public final class FusionScenes {
+    private static final float SCALE = 0.65f;
     private static final BlockPos CENTER = new BlockPos(7, 1, 6);
     private static final BlockPos CONTROLLER = new BlockPos(7, 2, 2);
     private static final List<BlockPos> PUMPS = List.of(new BlockPos(2, 1, 4), new BlockPos(2, 1, 6), new BlockPos(2, 1, 8));
 
     private FusionScenes() {
-    }
-
-    private static MachineSceneBuilder start(SceneBuilder builder, SceneBuildingUtil util, String id, String title) {
-        MachineSceneBuilder scene = new MachineSceneBuilder(builder, util);
-        builder.title(id, title);
-        scene.scaleSceneView(0.65f);
-        scene.setSceneOffsetY(-1);
-        return scene;
     }
 
     /** Turns the loose blocks into the finished reactor. */
@@ -44,7 +37,11 @@ public final class FusionScenes {
     }
 
     public static void build(SceneBuilder builder, SceneBuildingUtil util) {
-        MachineSceneBuilder scene = start(builder, util, "fusion_reactor", "Building a Fusion Reactor");
+        MachineSceneBuilder scene = new MachineSceneBuilder(builder, util);
+        scene.title("fusion_reactor", "Building a Fusion Reactor");
+        scene.scaleSceneView(SCALE);
+        scene.setSceneOffsetY(-1);
+        scene.halt(util.select().position(CONTROLLER));
         scene.plate(11);
         scene.show(util.select().fromTo(3, 1, 2, 11, 1, 10), Direction.DOWN, 20);
         scene.step(70, util.vector().topOf(5, 1, 3))
@@ -80,7 +77,10 @@ public final class FusionScenes {
     }
 
     public static void run(SceneBuilder builder, SceneBuildingUtil util) {
-        MachineSceneBuilder scene = start(builder, util, "fusion_plasma", "Lighting a Star in the Fusion Reactor");
+        MachineSceneBuilder scene = new MachineSceneBuilder(builder, util);
+        scene.title("fusion_plasma", "Starting the Fusion Reactor");
+        scene.scaleSceneView(SCALE);
+        scene.setSceneOffsetY(-1);
         Selection ring = util.select().fromTo(3, 1, 2, 11, 3, 10);
         Selection shaft = util.select().fromTo(7, 2, 0, 7, 2, 2).add(util.select().position(8, 1, 0));
         Selection output = util.select().fromTo(7, 3, 6, 7, 5, 6);

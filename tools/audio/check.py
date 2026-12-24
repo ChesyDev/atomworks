@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Measures the sounds, because levels, spectra and loop seams can be judged without ears.
 
-python3 tools/audio/check.py                      table for all sounds
-python3 tools/audio/check.py -o out.png gas_hiss  spectrograms too
+python3 tools/audio/check.py: table for all sounds
+python3 tools/audio/check.py -o out.png gas_hiss: spectrograms too
 """
 import argparse
 import math

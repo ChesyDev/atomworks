@@ -1,7 +1,6 @@
 package com.chesy.atomworks.ponder.scenes;
 
 import com.chesy.atomworks.ponder.MachineSceneBuilder;
-import com.simibubi.create.foundation.ponder.element.BeltItemElement;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.element.ElementLink;
@@ -13,6 +12,7 @@ import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
 import static com.chesy.atomworks.ponder.MachineSceneBuilder.item;
@@ -191,21 +191,41 @@ public final class HeatScenes {
         scene.world().showSection(util.select().fromTo(5, 1, 4, 5, 1, 6), Direction.NORTH);
         scene.show(util.select().fromTo(1, 1, 3, 5, 1, 3), Direction.SOUTH, 15);
         scene.addKeyframe();
-        ElementLink<BeltItemElement> first = scene.world().createItemOnBelt(start, Direction.EAST, item("silicon_wafer"));
+        scene.world().createItemOnBelt(start, Direction.EAST, item("silicon_wafer"));
         scene.idle(12);
         scene.world().createItemOnBelt(start, Direction.EAST, item("silicon_wafer"));
+        hurry(scene, etcher, 130);
         scene.idle(10);
         scene.note(70, scene.surface(etcher, Direction.WEST))
             .text("It stops items on a belt until they are done");
-        scene.idle(110);
+        scene.idle(36);
+        finish(scene, etcher, item("basic_circuit", 2));
+        scene.idle(50);
+        finish(scene, etcher, item("basic_circuit", 2));
+        scene.idle(25);
 
         scene.hand(50, scene.surface(etcher, Direction.NORTH), Pointing.RIGHT, item("garnet_lens"));
         scene.idle(7);
         scene.slot(etcher, 0, item("garnet_lens"));
-        scene.step(70, scene.surface(etcher, Direction.WEST)).colored(PonderPalette.GREEN)
+        scene.step(80, scene.surface(etcher, Direction.WEST)).colored(PonderPalette.GREEN)
             .text("A Garnet Lens makes Solar Cells, an Excimer Cell makes the traps for single atoms");
         scene.idle(20);
+        hurry(scene, etcher, 60);
         scene.world().createItemOnBelt(start, Direction.EAST, item("silicon_wafer"));
-        scene.idle(120);
+        scene.idle(58);
+        finish(scene, etcher, item("solar_cell"));
+        scene.idle(40);
+    }
+
+    /** The recipes take longer than anybody wants to watch. */
+    private static void hurry(MachineSceneBuilder scene, BlockPos etcher, int ticks) {
+        scene.ramp(etcher, ticks, (tag, value) -> tag.putInt("Duration", Math.min(40, tag.getInt("Duration"))));
+    }
+
+    /** Belts in Ponder never let go of an item that a machine holds, so the scene has to exchange it. */
+    private static void finish(MachineSceneBuilder scene, BlockPos etcher, ItemStack result) {
+        scene.stop(etcher);
+        scene.world().removeItemsFromBelt(etcher.below(2));
+        scene.world().createItemOnBelt(etcher.below(2), Direction.UP, result);
     }
 }

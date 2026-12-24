@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generates every texture, model, recipe, tag and lang file.
 
-python3 tools/build_assets.py            build all modules in tools/content
-python3 tools/build_assets.py ores gas   build only these modules, lang and tags are still merged from all
+python3 tools/build_assets.py: build all modules in tools/content
+python3 tools/build_assets.py ores gas: build only these modules, lang and tags are still merged from all
 """
 import fcntl
 import importlib

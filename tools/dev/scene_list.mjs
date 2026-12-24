@@ -58,9 +58,10 @@ async function front(game, x, z, id, options = {}) {
     await game.set(x + 3, y - 1, z + 4, 'create:andesite_casing');
     await game.set(x + 3, y, z + 3, `atomworks:${id}[facing=north${state}]`);
     if (height === 2) await game.set(x + 3, y + 1, z + 3, `atomworks:${id}[facing=north,half=upper]`);
-    await game.motor(x + 3, y, z + 4, 'north', speed);
-    if (above) await game.set(x + 3, y + height, z + 3, above);
+    // The command resets the speed of the machine, so the motor comes last.
     if (nbt) await game.command(`data merge block ${x + 3} ${y} ${z + 3} ${nbt}`);
+    if (above) await game.set(x + 3, y + height, z + 3, above);
+    await game.motor(x + 3, y, z + 4, 'north', speed);
     await game.view([x + 3.5 + distance * 0.62, y - 0.6 + height * 0.35, z + 3.5 - distance], [x + 3.5, y + height * 0.42, z + 3.5]);
     await game.ticks(wait);
     await game.shot(name);
@@ -69,7 +70,7 @@ async function front(game, x, z, id, options = {}) {
 const tank = (fluid, amount = 3000) => `{Fluid:"${fluid}",Amount:${amount}}`;
 const item = (slot, id, count = 16) => `{Slot:${slot}b,id:"${id}",count:${count}}`;
 const contents = (items, tanks) => `{Inventory:{Items:[${items.join(',')}]},Tanks:[${tanks.join(',')}]}`;
-const burner = 'create:blaze_burner[blaze=seething,facing=north]';
+const burner = 'create:blaze_burner[blaze=seething,facing=north]{isCreative:1b,fuelLevel:2,burnTimeRemaining:10000}';
 
 scenes.gas_intake = game => front(game, 100, 0, 'atmospheric_intake', {});
 scenes.gas_cryocooler = game => front(game, 110, 0, 'cryocooler', { nbt: contents([], [tank('atomworks:air')]) });
@@ -78,16 +79,16 @@ scenes.gas_column = async game => {
     await game.set(123, FLOOR, 3, burner);
     await game.set(123, FLOOR + 1, 3, 'atomworks:distillation_base[facing=north]');
     for (let i = 0; i < 5; i++) await game.set(123, FLOOR + 2 + i, 3, 'atomworks:distillation_tray');
-    await game.motor(123, FLOOR + 1, 4, 'north', 256);
     await game.command(`data merge block 123 ${FLOOR + 1} 3 ${contents([], [tank('atomworks:liquid_air', 4000)])}`);
+    await game.motor(123, FLOOR + 1, 4, 'north', 256);
     await game.view([127.4, FLOOR + 1.6, -2.4], [123.5, FLOOR + 3.4, 3.5]);
     await game.ticks(200);
     await game.shot('gas_column');
 };
 scenes.chem_electrolyzer = game => front(game, 100, 12, 'electrolyzer', { nbt: contents([item(0, 'atomworks:halite')], [tank('minecraft:water', 4000)]) });
 scenes.chem_reactor = game => front(game, 110, 12, 'chemical_reactor', { height: 2, below: burner, nbt: contents([item(3, 'atomworks:iron_dust', 1)], [tank('atomworks:nitrogen', 4000), tank('atomworks:hydrogen', 4000)]) });
-scenes.heat_arc = game => front(game, 100, 24, 'arc_furnace', { height: 2, speed: 256, nbt: contents([item(0, 'atomworks:titanium_dust')], [tank('atomworks:argon', 4000)]) });
-scenes.heat_puller = game => front(game, 110, 24, 'crystal_puller', { height: 2, speed: 256, wait: 200, nbt: contents([item(0, 'atomworks:silicon')], [tank('atomworks:argon', 4000)]) });
+scenes.heat_arc = game => front(game, 100, 24, 'arc_furnace', { height: 2, speed: 256, wait: 160, nbt: contents([item(0, 'atomworks:titanium_dust'), item(1, 'atomworks:magnesium_ingot')], [tank('atomworks:argon', 4000)]) });
+scenes.heat_puller = game => front(game, 110, 24, 'crystal_puller', { height: 2, speed: 256, wait: 400, nbt: contents([item(0, 'atomworks:silicon', 16), item(1, 'atomworks:boron_dust')], [tank('atomworks:argon', 4000)]) });
 scenes.power_turbine = game => front(game, 100, 36, 'gas_turbine', { nbt: contents([], [tank('atomworks:hydrogen', 4000)]) });
 
 const LAMPS = ['hydrogen', 'helium', 'neon', 'argon', 'krypton', 'xenon', 'radon', 'nitrogen', 'mercury', 'sodium'];
@@ -136,9 +137,9 @@ scenes.heat_etcher = async game => {
     await game.set(123, FLOOR, 27, 'create:depot');
     await game.set(123, FLOOR + 1, 28, 'create:andesite_casing');
     await game.set(123, FLOOR + 2, 27, 'atomworks:laser_etcher[facing=north]');
+    await game.command(`data merge block 123 ${FLOOR + 2} 27 ${contents([item(0, 'atomworks:ruby_lens', 1)], [])}`);
     await game.motor(123, FLOOR + 2, 28, 'north', 256);
-    await game.command(`item replace block 123 ${FLOOR} 27 container.0 with atomworks:silicon_wafer 16`);
-    await game.command(`data merge block 123 ${FLOOR + 2} 27 {Lens:{id:"atomworks:ruby_lens",count:1}}`);
+    await game.command(`data merge block 123 ${FLOOR} 27 {HeldItem:{Item:{id:"atomworks:silicon_wafer",count:16}}}`);
     await game.view([124.6, FLOOR + 0.1, 24.6], [123.5, FLOOR + 1, 27.5]);
     await game.ticks(40);
     await game.shot('laser_etcher');

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Checks the generated recipes, tags and worldgen: can everything be made in survival, is everything used, are ids and limits right.
 
-python3 tools/check_progression.py             check both loaders
-python3 tools/check_progression.py processor   print the steps to one item or fluid as well
+python3 tools/check_progression.py: check both loaders
+python3 tools/check_progression.py processor: print the steps to one item or fluid as well
 
 Vanilla, loader and Create data are read from the Gradle cache, so Gradle has to run once before.
 """

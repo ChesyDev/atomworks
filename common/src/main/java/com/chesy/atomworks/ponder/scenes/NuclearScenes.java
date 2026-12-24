@@ -46,6 +46,15 @@ public final class NuclearScenes {
         });
     }
 
+    private static void pull(MachineSceneBuilder scene, SceneBuildingUtil util, BlockPos lever, int signal) {
+        scene.world().modifyBlockEntityNBT(util.select().position(lever), AnalogLeverBlockEntity.class, tag -> tag.putInt("State", signal));
+        scene.idle(1);
+    }
+
+    private static void show(MachineSceneBuilder scene, SceneBuildingUtil util, BlockPos nixie, int strength) {
+        scene.world().modifyBlockEntityNBT(util.select().position(nixie), NixieTubeBlockEntity.class, tag -> tag.putInt("RedstoneStrength", strength));
+    }
+
     public static void reactor(SceneBuilder builder, SceneBuildingUtil util) {
         MachineSceneBuilder scene = new MachineSceneBuilder(builder, util);
         scene.title("fission_reactor", "Building a Fission Reactor");
@@ -105,7 +114,7 @@ public final class NuclearScenes {
 
     public static void control(SceneBuilder builder, SceneBuildingUtil util) {
         MachineSceneBuilder scene = new MachineSceneBuilder(builder, util);
-        scene.title("fission_control", "Keeping a Fission Reactor under Control");
+        scene.title("fission_control", "Controlling a Fission Reactor");
         BlockPos core = util.grid().at(3, 1, 3);
         BlockPos drive = core.west();
         BlockPos lever = drive.west();
@@ -119,20 +128,20 @@ public final class NuclearScenes {
             .text("A strong reaction makes a Core very hot");
         scene.idle(80);
 
-        scene.show(util.select().position(drive), Direction.EAST, 10);
-        scene.show(util.select().position(lever), Direction.EAST, 10);
-        scene.idle(5);
+        scene.show(util.select().position(drive), Direction.EAST, 15);
+        scene.step(60, util.vector().topOf(drive))
+            .text("A Control Rod Drive next to it can slow the reaction down");
+        scene.idle(70);
+        scene.show(util.select().position(lever), Direction.EAST, 15);
         for (int signal = 1; signal <= 10; signal++) {
-            int state = signal;
-            scene.world().modifyBlockEntityNBT(util.select().position(lever), AnalogLeverBlockEntity.class, tag -> tag.putInt("State", state));
-            scene.idle(1);
+            pull(scene, util, lever, signal);
         }
         scene.effects().indicateRedstone(lever);
         scene.sync(drive, tag -> tag.putInt("Signal", 10));
         react(scene, core, 60, 0.45f, 560);
-        scene.step(80, scene.surface(drive, Direction.NORTH)).colored(PonderPalette.RED)
-            .text("A Control Rod Drive next to it slows the reaction down. The stronger the Redstone signal, the deeper goes the rod");
-        scene.idle(100);
+        scene.step(70, util.vector().centerOf(lever)).colored(PonderPalette.RED)
+            .text("The stronger the Redstone signal, the deeper goes the rod");
+        scene.idle(80);
 
         scene.show(util.select().fromTo(3, 2, 3, 4, 2, 6).add(util.select().fromTo(3, 1, 5, 3, 1, 5)).add(util.select().position(5, 1, 6)), Direction.DOWN, 15);
         scene.openPump(util.grid().at(3, 2, 4));
@@ -143,21 +152,18 @@ public final class NuclearScenes {
 
         scene.show(util.select().fromTo(3, 1, 1, 3, 1, 2), Direction.SOUTH, 10);
         scene.world().toggleRedstonePower(util.select().position(3, 1, 2));
-        scene.world().modifyBlockEntityNBT(util.select().position(nixie), NixieTubeBlockEntity.class, tag -> tag.putInt("RedstoneStrength", 7));
+        show(scene, util, nixie, 7);
         scene.step(70, util.vector().centerOf(nixie))
             .text("A Comparator reads the temperature");
         scene.idle(80);
 
         for (int signal = 9; signal >= 0; signal--) {
-            int state = signal;
-            scene.world().modifyBlockEntityNBT(util.select().position(lever), AnalogLeverBlockEntity.class, tag -> tag.putInt("State", state));
-            scene.idle(1);
+            pull(scene, util, lever, signal);
         }
         scene.sync(drive, tag -> tag.putInt("Signal", 0));
         react(scene, core, 100, 1.4f, 1190);
         for (int strength = 8; strength <= 14; strength++) {
-            int shown = strength;
-            scene.world().modifyBlockEntityNBT(util.select().position(nixie), NixieTubeBlockEntity.class, tag -> tag.putInt("RedstoneStrength", shown));
+            show(scene, util, nixie, strength);
             scene.idle(12);
             if (strength == 8) {
                 scene.step(100, scene.surface(core, Direction.UP)).colored(PonderPalette.RED)

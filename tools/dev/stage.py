@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Keeps a second copy of the project that always compiles, so tests can run while other people edit.
 
-stage.py [unit]   Copies the working tree, then replaces every package that does not compile by its last good version.
-                  With a unit such as content/gas its errors are printed and stop the run instead.
+stage.py [unit]: Copies the working tree, then replaces every package that does not compile by its last good version.
+    With a unit such as content/gas its errors are printed and stop the run instead.
 
 gametest.py uses build() directly.
 """
