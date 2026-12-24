@@ -1,6 +1,6 @@
 ---
 name: minecraft-textures
-description: Draw or fix 16x16 Minecraft textures for blocks, items and fluids that look like they belong in the game. Use for storage blocks, ores, casings, tools, ingots, dusts, gems, machine parts, fluids and any request such as "better texture", "texture looks confusing", "too noisy" or "make it look vanilla".
+description: Draw or fix 16x16 Minecraft textures for blocks, items, tools, armour and fluids that look like they belong in the game. Use for storage blocks, ores, casings, tools, worn armour, ingots, dusts, gems, machine parts, fluids and any request such as "better texture", "texture looks confusing", "too noisy" or "make it look vanilla".
 ---
 
 # Minecraft textures
@@ -61,7 +61,23 @@ The most common reason for "it looks weird" is a texture that was built with a r
 - **Raw ore:** two or three lumps with a dark gap between them. Every lump is light at its upper left, the brush breaks up the light. Grains of a second colour tell the minerals apart. Smooth shading looks like a potato.
 - **Crystal:** build it from facets with one tone each, points at the top, uneven feet. Neighbour crystals have different heights. A flat bottom looks like a skyline, round tips like candles.
 - **Chip and board:** tilted, with legs on the front edge. Flat from above looks like an icon.
-- **Tools:** the size of the game's tools. A head that touches the border looks swollen.
+
+## Tools and armour
+
+Measured on 170 tools and 150 armour icons of the game and three mods: 7 to 17 colours, tools fill 0.20 to 0.45 of the slot, armour 0.30 to 0.65.
+
+Players know tools by their outline, so keep the proportions of the game and be creative with colour and details.
+
+- **Handle:** on the diagonal from the lower left, one light pixel between two dark ones, in two calm tones. A small cap of the head metal at the lower end.
+- **Head:** one metal with a closed dark outline. A second colour only at the working edge or the tips.
+- **Pickaxe:** the bow comes from steps of 5, 3 and 2 pixels. Equal steps look like a pipe, too much bow like a banana.
+- **Axe:** a bar across the end of the handle whose upper left end widens to the blade. The edge runs along the handle and is the lightest part. Without the narrow neck it looks like a mushroom.
+- **Shovel:** an oval along the handle. A square looks like a hammer.
+- **Sword:** the blade is 3 to 5 pixels wide, light above the middle line and dark below it. The guard is as dark as the outline or has the second colour.
+- **Armour icon:** draw the left half and mirror it, the right half is one tone darker. Dark armpits separate sleeves and body. One accent colour in one or two places.
+- **Worn sheet:** one calm colour, one light patch at the upper left of a face, dark joints, one accent. Stripes in a third colour look like a toy. Highlights keep the hue of the metal, because white turns grey in the shade.
+
+`equipment.py` has `handle`, `folded` (draws the half above the handle, adds the shaded half) and `mirrored` for this.
 
 ## Blocks
 
@@ -105,4 +121,4 @@ python3 .claude/skills/minecraft-textures/scripts/check_textures.py metal textur
 python3 .claude/skills/minecraft-textures/scripts/check_textures.py item textures/item/*.png --sheet items.png
 ```
 
-Kinds: `item`, `metal`, `crystal`, `ore` (give the overlay, stone is added), `tile`, `casing`. It prints every value outside the limits. Always open the sheet and judge it by eye too, the numbers only catch the worst cases. Then check in the real game, see the `atomworks-art` skill.
+Kinds: `item`, `gear` (tools and armour), `metal`, `crystal`, `ore` (give the overlay, stone is added), `tile`, `casing`. It prints every value outside the limits. Always open the sheet and judge it by eye too, the numbers only catch the worst cases. Then check in the real game, see the `atomworks-art` skill.

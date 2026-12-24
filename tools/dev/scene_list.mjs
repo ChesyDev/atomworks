@@ -48,6 +48,28 @@ scenes.ores = async game => {
     await wall(game, 0, 60, [...ids, 'nether_cinnabar_ore', 'nether_sulfur_ore', 'end_iridosmine_ore'].map(id => 'atomworks:' + id), 11, 'ores');
 };
 
+// Tools in item frames below the iron ones of the game, both armour sets on stands beside them.
+scenes.gear = async game => {
+    const x = 0, z = 120, y = FLOOR + 1;
+    await pad(game, x, z - 5, 10, 8);
+    await game.command(`kill @e[type=!minecraft:player,x=${x},y=${y},z=${z},distance=..16]`);
+    await game.fill(x, FLOOR, z + 1, x + 9, FLOOR + 3, z + 1, 'minecraft:dark_oak_planks');
+    const kinds = ['sword', 'pickaxe', 'axe', 'shovel', 'hoe'];
+    const rows = [['minecraft:iron_', kinds], ['atomworks:titanium_', kinds], ['atomworks:tungsten_carbide_', kinds.slice(0, 4)]];
+    for (const [row, [prefix, list]] of rows.entries())
+        for (const [i, kind] of list.entries())
+            await game.command(`summon minecraft:item_frame ${x + 4 - i} ${FLOOR + 3 - row} ${z} {Facing:2b,Invisible:1b,Item:{id:"${prefix}${kind}",count:1}}`);
+    const stand = (at, turn, set, hand) => game.command(`summon minecraft:armor_stand ${x + at} ${FLOOR} ${z + 0.1} {ShowArms:1b,NoBasePlate:1b,Rotation:[${turn}f,0f],`
+        + 'Pose:{RightArm:[-20f,0f,8f],LeftArm:[-5f,0f,-6f]},HandItems:[{id:"' + hand + '",count:1},{}],'
+        + 'ArmorItems:[' + ['boots', 'leggings', 'chestplate', 'helmet'].map(piece => `{id:"${set}_${piece}",count:1}`).join(',') + ']}');
+    await stand(9.2, 160, 'atomworks:titanium', 'atomworks:titanium_sword');
+    await stand(7.6, 160, 'atomworks:hazmat', 'atomworks:tungsten_carbide_pickaxe');
+    await stand(6.0, 20, 'atomworks:titanium', 'atomworks:titanium_axe');
+    await game.ticks(10);
+    await game.view([x + 5.3, FLOOR + 0.1, z - 3.6], [x + 5.3, FLOOR + 1.5, z + 1]);
+    await game.shot('gear');
+};
+
 // Machine with its shaft at the back (south), seen from the front left.
 async function front(game, x, z, id, options = {}) {
     const { speed = 128, height = 1, nbt = '', below, above, state = '', distance = 2.6, name = id, wait = 60, up = 0 } = options;

@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw
 
 LIMITS = {
     'item': {'colors': (4, 18), 'range': 0.62, 'step': 0.17, 'coverage': (0.12, 0.68), 'dark': 0.16},
+    'gear': {'colors': (4, 20), 'range': 0.78, 'step': 0.21, 'coverage': (0.18, 0.68), 'dark': 0.18},
     'metal': {'colors': (4, 14), 'range': 0.48, 'step': 0.11},
     'crystal': {'colors': (4, 9), 'range': 0.40, 'step': 0.10},
     'ore': {'colors': (4, 24), 'range': 0.46, 'step': 0.105, 'coverage': (0.18, 0.38)},
@@ -35,7 +36,7 @@ def stone():
 def load(path, kind):
     a = np.asarray(Image.open(path).convert('RGBA'))[:16, :16].astype(int)
     coverage = float((a[..., 3] > 0).mean())
-    if kind in ('ore', 'item'):
+    if kind in ('ore', 'item', 'gear'):
         alpha = a[..., 3:] / 255
         rgb = (a[..., :3] * alpha + (stone() if kind == 'ore' else 139) * (1 - alpha)).round().astype(np.uint8)
     else:
@@ -46,7 +47,7 @@ def load(path, kind):
 def measure(rgb, kind, alpha):
     lab = oklab(rgb)
     light = lab[..., 0]
-    if kind == 'item':
+    if kind in ('item', 'gear'):
         pad = np.pad(alpha, 1)
         inner = alpha & pad[:-2, 1:-1] & pad[2:, 1:-1] & pad[1:-1, :-2] & pad[1:-1, 2:]
         steps = []
@@ -105,7 +106,7 @@ def main():
             print('%-28s %2d colours  range %.3f  step %.3f  %s' % (Path(file).stem, values['colors'], values['range'], values['step'], '; '.join(found) or 'ok'))
     print('%d of %d textures are inside the limits' % (len(items) - bad, len(items)))
     if args.sheet:
-        sheet(items, args.sheet, 1 if args.kind == 'item' else 3)
+        sheet(items, args.sheet, 1 if args.kind in ('item', 'gear') else 3)
     return 1 if bad else 0
 
 

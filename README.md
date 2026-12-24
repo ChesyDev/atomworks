@@ -41,10 +41,12 @@ Minecraft 1.21.1, NeoForge and Fabric.
 
 **And more.** A periodic table handbook that fills up as you find elements, an element display wall, gas discharge lamps, a Bunsen burner with real flame colours, radiation with a hazmat suit and a Geiger counter, canisters, a hydrogen jetpack, a plasma cutter, titanium and tungsten carbide gear, connected casings, Ponder scenes, and advancements.
 
+![Tools and armour](docs/images/gear.jpg)
+
 | | |
 |---|---|
 | ![Items](docs/images/inventory.jpg) | ![Periodic Handbook](docs/images/handbook.jpg) |
-| ![Storage blocks with the element symbol](docs/images/blocks.jpg) | ![Ores](docs/images/ores.jpg) |
+| ![Storage blocks](docs/images/blocks.jpg) | ![Ores](docs/images/ores.jpg) |
 | ![Particle accelerator](docs/images/accelerator.jpg) | ![Gas lamps](docs/images/lamps.jpg) |
 
 ![Ponder scenes](docs/images/ponder.jpg)
