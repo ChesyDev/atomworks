@@ -339,7 +339,3 @@ def track(w=5, h=12):
     c = Canvas(w, h, '#0d0e13')
     c.vline(w - 1, 0, h, LAB_LIGHT)
     return c
-
-
-def hexes(value):
-    return hex_rgb(value)

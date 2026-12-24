@@ -3,6 +3,7 @@ import math
 
 import numpy as np
 
+from .brush import CHUNKS, field
 from .core import Canvas, from_oklch, oklch
 
 SIZE = 16
@@ -164,50 +165,52 @@ def disc(cx, cy, r):
     return s, at
 
 
-# The three basic shapes stay the same for every metal, players know them from Minecraft, Create and other mods.
+# The basic shapes stay the same for every metal, players know them from Minecraft, Create and other mods.
+# 0 to 2 outline, 3 and 4 front, 5 end, 6 top, 7 lit edge, 8 glint. The glint is rare, a white edge all around looks like plastic.
 INGOT = [
     '................',
     '................',
-    '.........222....',
-    '.......2266622..',
-    '.....22666666622',
-    '...2266666666881',
-    '.226666666688551',
-    '2886666668844540',
-    '2558866884433400',
-    '155558844333300.',
-    '1555584433300...',
-    '.1455743300.....',
-    '..1456300.......',
-    '...1100.........',
+    '.........2221...',
+    '......22266671..',
+    '....222666666671',
+    '..22666666666741',
+    '.287666666677440',
+    '2587666777433440',
+    '2558877433333440',
+    '255558743333400.',
+    '.2555743333400..',
+    '..155743300.....',
+    '...14500........',
+    '....000.........',
 ]
 PLATE = [
     '................',
     '................',
     '................',
-    '.........222....',
-    '.......2266622..',
-    '.....22666666622',
-    '...2266666666881',
-    '.226666666688400',
-    '28866666688400..',
-    '144886688400....',
-    '.004488400......',
-    '...004400.......',
-    '.....00.........',
+    '..........22....',
+    '.......222671...',
+    '....2226666671..',
+    '.22266666666671.',
+    '.286666666666651',
+    '..28666666667750',
+    '...187667777500.',
+    '....187775500...',
+    '.....1155000....',
+    '......000.......',
 ]
 NUGGET = [
-    '.....222........',
-    '....2876122.....',
-    '....28766561....',
-    '....17665441....',
-    '.....1655440....',
-    '......154430....',
-    '.......1000.....',
+    '.......22.......',
+    '......2672......',
+    '.....276661.....',
+    '.....2866740....',
+    '.....1887440....',
+    '......155430....',
+    '.......14300....',
+    '........00......',
 ]
 HEAP = [
     '.......22.......',
-    '......2861......',
+    '......2761......',
     '.....267651.....',
     '....27656541....',
     '...2765675441...',
@@ -218,70 +221,47 @@ HEAP = [
     '....11443300....',
     '......0000......',
 ]
-# Glowing grains of radioactive metals.
-SPARKS = {
-    'ingot': ((10, 4), (5, 6), (6, 6), (9, 6), (3, 10), (9, 9)),
-    'plate': ((10, 5), (6, 7), (7, 7), (4, 8), (9, 7)),
-    'nugget': ((7, 6), (8, 8)),
-    'dust': ((8, 5), (5, 8), (9, 8), (4, 11), (7, 11), (11, 10)),
-}
+# Glowing grains in the dust of radioactive metals.
+SPARKS = ((8, 5), (5, 8), (9, 8), (4, 11), (7, 11), (11, 10), (6, 11))
 
 
-def sheen(s, first=-4, tones=(6, 7)):
-    """Two bands of light across the top, the way polished copper has them."""
-    top, light = tones
-    for y in range(SIZE):
-        for x in range(SIZE):
-            if s.ix[y, x] == top:
-                along = x - 2 * y - first
-                s.ix[y, x] = light if 0 <= along < 3 or 5 <= along < 6 else 5 if 6 <= along < 9 else top
-    return s
-
-
-def roughen(s, spots):
-    for x, y in spots:
-        if s.ix[y, x] in (4, 5, 6, 7):
-            s.ix[y, x] -= 1
-    return s
-
-
-def sparkle(s, shape, core=1):
-    for x, y in SPARKS[shape]:
-        if s.ix[y, x] > 2:
-            s.set(x, y, 7 if s.ix[y, x] > 4 else 5, core)
+def finished(rows, top, finish, seed):
+    """Polished metal gets bands of light, rough metal some dents, a radioactive one glowing grains of material 1."""
+    s = Sprite().art(rows, 0, top)
+    noise = field(seed, CHUNKS, 0.3)
+    if finish == 'polished':
+        across = np.add.outer(np.arange(SIZE), np.arange(SIZE))
+        flat = s.ix == 6
+        s.ix[flat & np.isin(across, (11, 12, 17))] = 7
+        s.ix[flat & np.isin(across, (14, 15))] = 5
+    elif finish == 'rough':
+        flat = np.isin(s.ix, (4, 5, 6))
+        s.ix[flat & (noise < -0.75)] -= 1
+        s.ix[flat & (noise > 1.1)] += 1
+    elif finish == 'glow':
+        places = sorted(((noise[y, x], int(y), int(x)) for y, x in np.argwhere(np.isin(s.ix, (4, 5, 6)))), reverse=True)
+        for n, (_, y, x) in enumerate(places[:max(3, len(places) // 8)]):
+            s.set(x, y, 8 if n < len(places) // 30 else 7 if s.ix[y, x] == 6 else 6, 1)
     return s
 
 
 def ingot(finish='plain'):
-    s = Sprite().art(INGOT)
-    if finish == 'polished':
-        sheen(s)
-    elif finish == 'rough':
-        roughen(s, ((10, 3), (8, 4), (12, 4), (6, 5), (9, 5), (4, 6), (7, 6), (11, 5), (5, 7), (8, 7), (12, 9), (8, 11), (3, 10), (10, 10)))
-    elif finish == 'glow':
-        sparkle(s, 'ingot')
-    return s
+    return finished(INGOT, 0, finish, 5)
 
 
 def plate(finish='plain'):
-    s = Sprite().art(PLATE)
-    if finish == 'polished':
-        sheen(s, -6)
-    elif finish == 'rough':
-        roughen(s, ((10, 4), (8, 5), (12, 5), (6, 6), (10, 6), (4, 7), (8, 7), (3, 8), (6, 8), (5, 9)))
-    elif finish == 'glow':
-        sparkle(s, 'plate')
-    return s
+    return finished(PLATE, 0, finish, 5)
 
 
 def nugget(finish='plain'):
-    s = Sprite().art(NUGGET, 0, 4)
-    return sparkle(s, 'nugget') if finish == 'glow' else s
+    return finished(NUGGET, 3, finish, 3)
 
 
 def dust(finish='plain'):
     s = Sprite().art(HEAP, 0, 3)
-    return sparkle(s, 'dust') if finish == 'glow' else s
+    for x, y in SPARKS if finish == 'glow' else ():
+        s.set(x, y, 7 if s.ix[y, x] > 4 else 5, 1)
+    return s
 
 
 EMPTY_TRAP = ['11122211', '11222111', '12221111', '12211112', '11111122', '11111222', '11112221', '11122211']

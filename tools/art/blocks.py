@@ -73,12 +73,6 @@ def metal(color, contrast=1.0):
     return shades
 
 
-def vivid(color, boost=1.6, least=0.09):
-    """Stronger version of an element color for things that glow."""
-    l, c, h = oklch(color)
-    return from_oklch(max(l, 0.62), max(c * boost, least), h)
-
-
 def padded(c):
     """Fills unused space with the nearest used pixel, else mipmaps mix clear pixels into the parts of a texture sheet."""
     used = np.argwhere(c.px[..., 3] > 0)

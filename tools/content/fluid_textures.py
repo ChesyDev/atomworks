@@ -58,7 +58,7 @@ STILL, DOWN, FAST = (0, 0), (0, -16), (0, -32)
 
 def liquid(flow):
     """Short horizontal ripples."""
-    palette = [('#c3cad4', 186), ('#cfd6de', 190), ('#dbe1e7', 196), ('#eef2f5', 208), ('#ffffff', 224)]
+    palette = [('#cdd4dc', 190), ('#d5dbe2', 192), ('#dde2e8', 196), ('#ecf0f3', 206), ('#ffffff', 220)]
     if flow:
         return paint(palette, (0.16, 0.66, 0.86, 0.96), ((Noise(1, 8, 3), 0.6, DOWN), (Noise(2, 16, 4), 0.4, FAST)), True)
     return paint(palette, (0.16, 0.66, 0.86, 0.96), ((Noise(1, 3, 8, 5), 0.5, STILL), (Noise(2, 4, 16, 6), 0.5, STILL)))
@@ -66,10 +66,10 @@ def liquid(flow):
 
 def gas(flow):
     """Soft drifting haze, more air than color."""
-    palette = [('#dfe3e9', 118), ('#e7ebef', 130), ('#eff2f5', 143), ('#f8f9fb', 158), ('#ffffff', 174)]
+    palette = [('#e6eaee', 136), ('#ebeff2', 139), ('#f1f4f6', 143), ('#f8fafb', 149), ('#ffffff', 158)]
     if flow:
         return paint(palette, (0.22, 0.52, 0.78, 0.94), ((Noise(4, 4, 2), 0.6, DOWN), (Noise(5, 7, 3), 0.4, FAST)), True)
-    return paint(palette, (0.22, 0.52, 0.78, 0.94), ((Noise(4, 2, 4, 4), 0.6, (16, 0)), (Noise(5, 4, 7, 5), 0.4, (-16, 0))))
+    return paint(palette, (0.22, 0.52, 0.78, 0.94), ((Noise(9, 3, 8, 4), 0.55, (16, 0)), (Noise(14, 4, 16, 5), 0.45, (-16, 0))))
 
 
 def cryo(flow):
@@ -90,10 +90,10 @@ def cryo(flow):
 
 def molten(flow):
     """Glowing blotches of different heat."""
-    palette = [('#aba39c', 255), ('#c4bbb1', 255), ('#dbd3c7', 255), ('#efe8dc', 255), ('#fffdf4', 255)]
+    palette = [('#b9b1a7', 255), ('#cbc3b8', 255), ('#ddd5c9', 255), ('#eee7db', 255), ('#fffdf4', 255)]
     if flow:
         return paint(palette, (0.2, 0.52, 0.8, 0.95), ((Noise(11, 6, 5), 0.55, DOWN), (Noise(12, 11, 8), 0.45, DOWN)), True)
-    return paint(palette, (0.2, 0.52, 0.8, 0.95), ((Noise(11, 6, 6, 4), 0.5, STILL), (Noise(12, 11, 11, 5), 0.5, STILL)))
+    return paint(palette, (0.2, 0.52, 0.8, 0.95), ((Noise(11, 5, 6, 4), 0.55, STILL), (Noise(12, 9, 10, 5), 0.45, STILL)))
 
 
 def metal(flow):
@@ -106,9 +106,9 @@ def metal(flow):
 
 def slurry(flow):
     """Mud with a few grains that drift along."""
-    palette = [('#a9a5a1', 255), ('#bcb8b4', 255), ('#cdc9c5', 255), ('#dedbd7', 255), ('#f4f2ef', 255)]
+    palette = [('#b8b4b0', 255), ('#c1bdb9', 255), ('#cac6c2', 255), ('#d5d1cd', 255), ('#e6e3e0', 255)]
     rnd = np.random.default_rng(52)
-    grains = [(int(rnd.integers(16)), int(rnd.integers(16)), 0 if n % 3 else 4) for n in range(12)]
+    grains = [(int(rnd.integers(16)), int(rnd.integers(16)), 0 if n % 3 else 4) for n in range(6)]
 
     def sparks(index, f):
         for x, y, tone in grains:
@@ -116,7 +116,7 @@ def slurry(flow):
 
     if flow:
         return paint(palette, (0.12, 0.5, 0.85, 0.99), ((Noise(17, 5, 3), 0.6, DOWN), (Noise(18, 10, 5), 0.4, DOWN)), True, sparks)
-    return paint(palette, (0.12, 0.5, 0.85, 0.99), ((Noise(17, 4, 5, 4), 0.6, (-16, 0)), (Noise(18, 7, 10, 5), 0.4, (-16, 0))), sparks=sparks)
+    return paint(palette, (0.12, 0.5, 0.85, 0.99), ((Noise(17, 3, 6, 4), 0.55, (-16, 0)), (Noise(18, 5, 12, 5), 0.45, (-16, 0))), sparks=sparks)
 
 
 KINDS = {'gas': (gas, 4), 'liquid': (liquid, 3), 'cryo': (cryo, 4), 'molten': (molten, 4), 'metal': (metal, 4), 'slurry': (slurry, 4)}

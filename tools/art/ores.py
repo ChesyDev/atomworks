@@ -1,59 +1,117 @@
-"""Ore overlays: a few clear crystals, each mineral with its own shape. Rules: .claude/skills/minecraft-textures."""
+"""Ore overlays. The pieces sit in a hollow of the rock: dark rock above them, light rock below. Rules: .claude/skills/minecraft-textures."""
+import math
+
+import numpy as np
+
 from . import palette
-from .core import Canvas, mix_lab
+from .brush import SIZE
+from .core import Canvas, mix_lab, oklch
 
-# Places for the crystals, chosen by eye so that no row or column fills up. The first ones get the big stamps.
-SPOTS = ((1, 2), (9, 1), (5, 6), (11, 7), (1, 10), (8, 11), (12, 12))
+# Rock tones for the rim of the hollow, in the shadow and in the light.
+RIMS = {'stone': ('#686868', '#979797'), 'deepslate': ('#39393e', '#6a6a6e'), 'netherrack': ('#4a1a1a', '#8c4040'), 'end_stone': ('#c4c58a', '#f0f3bd')}
+SHADED, LIT, ACCENT = 1, 2, 8
+# Large and small pieces of each form. Tones go from 3 (dark, always at the top) to 7.
+FORMS = {
+    'lump': (['..344./.35664/345675/.4455.', '.3344./345664/.4565.', '.334./35664/.455.', '.344/3566/.45.'], ['.34/356/.4.', '34./466', '34/56', '344/.5.']),
+    'nodule': (['..33../.3456./344665/.45665/..44..', '.334./34465/45665/.454.', '.33./3464/4565/.44.'], ['.3./454/.5.', '34/56', '34/45']),
+    'cube': (['3344/3566/4567/.556', '3344./35665/45675/.4556', '344/356/456'], ['34/46', '344/465', '34/45']),
+    'needle': (['...3/..36/..46/.36./.45./35../4...', '..34/..46/.36./.45./35../4...', '..3/.36/.45/35./4..'], ['.3/36/45/4.', '.3/46/5.', '3/5/4']),
+    'sheet': (['..3344/.35665/4455../.35664/..455.', '.3344./356654/.455..', '..344./.4665./3445../.5664.'], ['.334/3565', '344/.56', '3344/.55.']),
+    'speck': (['.34/366/.5.', '34./465', '.34/365/.4.'], ['34/45', '34/.5', '34', '3/5', '.3/45']),
+    'gem': (['..3../.346./34675/.4655/..55.', '.33./3465/3475/.55.', '.34./3465/4675/.465/..5.'], ['.3./346/.5.', '34/56/.5', '.3/46/5.']),
+    'blade': (['....33/..3465/.3565./3465../.55...', '...34/.3465/3565./.45..', '..334/.3565/.45..'], ['.34/35.', '..3/346/.5.', '34/5.']),
+}
 
 
-def shades(id):
-    """Shades 0 to 6 from the dark rim to the glint, the same colors as the raw item."""
-    body, shadow, spots = palette.MINERALS.get(id) or (*palette.CRYSTALS[id], None)
-    ramp = palette.gem_ramp(body, shadow)
-    return [ramp[0], ramp[1], ramp[3], ramp[4], ramp[5], ramp[6], ramp[7]], spots or ramp[8]
+def scatter(seed, form, large, small, grains):
+    """Index picture: 0 is untouched rock."""
+    rnd = np.random.default_rng(seed)
+    ix, taken, centers = np.zeros((SIZE, SIZE), int), np.zeros((SIZE, SIZE), bool), []
+    for n in range(large + small):
+        pool, best = FORMS[form][0 if n < large else 1], None
+        for _ in range(60):
+            rows = pool[(n + int(rnd.integers(2))) % len(pool)].split('/')
+            width = max(map(len, rows))
+            if rnd.random() < 0.5:
+                rows = [row.ljust(width, '.')[::-1] for row in rows]
+            left, top = int(rnd.integers(SIZE)), int(rnd.integers(SIZE))
+            pixels = [((left + dx) % SIZE, (top + dy) % SIZE, ch) for dy, row in enumerate(rows) for dx, ch in enumerate(row) if ch != '.']
+            if any(taken[y, x] for x, y, _ in pixels):
+                continue
+            cx, cy = left + width / 2, top + len(rows) / 2
+            space = min((math.hypot((cx - a + 8) % SIZE - 8, (cy - b + 8) % SIZE - 8) for a, b in centers), default=SIZE)
+            if best is None or space > best[0]:
+                best = space, pixels, (cx, cy)
+        if best is None:
+            continue
+        centers.append(best[2])
+        for x, y, ch in best[1]:
+            ix[y, x] = int(ch)
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    taken[(y + dy) % SIZE, (x + dx) % SIZE] = True
+    return hollow(sprinkle(ix, rnd, grains), rnd)
 
 
-def scatter(id, stamps, spots=SPOTS, flip=False, turn=False):
-    """Puts the stamps on the spots in turn. Digits are shades, a star is the second mineral."""
-    ramp, accent = shades(id)
-    c = Canvas(16, 16)
-    for n, (x, y) in enumerate(spots):
-        rows = stamps[n % len(stamps)].split('/')
-        w, h = max(map(len, rows)), len(rows)
-        if turn:
-            x, y = y, x
-        if flip:
-            x = 16 - x - w
-        x, y = max(0, min(16 - w, x)), max(0, min(16 - h, y))
-        for dy, row in enumerate(rows):
-            for dx, ch in enumerate(row):
-                if ch != '.':
-                    c.set(x + dx, y + dy, accent if ch == '*' else ramp[int(ch)])
+def sprinkle(ix, rnd, grains):
+    """Grains of the second mineral, single or as a pair, never in the bright middle of a piece."""
+    places, used = [(int(x), int(y)) for y, x in np.argwhere((ix >= 4) & (ix <= 6))], []
+    rnd.shuffle(places)
+    for x, y in places:
+        if len(used) == grains:
+            break
+        if all(abs(x - a) + abs(y - b) > 3 for a, b in used):
+            used.append((x, y))
+            ix[y, x] = ACCENT
+            if rnd.random() < 0.4 and ix[y, (x + 1) % SIZE] >= 4:
+                ix[y, (x + 1) % SIZE] = ACCENT
+    return ix
+
+
+def hollow(ix, rnd):
+    """Shades the rock around the pieces, with gaps so that it does not become an outline."""
+    piece, result = ix > LIT, ix.copy()
+    for y in range(SIZE):
+        for x in range(SIZE):
+            if piece[y, x]:
+                continue
+            below, above, corner = piece[(y + 1) % SIZE, x], piece[y - 1, x], piece[(y + 1) % SIZE, (x + 1) % SIZE]
+            if below and rnd.random() < 0.75 or not above and corner and rnd.random() < 0.35:
+                result[y, x] = SHADED
+            elif above and rnd.random() < 0.7:
+                result[y, x] = LIT
+    return result
+
+
+def colors(id, rock):
+    body, shadow, second = palette.MINERALS.get(id) or (*palette.CRYSTALS[id], None)
+    light = oklch(body)[0]
+    lift = min(0.8, 0.14 / max(0.001, 1 - light))
+    if rock == 'deepslate' and light < 0.62:
+        body, shadow = mix_lab(body, '#ffffff', 0.16), mix_lab(shadow, body, 0.18)
+    steps = [mix_lab(shadow, body, t) for t in (0.22, 0.48, 0.76, 1)] + [mix_lab(body, '#ffffff', lift)]
+    return dict(zip((SHADED, LIT, 3, 4, 5, 6, 7, ACCENT), (*RIMS[rock], *steps, second or mix_lab(body, '#ffffff', 0.85))))
+
+
+def draw(id, rock, seed, form, large=4, small=5, grains=0):
+    c, tones = Canvas(SIZE, SIZE), colors(id, rock)
+    ix = scatter(seed, form, large, small, grains)
+    for y in range(SIZE):
+        for x in range(SIZE):
+            if ix[y, x]:
+                c.set(x, y, tones[ix[y, x]])
     return c
 
 
-ORES = {
-    'bauxite': lambda: scatter('bauxite', ['.43./5*32/4321/.21.', '.4./432/.21', '43./*32/.21']),
-    'cassiterite': lambda: scatter('cassiterite', ['..5./.5*3/5432/.321/..1.', '.5./432/.1.', '.54./*321/.21.'], flip=True),
-    'galena': lambda: scatter('galena', ['5554/5443/5432/4322', '554/543/432', '55/43'], turn=True),
-    'ilmenite': lambda: scatter('ilmenite', ['...54/..5*3/.432./3*1../1....', '..54/.4*2/321.', '.54/432/21.']),
-    'chromite': lambda: scatter('chromite', ['.54./5*32/.321', '54/32', '.5/43/21', '5*3/.21'], spots=SPOTS + ((5, 2), (4, 13))),
-    'pentlandite': lambda: scatter('pentlandite', ['.553./55432/54*21/.321.', '.54/543/321', '554/4*2/.1.'], flip=True, turn=True),
-    'wolframite': lambda: scatter('wolframite', ['54/5*/43/32/*2/21', '.54/.*3/.32/.21', '54/43/32/21']),
-    'molybdenite': lambda: scatter('molybdenite', ['.555./55443/.3322', '.554/5432/.32.', '554/.32'], flip=True),
-    'monazite': lambda: scatter('monazite', ['.5/54/43/32', '54/43/.2', '.54/543/.2.', '5/4/2'], spots=SPOTS + ((6, 2), (5, 13)), turn=True),
-    'pitchblende': lambda: scatter('pitchblende', ['.44./4*32/3321/.11.', '.43/4*2/321', '44./3*2/.21'], flip=True),
-    'coltan': lambda: scatter('coltan', ['.554/5432/432*/.21.', '554/432/3*1', '54/32/21']),
-    'zircon': lambda: scatter('zircon', ['.5./554/543/432/.2.', '.5./543/.2.', '.5/54/43/.2'], turn=True, flip=True),
-    'lepidolite': lambda: scatter('lepidolite', ['.5555/44432/.5554/33321', '.555/4432/3321', '555/432'], flip=True),
-    'barite': lambda: scatter('barite', ['...5./..554/.5543/5443./.32..', '..5/.54/543/.2.', '.55/544/.3.']),
-    'halite': lambda: scatter('halite', ['5554/5443/5432/4322', '554/543/432', '554/432'], flip=True),
-    'sylvite': lambda: scatter('sylvite', ['.55./5544/5432/.32.', '.54/543/.32', '55/43']),
-    'fluorite': lambda: scatter('fluorite', ['..5../.554./55432/.432./..2..', '.5./543/.2.', '.55./5432/.32.'], turn=True),
-    'borax': lambda: scatter('borax', ['5.5./5454/4343/4343/3232', '5.5/454/343/232', '55/43/32']),
-    'apatite': lambda: scatter('apatite', ['.55./5443/5432/5432/.32.', '.5./543/432/.2.', '55/43/32'], flip=True),
-    'stibnite': lambda: scatter('stibnite', ['5...4/.5..3/..543/44432/...21', '5..4/.543/.432', '.5./.4./432'], flip=True),
-    'cinnabar': lambda: scatter('cinnabar', ['..55/.554/5543/443./32..', '.55/543/32.', '.5/54/32']),
-    'native_sulfur': lambda: scatter('sulfur', ['.55./5554/5443/.332', '.55/544/.32', '55/43'], flip=True, turn=True),
-    'iridosmine': lambda: scatter('iridosmine', ['.5554/54432/.332.', '.554/5432/.21.', '554/.32'], flip=True),
+# Mineral: seed, form, large pieces, small pieces, grains of the second mineral.
+LAYOUTS = {
+    'bauxite': (6, 'nodule', 4, 4, 5), 'cassiterite': (8, 'nodule', 3, 6, 5), 'galena': (3, 'cube', 4, 5, 3), 'ilmenite': (4, 'blade', 4, 5, 5), 'chromite': (5, 'speck', 6, 7, 5),
+    'pentlandite': (6, 'lump', 4, 5, 4), 'wolframite': (6, 'blade', 4, 5, 4), 'molybdenite': (8, 'sheet', 4, 4, 3), 'monazite': (3, 'speck', 8, 5, 5), 'pitchblende': (6, 'lump', 4, 5, 6),
+    'coltan': (4, 'speck', 7, 6, 5), 'zircon': (10, 'gem', 4, 5), 'lepidolite': (6, 'sheet', 4, 4), 'barite': (1, 'blade', 4, 5), 'halite': (8, 'cube', 4, 4), 'sylvite': (5, 'cube', 4, 5),
+    'fluorite': (4, 'gem', 4, 6, 6), 'borax': (3, 'needle', 4, 5), 'apatite': (6, 'gem', 4, 6), 'stibnite': (2, 'needle', 5, 6), 'cinnabar': (4, 'blade', 4, 5),
+    'native_sulfur': (6, 'lump', 4, 5), 'iridosmine': (10, 'sheet', 4, 4, 5),
 }
+
+
+def overlay(mineral, rock):
+    return draw('sulfur' if mineral == 'native_sulfur' else mineral, rock, *LAYOUTS[mineral])

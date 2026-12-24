@@ -1,7 +1,7 @@
 """Storage blocks, ores, manganese nodules, decor and gas lamps: textures, models, blockstates and loot."""
 from art import blocks as art
 from art import plates
-from art.ores import ORES
+from art.ores import overlay
 from gen import ids
 from gen.generator import ALLOYS, ELEMENTS, rl
 
@@ -106,13 +106,12 @@ def storage_blocks(g):
 
 
 def ore_blocks(g):
-    drawn = set()
     for id, (mineral, base, _) in ids.ores().items():
-        if mineral not in drawn:
-            drawn.add(mineral)
-            g.texture('block/ore/' + mineral, ORES[mineral]())
         side, end = BASES[base]
-        model(g, id, 'atomworks:block/template/ore', 'cutout', side=side, end=end, overlay='block/ore/' + mineral)
+        rock = base.split(':')[1]
+        texture = 'block/ore/' + mineral + ('_deepslate' if rock == 'deepslate' else '')
+        g.texture(texture, overlay(mineral, rock))
+        model(g, id, 'atomworks:block/template/ore', 'cutout', side=side, end=end, overlay=texture)
         g.blockstate(id, {'': {'model': rl('block/' + id)}})
         g.block_item(id)
         drop = {'item': 'sulfur' if mineral == 'native_sulfur' else mineral, 'fortune': True}

@@ -145,19 +145,21 @@ def metal_ramp(body, shadow):
     ]
 
 
+def bar_ramp(body, shadow):
+    """For ingots, plates and nuggets: a dark front, a calm top and white only in the glint."""
+    light = oklch(body)[0]
+    lifted = [mix_lab(body, '#ffffff', min(0.92, step / max(0.001, 1 - light))) for step in (0.045, 0.13)]
+    outline = [relight(shadow, oklch(shadow)[0] * share) for share in (0.78, 0.93)]
+    return outline + [mix_lab(shadow, body, t) for t in (0.14, 0.16, 0.36, 0.64, 0.93)] + lifted
+
+
+def glow_over(ramp, id):
+    """The same metal where its own light shines through."""
+    glow = GLOW[id]
+    return [mix_lab(c, glow, 0.7) for c in ramp[:6]] + [mix_lab(ramp[6], glow, 0.75), glow, mix_lab(glow, '#ffffff', 0.5)]
+
+
 def gem_ramp(body, shadow):
     """Like a metal, but the light faces keep more color."""
     ramp = metal_ramp(body, shadow)
     return ramp[:7] + [mix_lab(body, ramp[7], 0.75), mix_lab(ramp[7], ramp[8], 0.4)]
-
-
-def glow_ramp(id):
-    """Bright tones for the glowing grains."""
-    color = GLOW[id]
-    light = oklch(color)[0]
-    return [relight(color, light * f) for f in (0.40, 0.48, 0.58, 0.66, 0.76, 0.86, 0.94, 1.0, 1.0)]
-
-
-def ramp_of(id):
-    body, shadow, _ = METALS[id]
-    return metal_ramp(body, shadow)

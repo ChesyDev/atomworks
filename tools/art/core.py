@@ -187,28 +187,3 @@ class Canvas:
 
 def sprite(art, colors, w=16, h=16, ox=0, oy=0):
     return Canvas(w, h).stamp(art, ox, oy, colors)
-
-
-def ramp_colors(shades, extra=None):
-    colors = {str(i): c for i, c in enumerate(shades)}
-    if extra:
-        colors.update(extra)
-    return colors
-
-
-def contact_sheet(items, path, columns=16, scale=6, pad=4, bg=(58, 61, 70), labels=False):
-    if not items:
-        return
-    cell = max(max(c.w, c.h) for _, c in items) * scale + pad * 2
-    label = 11 if labels else 0
-    rows = (len(items) + columns - 1) // columns
-    sheet = Image.new('RGBA', (columns * cell, rows * (cell + label)), bg + (255,))
-    from PIL import ImageDraw
-    draw = ImageDraw.Draw(sheet)
-    for i, (name, canvas) in enumerate(items):
-        x, y = (i % columns) * cell, (i // columns) * (cell + label)
-        img = canvas.image().resize((canvas.w * scale, canvas.h * scale), Image.NEAREST)
-        sheet.alpha_composite(img, (x + pad, y + pad))
-        if labels:
-            draw.text((x + 2, y + cell - 2), name[:cell // 6], fill=(230, 230, 230, 255))
-    sheet.convert('RGB').save(path)

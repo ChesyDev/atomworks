@@ -1,116 +1,105 @@
 """Storage blocks. The pattern tells the group of the metal, the color tells the metal. Rules: .claude/skills/minecraft-textures."""
-import math
-
 import numpy as np
 
-from .blocks import spread, torus, voronoi
-from .core import Canvas, from_oklch, mix_lab, oklch
+from .brush import BLOTCHES, BROAD, CHUNKS, DIAGONAL, FLAKES, GRAINS, NEEDLES, SHARDS, SIZE, daylight, field, runs, spread_tones
+from .core import Canvas, hex_rgb, mix_lab, oklch
 from .palette import CRYSTALS as CRYSTAL_COLORS
 from .palette import GLOW, METALS, metal_ramp
 
-SIZE = 16
 
-
-def block_ramp(id):
-    """Eight tones from the frame in the shadow to the glint, 5 is the plain metal."""
+def block_ramp(id, darkest=0.36):
+    """Nine close tones. 0 is the frame in the shadow, 5 the average of the block, 8 a glint."""
     body, shadow = (METALS.get(id) or CRYSTAL_COLORS[id])[:2]
     light = oklch(body)[0]
-    lift = min(0.75, 0.12 / max(0.001, 1 - light))
-    return [mix_lab(shadow, body, t) for t in (0.14, 0.28, 0.44, 0.60, 0.74, 0.86)] + [body, mix_lab(body, '#ffffff', lift)]
+    lift = min(0.8, 0.13 / max(0.001, 1 - light))
+    if light < 0.62:
+        darkest *= 0.6
+    steps = [mix_lab(shadow, body, darkest + (0.94 - darkest) * i / 6) for i in range(7)]
+    return steps + [mix_lab(body, '#ffffff', lift * 0.25), mix_lab(body, '#ffffff', lift * 0.8)]
 
 
-def grid(fn):
-    return np.array([[fn(x, y) for x in range(SIZE)] for y in range(SIZE)])
-
-
-def framed(inner):
-    """Dark outer line, a bright bevel inside it, then the field."""
-    def tone(x, y):
-        ring, lit, dark = min(x, y, 15 - x, 15 - y), min(x, y), max(x, y)
-        if ring > 1:
-            return inner(x, y)
-        if x + y == 15:
-            return 2 if ring == 0 else 4
-        if x + y < 15:
-            return 3 if ring == 0 else 7
-        return 1 if ring == 0 else 2
-    return grid(tone)
-
-
-def shine(x, y):
-    d = x + y
-    return 7 if d == 10 else 6 if d in (8, 9, 11, 17) else 4 if d > 21 else 5
-
-
-def polished():
-    """Hard metals: frame and a band of light."""
-    return framed(shine)
-
-
-def bars():
-    """Rare earths: three cast bars on top of each other."""
-    def tone(x, y):
-        row = y % 5
-        if y == 15:
-            return 1
-        base = (7, 5, 5, 4, 2)[row]
-        if x in (0, 15):
-            return (6, 6, 5, 5, 2)[row] if x == 0 else (5, 4, 3, 3, 1)[row]
-        if row == 1 and x < 7 or row == 2 and x < 4:
-            return 6
-        if row == 2 and x > 10 or row == 1 and x > 13:
-            return 4
-        return base
-    return grid(tone)
-
-
-def soft():
-    """Soft metals: no frame, broad bands of light run across."""
-    steps = (0, 0, 1, 1, 0, 0, -1, -1, 0, 0, 1, 1, 0, 0, -1, -1)
-    def tone(x, y):
-        if (x, y) in ((15, 0), (0, 15)):
-            return 4
-        if x == 0 or y == 0:
-            return 7 if x + y < 11 else 6
-        if x == 15 or y == 15:
-            return 2 if x + y > 18 else 3
-        d = x + y + steps[y]
-        return 7 if 7 <= d <= 9 else 6 if d < 7 or d in (10, 11, 17, 18) else 5 if d < 23 else 4
-    return grid(tone)
-
-
-def riveted():
-    """High melting metals: plate with a bolt in every corner."""
-    ix = framed(lambda x, y: 6 if y in (2, 3) else 4 if y in (12, 13) else 5)
-    for x in (3, 11):
-        for y in (3, 11):
-            ix[y:y + 2, x:x + 2] = ((7, 5), (4, 1))
-            ix[y + 2, x:x + 2] = 3
+def frame(ix, seed, lit=(3, 4), dark=(0, 1)):
+    """Outer line, light above and left. It is broken into short runs."""
+    top, left, bottom, right = (runs(seed + i) for i in range(4))
+    ix[0, :], ix[:, 0] = np.take(lit, top), np.take(lit, left)
+    ix[15, :], ix[:, 15] = np.take(dark, bottom), np.take(dark, right)
+    ix[0, 15] = ix[15, 0] = dark[1] + 1
     return ix
 
 
-def minted():
-    """Precious metals: a sunken field with a band of light."""
-    def tone(x, y):
-        ring = min(x, y, 15 - x, 15 - y)
-        if ring == 2:
-            return 5
-        if ring == 3:
-            return 4 if x + y == 15 else 2 if x + y < 15 else 7
-        return shine(x + 1, y)
-    return framed(tone)
+def bevel(ix, seed, lit=(7, 8), dim=(5, 6), ring=1):
+    """Second line inside the frame, bright on the side of the light."""
+    top, left, bottom, right = (runs(seed + 10 + i) for i in range(4))
+    end = 15 - ring
+    for i in range(ring, end + 1):
+        ix[end, i], ix[i, end] = dim[bottom[i]], dim[right[i]]
+    for i in range(ring, end + 1):
+        ix[ring, i], ix[i, ring] = lit[top[i]], lit[left[i]]
+    return ix
 
 
-def forged():
-    """Heavy dull metals: broad dents of a hammer."""
-    dents = ((3, 3, 2.6), (9, 2.5, 2.4), (6, 7.5, 2.8), (12, 7, 2.5), (2.5, 11.5, 2.4), (9, 12, 2.7), (13, 12.5, 1.8))
-    def tone(x, y):
-        for a, b, r in dents:
-            d = math.hypot(x - a, y - b)
-            if d <= r:
-                return 4 if (x - a) + (y - b) < -r * 0.45 else 6 if (x - a) + (y - b) > r * 0.75 else 5
-        return 5
-    return framed(tone)
+def polished(seed=6):
+    """Hard metals: frame and painted bands of light."""
+    ix = spread_tones(field(seed, DIAGONAL) + daylight(0.55), {2: 10, 3: 17, 4: 25, 5: 21, 6: 15, 7: 8, 8: 4})
+    return frame(bevel(ix, seed), seed)
+
+
+def soft(seed=9):
+    """Soft metals: no bevel, the light runs over the whole face."""
+    return frame(spread_tones(field(seed, BROAD) + daylight(0.9), {2: 8, 3: 18, 4: 26, 5: 24, 6: 15, 7: 9}), seed, (6, 7), (1, 2))
+
+
+def riveted(seed=2):
+    """High melting metals: plate with a bolt in every corner."""
+    ix = spread_tones(field(seed, DIAGONAL) + daylight(0.4), {2: 6, 3: 22, 4: 34, 5: 28, 6: 10})
+    frame(bevel(ix, seed, (6, 7), (3, 4)), seed)
+    for x in (3, 11):
+        for y in (3, 11):
+            ix[y:y + 2, x:x + 2] = ((8, 4), (4, 0))
+    return ix
+
+
+def minted(seed=8):
+    """Precious metals: a sunken field like on a coin bar."""
+    ix = spread_tones(field(seed, DIAGONAL) + daylight(0.5), {3: 16, 4: 26, 5: 26, 6: 18, 7: 10, 8: 4})
+    frame(bevel(ix, seed), seed)
+    first, second = runs(seed + 30), runs(seed + 31)
+    for i in range(2, 14):
+        ix[2, i] = ix[i, 2] = 5 - first[i]
+        ix[13, i] = ix[i, 13] = 4 - second[i]
+    for i in range(3, 13):
+        ix[3, i] = ix[i, 3] = 2 - first[i]
+    for i in range(4, 13):
+        ix[12, i] = ix[i, 12] = 6 + second[i]
+    return ix
+
+
+def forged(seed=7):
+    """Heavy dull metals: blotches of a hammered surface."""
+    ix = spread_tones(field(seed, BLOTCHES) + daylight(0.3), {2: 8, 3: 20, 4: 28, 5: 26, 6: 13, 7: 5})
+    return frame(bevel(ix, seed, (6, 7), (2, 3)), seed)
+
+
+def bars(seed=6):
+    """Rare earths: four cast bars, the light gets weaker to the right."""
+    rnd = np.random.default_rng(seed)
+    ix = np.full((SIZE, SIZE), 4)
+    for top in range(0, SIZE, 4):
+        bright, half, near, far = (int(rnd.integers(*span)) for span in ((4, 9), (9, 13), (3, 8), (8, 13)))
+        ix[top] = [8 if x < bright else 7 if x < half else 6 for x in range(SIZE)]
+        ix[top + 1] = [6 if x < near else 5 if x < far else 4 for x in range(SIZE)]
+        ix[top + 2] = [5 if x < near else 4 for x in range(SIZE)]
+        ix[top + 3] = [3 if x < half else 2 for x in range(SIZE)]
+        ix[top + int(rnd.integers(1, 3)), int(rnd.integers(2, 14))] -= 1
+    ix[:, 0] = np.maximum(2, ix[:, 0] - 1)
+    ix[:, 15] = np.maximum(1, ix[:, 15] - 1)
+    return ix
+
+
+def glowing(seed=6):
+    """Radioactive metals: the bands of light glow."""
+    ix = spread_tones(field(seed, DIAGONAL) + daylight(0.3), {1: 10, 2: 18, 3: 24, 4: 20, 5: 12, 6: 7, 7: 6, 8: 3})
+    return frame(bevel(ix, seed, (4, 5), (2, 3)), seed)
 
 
 GROUPS = {
@@ -127,143 +116,80 @@ GROUP_OF = {id: group for group, members in GROUPS.items() for id in members}
 
 def colored(ix, ramp):
     c = Canvas(SIZE, SIZE)
-    for y in range(SIZE):
-        for x in range(SIZE):
-            c.set(x, y, ramp[ix[y, x]])
+    c.px[..., :3] = np.array([hex_rgb(color) for color in ramp], np.uint8)[ix]
+    c.px[..., 3] = 255
     return c
 
 
 def metal_block(id):
     if METALS[id][2] == 'glow':
-        return glowing(id)
+        ramp, glow = block_ramp(id, 0.22), GLOW[id]
+        return colored(glowing(), ramp[:6] + [mix_lab(ramp[5], glow, 0.55), glow, mix_lab(glow, '#ffffff', 0.45)])
     return colored(PATTERNS[GROUP_OF.get(id, 'polished')](), block_ramp(id))
 
 
-def glowing(id):
-    """Radioactive metals: the glow breaks through the middle of a dark frame."""
-    ramp, glow = block_ramp(id), GLOW[id]
-    ix = framed(lambda x, y: 4)
-    c = colored(ix, ramp)
-    for y in range(2, 14):
-        for x in range(2, 14):
-            r = max(abs(x - 7.5), abs(y - 7.5)) * 0.55 + math.hypot(x - 7.5, y - 7.5) * 0.5
-            c.set(x, y, mix_lab(glow, '#ffffff', 0.35) if r < 1.7 else glow if r < 2.8 else mix_lab(glow, ramp[5], 0.5) if r < 3.9 else ramp[5] if r < 5.2 else ramp[3])
-    return c
-
-
-def chunks(id, seed, count, sx=1.0, sy=1.0):
-    """Broken crystals side by side. Every piece is flat, with a lit edge and a dark edge."""
-    cell, _, _ = voronoi(spread(seed, count), sx=sx, sy=sy)
-    touching = {n: set() for n in range(count)}
-    for axis in (0, 1):
-        for a, b in zip(cell.flat, np.roll(cell, -1, axis).flat):
-            if a != b:
-                touching[a].add(b)
-                touching[b].add(a)
-    level = {}
-    for n in sorted(touching, key=lambda k: -len(touching[k])):
-        used = [level[m] for m in touching[n] if m in level]
-        level[n] = min((4, 5, 3), key=lambda v: (used.count(v), (v * 7 + n + seed) % 3))
-    def tone(x, y):
-        me = cell[y, x]
-        lit = cell[y - 1, x] != me or cell[y, x - 1] != me
-        dark = cell[(y + 1) % SIZE, x] != me or cell[y, (x + 1) % SIZE] != me
-        inner = cell[y - 2, x] != me or cell[y, x - 2] != me
-        return max(0, min(7, level[me] + (0 if lit and dark else 2 if lit else -2 if dark else 1 if inner else 0)))
-    return colored(grid(tone), block_ramp(id))
-
-
-def layers(id, breaks):
-    """Thin sheets on top of each other, each one is broken at another place."""
-    def tone(x, y):
-        row, v = y // 3, y % 3
-        if y == 15:
-            return 1
-        if (x - breaks[row]) % SIZE == 0:
-            return 1
-        after = (x - breaks[row]) % SIZE
-        return (7 if after < 4 else 6 if after < 9 else 5, 5 if after < 6 else 4, 2)[v]
-    return colored(grid(tone), block_ramp(id))
-
-
-def gem(id):
-    """Cut crystal: steps that go down to a flat field."""
-    def tone(x, y):
-        ring = min(x, y, 15 - x, 15 - y)
-        if ring >= 5:
-            return 7 if x + y in (12, 13) else 6 if x + y == 14 else 5
-        if x + y == 15:
-            return 4
-        return ((3, 7, 5, 6, 3) if x + y < 15 else (1, 3, 2, 4, 6))[ring]
-    return colored(grid(tone), block_ramp(id))
-
-
-def grains(id):
-    """Pressed powder that is darker in the middle."""
-    rough = np.random.default_rng(7).random((SIZE, SIZE))
-    def tone(x, y):
-        ring = min(x, y, 15 - x, 15 - y)
-        if ring == 0:
-            return 6 if x + y < 15 else 2
-        r = math.hypot(x - 7.5, y - 7.5)
-        base = 5 if r > 6.6 else 4 if r > 4 else 3
-        return base + (1 if rough[y, x] > 0.86 else -1 if rough[y, x] < 0.12 else 0)
-    return colored(grid(tone), block_ramp(id))
+def crystal(id, seed, waves, shares):
+    return colored(spread_tones(field(seed, waves, 0.25), shares), block_ramp(id, 0.16))
 
 
 CRYSTALS = {
-    'boron': lambda: chunks('boron', 8, 6),
-    'graphite': lambda: layers('graphite', (4, 11, 1, 8, 14)),
-    'silicon': lambda: gem('silicon'),
-    'phosphorus': lambda: grains('phosphorus'),
-    'sulfur': lambda: chunks('sulfur', 5, 7),
-    'germanium': lambda: gem('germanium'),
-    'arsenic': lambda: chunks('arsenic', 21, 6, sx=0.9, sy=1.1),
-    'selenium': lambda: chunks('selenium', 20, 7, sx=1.5, sy=0.6),
-    'tellurium': lambda: chunks('tellurium', 14, 8, sx=1.6, sy=0.6),
-    'iodine': lambda: chunks('iodine', 22, 8, sx=0.7, sy=1.3),
+    'boron': lambda: crystal('boron', 10, SHARDS, {1: 16, 2: 26, 3: 26, 4: 18, 5: 10, 6: 4}),
+    'graphite': lambda: crystal('graphite', 3, FLAKES, {1: 14, 2: 28, 3: 28, 4: 18, 5: 9, 6: 3}),
+    'silicon': lambda: crystal('silicon', 14, CHUNKS, {1: 8, 2: 16, 3: 24, 4: 23, 5: 16, 6: 9, 7: 4}),
+    'phosphorus': lambda: crystal('phosphorus', 9, GRAINS, {1: 8, 2: 22, 3: 32, 4: 24, 5: 10, 6: 4}),
+    'sulfur': lambda: crystal('sulfur', 9, CHUNKS, {1: 10, 2: 15, 3: 20, 4: 22, 5: 18, 6: 9, 7: 4, 8: 2}),
+    'germanium': lambda: crystal('germanium', 21, CHUNKS, {1: 8, 2: 16, 3: 24, 4: 23, 5: 16, 6: 9, 7: 4}),
+    'arsenic': lambda: crystal('arsenic', 3, CHUNKS, {1: 10, 2: 18, 3: 26, 4: 24, 5: 15, 6: 7}),
+    'selenium': lambda: crystal('selenium', 7, NEEDLES, {0: 10, 1: 18, 2: 26, 3: 22, 4: 14, 5: 7, 7: 3}),
+    'tellurium': lambda: crystal('tellurium', 3, NEEDLES, {1: 10, 2: 18, 3: 24, 4: 22, 5: 16, 6: 7, 7: 3}),
+    'iodine': lambda: crystal('iodine', 4, SHARDS, {0: 10, 1: 20, 2: 25, 3: 22, 4: 14, 5: 6, 7: 3}),
 }
 
 
-def steel():
+def steel(seed=4):
     """Two riveted plates."""
-    def tone(x, y):
-        v = y % 8
-        if v == 0 or x == 0:
-            return 4 if v == 7 or x == 15 else 7
-        if v == 7 or x == 15:
-            return 1
-        if x in (2, 13) and v in (2, 3, 5):
-            return 7 if v in (2, 5) else 2
-        return 6 if x + v in (9, 10) else 4 if v == 6 else 5
-    return colored(grid(tone), block_ramp('steel'))
+    ix = spread_tones(field(seed, DIAGONAL) + daylight(0.3), {3: 24, 4: 40, 5: 28, 6: 8})
+    for top in (0, 8):
+        a, b = runs(seed + top), runs(seed + top + 1)
+        ix[top] = [7 - v for v in a]
+        ix[top + 7] = [1 + v for v in b]
+        for x in (2, 13):
+            for y in (2, 5):
+                ix[top + y, x], ix[top + y + 1, x] = 7, 1
+    ix[:, 0], ix[:, 15] = np.minimum(ix[:, 0] + 1, 7), np.maximum(ix[:, 15] - 2, 0)
+    return colored(ix, block_ramp('steel'))
 
 
-def stainless():
+def stainless(seed=5):
     """Four brushed panels."""
-    def tone(x, y):
-        u, v = x % 8, y % 8
-        if u == 0 or v == 0:
-            return 4 if u == 7 or v == 7 else 7
-        if u == 7 or v == 7:
-            return 2
-        return 6 if u + v in (5, 6) else 4 if u + v > 11 else 5
-    return colored(grid(tone), block_ramp('stainless_steel'))
+    ix = spread_tones(field(seed, DIAGONAL) + daylight(0.4), {4: 34, 5: 40, 6: 26})
+    for a in (0, 8):
+        light, dark = runs(seed + a), runs(seed + a + 1)
+        ix[a, :], ix[:, a] = [8 - v for v in light], [8 - v for v in dark]
+    for a in (7, 15):
+        light, dark = runs(seed + a), runs(seed + a + 1)
+        ix[a, :], ix[:, a] = [2 + v for v in light], [2 + v for v in dark]
+    return colored(ix, block_ramp('stainless_steel'))
 
 
-def superalloy():
+def superalloy(seed=5):
     """Heat plate with a raised cross."""
-    def tone(x, y):
-        a, b = x - y, x + y - 15
-        if abs(a) <= 1 or abs(b) <= 1:
-            return 7 if a == 1 or b == -1 else 6
-        return 2 if a in (-2, -3) or b in (2, 3) else 4
-    return colored(framed(tone), block_ramp('superalloy'))
+    ix = spread_tones(field(seed, DIAGONAL) + daylight(0.4), {2: 14, 3: 36, 4: 36, 5: 14})
+    broken = runs(seed + 40)
+    for y in range(2, 14):
+        for x in range(2, 14):
+            a, b = x - y, x + y - 15
+            if abs(a) <= 1 or abs(b) <= 1:
+                ix[y, x] = 7 + broken[x] if a == 1 or b == -1 else 6 - broken[y]
+            elif a == -2 or b == 2:
+                ix[y, x] = 1
+    return colored(frame(bevel(ix, seed, (6, 7), (3, 4)), seed), block_ramp('superalloy'))
 
 
-def carbide():
+def carbide(seed=12):
     """Dark plate with golden bolts."""
-    c, gold = colored(framed(lambda x, y: 3 if (x + y) % 4 == 0 or (x - y) % 4 == 0 else 5), block_ramp('tungsten_carbide')), metal_ramp('#f3c552', '#7c4a1c')
+    ix = spread_tones(field(seed, SHARDS) + daylight(0.3), {1: 14, 2: 24, 3: 28, 4: 22, 5: 12})
+    c, gold = colored(frame(bevel(ix, seed, (5, 6), (2, 3)), seed), block_ramp('tungsten_carbide')), metal_ramp('#f3c552', '#7c4a1c')
     for x in (2, 11):
         for y in (2, 11):
             for dy, row in enumerate(((2, 2, 1), (2, 8, 1), (1, 5, 0))):

@@ -4,6 +4,6 @@
   "textures": {
     "side": "minecraft:block/deepslate",
     "end": "minecraft:block/deepslate_top",
-    "overlay": "atomworks:block/ore/pentlandite"
+    "overlay": "atomworks:block/ore/pentlandite_deepslate"
   }
 }

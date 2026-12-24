@@ -9,7 +9,7 @@ import random
 
 import numpy as np
 
-from .core import Canvas, hex_rgb, mix, ramp, rgb_hex
+from .core import Canvas, hex_rgb, mix, ramp
 
 LOOKUP = {}
 EMPTY = -1
@@ -1137,16 +1137,6 @@ def label(text, x=None, y=None, color='#1d1c23', plate=None):
                         c.set(xx + dx, py + yy, color)
             xx += len(rows[0]) + 1
     return Deco(fn, width, 5, x, y)
-
-
-def scratches(count=3, tone=1):
-    """A few short light strokes for used machines."""
-    def fn(c, rnd, px, py):
-        for _ in range(count):
-            x, y, n = rnd.randrange(1, max(2, c.w - 3)), rnd.randrange(1, max(2, c.h - 2)), rnd.randrange(2, 4)
-            for i in range(n):
-                shift(c, x + i, y - (i if n > 2 else 0), tone)
-    return Deco(fn)
 
 
 def stain(x, y, w, h, tone=-1):

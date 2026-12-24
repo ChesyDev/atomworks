@@ -1,503 +1,187 @@
-"""Crystals and raw minerals. Every sprite has one clear shape made of flat faces. Digits are tones, see sprites.py."""
+"""Raw minerals and crystals. Raw minerals are lumps with painted light, crystals are built from flat facets."""
+import math
+
+import numpy as np
+
 from . import palette
-from .sprites import EMPTY, Sprite
+from .brush import CHUNKS, DIAGONAL, GRAINS, SIZE, field, spread_tones
+from .sprites import EMPTY, Sprite, inside
 
-
-def layers(*parts):
-    """Draws parts from back to front, each one closes its own outline so that crystals stay apart."""
-    whole = Sprite()
-    for part in parts:
-        rows, x, y, *mat = part
-        piece = Sprite().art(rows, x, y, mat[0] if mat else 0).outline()
-        drawn = piece.ix != EMPTY
-        whole.ix[drawn], whole.mat[drawn] = piece.ix[drawn], piece.mat[drawn]
-    return whole
-
-
-def gem(id, *parts):
-    body, shadow, *spots = palette.CRYSTALS.get(id) or palette.MINERALS[id]
-    ramps = [palette.gem_ramp(body, shadow)] + [palette.gem_ramp(c, shadow) for c in spots if c]
-    return lambda: layers(*parts).canvas(*ramps)
-
-
-# Raw ore in the shape Minecraft gave it: one big lump and a small one in front.
-LUMPS = (
-    (([
-        '...677....',
-        '.6778776..',
-        '667887665.',
-        '6677776554',
-        '5677665544',
-        '5566554443',
-        '4555544333',
-        '.44443333.',
-        '..333.....',
-    ], 2, 2), ([
-        '..77..',
-        '.78766',
-        '678765',
-        '667654',
-        '556443',
-        '.4433.',
-    ], 8, 7)),
-    (([
-        '....7776..',
-        '.77788766.',
-        '7788776665',
-        '6787665554',
-        '6676655443',
-        '5665544433',
-        '.555443333',
-        '..444333..',
-    ], 4, 2), ([
-        '.677..',
-        '678766',
-        '677655',
-        '566544',
-        '.55433',
-        '..433.',
-    ], 2, 7)),
-    (([
-        '..6777.',
-        '.678876',
-        '6778766',
-        '6677665',
-        '5667654',
-        '5566544',
-        '.555433',
-        '..433..',
-    ], 2, 3), ([
-        '.777..',
-        '788766',
-        '677665',
-        '666554',
-        '.55443',
-        '..433.',
-    ], 8, 2), ([
-        '..77..',
-        '.78765',
-        '677654',
-        '566543',
-        '.44433',
-    ], 7, 8)),
-)
-SPOTS = {
-    0: ((6, 4), (7, 4), (6, 5), (3, 6), (4, 6), (9, 5), (8, 8), (4, 8), (10, 9), (11, 9), (10, 10), (12, 11)),
-    1: ((9, 4), (10, 4), (9, 5), (12, 5), (6, 5), (6, 6), (11, 7), (4, 9), (5, 9), (4, 10), (7, 11), (9, 8)),
-    2: ((5, 5), (6, 5), (5, 6), (3, 8), (4, 8), (10, 4), (11, 4), (12, 6), (9, 10), (10, 10), (10, 11), (6, 9)),
+# Every digit is one lump. The empty line between two lumps becomes the dark gap.
+LUMPS = {
+    'right': ('....1111......../..11111111....../.1111111111...../.11111111111..../.111111111111.../.11111111111..../..1111111.2222../..111111.222222./...1111.2222222./'
+              '....11..2222222./.........22222..'),
+    'left': ('........1111..../.....11111111.../....1111111111../...11111111111../...111111111111./....11111111111./..222.111111111./.222222.111111../.2222222.1111.../'
+             '.222222..111..../..2222..........'),
+    'three': ('...1111........./..1111111.222.../.11111111.2222../.1111111.222222./.11111111.22222./..111111..2222../...111.333..2.../....1.333333..../.....33333333.../'
+              '.....33333333.../......333333....'),
+    'front': ('.....11111....../...111111111..../..11111111111.../.111111111111.../.1111111111111../.1111111111111../..11111.222211../...111.222222.../...11.22222222../'
+              '......22222222../.......222222...'),
 }
+NEXT = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
 
-def raw(id, form, share=1.0):
-    """Lumps with spots of a second mineral."""
-    body, shadow, spots = palette.MINERALS[id]
+def lumps(shape, seed, waves=CHUNKS, rough=0.55):
+    """The light falls from the upper left on every lump, the brush breaks it up."""
+    part = np.zeros((SIZE, SIZE), int)
+    for y, row in enumerate(LUMPS[shape].split('/')):
+        for x, ch in enumerate(row):
+            part[y + 2, x] = 0 if ch == '.' else int(ch)
+    noise, light = field(seed, waves, 0.3), np.zeros((SIZE, SIZE))
+    for n in range(1, part.max() + 1):
+        ys, xs = np.nonzero(part == n)
+        a, b = (xs - xs.mean()) / (np.ptp(xs) / 2 + 0.5), (ys - ys.mean()) / (np.ptp(ys) / 2 + 0.5)
+        light[ys, xs] = -(a * 0.75 + b * 1.15) - 0.5 * np.maximum(0, a * a + b * b - 0.35)
+    solid = part > 0
+    s = Sprite()
+    s.ix[solid] = spread_tones((light + rough * noise)[solid], {3: 20, 4: 23, 5: 23, 6: 18, 7: 11, 8: 5})
+    s.outline()
+    for y in range(1, SIZE - 1):
+        for x in range(1, SIZE - 1):
+            if not solid[y, x] and len({part[y + dy, x + dx] for dx, dy in NEXT} - {0}) > 1:
+                s.ix[y, x] = 0
+    return s
+
+
+def grains(s, seed, count):
+    """Grains of the second mineral, single or as a pair."""
+    rnd, used = np.random.default_rng(seed), []
+    places = [(int(x), int(y)) for y, x in np.argwhere((s.ix >= 4) & (s.ix <= 7))]
+    rnd.shuffle(places)
+    for x, y in places:
+        if len(used) == count:
+            return s
+        if all(abs(x - a) + abs(y - b) > 2 for a, b in used):
+            used.append((x, y))
+            s.mat[y, x] = 1
+            if rnd.random() < 0.6 and s.ix[y, min(SIZE - 1, x + 1)] >= 3:
+                s.mat[y, x + 1] = 1
+    return s
+
+
+def paint(s, id):
+    body, shadow, *second = palette.MINERALS.get(id) or palette.CRYSTALS[id]
+    return s.canvas(palette.gem_ramp(body, shadow), *(palette.gem_ramp(c, body if id in RAW else shadow) for c in second if c))
+
+
+def raw(id, shape, seed, count, **options):
+    return lambda: paint(grains(lumps(shape, seed, **options), seed + 5, count), id)
+
+
+def trim(s):
+    """Takes away single pixels that stick out to the side."""
+    for _ in range(2):
+        solid = np.pad(s.ix != EMPTY, 1)
+        s.ix[solid[1:-1, 1:-1] & ~solid[:-2, 1:-1] & ~solid[2:, 1:-1]] = EMPTY
+    return s
+
+
+def facets(id, seed, rough, *pieces):
+    """Pieces from back to front, each one is a list of (corners, tone, material) and closes its own outline."""
     def draw():
-        s = layers(*LUMPS[form])
-        for x, y in SPOTS[form][:round(len(SPOTS[form]) * share)]:
-            if s.ix[y, x] > 3:
-                s.mat[y, x] = 1
-        return s.canvas(palette.gem_ramp(body, shadow), palette.gem_ramp(spots, body))
+        noise, whole = field(seed, DIAGONAL, 0.3), Sprite()
+        for piece in pieces:
+            part = Sprite()
+            for corners, tone, *material in piece:
+                for y in range(SIZE):
+                    for x in range(SIZE):
+                        if inside(corners, x + 0.5, y + 0.5):
+                            part.set(x, y, int(max(3, min(8, round(tone + rough * noise[y, x])))), material[0] if material else 0)
+            whole.over(trim(part).outline())
+        return paint(whole, id)
     return draw
 
 
-CRYSTALS = {
-    'boron': gem('boron', ([
-        '....777...',
-        '..7776665.',
-        '.777666654',
-        '.876666544',
-        '8886665444',
-        '5588654444',
-        '5555844443',
-        '.55548433.',
-        '..554483..',
-        '...5543...',
-    ], 3, 3)),
-    'graphite': gem('graphite', ([
-        '.....7876..',
-        '...7787665.',
-        '..778766655',
-        '88877666555',
-        '45887665554',
-        '34458876544',
-        '87344588775',
-        '45873344654',
-        '.4588733443',
-        '...4458873.',
-        '.....444...',
-    ], 2, 3)),
-    'silicon': gem('silicon', ([
-        '....888....',
-        '..8888776..',
-        '.888877665.',
-        '8887777655.',
-        '58887766554',
-        '55588765444',
-        '55555844444',
-        '.5555844433',
-        '..555844333',
-        '...5584333.',
-        '.....843...',
-    ], 2, 3)),
-    'phosphorus': gem('phosphorus', ([
-        '..6766..',
-        '.776665.',
-        '87666554',
-        '76665654',
-        '65655544',
-        '66554443',
-        '.544433.',
-    ], 2, 3), ([
-        '.766..',
-        '876655',
-        '666544',
-        '.5443.',
-    ], 8, 9)),
-    'sulfur': gem('sulfur', ([
-        '..7..',
-        '.876.',
-        '.875.',
-        '87655',
-        '87654',
-        '87654',
-        '87644',
-        '.754.',
-        '.743.',
-        '..4..',
-    ], 5, 2), ([
-        '..7.',
-        '.875',
-        '8765',
-        '8754',
-        '8743',
-        '.74.',
-    ], 2, 7), ([
-        '.7..',
-        '876.',
-        '8754',
-        '8743',
-        '.43.',
-    ], 10, 8)),
-    'germanium': gem('germanium', ([
-        '......77..',
-        '....77766.',
-        '..7777666.',
-        '.777766655',
-        '8877666555',
-        '5588665554',
-        '55558755.4',
-        '.55554444.',
-        '.555444433',
-        '..5544433.',
-        '....543...',
-    ], 3, 3)),
-    'arsenic': gem('arsenic', ([
-        '....87....',
-        '..877665..',
-        '.87766655.',
-        '4487766554',
-        '8844876654',
-        '7788448744',
-        '4776654884',
-        '.44766544.',
-        '..444643..',
-        '....443...',
-    ], 3, 3)),
-    'selenium': gem('selenium', ([
-        '.7.',
-        '876',
-        '875',
-        '875',
-        '875',
-        '874',
-        '864',
-        '864',
-        '854',
-        '.4.',
-    ], 6, 2), ([
-        '.7.',
-        '876',
-        '875',
-        '874',
-        '864',
-        '854',
-        '.4.',
-    ], 3, 6), ([
-        '.7.',
-        '876',
-        '875',
-        '864',
-        '853',
-        '.4.',
-    ], 10, 7)),
-    'tellurium': gem('tellurium', ([
-        '..787.',
-        '.8765.',
-        '.8765.',
-        '87654.',
-        '87654.',
-        '87654.',
-        '87644.',
-        '8754..',
-        '8744..',
-        '.44...',
-    ], 6, 2), ([
-        '.78..',
-        '8765.',
-        '8765.',
-        '8764.',
-        '.8764',
-        '.8754',
-        '..44.',
-    ], 3, 6), ([
-        '.78.',
-        '8765',
-        '8764',
-        '8754',
-        '.44.',
-    ], 10, 9)),
-    'iodine': gem('iodine', ([
-        '....77766.',
-        '.77776665.',
-        '8877666554',
-        '4488665443',
-        '..4488433.',
-        '....443...',
-    ], 4, 5), ([
-        '...7776.',
-        '.7776665',
-        '88776654',
-        '44888443',
-        '..44433.',
-    ], 2, 9)),
-    'astatine': gem('astatine', ([
-        '....8....',
-        '...886...',
-        '...8765..',
-        '..88765..',
-        '.8876554.',
-        '887766554',
-        '.8875544.',
-        '..875543.',
-        '..76543..',
-        '...6543..',
-        '....53...',
-    ], 3, 2)),
-}
+def spike(cx, top, bottom, width, lean=0.0, tip=2.6, foot=1.6, sides=(7.2, 6, 4.2), point=(8, 7, 5), peak=-0.05):
+    """Six sided crystal with a point and a broken foot. Lean moves the top to the side."""
+    low, neck = bottom - foot / 2, top + tip
+    def corner(part, y):
+        return cx + part * width / 2 + lean * (low - y) / (low - top), y
+    edges = (-1, -0.35, 0.45, 1)
+    result = [([corner(a, neck), corner(b, neck), corner(b, low), corner(a, low)], tone) for a, b, tone in zip(edges, edges[1:], sides)]
+    result += [([corner(peak, top), corner(b, neck + 0.4), corner(a, neck + 0.4)], tone) for a, b, tone in zip(edges, edges[1:], point)]
+    left, middle, right = (cx - width / 2, low - 0.3), (cx - width * 0.1, low - 0.3), (cx + width / 2, low - 0.3)
+    return result + [([left, middle, (middle[0], bottom)], sides[0] - 1), ([middle, right, (cx + width * 0.15, bottom), (middle[0], bottom)], sides[2] - 0.3)]
 
+
+def cube(x, y, size, height):
+    """Seen from a corner, x and y are the upper corner in front."""
+    left, right, back = (x - size, y - size / 2), (x + size, y - size / 2), (x, y - size)
+    down = lambda p: (p[0], p[1] + height)
+    return [([(x, y), right, back, left], 7), ([(x, y), left, down(left), down((x, y))], 5.6), ([(x, y), right, down(right), down((x, y))], 4)]
+
+
+def octahedron(cx, cy, width, height, tones=(7.6, 6.4, 5.2, 3.8), material=0):
+    front, left, right, top, bottom = (cx - width * 0.12, cy + height * 0.12), (cx - width, cy), (cx + width, cy), (cx, cy - height), (cx, cy + height)
+    sides = ([top, front, left], [top, right, front], [left, front, bottom], [front, right, bottom])
+    return [(corners, tone, material) for corners, tone in zip(sides, tones)]
+
+
+def stack(cx, cy, width, depth, sheets, tones):
+    """Thin sheets on top of each other, the edge shows the layers. Tones: face, light sheet, dark sheet."""
+    face = ((-1, 0), (-0.45, -1), (0.6, -0.85), (1, 0.1), (0.45, 1), (-0.6, 0.85))
+    result = []
+    for n in range(sheets, -1, -1):
+        shift = (0.12 if n % 2 else -0.12) if n else 0
+        result.append(([(cx + a * width + shift, cy + b * depth + n) for a, b in face], tones[0] if n == 0 else tones[1] if n % 2 else tones[2]))
+    return result
+
+
+def blade(foot, tip, width, tones=(7.4, 4.6)):
+    """Flat needle, light on one side and dark on the other."""
+    dx, dy = tip[0] - foot[0], tip[1] - foot[1]
+    nx, ny = -dy / math.hypot(dx, dy) * width / 2, dx / math.hypot(dx, dy) * width / 2
+    neck = foot[0] + dx * 0.8, foot[1] + dy * 0.8
+    return [([(foot[0] + k * nx, foot[1] + k * ny), (neck[0] + k * nx, neck[1] + k * ny), tip, foot], tone) for k, tone in ((1, tones[1]), (-1, tones[0]))]
+
+
+CRYSTALS = {
+    'boron': facets('boron', 11, 0.45, [
+        ([(2.6, 7), (6.6, 2.6), (9, 6.2)], 7), ([(6.6, 2.6), (11.6, 3.4), (9, 6.2)], 6), ([(11.6, 3.4), (13.6, 8.4), (9, 6.2)], 4.8),
+        ([(2.6, 7), (9, 6.2), (7, 10.8), (3.4, 11.4)], 5.4), ([(9, 6.2), (13.6, 8.4), (11.2, 12.6), (7, 10.8)], 4.2), ([(3.4, 11.4), (7, 10.8), (11.2, 12.6), (6.4, 13.8)], 3.4)]),
+    'graphite': facets('graphite', 7, 0.5, stack(8, 6.2, 5.4, 2.9, 6, (6.6, 5, 3.4))),
+    'silicon': facets('silicon', 8, 0.6, [
+        ([(3, 6), (8, 2), (12.6, 4), (8.6, 7.4)], 7.4), ([(3, 6), (8.6, 7.4), (8, 13.8), (3.2, 11.4)], 5.8), ([(8.6, 7.4), (12.6, 4), (13.8, 9.6), (8, 13.8)], 4)]),
+    'phosphorus': raw('phosphorus', 'left', 6, 0, waves=GRAINS, rough=0.6),
+    'sulfur': facets('sulfur', 3, 0.45, spike(11.4, 6.2, 13, 4, 0.9, 3.4), spike(4.2, 7.4, 12.8, 3.6, -0.9, 3), spike(7.8, 2, 14.2, 5.4, 0.1, 5)),
+    'germanium': facets('germanium', 9, 0.6, [
+        ([(2.4, 8), (6, 3), (11, 2.4), (9, 7)], 7.2), ([(11, 2.4), (14, 6.4), (9, 7)], 6), ([(2.4, 8), (9, 7), (7.6, 13), (3.6, 12.6)], 5.4),
+        ([(9, 7), (14, 6.4), (12.6, 11.6), (7.6, 13)], 3.8)]),
+    'arsenic': raw('arsenic', 'three', 8, 0),
+    'selenium': facets('selenium', 4, 0.35, spike(11.2, 4.8, 13, 3, 1, 1.6), spike(4.6, 6.2, 12.8, 3, -1, 1.6), spike(7.9, 1.8, 14.2, 3.8, 0.2, 2)),
+    'tellurium': facets('tellurium', 6, 0.4, spike(11.4, 4.4, 12.8, 3.4, 1.4, 2), spike(4.2, 8, 13.4, 3, -0.4, 1.6), spike(7.4, 2, 14.2, 4, 1.4, 2.2)),
+    'iodine': facets('iodine', 9, 0.5, stack(10.4, 9.6, 3, 1.9, 2, (6.6, 4.4, 3.6)), stack(4.8, 10.6, 2.8, 1.8, 2, (6.8, 4.6, 3.6)), stack(7.6, 5, 4, 2.4, 2, (7.2, 4.8, 3.6))),
+    'astatine': facets('astatine', 5, 0.6, octahedron(8, 8, 4.9, 5.9, (7.4, 6.2, 5, 3.6))),
+}
+RAW = ('bauxite', 'cassiterite', 'galena', 'ilmenite', 'chromite', 'pentlandite', 'wolframite', 'molybdenite', 'monazite', 'pitchblende', 'coltan', 'iridosmine')
 MINERALS = {
-    'bauxite': raw('bauxite', 1, 1),
-    'cassiterite': raw('cassiterite', 0, 0.6),
-    'galena': raw('galena', 2, 0.7),
-    'ilmenite': raw('ilmenite', 1, 0.6),
-    'chromite': raw('chromite', 2, 0.5),
-    'pentlandite': raw('pentlandite', 0, 0.8),
-    'wolframite': raw('wolframite', 2, 0.6),
-    'molybdenite': raw('molybdenite', 1, 0.8),
-    'monazite': raw('monazite', 0, 0.9),
-    'pitchblende': raw('pitchblende', 1, 1),
-    'coltan': raw('coltan', 0, 0.7),
-    'zircon': gem('zircon', ([
-        '...8..',
-        '..876.',
-        '.88765',
-        '888765',
-        '877654',
-        '877654',
-        '877654',
-        '877544',
-        '.7544.',
-        '..54..',
-        '...4..',
-    ], 6, 1), ([
-        '..8..',
-        '.876.',
-        '88765',
-        '87654',
-        '87644',
-        '.754.',
-        '..4..',
-    ], 2, 7)),
-    'lepidolite': gem('lepidolite', ([
-        '...777766..',
-        '.8877776665',
-        '55588777654',
-        '88555888544',
-        '55888555844',
-        '..555888544',
-        '.....55543.',
-    ], 3, 2), ([
-        '..77766.',
-        '88777665',
-        '55888654',
-        '88555844',
-        '5588854.',
-        '..555...',
-    ], 2, 8)),
-    'barite': gem('barite', ([
-        '....77...',
-        '...8766..',
-        '..887665.',
-        '..887655.',
-        '.8877654.',
-        '.8776554.',
-        '88776544.',
-        '8776544..',
-        '.76544...',
-        '..544....',
-    ], 5, 2), ([
-        '.77..',
-        '87665',
-        '.8765',
-        '.8754',
-        '..744',
-        '...4.',
-    ], 2, 7)),
-    'halite': gem('halite', ([
-        '....77....',
-        '..777766..',
-        '7777766666',
-        '8877766644',
-        '6688664444',
-        '6666844444',
-        '6666844443',
-        '6666844443',
-        '.66684443.',
-        '...6843...',
-    ], 3, 2), ([
-        '..77..',
-        '777766',
-        '887644',
-        '668444',
-        '668443',
-        '.6843.',
-    ], 9, 8)),
-    'sylvite': gem('sylvite', ([
-        '...7776...',
-        '.77777665.',
-        '8887777654',
-        '6668887554',
-        '6666684444',
-        '6666684443',
-        '.666684443',
-        '..6668443.',
-        '....584...',
-    ], 4, 2), ([
-        '.776.',
-        '87765',
-        '66844',
-        '.6843',
-    ], 2, 9)),
-    'fluorite': gem('fluorite', ([
-        '....8....',
-        '...876...',
-        '..88765..',
-        '.8877655.',
-        '888776555',
-        '.45566443',
-        '..455443.',
-        '...4543..',
-        '....43...',
-    ], 5, 1), ([
-        '..8..',
-        '.876.',
-        '88765',
-        '.4543',
-        '..43.',
-    ], 2, 9, 1)),
-    'borax': gem('borax', ([
-        '.77.',
-        '8766',
-        '8765',
-        '8765',
-        '8765',
-        '8764',
-        '8754',
-        '8754',
-        '.44.',
-    ], 5, 2), ([
-        '.77.',
-        '8766',
-        '8765',
-        '8764',
-        '8754',
-        '.44.',
-    ], 9, 5), ([
-        '.77.',
-        '8765',
-        '8764',
-        '8754',
-        '.44.',
-    ], 2, 8)),
-    'apatite': gem('apatite', ([
-        '..777..',
-        '.87766.',
-        '8887766',
-        '8776654',
-        '8776654',
-        '8776654',
-        '8776544',
-        '8776544',
-        '.765443',
-        '..5443.',
-    ], 6, 2), ([
-        '.777.',
-        '88766',
-        '87654',
-        '87654',
-        '87644',
-        '.644.',
-    ], 2, 8)),
-    'stibnite': gem('stibnite', ([
-        '87......',
-        '87......',
-        '.87.....',
-        '.87.....',
-        '..87....',
-        '..87....',
-        '...87...',
-        '...87...',
-        '....8...',
-    ], 2, 3), ([
-        '......76',
-        '......76',
-        '.....76.',
-        '.....76.',
-        '....76..',
-        '....76..',
-        '...76...',
-        '...76...',
-        '...7....',
-    ], 6, 3), ([
-        '.8.',
-        '876',
-        '876',
-        '876',
-        '876',
-        '876',
-        '876',
-        '876',
-        '876',
-        '865',
-        '.4.',
-    ], 6, 2)),
-    'cinnabar': gem('cinnabar', ([
-        '.....77..',
-        '...88766.',
-        '..887665.',
-        '.8877655.',
-        '88776654.',
-        '8776654..',
-        '.776554..',
-        '.66544...',
-        '...44....',
-    ], 5, 2), ([
-        '...7..',
-        '.8876.',
-        '887665',
-        '876654',
-        '.6654.',
-        '..44..',
-    ], 2, 8)),
-    'iridosmine': raw('iridosmine', 2, 0.9),
+    'bauxite': raw('bauxite', 'three', 9, 6),
+    'cassiterite': raw('cassiterite', 'left', 5, 4),
+    'galena': raw('galena', 'right', 5, 3),
+    'ilmenite': raw('ilmenite', 'left', 3, 4),
+    'chromite': raw('chromite', 'three', 2, 4),
+    'pentlandite': raw('pentlandite', 'left', 4, 5),
+    'wolframite': raw('wolframite', 'front', 6, 3),
+    'molybdenite': raw('molybdenite', 'right', 4, 3),
+    'monazite': raw('monazite', 'right', 9, 5),
+    'pitchblende': raw('pitchblende', 'front', 8, 6),
+    'coltan': raw('coltan', 'front', 2, 5),
+    'iridosmine': raw('iridosmine', 'three', 6, 5),
+    'zircon': facets('zircon', 5, 0.4, [
+        ([(10, 1.6), (7, 5), (9.2, 5.6)], 7.8), ([(10, 1.6), (9.2, 5.6), (13, 5)], 6), ([(7, 5), (9.2, 5.6), (9.2, 10.6), (7, 10)], 6.6),
+        ([(9.2, 5.6), (13, 5), (13, 10), (9.2, 10.6)], 4.6), ([(7, 10), (9.2, 10.6), (10, 14)], 5), ([(9.2, 10.6), (13, 10), (10, 14)], 3.4)], [
+        ([(4.6, 6.8), (2.6, 9), (4.2, 9.4)], 7.6), ([(4.6, 6.8), (4.2, 9.4), (6.6, 9)], 6), ([(2.6, 9), (4.2, 9.4), (4.2, 12), (2.6, 11.6)], 6.4),
+        ([(4.2, 9.4), (6.6, 9), (6.6, 11.6), (4.2, 12)], 4.4), ([(2.6, 11.6), (4.2, 12), (4.6, 14)], 5), ([(4.2, 12), (6.6, 11.6), (4.6, 14)], 3.6)]),
+    'lepidolite': facets('lepidolite', 3, 0.4, stack(8, 6, 5.2, 2.7, 6, (7.1, 5.8, 4))),
+    'barite': facets('barite', 4, 0.4, spike(10.6, 2.2, 13.6, 4.8, 2, 2.2, peak=0.5), spike(5.4, 4.6, 14, 4.6, -2, 2.2, sides=(7.4, 6.2, 4.4), peak=-0.6)),
+    'halite': facets('halite', 2, 0.4, cube(9.4, 6.6, 4.6, 5.2), cube(5, 11, 2.7, 2.7)),
+    'sylvite': facets('sylvite', 7, 0.4, cube(6.6, 6.1, 3.7, 4.2), cube(10.6, 9.5, 3.4, 3.6)),
+    'fluorite': facets('fluorite', 3, 0.25, octahedron(9.6, 6.2, 4.9, 5), octahedron(4.6, 11.2, 3, 2.9, (7.4, 6.4, 5.2, 4), 1)),
+    'borax': facets('borax', 5, 0.35, spike(11, 4.6, 12.8, 3.8, 1, 1.8, 1.2), spike(4.6, 6, 12.8, 3.6, -0.9, 1.8, 1.2), spike(7.8, 2.2, 14, 4.6, 0.2, 2.2, 1.4, (7.4, 6.4, 4.6))),
+    'apatite': facets('apatite', 2, 0.45, spike(11.4, 5.4, 13.2, 3.8, 1.2), spike(4.4, 6.8, 12.8, 3.6, -1.2), spike(7.8, 1.8, 14.2, 5, 0.3, 3)),
+    'stibnite': facets('stibnite', 2, 0.3, blade((7.8, 13.6), (2.6, 4.4), 2.2), blade((8.2, 13.6), (13.6, 5.2), 2.2), blade((8, 14), (5.4, 2.4), 2.3),
+                       blade((8.2, 14), (10.8, 3), 2.3), blade((8, 14.4), (8.2, 1.4), 2.5)),
+    'cinnabar': facets('cinnabar', 6, 0.45, [
+        ([(9.6, 2.2), (12.4, 2.2), (13.4, 4.4), (11, 5.6)], 7.6), ([(9.6, 2.2), (11, 5.6), (5.6, 13), (3.4, 10.4)], 6), ([(11, 5.6), (13.4, 4.4), (8.4, 13.2), (5.6, 13)], 4)], [
+        ([(3.6, 7.4), (5.6, 6.6), (6.6, 8.4), (4.6, 9.4)], 7.4), ([(3.6, 7.4), (4.6, 9.4), (3.8, 12.6), (2.2, 10.8)], 5.8), ([(4.6, 9.4), (6.6, 8.4), (5.4, 12.4), (3.8, 12.6)], 4)]),
 }

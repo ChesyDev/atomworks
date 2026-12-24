@@ -14,25 +14,25 @@ RAINBOW = ('#ffd65c', '#7ce0a8', '#74b4ff')
 def metal(shape, id):
     """An ingot, nugget, dust or plate in the colors of the metal."""
     body, shadow, finish = palette.METALS[id]
-    sprite, extra = getattr(sprites, shape)(finish), []
+    sprite, ramp = getattr(sprites, shape)(finish), (palette.metal_ramp if shape == 'dust' else palette.bar_ramp)(body, shadow)
     if finish == 'glow':
-        extra = [palette.glow_ramp(id)]
-    elif id == 'bismuth' and shape != 'dust':
-        for y in range(SIZE):
-            for x in range(SIZE):
-                band = (x - 2 * y + 5) // 2
-                if sprite.ix[y, x] in (5, 6, 7) and 0 <= band < 3:
-                    sprite.mat[y, x] = band + 1
-        extra = [palette.metal_ramp(mix_lab(body, c, 0.75), shadow) for c in RAINBOW]
-    return sprite.canvas(palette.metal_ramp(body, shadow), *extra)
+        return sprite.canvas(ramp, palette.glow_over(ramp, id))
+    if id != 'bismuth' or shape == 'dust':
+        return sprite.canvas(ramp)
+    for y in range(SIZE):
+        for x in range(SIZE):
+            band = (x + y - 8) // 3
+            if sprite.ix[y, x] in (5, 6, 7) and 0 <= band < 3:
+                sprite.mat[y, x] = band + 1
+    return sprite.canvas(ramp, *(palette.bar_ramp(mix_lab(body, c, 0.6), shadow) for c in RAINBOW))
 
 
 def powder(id):
     """Dust of a solid that is no metal."""
-    body, shadow = palette.CRYSTALS[id]
+    ramp = palette.metal_ramp(*palette.CRYSTALS[id])
     if id in palette.GLOW:
-        return sprites.dust('glow').canvas(palette.metal_ramp(body, shadow), palette.glow_ramp(id))
-    return sprites.dust().canvas(palette.metal_ramp(body, shadow))
+        return sprites.dust('glow').canvas(ramp, palette.glow_over(ramp, id))
+    return sprites.dust().canvas(ramp)
 
 
 def draw_all():
