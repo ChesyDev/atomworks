@@ -10,7 +10,7 @@ EMPTY = -1
 # Outline and shadow tones as a share of the lightness of the material, light tones as steps above it.
 # 0 to 2 are the outline from the dark to the lit side, 5 is the plain color, 8 a glint.
 DARK = (0.46, 0.55, 0.66, 0.75, 0.86, 0.96)
-LIGHT = (0.045, 0.115, 0.20)
+LIGHT = (0.05, 0.15, 0.27)
 
 
 def tones(color, contrast=1.0):
@@ -24,7 +24,7 @@ def tones(color, contrast=1.0):
         if value > 0.9:
             value = 0.9 + (value - 0.9) * 0.5
         depth = (5 - i) / 5
-        c, h = chroma * (1 + 0.3 * depth if depth > 0 else 1 + 0.9 * depth), hue
+        c, h = chroma * (1 + 0.3 * depth if depth > 0 else 1 + 0.55 * depth), hue
         if depth > 0:
             # Dark blue already looks violet, it gets no turn.
             h += (0 if 235 < hue < 300 else 8 if cold else -10) * depth
@@ -169,23 +169,21 @@ def ingot(foot=None):
     s = Sprite()
     if foot:
         s.art(foot, 6, 11)
-    a, b, c, d = (1.2, 7.2), (10.6, 3.0), (14.6, 5.4), (5.4, 9.8)
-    s.poly([d, c, (15.2, 8.4), (5.2, 13.2)], 3)
-    s.poly([a, d, (5.2, 13.2), (0.9, 10.4)], 4)
-    s.poly([a, b, c, d], 6)
     s.art([
-        '..........55...',
-        '........6665...',
-        '......66665555.',
-        '...7666666555..',
-        '.8776666667784.',
-        '.4866667788744.',
-        '.548677874433..',
-        '.54587743333...',
-        '..458433344....',
-        '...4753344.....',
-        '....53.........',
+        '..........66...',
+        '........66665..',
+        '......666666555',
+        '....66666665553',
+        '.887666666577843',
+        '4878666677884434',
+        '4587877884433443',
+        '454887884333443.',
+        '.55488433334....',
+        '..5583333.......',
+        '...53...........',
     ], 0, 3)
+    s.set(15, 7, EMPTY)
+    s.set(15, 8, EMPTY)
     return s.outline()
 
 
@@ -261,23 +259,23 @@ def puck(core=None):
 
 
 PIECES = {
-    'ingot': (['.666..', '667765', '877743', '.7433.'], ['.66..', '87765', '.743.']),
-    'rod': (['..677.', '867654', '446543', '.4433.'], ['.676.', '86543', '.443.']),
-    'bar': (['..666.', '866678', '.8783.', '..33..'], ['.666.', '86678', '.833.']),
-    'button': (['.7766.', '876654', '666544', '.5443.'], ['.776.', '87654', '.543.']),
-    'puck': (['.8877.', '855557', '587743', '.5433.'], ['.887.', '85557', '.643.']),
-    'jar': (['.776..', '876654', '666544', '.544..'], ['.77..', '8765.', '.543.']),
+    'ingot': (['..666..', '.666665', '8777765', '5877743', '.54433.'], ['87.', '654', '.4.']),
+    'rod': (['...777.', '.887665', '8666554', '4865443', '.44433.'], ['.87', '864', '44.']),
+    'bar': (['...666.', '.666667', '8666678', '.88783.', '..833..'], ['.76', '867', '.4.']),
+    'button': (['..776..', '.877665', '8876654', '7666544', '.55443.'], ['.7.', '865', '.4.']),
+    'puck': (['..8877.', '.855557', '5877775', '5665543', '.65543.'], ['.8.', '757', '64.']),
+    'jar': (['..776..', '.876655', '8766554', '6665544', '.5444..'], ['.7.', '765', '.4.']),
 }
 
 
 def nugget(shape, core=None):
-    """Two small pieces in the shape of the metal."""
-    front, back = Sprite().art(PIECES[shape][0], 3, 8), Sprite().art(PIECES[shape][1], 8, 5)
+    """One nugget and a crumb next to it, in the shape of the metal."""
+    front, crumb = Sprite().art(PIECES[shape][0], 3, 5), Sprite().art(PIECES[shape][1], 10, 10)
     if core is not None and shape == 'puck':
-        for piece, y, xs in ((front, 9, range(4, 8)), (back, 6, range(9, 12))):
-            for x in xs:
-                piece.set(x, y, 8 if x == xs[1] else 7, core)
-    return back.outline().over(front.outline())
+        for x, tone in ((5, 7), (6, 8), (7, 8), (8, 7)):
+            front.set(x, 6, tone, core)
+        crumb.set(11, 11, 8, core)
+    return crumb.outline().over(front.outline())
 
 
 HEAPS = (

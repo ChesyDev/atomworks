@@ -78,7 +78,7 @@ def nugget(id, color, shape='ingot', radioactivity=0):
     if id in BANDS:
         extra = bands(sprite, id, color, 0.8)
     elif id in CRUST and not glows:
-        for x, y in ((6, 10), (7, 10), (10, 7)):
+        for x, y in ((7, 8), (8, 8), (7, 9)):
             sprite.mat[y, x] = 1
     return sprite.canvas(ramp(id, color), *extra)
 

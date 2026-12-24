@@ -36,35 +36,36 @@ def rod(window, seed=0, tip=STEEL):
 
 
 def boule(color):
-    """Single crystal pulled from a melt: thin seed, shoulder and a round body."""
+    """Single crystal pulled from a melt: a long point that ends in a round body."""
     return Sprite().art([
         '...76...',
-        '...75...',
+        '...76...',
         '..8765..',
-        '.877654.',
+        '..8765..',
+        '.887654.',
+        '.887654.',
         '88776554',
-        '87766554',
-        '87766554',
-        '87766544',
-        '87766544',
-        '87666544',
+        '87876554',
+        '87876554',
+        '87876554',
+        '87866544',
         '76665544',
-        '.555443.',
-    ], 4, 2).outline().canvas(tones(color, 1.2))
+        '.555444.',
+    ], 4, 1).outline().canvas(tones(color, 1.15))
 
 
 def wafer(color, shine):
-    """Thin slice full of square chips, the light breaks into colors on them."""
+    """Thin slice full of square chips, the light breaks into bands of color on them."""
     s, at = disc(8, 8, 6)
     for (x, y), (dx, dy) in at.items():
-        cell = (x - 2) // 3 + (y - 2) // 3
-        s.set(x, y, 7 if dx + dy < -2 else 6 if dx + dy < 3 else 5, 1 + cell % len(shine))
-        if (x - 2) % 3 == 2 or (y - 2) % 3 == 2:
-            s.set(x, y, 5 if dx + dy < 1 else 4, 0)
+        band = dx + dy
+        s.set(x, y, 7 if -4 < band < -1 else 6, 1 + min(len(shine) - 1, max(0, int((band + 7) / 14 * len(shine)))))
+        if (x - 2) % 4 == 3 or (y - 2) % 4 == 3:
+            s.ix[y, x] -= 2
         if math.hypot(dx, dy) > 5.2:
-            s.set(x, y, 7 if dx + dy < -2 else 5, 0)
+            s.set(x, y, 7 if band < -2 else 5, 0)
     s.ix[13, :] = EMPTY
-    return s.outline().canvas(tones(color), *(tones(mix(color, c, 0.7)) for c in shine))
+    return s.outline().canvas(tones(color), *(tones(mix(color, c, 0.85)) for c in shine))
 
 
 def lens(color, ring):
@@ -210,7 +211,7 @@ def silicon_boule():
 
 
 def silicon_wafer():
-    return wafer('#7f8cae', ('#d98fc8', '#8fb4f0', '#8fdcb0', '#e8d078'))
+    return wafer('#7f8cae', ('#7fa8f0', '#6fd0d8', '#7fd68c', '#e6d068', '#ec9a6a', '#d87fc8'))
 
 
 def gallium_arsenide_boule():
@@ -218,7 +219,7 @@ def gallium_arsenide_boule():
 
 
 def gallium_arsenide_wafer():
-    return wafer('#6d5a86', ('#d08a6a', '#9a6ad0', '#c86a9a'))
+    return wafer('#6d5a86', ('#8f78e0', '#b070d8', '#d870a8', '#e88f6c'))
 
 
 def ruby_boule():
