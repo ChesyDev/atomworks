@@ -1,9 +1,12 @@
 """Materials and components. Same rules as the element items: clear shape, few tones, tinted outline, free space around it."""
 import math
 
+import numpy as np
+
 from . import sprites
 from .core import mix
-from .palette import gem_ramp, metal_ramp
+from .gems import grains, lumps
+from .palette import bar_ramp, gem_ramp, metal_ramp
 from .sprites import EMPTY, SIZE, Sprite, disc, lathe, tones
 
 STEEL, DARK, COPPER, BRASS, GLASS, PAPER = '#a3adb9', '#4a4f5e', '#c37a4e', '#d8a648', '#a5c3d2', '#dfe2e4'
@@ -36,18 +39,19 @@ def rod(window, seed=0, tip=STEEL):
 
 
 def boule(body, shadow):
-    """Single crystal pulled from a melt: a thin neck, a cone and a long round body."""
+    """Single crystal pulled from a melt: a pointed cone and a long round body with growth rings."""
     return Sprite().art([
-        '...76...',
-        '...76...',
+        '...77...',
         '..8765..',
-        '.876655.',
+        '.877655.',
         '87766554',
         '87766554',
         '87666554',
+        '76555443',
         '87666554',
         '87666544',
         '87665544',
+        '76554433',
         '87665544',
         '76655443',
         '.655443.',
@@ -139,30 +143,11 @@ def depleted_uranium():
 
 
 def slag():
-    return pic([
-        '....766...',
-        '..7766555.',
-        '.876532555',
-        '8765323555',
-        '7665555444',
-        '6532566543',
-        '532356543.',
-        '.55554443.',
-        '..544.43..',
-    ], 3, 4, '#6a5f59')
+    return lumps('front', 9).canvas(gem_ramp('#7d7068', '#231c20'))
 
 
 def anode_sludge():
-    return pic([
-        '....777...',
-        '..7766655.',
-        '.78666h555',
-        '87h6655554',
-        '7665n55h44',
-        '6655555443',
-        '.5n5h54433',
-        '..5444433.',
-    ], 3, 5, '#4f4a58', '#e2ba4c', '#c3d2dc')
+    return grains(lumps('left', 8), 4, 6).canvas(gem_ramp('#5d5870', '#15121f'), gem_ramp('#ffe07a', '#8a5a1c'))
 
 
 def light_lanthanide_concentrate():
@@ -204,7 +189,7 @@ def carbon_fiber():
 
 
 def polymer_sheet():
-    return sprites.plate().canvas(metal_ramp('#f2ae5a', '#8c4a1c'))
+    return sprites.plate().canvas(bar_ramp('#f2ae5a', '#8c4a1c'))
 
 
 def silicon_boule():
@@ -285,50 +270,58 @@ def excimer_cell():
     ], 2, 3, '#a9b4c0', BRASS, '#9a5ce6')
 
 
+GOLD = ('#ffdc6e', '#8a4a14')
+# Left, upper and lower corner of the tilted board, the right one follows from them.
+BOARD = ((1.3, 7.2), (9.6, 2.9), (6.4, 10.6))
+
+
+def slab(corners, height, face, side=0):
+    """Tilted block. The function face(u, v) gives tone and material of the upper side, u runs along the long edge."""
+    (lx, ly), (tx, ty), (bx, by) = corners
+    ax, ay, cx, cy = tx - lx, ty - ly, bx - lx, by - ly
+    size = ax * cy - ay * cx
+    s = Sprite()
+    for y in range(SIZE):
+        for x in range(SIZE):
+            for drop in range(height, -1, -1):
+                px, py = x + 0.5 - lx, y + 0.5 - drop - ly
+                u, v = (px * cy - py * cx) / size, (ax * py - ay * px) / size
+                if 0 <= u <= 1 and 0 <= v <= 1:
+                    s.set(x, y, *(face(u, v) if drop == 0 else (4 if u < 0.12 else 3, side)))
+    return s
+
+
+def chip(face, block, block_face, material=1):
+    """Board with golden legs on the long edge in front and a block on top of it."""
+    s = slab(BOARD, 2, face).outline()
+    for x in (7, 9, 11, 13):
+        low = int(np.nonzero(s.ix[:, x] != EMPTY)[0].max())
+        for dy, tone in enumerate((8, 6, 4)):
+            s.set(x, low - 1 + dy, tone, 2)
+    return s.over(slab(block, 1, block_face, material))
+
+
 def basic_circuit():
-    return pic([
-        '66666666665',
-        '6e65555565e',
-        '65lkkkk5g54',
-        '65kqpok5554',
-        'e5kponk5e55',
-        '65kkkkj5554',
-        '655555555g4',
-        '6gg5e5e5e54',
-        '65555555554',
-        '.g.g.g.f.f.',
-    ], 2, 3, '#3f9a5a', '#e0b654', '#4a4e5c')
+    def board(u, v):
+        return (7, 2) if v < 0.2 and int(u * 9) % 2 == 0 else (7, 0) if v > 0.86 or 0.8 < u < 0.92 and 0.35 < v < 0.8 else (6 if u + v < 1 else 5, 0)
+    s = chip(board, ((5, 6), (9.3, 3.8), (7.8, 7.9)), lambda u, v: (6 if u + v < 0.8 else 5, 1))
+    for x, y, tone, material in ((11, 6, 7, 3), (12, 6, 5, 3), (10, 7, 6, 2)):
+        s.set(x, y, tone, material)
+    return s.canvas(metal_ramp('#5cc476', '#0f4a3a'), metal_ramp('#5a5f74', '#15151f'), metal_ramp(*GOLD), metal_ramp('#f0705a', '#7a1c1c'))
 
 
 def processor():
-    return pic([
-        '..h.h.h.h..',
-        '.444444443.',
-        'h488777764h',
-        '.487777654.',
-        'h477776554h',
-        '.477765554.',
-        'h476655544h',
-        '.465555444.',
-        'h444444443h',
-        '..f.f.f.f..',
-    ], 2, 3, '#7f8a9a', '#d8ac4a')
+    s = chip(lambda u, v: (6 if u < 0.1 or v < 0.12 else 5, 0), ((3.9, 6.5), (9.7, 3.5), (7.9, 9)),
+             lambda u, v: (8 if u + v < 0.35 else 7 if abs(u - v - 0.25) < 0.13 else 6 if u + v < 1.2 else 5, 1))
+    return s.canvas(metal_ramp('#5d6479', '#171923'), bar_ramp('#cfd9e4', '#4a566a'), metal_ramp(*GOLD))
 
 
 def quantum_processor():
-    return pic([
-        '..h.h.h.h..',
-        '.ihhhhhhgf.',
-        'hh2222222fh',
-        '.h22mpm22f.',
-        'hh2mprpm2fh',
-        '.h2prrrp2f.',
-        'hh2mprpm2eh',
-        '.g22mpm22e.',
-        'hf2222222eh',
-        '.ffffeeeee.',
-        '..f.f.f.f..',
-    ], 2, 2, '#5a6a9c', '#dcb04c', '#46c8dc')
+    def board(u, v):
+        lit, rim = u < 0.1 or v < 0.14, u > 0.9 or v > 0.86
+        return (7 if lit else 6 if rim else 4, 2 if lit or rim else 0)
+    s = chip(board, ((5, 6.2), (9.6, 3.8), (8, 8.4)), lambda u, v: (8 if max(abs(u - 0.5), abs(v - 0.5)) < 0.22 else 7 if min(abs(u - 0.5), abs(v - 0.5)) < 0.2 else 5, 1))
+    return s.canvas(metal_ramp('#6a5cb4', '#1a1440'), metal_ramp('#6ef0ff', '#0c5a9c'), metal_ramp(*GOLD))
 
 
 def solar_cell():
@@ -366,10 +359,13 @@ def lithium_cell():
 
 
 def neodymium_magnet():
-    s, at = lathe(lambda t: 2.4 if t < 0.8 or t > 11 else 3, (2.8, 11.4), (13.4, 5.2), (7, 7, 6, 5, 4, 3))
-    for (x, y), t in at.items():
-        s.mat[y, x] = 0 if t < 5.2 else 1 if t < 7.2 else 2
-    return s.outline().canvas(tones('#d64a48'), tones('#d5dbe0'), tones('#4a70cc'))
+    """Bar magnet, one half red and one half blue."""
+    s = sprites.ingot()
+    for y in range(SIZE):
+        for x in range(SIZE):
+            along = x - (y - 7) * 0.55
+            s.mat[y, x] = 0 if along < 7 else 1 if along < 9 else 2
+    return s.canvas(bar_ramp('#f0685e', '#74142a'), bar_ramp('#e6ebf0', '#5a6474'), bar_ramp('#5f8ef0', '#1c2a80'))
 
 
 def samarium_magnet():

@@ -4,8 +4,29 @@ import random
 
 import numpy as np
 
+from .brush import BLOTCHES, BROAD, DIAGONAL, FLAKES, SHARDS, field, runs, spread_tones
 from .core import Canvas, from_oklch, mix, oklch, ramp
 from .materials import brass, dark_steel, lead, steel, titanium
+
+
+def grain(seed, waves, less=22, more=16):
+    """One tone darker or lighter in painted strokes, as shares in percent."""
+    return spread_tones(field(seed, waves), {-1: less, 0: 100 - less - more, 1: more})
+
+
+FLAT, SLANTED, SPOTTED, SCRATCHED, SOFT = grain(3, FLAKES), grain(6, DIAGONAL), grain(7, BLOTCHES), grain(5, SHARDS, 14, 10), grain(9, BROAD, 26, 20)
+BROKEN = runs(4), runs(9)
+
+
+def edge(shades, i, x, y, side):
+    """Frame tone in short uneven runs instead of a ruler line."""
+    along = x if side[:1] in 'ud' else y
+    return shades[max(0, i - BROKEN[i % 2][along])]
+
+
+def worn(shades, i, x, y, strokes):
+    return shades[max(0, min(len(shades) - 1, i + strokes[y, x]))]
+
 
 def paint(ix, shades):
     """Turns an index array into a canvas, negative values stay clear."""
@@ -212,6 +233,7 @@ def connected(painter):
 SLATS = ['#4a5462', '#545f6e', '#5d6979', '#667384', '#718092']
 DEEP_BLUE = ['#3d4564', '#465070', '#4f597c', '#586387', '#667196']
 LEAD_BRICKS = ['#45485a', '#4d5164', '#555a6e', '#5c6177', '#666c83']
+SIGN_YELLOW, SIGN_BLACK = ['#bf8a26', '#e6b43c', '#f4d05a'], ['#2a2830', '#35323b', '#45424c']
 RADIATION = [
     '....oooo....',
     '..##oooo##..',
@@ -230,42 +252,40 @@ RADIATION = [
 
 def stainless_steel_casing(x, y, ring, side, c):
     """Bright frame around four calm slats."""
-    s = steel.ramp
     if ring < 2:
-        return s[BRIGHT_FRAME[ring].get(side, 5)]
+        return edge(steel.ramp, BRIGHT_FRAME[ring].get(side, 5), x, y, side)
     i = {0: 4, 3: 1}.get(y % 4, 3)
     if ring == 2 and side in LIT:
         i = max(1, i - 1)
-    return SLATS[i]
+    return worn(SLATS, i, x, y, FLAT) if i > 1 else SLATS[i]
 
 
 def titanium_casing(x, y, ring, side, c):
-    """Light frame around one smooth dark blue plate."""
+    """Light frame around one brushed dark plate."""
     if ring < 2:
-        return titanium.ramp[BRIGHT_FRAME[ring].get(side, 5)]
-    i = 3 if (x + y) % 16 in (1, 2, 3, 6) else 2
+        return edge(titanium.ramp, BRIGHT_FRAME[ring].get(side, 5), x, y, side)
     if ring == 2:
-        i = 0 if side in LIT else 4
-    return DEEP_BLUE[i]
+        return DEEP_BLUE[0 if side in LIT else 3 + BROKEN[0][x]]
+    return worn(DEEP_BLUE, 2, x, y, SLANTED)
 
 
 def lead_lined_casing(x, y, ring, side, c):
     """Lead bricks in a lead frame, a single block also carries the radiation sign."""
     if ring < 2:
-        return lead.ramp[LEAD_FRAME[ring].get(side, 4)]
+        return edge(lead.ramp, LEAD_FRAME[ring].get(side, 4), x, y, side)
     if c == ALONE and RADIATION[y - 2][x - 2] != '.':
-        return '#35323b' if RADIATION[y - 2][x - 2] == '#' else '#f0c84a' if x + y < 13 else '#dfae32'
+        return worn(SIGN_BLACK if RADIATION[y - 2][x - 2] == '#' else SIGN_YELLOW, 1, x, y, SCRATCHED)
     u, v = (x + (4 if y // 4 % 2 else 0)) % 8, y % 4
     i = 1 if v == 3 or u == 7 else 4 if v == 0 or u == 0 else 3
     if ring == 2 and side in LIT:
         i = max(1, i - 1)
-    return LEAD_BRICKS[i]
+    return worn(LEAD_BRICKS, i, x, y, SPOTTED) if i > 1 else LEAD_BRICKS[i]
 
 
 def reinforced_glass(x, y, ring, side, c):
     s = steel.ramp
     if ring < 1:
-        return s[BRIGHT_FRAME[0].get(side, 5)]
+        return edge(s, BRIGHT_FRAME[0].get(side, 5), x, y, side)
     if ring == 1:
         return (s[2], 190) if side in LIT else (s[6], 130)
     u, v = x % 8, y % 8
@@ -286,7 +306,7 @@ def reinforced_glass(x, y, ring, side, c):
 def lead_glass(x, y, ring, side, c):
     p = lead.ramp
     if ring < 2:
-        return p[LEAD_FRAME[ring].get(side, 4)]
+        return edge(p, LEAD_FRAME[ring].get(side, 4), x, y, side)
     if ring == 2:
         return ('#8a8a3a', 170) if side in LIT else ('#f2eca0', 150)
     d = (x + y) % 16
@@ -303,19 +323,17 @@ CONNECTED = {'stainless_steel_casing': stainless_steel_casing, 'titanium_casing'
 
 def lab_tiles():
     """Four white tiles with a thin grey joint."""
-    r = ['#b9c2cb', '#c9d1d8', '#d8dee2', '#e3e8ea', '#ecf0f0', '#f7f9f8']
+    r = ['#b4bdc7', '#c6ced6', '#d6dce1', '#e2e7ea', '#ecf0f1', '#f8faf9']
     ix = np.zeros((16, 16), dtype=int)
     for y in range(16):
         for x in range(16):
             u, v = x % 8, y % 8
-            i = 4 if (x // 8 + y // 8) % 2 else 3
             if u == 7 or v == 7:
-                i = 0
+                ix[y, x] = BROKEN[0][x if v == 7 else y]
             elif u == 0 or v == 0:
-                i = 5
-            elif u == 6 or v == 6:
-                i = 2
-            ix[y, x] = i
+                ix[y, x] = 5 - BROKEN[1][x if v == 0 else y]
+            else:
+                ix[y, x] = (2 if u == 6 or v == 6 else 3 + (x // 8 + y // 8) % 2) + (SOFT[y, x] if u < 6 and v < 6 else 0)
     return paint(ix, r)
 
 
@@ -333,32 +351,37 @@ def dark_lab_tiles():
             elif corner <= 4 or x == 15 or y == 15:
                 c.set(x, y, r[0])
             else:
-                c.set(x, y, r[4 if x == 0 or y == 0 else 1 if x == 14 or y == 14 else 3 if x + y in (9, 10, 11) else 2])
+                c.set(x, y, r[4] if x == 0 or y == 0 else r[1] if x == 14 or y == 14 else worn(r, 2, x, y, SLANTED))
     return c
 
 
 def hazard_block():
-    """Clean warning stripes."""
-    yellow, black = ['#c98f22', '#e2ae2e', '#efc244'], ['#2a2930', '#34333b', '#3f3e47']
+    """Warning stripes with a little wear."""
+    yellow, black = ['#a8741c', '#cf9726', '#e6b230', '#f3c84c'], ['#232229', '#2b2a32', '#35343c', '#43424c']
     c = Canvas(16, 16)
     for y in range(16):
         for x in range(16):
             d = (x + y) % 16
-            c.set(x, y, (yellow if d < 8 else black)[2 if d % 8 == 0 else 0 if d % 8 == 7 else 1])
+            c.set(x, y, worn(yellow if d < 8 else black, 3 if d % 8 == 0 else 1 if d % 8 == 7 else 2, x, y, SCRATCHED))
     return c
 
 
 def led_panel(color):
-    """Bright panel with soft diodes in a thin dark frame, painted for full brightness."""
-    r = {'red': ['#8f1a22', '#d63a36', '#ee5a4a', '#ff8a6c'], 'green': ['#1c7030', '#36b848', '#58d45e', '#92f084'],
-         'blue': ['#1c3c9c', '#3570e0', '#4f92f4', '#86bcff'], 'white': ['#8d9cae', '#ccd8e2', '#e2ebf0', '#fbfeff']}[color]
-    ix = np.full((16, 16), 1)
-    for y in range(1, 15):
-        for x in range(1, 15):
-            u, v = (x - 1) % 7, (y - 1) % 7
-            ix[y, x] = 3 if 2 <= u <= 4 and 2 <= v <= 4 else 2 if 1 <= u <= 5 and 1 <= v <= 5 else 1
-    ix[0, :], ix[:, 0], ix[15, :], ix[:, 15] = 0, 0, 0, 0
-    return paint(ix, r)
+    """Sixteen diodes in a steel frame, painted for full brightness."""
+    dark, plain, light = {'red': ('#a01c26', '#ff5a48', '#ffb09a'), 'green': ('#167236', '#4ce45c', '#b8ffb0'),
+                          'blue': ('#1b3fae', '#4c94ff', '#b4dcff'), 'white': ('#8296ac', '#e6f0f6', '#ffffff')}[color]
+    c = Canvas(16, 16)
+    for y in range(16):
+        for x in range(16):
+            ring, u, v = min(x, y, 15 - x, 15 - y), (x - 2) % 3, (y - 2) % 3
+            if ring < 2:
+                lit = x + y < 15
+                c.set(x, y, edge(dark_steel.ramp, (6 if lit else 3) if ring == 0 else (2 if lit else 4), x, y, 'u' if y in (ring, 15 - ring) else 'l'))
+            elif u == 2 or v == 2:
+                c.set(x, y, mix(dark, plain, 0.25) if u != v else dark)
+            else:
+                c.set(x, y, light if u == v == 0 else plain if u + v == 1 else mix(plain, dark, 0.3))
+    return c
 
 
 def soften(c, amount):
@@ -423,7 +446,7 @@ def server_side():
             ring = min(x, y, 15 - x, 15 - y)
             low = x == 15 or y == 15
             i = (1 if low else 6) if ring == 0 else 3 if ring == 1 and (x == 1 or y == 1) else 5 if ring == 1 else 4
-            c.set(x, y, d[i])
+            c.set(x, y, worn(d, i, x, y, SLANTED) if ring else edge(d, i, x, y, 'u' if y in (0, 15) else 'l'))
     for y in (4, 6, 8, 10):
         for x in range(4, 12):
             c.set(x, y, d[0])
@@ -465,7 +488,7 @@ def vent_grate():
             ring = min(x, y, 15 - x, 15 - y)
             low = x == 15 or y == 15
             if ring == 0:
-                c.set(x, y, s[2 if low else 6])
+                c.set(x, y, edge(s, 2 if low else 6, x, y, 'u' if y in (0, 15) else 'l'))
             elif ring == 1:
                 c.set(x, y, s[5 if x == 14 or y == 14 else 3])
             else:
