@@ -18,12 +18,11 @@ def pic(rows, x, y, *colors, outline=True, contrast=1.0):
 
 
 def heap(color, *grains, contrast=1.0):
-    """Powder, the other colors are mixed in as single grains."""
+    """Powder with a few small patches of other minerals."""
     s = sprites.dust()
-    for y in range(SIZE):
-        for x in range(SIZE):
-            if grains and s.ix[y, x] > 3 and (x * 7 + y * 5) % 9 < 5:
-                s.mat[y, x] = 1 + (x * 3 + y * 7) % len(grains)
+    for n, (x, y) in enumerate(((5, 8), (9, 7), (7, 10), (10, 10), (7, 5))[:2 * len(grains)] if grains else ()):
+        for dx, dy in ((0, 0), (1, 0), (0, 1)):
+            s.mat[y + dy, x + dx] = 1 + n % len(grains)
     return s.canvas(tones(color, contrast), *(tones(g) for g in grains))
 
 
@@ -115,15 +114,17 @@ def yellowcake():
         'hggfgffefe',
         '7888777665',
         '5766655544',
-        'ofofofofof',
+        '4666555443',
         '.55544443.',
-    ], 3, 4, '#8d97a6', '#ecc92c', '#d9b23a')
+    ], 3, 4, '#8d97a6', '#ecc92c')
 
 
 def enriched_uranium():
-    return sprites.Sprite().pic(['.788.', '87776', '65554', '65544', '.544.'], 6, 2).outline().over(
-        Sprite().pic(['.788.', '87776', '65554', '65544', '.544.'], 2, 8).outline()).over(
-        Sprite().pic(['.788.', '87776', '65554', '65544', '.544.'], 9, 8).outline()).canvas(tones('#74c23a', 1.2))
+    """Three fuel pellets: short cylinders with a flat lid."""
+    pellet, whole = ['.7777.', '788776', '544433', '766544', '766544', '665443'], Sprite()
+    for x, y in ((5, 1), (1, 8), (9, 8)):
+        whole.over(Sprite().art(pellet, x, y).outline())
+    return whole.canvas(gem_ramp('#84d048', '#1c4e1a'))
 
 
 def depleted_uranium():
@@ -143,7 +144,7 @@ def depleted_uranium():
 
 
 def slag():
-    return lumps('front', 9).canvas(gem_ramp('#7d7068', '#231c20'))
+    return lumps('front', 9).canvas(gem_ramp('#87807c', '#26242a'))
 
 
 def anode_sludge():
@@ -189,7 +190,8 @@ def carbon_fiber():
 
 
 def polymer_sheet():
-    return sprites.plate().canvas(bar_ramp('#f2ae5a', '#8c4a1c'))
+    """Milky plastic, thicker and plainer than a metal plate."""
+    return slab(((1.2, 7.6), (9.2, 2.8), (6.8, 11.8)), 1, lambda u, v: (8 if u + v < 0.3 else 7 if v < 0.12 or u < 0.08 else 6, 0)).outline().canvas(metal_ramp('#e8efec', '#70888a'))
 
 
 def silicon_boule():
@@ -358,28 +360,29 @@ def lithium_cell():
     ], 4, 1, STEEL, '#d8445e', '#f2cf4a')
 
 
+def horseshoe(body, left, right):
+    """Magnet with two long legs, the gap between them stays open."""
+    return pic([
+        'hgfe....qpon',
+        'hgfe....qpon',
+        'gfed....ponm',
+        '7665....7654',
+        '7665....7654',
+        '7665....7654',
+        '7665....6654',
+        '7666....6654',
+        '766666666554',
+        '.6666665544.',
+        '..55554444..',
+    ], 2, 2, body, left, right)
+
+
 def neodymium_magnet():
-    """Bar magnet, one half red and one half blue."""
-    s = sprites.ingot()
-    for y in range(SIZE):
-        for x in range(SIZE):
-            along = x - (y - 7) * 0.55
-            s.mat[y, x] = 0 if along < 7 else 1 if along < 9 else 2
-    return s.canvas(bar_ramp('#f0685e', '#74142a'), bar_ramp('#e6ebf0', '#5a6474'), bar_ramp('#5f8ef0', '#1c2a80'))
+    return horseshoe('#a9b4c2', '#e0453c', '#4378e6')
 
 
 def samarium_magnet():
-    return pic([
-        '886..886',
-        '876..875',
-        'hgf..gfe',
-        'hgf..gfe',
-        'hgf..gfe',
-        'hgf..gfe',
-        'hggffgfe',
-        '.ggfffee',
-        '..gffed.',
-    ], 4, 4, '#ccd4da', '#c9a94e')
+    return horseshoe('#d2a93e', '#dfe5ea', '#dfe5ea')
 
 
 def superconducting_wire():
@@ -402,36 +405,43 @@ def superconducting_wire():
 
 
 def superconducting_coil():
-    s, at = disc(8, 8, 6)
-    for (x, y), (dx, dy) in at.items():
-        r = math.hypot(dx, dy)
-        turn = int((math.atan2(dy, dx) + math.pi) / math.tau * 12)
-        s.ix[y, x] = EMPTY if r < 2.6 else (7 if dx + dy < -3 else 6 if dx + dy < 1 else 5 if dx + dy < 4 else 4) - (2 if turn % 2 else 0)
-        s.mat[y, x] = 1 if turn % 2 else 0
-    return s.outline().canvas(tones('#8878dc'), tones(COPPER))
+    """Standing coil: tight turns of wire around a steel core."""
+    s = Sprite().art(['7665', '6554'], 6, 1, 1)
+    for y in range(3, 14):
+        turn = (4, 7, 8, 7, 6, 6, 5, 5, 4, 3) if y % 2 else (2, 4, 5, 4, 4, 3, 3, 2, 2, 1)
+        for n, tone in enumerate(turn):
+            s.set(3 + n, y + (1 if n > 6 and y < 13 else 0), tone, 0)
+    s.art(['x........x'], 3, 3)
+    return s.outline().canvas(gem_ramp('#a994ff', '#32208a'), tones('#8d97a8'))
 
 
 def turbine_blade():
-    return pic([
-        '..........76.',
-        '.........8766',
-        '........87665',
-        '.......877654',
-        '......8776544',
-        '.....8776654.',
-        '.....876654..',
-        '....8776543..',
-        '....876543...',
-        '...8765443...',
-        '..g766543....',
-        '.hgfe54......',
-        'hgffed.......',
-        '.fedd........',
-    ], 2, 1, '#b8c4d2', '#6c6f80')
+    """A broad curved blade that gets narrow towards the tip, on a dark foot with a notch."""
+    (x0, y0), (x1, y1) = (2.2, 13.8), (14.2, 1.8)
+    length = math.hypot(x1 - x0, y1 - y0)
+    ux, uy = (x1 - x0) / length, (y1 - y0) / length
+    s = Sprite()
+    for y in range(SIZE):
+        for x in range(SIZE):
+            px, py = x + 0.5 - x0, y + 0.5 - y0
+            along, across = px * ux + py * uy, py * ux - px * uy
+            if along < 0 or along > length:
+                continue
+            if along < 4.4:
+                half = 2.2 if along < 1.3 else 1.2 if along < 2.3 else 3.7
+                if abs(across) <= half:
+                    s.set(x, y, 7 if along > 3.2 and across < 1 else 5 if across < 0 else 4, 1)
+                continue
+            share = (along - 4.4) / (length - 4.4)
+            middle, half = -0.9 * math.sin(share * math.pi) + 0.2, 3.3 - 2.2 * share
+            if abs(across - middle) <= half:
+                side = (across - middle) / half
+                s.set(x, y, 8 if side < -0.62 else 7 if side < -0.2 else 6 if side < 0.2 else 5 if side < 0.6 else 4, 0)
+    return s.outline().canvas(gem_ramp('#c3cfdc', '#4a5468'), gem_ramp('#878d9c', '#2c3040'))
 
 
 def empty_fuel_rod():
-    return rod('#4d5668')
+    return rod('#9db8c8')
 
 
 def uranium_fuel_rod():
@@ -447,7 +457,7 @@ def thorium_fuel_rod():
 
 
 def spent_fuel_rod():
-    return rod('#5a5250', tip='#7d8290')
+    return rod('#6e4a38', tip='#7d8290')
 
 
 def control_rod():
@@ -501,18 +511,21 @@ def fertilizer():
 
 
 def iodine_tablets():
+    """Medicine bottle with violet pills on the label."""
     return pic([
-        '8777666655',
-        'gffffffeee',
-        '7666666555',
-        '6ln66ln655',
-        '6nq66nq655',
-        '6666666555',
-        '6ln66ln654',
-        '6nq66nq654',
-        '6666666554',
-        '6655555544',
-    ], 3, 3, '#c6cfd8', '#8a5cc4', '#b48fd8')
+        '..877665..',
+        '..766554..',
+        '...ggfe...',
+        '.hhgggffe.',
+        'hhggfffeee',
+        'rrrqqqqppo',
+        'rqGEqGEqpo',
+        'rqEDqEDqpo',
+        'rqqqqqqppo',
+        'hggffffeed',
+        'hgffffeeed',
+        '.feeeeedd.',
+    ], 3, 2, '#e6ebef', '#b0692e', '#f1ead6', '#8a50d8')
 
 
 COMPONENTS = {name: f for name, f in list(globals().items()) if callable(f) and getattr(f, '__module__', '') == __name__ and f.__code__.co_argcount == 0}

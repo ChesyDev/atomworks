@@ -9,7 +9,7 @@ from art.materials import *
 from art.model import Machine
 
 TREFOIL = ('oy...yo', 'yyy.yyy', 'yyo.oyy', '...y...', '..o.o..', '..yyy..', '.oyyyo.')
-DIAL = ('..aab..', '.gwywr.', 'gwwwwwr', 'awwkwwc', 'bwwwwwc', '.bvvvc.', '..bcc..')
+DIAL = ('..aaab..', '.awwwwb.', 'awgwwywb', 'awwwwwwb', 'awwkkwrc', 'bwwkkwrc', '.bvvvvc.', '..bccc..')
 SLIT, SHIELD = 2, 3.5
 FUEL = {'uranium': '#7fd04a', 'mox': '#e8923c', 'thorium': '#4fc4c0', 'spent': '#6a5c50'}
 
@@ -169,6 +169,7 @@ def build(g):
             for x, face in ((SHIELD - 0.02, 'west'), (16 - SHIELD + 0.02, 'east'), (SLIT + 0.02, 'east'), (16 - SLIT - 0.02, 'west')):
                 p.box((x, 3, 0.05), (x, 13, 0.9), None, solid=False, ao=False, **{face: glow('blue', 'plasma')})
         i.around(slits)
+        i.around(lambda p: p.box((7.5, 8, -0.1), (8.5, 10.8, 0.05), plain('needle', RED[2]), ao=False), 2, start=1)
         i.disc(8, 12, glow('blue', 'core'))
 
     m.item('block', *(('rod_uranium', (x, 0, z)) for x in (0, 10) for z in (0, 10)), extra=lit)

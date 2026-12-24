@@ -225,7 +225,7 @@ HEAP = [
 SPARKS = ((8, 5), (5, 8), (9, 8), (4, 11), (7, 11), (11, 10), (6, 11))
 
 
-def finished(rows, top, finish, seed):
+def finished(rows, top, finish, seed, crease=5):
     """Polished metal gets bands of light, rough metal some dents, a radioactive one glowing grains of material 1."""
     s = Sprite().art(rows, 0, top)
     noise = field(seed, CHUNKS, 0.3)
@@ -233,7 +233,7 @@ def finished(rows, top, finish, seed):
         across = np.add.outer(np.arange(SIZE), np.arange(SIZE))
         flat = s.ix == 6
         s.ix[flat & np.isin(across, (11, 12, 17))] = 7
-        s.ix[flat & np.isin(across, (14, 15))] = 5
+        s.ix[flat & np.isin(across, (14, 15))] = crease
     elif finish == 'rough':
         flat = np.isin(s.ix, (4, 5, 6))
         s.ix[flat & (noise < -0.75)] -= 1
@@ -250,7 +250,7 @@ def ingot(finish='plain'):
 
 
 def plate(finish='plain'):
-    return finished(PLATE, 0, finish, 5)
+    return finished(PLATE, 0, finish, 5, crease=6)
 
 
 def nugget(finish='plain'):
@@ -273,7 +273,7 @@ def ion_trap(view=EMPTY_TRAP):
     s.art([row.replace('.', '1') for row in view], 4, 4, 2)
     s.outline()
     for y in (2, 12):
-        s.over(Sprite().art(['8776666555', '6655555444'], 3, y, 1).outline())
+        s.over(Sprite().art(['8757646554', '6535424332'], 3, y, 1).outline())
     return s
 
 

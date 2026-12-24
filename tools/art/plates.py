@@ -4,7 +4,7 @@ import numpy as np
 from .brush import BLOTCHES, BROAD, CHUNKS, DIAGONAL, FLAKES, GRAINS, NEEDLES, SHARDS, SIZE, daylight, field, runs, spread_tones
 from .core import Canvas, hex_rgb, mix_lab, oklch
 from .palette import CRYSTALS as CRYSTAL_COLORS
-from .palette import GLOW, METALS, metal_ramp
+from .palette import GLOW, METALS
 
 
 def block_ramp(id, darkest=0.36):
@@ -80,26 +80,24 @@ def forged(seed=7):
     return frame(bevel(ix, seed, (6, 7), (2, 3)), seed)
 
 
-def bars(seed=6):
-    """Rare earths: four cast bars, the light gets weaker to the right."""
+def bars(seed=3):
+    """Rare earths: thin bars in a frame like a block of iron, the light gets weaker to the right."""
     rnd = np.random.default_rng(seed)
     ix = np.full((SIZE, SIZE), 4)
-    for top in range(0, SIZE, 4):
-        bright, half, near, far = (int(rnd.integers(*span)) for span in ((4, 9), (9, 13), (3, 8), (8, 13)))
-        ix[top] = [8 if x < bright else 7 if x < half else 6 for x in range(SIZE)]
-        ix[top + 1] = [6 if x < near else 5 if x < far else 4 for x in range(SIZE)]
-        ix[top + 2] = [5 if x < near else 4 for x in range(SIZE)]
-        ix[top + 3] = [3 if x < half else 2 for x in range(SIZE)]
-        ix[top + int(rnd.integers(1, 3)), int(rnd.integers(2, 14))] -= 1
-    ix[:, 0] = np.maximum(2, ix[:, 0] - 1)
-    ix[:, 15] = np.maximum(1, ix[:, 15] - 1)
-    return ix
+    for top in range(1, 15, 3):
+        bright, half, near = (int(rnd.integers(*span)) for span in ((5, 9), (10, 14), (4, 12)))
+        ix[top] = [7 if x < bright else 6 if x < half else 5 for x in range(SIZE)]
+        ix[top + 1] = [5 if x < near else 4 for x in range(SIZE)]
+        ix[top + 2] = [4 if x < 3 else 3 for x in range(SIZE)]
+    return frame(ix, seed, (4, 5), (1, 2))
 
 
 def glowing(seed=6):
-    """Radioactive metals: the bands of light glow."""
-    ix = spread_tones(field(seed, DIAGONAL) + daylight(0.3), {1: 10, 2: 18, 3: 24, 4: 20, 5: 12, 6: 7, 7: 6, 8: 3})
-    return frame(bevel(ix, seed, (4, 5), (2, 3)), seed)
+    """Radioactive metals: the lit edges glow in the color of the radiation."""
+    ix = frame(bevel(spread_tones(field(seed, DIAGONAL) + daylight(0.5), {2: 14, 3: 30, 4: 32, 5: 24}), seed, (4, 5), (2, 3)), seed)
+    for i in range(1, 15):
+        ix[1, i] = ix[i, 1] = 8 if i < 4 else 7 if i < 9 else 6
+    return ix
 
 
 GROUPS = {
@@ -187,14 +185,13 @@ def superalloy(seed=5):
 
 
 def carbide(seed=12):
-    """Dark plate with golden bolts."""
+    """Dark plate with small golden bolts."""
     ix = spread_tones(field(seed, SHARDS) + daylight(0.3), {1: 14, 2: 24, 3: 28, 4: 22, 5: 12})
-    c, gold = colored(frame(bevel(ix, seed, (5, 6), (2, 3)), seed), block_ramp('tungsten_carbide')), metal_ramp('#f3c552', '#7c4a1c')
-    for x in (2, 11):
-        for y in (2, 11):
-            for dy, row in enumerate(((2, 2, 1), (2, 8, 1), (1, 5, 0))):
-                for dx, i in enumerate(row):
-                    c.set(x + dx, y + dy, gold[i])
+    c = colored(frame(bevel(ix, seed, (5, 6), (2, 3)), seed), block_ramp('tungsten_carbide'))
+    for x in (3, 11):
+        for y in (3, 11):
+            for dx, dy, color in ((0, 0, '#c79a4e'), (1, 0, '#a67a38'), (0, 1, '#a67a38'), (1, 1, '#7c5626')):
+                c.set(x + dx, y + dy, color)
     return c
 
 

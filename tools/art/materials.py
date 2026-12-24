@@ -392,6 +392,7 @@ METALS = (steel, dark_steel, titanium, brass, copper, andesite, lead, graphite, 
 VOID = register(['#17151b', '#1e1c23', '#28252d', '#332f38', '#403c46'])
 PAPER = register(['#6d5f58', '#a08f7d', '#cfc0a2', '#ece0c2', '#fbf5e2'])
 RED = register(['#41141f', '#6d1d25', '#9c2e2e', '#c34a3a', '#e58a68'])
+BLUE = register(['#1a2145', '#233368', '#2f4890', '#3d61b8', '#7c9fdd'])
 YELLOW = register(['#6b3d16', '#a8661a', '#e0a021', '#fbcf3a', '#fff08c'])
 BLACK = register(['#19181e', '#23222a', '#2f2e37', '#3e3d47', '#56555f'])
 
@@ -1072,8 +1073,8 @@ def sight_glass(x, y, w, h, color, level=0.6, rim=None):
 
 
 def port(x, y, sign='+', size=5):
-    """Round terminal marked plus or minus. Plus is red, minus is blue."""
-    shades = GLOW['red'] if sign == '+' else GLOW['blue']
+    """Round terminal with a brass sign, a white cross on red would mean first aid. Plus is red, minus is blue."""
+    shades = RED if sign == '+' else BLUE
 
     def fn(c, rnd, px, py):
         m = size // 2
@@ -1087,9 +1088,9 @@ def port(x, y, sign='+', size=5):
                     base = shades[2]
                 c.set(px + xx, py + yy, base)
         for i in range(1, size - 1):
-            c.set(px + i, py + m, PAPER[4])
+            c.set(px + i, py + m, brass.shade(2))
             if sign == '+':
-                c.set(px + m, py + i, PAPER[4])
+                c.set(px + m, py + i, brass.shade(2))
         for xx in range(px + 1, px + size - 1):
             shift(c, xx, py + size, -2)
     return Deco(fn, size, size, x, y)

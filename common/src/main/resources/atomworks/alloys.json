@@ -1,6 +1,6 @@
 [
   {"id": "steel", "name": "Steel", "color": "#929baa", "nugget": true, "plate": true, "block": true},
-  {"id": "stainless_steel", "name": "Stainless Steel", "color": "#dfe7ec", "nugget": true, "plate": true, "block": true},
+  {"id": "stainless_steel", "name": "Stainless Steel", "color": "#ccd8e0", "nugget": true, "plate": true, "block": true},
   {"id": "superalloy", "name": "Superalloy", "color": "#d9b9a0", "nugget": false, "plate": true, "block": true},
   {"id": "tungsten_carbide", "name": "Tungsten Carbide", "color": "#6d7f7a", "nugget": false, "plate": false, "block": true},
   {"id": "neodymium_alloy", "name": "Neodymium Alloy", "color": "#b9a4d2", "nugget": false, "plate": false, "block": false},

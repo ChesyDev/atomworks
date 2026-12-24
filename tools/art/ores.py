@@ -24,22 +24,22 @@ FORMS = {
 
 
 def scatter(seed, form, large, small, grains):
-    """Index picture: 0 is untouched rock."""
+    """Index picture: 0 is untouched rock. The outermost pixels stay free, a vein that is cut off at the border looks wrong."""
     rnd = np.random.default_rng(seed)
     ix, taken, centers = np.zeros((SIZE, SIZE), int), np.zeros((SIZE, SIZE), bool), []
     for n in range(large + small):
         pool, best = FORMS[form][0 if n < large else 1], None
-        for _ in range(60):
+        for _ in range(80):
             rows = pool[(n + int(rnd.integers(2))) % len(pool)].split('/')
-            width = max(map(len, rows))
+            width, height = max(map(len, rows)), len(rows)
             if rnd.random() < 0.5:
                 rows = [row.ljust(width, '.')[::-1] for row in rows]
-            left, top = int(rnd.integers(SIZE)), int(rnd.integers(SIZE))
-            pixels = [((left + dx) % SIZE, (top + dy) % SIZE, ch) for dy, row in enumerate(rows) for dx, ch in enumerate(row) if ch != '.']
+            left, top = int(rnd.integers(1, SIZE - width)), int(rnd.integers(1, SIZE - height))
+            pixels = [(left + dx, top + dy, ch) for dy, row in enumerate(rows) for dx, ch in enumerate(row) if ch != '.']
             if any(taken[y, x] for x, y, _ in pixels):
                 continue
-            cx, cy = left + width / 2, top + len(rows) / 2
-            space = min((math.hypot((cx - a + 8) % SIZE - 8, (cy - b + 8) % SIZE - 8) for a, b in centers), default=SIZE)
+            cx, cy = left + width / 2, top + height / 2
+            space = min((math.hypot(cx - a, cy - b) for a, b in centers), default=SIZE)
             if best is None or space > best[0]:
                 best = space, pixels, (cx, cy)
         if best is None:
@@ -47,9 +47,7 @@ def scatter(seed, form, large, small, grains):
         centers.append(best[2])
         for x, y, ch in best[1]:
             ix[y, x] = int(ch)
-            for dy in (-1, 0, 1):
-                for dx in (-1, 0, 1):
-                    taken[(y + dy) % SIZE, (x + dx) % SIZE] = True
+            taken[max(0, y - 1):y + 2, max(0, x - 1):x + 2] = True
     return hollow(sprinkle(ix, rnd, grains), rnd)
 
 
@@ -63,19 +61,19 @@ def sprinkle(ix, rnd, grains):
         if all(abs(x - a) + abs(y - b) > 3 for a, b in used):
             used.append((x, y))
             ix[y, x] = ACCENT
-            if rnd.random() < 0.4 and ix[y, (x + 1) % SIZE] >= 4:
-                ix[y, (x + 1) % SIZE] = ACCENT
+            if rnd.random() < 0.4 and ix[y, x + 1] >= 4:
+                ix[y, x + 1] = ACCENT
     return ix
 
 
 def hollow(ix, rnd):
     """Shades the rock around the pieces, with gaps so that it does not become an outline."""
-    piece, result = ix > LIT, ix.copy()
+    piece, result = np.pad(ix > LIT, 1), ix.copy()
     for y in range(SIZE):
         for x in range(SIZE):
-            if piece[y, x]:
+            if piece[y + 1, x + 1]:
                 continue
-            below, above, corner = piece[(y + 1) % SIZE, x], piece[y - 1, x], piece[(y + 1) % SIZE, (x + 1) % SIZE]
+            below, above, corner = piece[y + 2, x + 1], piece[y, x + 1], piece[y + 2, x + 2]
             if below and rnd.random() < 0.75 or not above and corner and rnd.random() < 0.35:
                 result[y, x] = SHADED
             elif above and rnd.random() < 0.7:
@@ -105,11 +103,11 @@ def draw(id, rock, seed, form, large=4, small=5, grains=0):
 
 # Mineral: seed, form, large pieces, small pieces, grains of the second mineral.
 LAYOUTS = {
-    'bauxite': (6, 'nodule', 4, 4, 5), 'cassiterite': (8, 'nodule', 3, 6, 5), 'galena': (3, 'cube', 4, 5, 3), 'ilmenite': (4, 'blade', 4, 5, 5), 'chromite': (5, 'speck', 6, 7, 5),
-    'pentlandite': (6, 'lump', 4, 5, 4), 'wolframite': (6, 'blade', 4, 5, 4), 'molybdenite': (8, 'sheet', 4, 4, 3), 'monazite': (3, 'speck', 8, 5, 5), 'pitchblende': (6, 'lump', 4, 5, 6),
-    'coltan': (4, 'speck', 7, 6, 5), 'zircon': (10, 'gem', 4, 5), 'lepidolite': (6, 'sheet', 4, 4), 'barite': (1, 'blade', 4, 5), 'halite': (8, 'cube', 4, 4), 'sylvite': (5, 'cube', 4, 5),
-    'fluorite': (4, 'gem', 4, 6, 6), 'borax': (3, 'needle', 4, 5), 'apatite': (6, 'gem', 4, 6), 'stibnite': (2, 'needle', 5, 6), 'cinnabar': (4, 'blade', 4, 5),
-    'native_sulfur': (6, 'lump', 4, 5), 'iridosmine': (10, 'sheet', 4, 4, 5),
+    'bauxite': (1, 'nodule', 4, 4, 5), 'cassiterite': (7, 'nodule', 3, 6, 5), 'galena': (7, 'cube', 4, 5, 3), 'ilmenite': (5, 'blade', 4, 5, 5), 'chromite': (5, 'speck', 6, 7, 5),
+    'pentlandite': (2, 'lump', 4, 5, 3), 'wolframite': (2, 'blade', 4, 5, 4), 'molybdenite': (8, 'sheet', 4, 4, 2), 'monazite': (12, 'speck', 8, 5), 'pitchblende': (8, 'lump', 4, 5, 6),
+    'coltan': (11, 'speck', 7, 6, 5), 'zircon': (5, 'gem', 4, 5), 'lepidolite': (2, 'sheet', 4, 4), 'barite': (6, 'blade', 4, 5), 'halite': (2, 'cube', 4, 4), 'sylvite': (7, 'cube', 4, 5),
+    'fluorite': (2, 'gem', 4, 6, 6), 'borax': (2, 'needle', 4, 5), 'apatite': (1, 'gem', 4, 6), 'stibnite': (5, 'needle', 5, 6), 'cinnabar': (5, 'blade', 4, 5),
+    'native_sulfur': (8, 'lump', 4, 5), 'iridosmine': (2, 'sheet', 4, 4, 5),
 }
 
 

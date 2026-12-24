@@ -2,7 +2,9 @@
 
 Digits are the eight shades of the main ramp from dark to light, a to h, i to p and q to x the next ramps.
 """
-from .core import Canvas, mix, ramp
+from .core import Canvas, ramp
+from .palette import metal_ramp
+from .sprites import Sprite
 
 KEYS = ('01234567', 'abcdefgh', 'ijklmnop', 'qrstuvwx')
 
@@ -21,10 +23,6 @@ GRIP = shades('#e67a2e', '#ffe0b8', contrast=1.0, cool=14)
 HAZMAT = shades('#f4bf2c', '#fff3a8', contrast=1.0, cool=34)
 VISOR = shades('#4fb4c8', '#eafdff', contrast=1.05, cool=30)
 FILTER = shades('#76808c', '#e6ebee', contrast=1.0)
-COVER = shades('#2f5f8f', '#a9d4f0', contrast=1.0, cool=18)
-PAGES = shades('#dfd2b4', '#fffdf2', mid=5, contrast=0.8)
-# element groups of the periodic table
-CATEGORY = {'N': '#8fd66b', 'G': '#7fd9f2', 'A': '#f2785c', 'E': '#f2b45c', 'M': '#5cc9a7', 'H': '#e8e05c', 'T': '#7c9ce8', 'P': '#9bb3c4', 'L': '#e08cd0', 'C': '#b07cf0'}
 BRASS = shades('#dba850', '#fff4c4', contrast=1.0, cool=30)
 
 
@@ -60,31 +58,31 @@ PICKAXE = [
 AXE = [
     '................',
     '.........222....',
-    '.......227762...',
-    '......2g776652..',
-    '.....2gf766654i.',
-    '.....0gf76655kni',
-    '......0gf665kni.',
-    '.......0ge5kni..',
-    '........00kni...',
-    '.........kni....',
-    '........kni.....',
-    '.......kni......',
-    '......kni.......',
+    '........2g762...',
+    '.......2gf7662..',
+    '......2gf766652.',
+    '......0gf766641.',
+    '.......0ge766540',
+    '........kn066540',
+    '.......kni.0540.',
+    '......kni...00..',
     '.....kni........',
     '....kni.........',
-    '....ii..........',
+    '...kni..........',
+    '..kni...........',
+    '..ii............',
+    '................',
 ]
 SHOVEL = [
     '................',
     '................',
-    '...........222..',
-    '..........27762.',
-    '.........2766650',
+    '...........2222.',
+    '.........2277750',
+    '........27766650',
     '........27666540',
-    '........0665440.',
-    '........nge440..',
-    '.......kni00....',
+    '........2666540.',
+    '........ge5400..',
+    '.......kne00....',
     '......kni.......',
     '.....kni........',
     '....kni.........',
@@ -352,31 +350,29 @@ def hazmat_boots():
 
 
 def periodic_handbook():
-    """The cover shows the outline of the periodic table in the colors of the element groups."""
-    rows = [
-        '................',
-        '..000000000000..',
-        '.03op5555555np0.',
-        '.02o444444444n0.',
-        '.025N1111111G30.',
-        '.0n5AE111MNHG30.',
-        '.0l5AE111PNHG30.',
-        '.025AETTTPMHG30.',
-        '.025AETTTPPHG30.',
-        '.0n511111111130.',
-        '.0l51LLLLCCCC30.',
-        '.02n444444444m0.',
-        '.01mm3333333lm0.',
-        '.0defgfffffffe0.',
-        '.0cdeeeeeeeeed0.',
-        '..000000000000..',
-    ]
-    c = draw(rows, COVER, PAGES, BRASS, **CATEGORY)
-    for y, row in enumerate(rows):
-        for x, ch in enumerate(row):
-            if ch in CATEGORY:
-                c.set(x, y, mix(CATEGORY[ch], '#ffffff', 0.22) if (x + y) % 2 else mix(CATEGORY[ch], '#101c48', 0.16))
-    return c
+    """Closed book that lies tilted: blue cover with a golden atom, cream pages at the edge."""
+    (lx, ly), (tx, ty), (bx, by) = (1.4, 7.0), (9.0, 1.6), (6.8, 11.6)
+    ax, ay, cx, cy = tx - lx, ty - ly, bx - lx, by - ly
+    size = ax * cy - ay * cx
+    s = Sprite()
+    for y in range(16):
+        for x in range(16):
+            for drop in range(3, -1, -1):
+                px, py = x + 0.5 - lx, y + 0.5 - drop - ly
+                u, v = (px * cy - py * cx) / size, (ax * py - ay * px) / size
+                if not (0 <= u <= 1 and 0 <= v <= 1):
+                    continue
+                if drop == 0:
+                    edge = u < 0.1 or v < 0.1
+                    s.set(x, y, 7 if edge else 6 if u + v < 1.1 else 5, 0)
+                elif drop == 3 or u < 0.14:
+                    s.set(x, y, 4 if u < 0.14 else 3, 0)
+                else:
+                    s.set(x, y, 7 if drop == 1 else 5, 1)
+    s.outline()
+    for x, y, tone in ((7, 5, 7), (8, 5, 7), (9, 5, 6), (6, 6, 7), (10, 6, 6), (6, 7, 6), (8, 7, 8), (10, 7, 5), (7, 8, 6), (8, 8, 5), (9, 8, 5), (8, 6, 8)):
+        s.set(x, y, tone, 2)
+    return s.canvas(metal_ramp('#4b7fd0', '#141f4c'), metal_ramp('#f6ead0', '#8c7458'), metal_ramp('#ffd95e', '#94521a'))
 
 
 class Layer:

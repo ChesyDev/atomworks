@@ -46,7 +46,7 @@ def gauges(b, panes):
     for (x, z), caps in ((INPUT, copper), (OUTPUT, ICE)):
         b.octagon(4, 2, 3.2, caps, center=(x, z))
         b.octagon(4, 9, 10, caps, center=(x, z))
-        panes.box((x - 1.4, 3.2, z - 1.4), (x + 1.4, 9, z + 1.4), glass(rim='post'), up=None, down=None)
+        panes.box((x - 1.4, 3.2, z - 1.4), (x + 1.4, 9, z + 1.4), glass(alpha=70, rim='post'), up=None, down=None)
 
 
 def piston(p, x, z):

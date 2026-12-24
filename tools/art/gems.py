@@ -104,11 +104,21 @@ def spike(cx, top, bottom, width, lean=0.0, tip=2.6, foot=1.6, sides=(7.2, 6, 4.
     return result + [([left, middle, (middle[0], bottom)], sides[0] - 1), ([middle, right, (cx + width * 0.15, bottom), (middle[0], bottom)], sides[2] - 0.3)]
 
 
-def cube(x, y, size, height):
-    """Seen from a corner, x and y are the upper corner in front."""
-    left, right, back = (x - size, y - size / 2), (x + size, y - size / 2), (x, y - size)
-    down = lambda p: (p[0], p[1] + height)
-    return [([(x, y), right, back, left], 7), ([(x, y), left, down(left), down((x, y))], 5.6), ([(x, y), right, down(right), down((x, y))], 4)]
+CUBES = {
+    10: ('....77....', '..777777..', '7777777777', '5577777744', '5555774444', '5555844444', '5555844443', '5555844443', '5555844433', '..558443..', '....84....'),
+    8: ('...77...', '.777777.', '77777777', '55777744', '55587444', '55584443', '55584443', '.558443.', '...84...'),
+    6: ('..77..', '777777', '557744', '558444', '558443', '558443', '..84..'),
+}
+
+
+def cubes(id, *places):
+    """Hard cubes seen from a corner, from back to front as (size, x, y). Three flat sides and a bright edge, any softness turns salt into food."""
+    def draw():
+        whole = Sprite()
+        for size, x, y in places:
+            whole.over(Sprite().art(CUBES[size], x, y).outline())
+        return paint(whole, id)
+    return draw
 
 
 def octahedron(cx, cy, width, height, tones=(7.6, 6.4, 5.2, 3.8), material=0):
@@ -117,14 +127,11 @@ def octahedron(cx, cy, width, height, tones=(7.6, 6.4, 5.2, 3.8), material=0):
     return [(corners, tone, material) for corners, tone in zip(sides, tones)]
 
 
-def stack(cx, cy, width, depth, sheets, tones):
-    """Thin sheets on top of each other, the edge shows the layers. Tones: face, light sheet, dark sheet."""
-    face = ((-1, 0), (-0.45, -1), (0.6, -0.85), (1, 0.1), (0.45, 1), (-0.6, 0.85))
-    result = []
-    for n in range(sheets, -1, -1):
-        shift = (0.12 if n % 2 else -0.12) if n else 0
-        result.append(([(cx + a * width + shift, cy + b * depth + n) for a, b in face], tones[0] if n == 0 else tones[1] if n % 2 else tones[2]))
-    return result
+def flake(x, y, width, depth, tone=7.0, lean=0.0):
+    """Thin sheet that lies flat, one bright face and a dark edge below it."""
+    face = [(x, y), (x + width * 0.42, y - depth * 0.75), (x + width, y - depth * 0.45 + lean), (x + width * 0.8, y + depth * 0.3 + lean), (x + width * 0.25, y + depth * 0.55)]
+    rim = [face[0], face[4], face[3], face[2]] + [(a, b + 1.3) for a, b in (face[2], face[3], face[4], face[0])]
+    return [(rim, 4), (face, tone)]
 
 
 def blade(foot, tip, width, tones=(7.4, 4.6)):
@@ -139,31 +146,37 @@ CRYSTALS = {
     'boron': facets('boron', 11, 0.45, [
         ([(2.6, 7), (6.6, 2.6), (9, 6.2)], 7), ([(6.6, 2.6), (11.6, 3.4), (9, 6.2)], 6), ([(11.6, 3.4), (13.6, 8.4), (9, 6.2)], 4.8),
         ([(2.6, 7), (9, 6.2), (7, 10.8), (3.4, 11.4)], 5.4), ([(9, 6.2), (13.6, 8.4), (11.2, 12.6), (7, 10.8)], 4.2), ([(3.4, 11.4), (7, 10.8), (11.2, 12.6), (6.4, 13.8)], 3.4)]),
-    'graphite': facets('graphite', 7, 0.5, stack(8, 6.2, 5.4, 2.9, 6, (6.6, 5, 3.4))),
+    'graphite': facets('graphite', 7, 0.3, [
+        ([(3, 7), (9.4, 1.8), (13.8, 4.6), (8.4, 9)], 6), ([(3, 7), (8.4, 9), (7.6, 14), (2.4, 11.6)], 4.8), ([(8.4, 9), (13.8, 4.6), (13.2, 10.4), (7.6, 14)], 3.6),
+        ([(4.4, 7.8), (11.4, 2.6), (12.4, 3.4), (5.6, 8.6)], 8)]),
     'silicon': facets('silicon', 8, 0.6, [
         ([(3, 6), (8, 2), (12.6, 4), (8.6, 7.4)], 7.4), ([(3, 6), (8.6, 7.4), (8, 13.8), (3.2, 11.4)], 5.8), ([(8.6, 7.4), (12.6, 4), (13.8, 9.6), (8, 13.8)], 4)]),
-    'phosphorus': raw('phosphorus', 'left', 6, 0, waves=GRAINS, rough=0.6),
+    'phosphorus': raw('phosphorus', 'three', 3, 0),
     'sulfur': facets('sulfur', 3, 0.45, spike(11.4, 6.2, 13, 4, 0.9, 3.4), spike(4.2, 7.4, 12.8, 3.6, -0.9, 3), spike(7.8, 2, 14.2, 5.4, 0.1, 5)),
     'germanium': facets('germanium', 9, 0.6, [
         ([(2.4, 8), (6, 3), (11, 2.4), (9, 7)], 7.2), ([(11, 2.4), (14, 6.4), (9, 7)], 6), ([(2.4, 8), (9, 7), (7.6, 13), (3.6, 12.6)], 5.4),
         ([(9, 7), (14, 6.4), (12.6, 11.6), (7.6, 13)], 3.8)]),
-    'arsenic': raw('arsenic', 'three', 8, 0),
+    'arsenic': raw('arsenic', 'front', 8, 0),
     'selenium': facets('selenium', 4, 0.35, spike(11.2, 4.8, 13, 3, 1, 1.6), spike(4.6, 6.2, 12.8, 3, -1, 1.6), spike(7.9, 1.8, 14.2, 3.8, 0.2, 2)),
     'tellurium': facets('tellurium', 6, 0.4, spike(11.4, 4.4, 12.8, 3.4, 1.4, 2), spike(4.2, 8, 13.4, 3, -0.4, 1.6), spike(7.4, 2, 14.2, 4, 1.4, 2.2)),
-    'iodine': facets('iodine', 9, 0.5, stack(10.4, 9.6, 3, 1.9, 2, (6.6, 4.4, 3.6)), stack(4.8, 10.6, 2.8, 1.8, 2, (6.8, 4.6, 3.6)), stack(7.6, 5, 4, 2.4, 2, (7.2, 4.8, 3.6))),
+    'iodine': facets('iodine', 9, 0.4, flake(7.2, 11.4, 7, 3.4, 6), flake(1.6, 10.4, 7, 3.6, 6.6, 0.4), flake(3.8, 5.2, 8.4, 4.4, 7.2)),
     'astatine': facets('astatine', 5, 0.6, octahedron(8, 8, 4.9, 5.9, (7.4, 6.2, 5, 3.6))),
 }
-RAW = ('bauxite', 'cassiterite', 'galena', 'ilmenite', 'chromite', 'pentlandite', 'wolframite', 'molybdenite', 'monazite', 'pitchblende', 'coltan', 'iridosmine')
+RAW = ('bauxite', 'cassiterite', 'ilmenite', 'chromite', 'pentlandite', 'wolframite', 'pitchblende', 'coltan', 'iridosmine')
 MINERALS = {
     'bauxite': raw('bauxite', 'three', 9, 6),
-    'cassiterite': raw('cassiterite', 'left', 5, 4),
-    'galena': raw('galena', 'right', 5, 3),
+    'cassiterite': raw('cassiterite', 'three', 7, 4),
+    'galena': cubes('galena', (8, 5, 1), (6, 2, 7), (6, 8, 8)),
     'ilmenite': raw('ilmenite', 'left', 3, 4),
     'chromite': raw('chromite', 'three', 2, 4),
     'pentlandite': raw('pentlandite', 'left', 4, 5),
     'wolframite': raw('wolframite', 'front', 6, 3),
-    'molybdenite': raw('molybdenite', 'right', 4, 3),
-    'monazite': raw('monazite', 'right', 9, 5),
+    'molybdenite': facets('molybdenite', 6, 0.35, flake(5.6, 11.6, 8.4, 3.6, 6.2), flake(1.8, 9.2, 8.6, 3.8, 6.8, 0.4), flake(5, 5, 9, 4, 7.2)),
+    'monazite': facets('monazite', 9, 0.4, [
+        ([(5.4, 1.4), (9, 4.6), (6.2, 5.6)], 6.2), ([(5.4, 1.4), (6.2, 5.6), (2.4, 4.8)], 7.8), ([(2.4, 4.8), (6.2, 5.6), (6.2, 11), (2.4, 10.2)], 6.6),
+        ([(6.2, 5.6), (9, 4.6), (9, 10.2), (6.2, 11)], 4.4), ([(2.4, 10.2), (6.2, 11), (5.4, 13.8)], 5), ([(6.2, 11), (9, 10.2), (5.4, 13.8)], 3.4)], [
+        ([(11.4, 6.2), (13.6, 8.6), (11.4, 9.4)], 6.2), ([(11.4, 6.2), (11.4, 9.4), (8.8, 8.6)], 7.6), ([(8.8, 8.6), (11.4, 9.4), (11.4, 12.4), (8.8, 11.8)], 6.4),
+        ([(11.4, 9.4), (13.6, 8.6), (13.6, 11.8), (11.4, 12.4)], 4.2), ([(8.8, 11.8), (11.4, 12.4), (11.2, 14.4)], 5), ([(11.4, 12.4), (13.6, 11.8), (11.2, 14.4)], 3.4)]),
     'pitchblende': raw('pitchblende', 'front', 8, 6),
     'coltan': raw('coltan', 'front', 2, 5),
     'iridosmine': raw('iridosmine', 'three', 6, 5),
@@ -172,15 +185,16 @@ MINERALS = {
         ([(9.2, 5.6), (13, 5), (13, 10), (9.2, 10.6)], 4.6), ([(7, 10), (9.2, 10.6), (10, 14)], 5), ([(9.2, 10.6), (13, 10), (10, 14)], 3.4)], [
         ([(4.6, 6.8), (2.6, 9), (4.2, 9.4)], 7.6), ([(4.6, 6.8), (4.2, 9.4), (6.6, 9)], 6), ([(2.6, 9), (4.2, 9.4), (4.2, 12), (2.6, 11.6)], 6.4),
         ([(4.2, 9.4), (6.6, 9), (6.6, 11.6), (4.2, 12)], 4.4), ([(2.6, 11.6), (4.2, 12), (4.6, 14)], 5), ([(4.2, 12), (6.6, 11.6), (4.6, 14)], 3.6)]),
-    'lepidolite': facets('lepidolite', 3, 0.4, stack(8, 6, 5.2, 2.7, 6, (7.1, 5.8, 4))),
+    'lepidolite': facets('lepidolite', 3, 0.35, flake(2.4, 11.2, 11, 4.6, 6.4, 0.6), flake(3.6, 6.6, 10.4, 5.2, 7.2)),
     'barite': facets('barite', 4, 0.4, spike(10.6, 2.2, 13.6, 4.8, 2, 2.2, peak=0.5), spike(5.4, 4.6, 14, 4.6, -2, 2.2, sides=(7.4, 6.2, 4.4), peak=-0.6)),
-    'halite': facets('halite', 2, 0.4, cube(9.4, 6.6, 4.6, 5.2), cube(5, 11, 2.7, 2.7)),
-    'sylvite': facets('sylvite', 7, 0.4, cube(6.6, 6.1, 3.7, 4.2), cube(10.6, 9.5, 3.4, 3.6)),
+    'halite': cubes('halite', (10, 4, 1), (6, 2, 8)),
+    'sylvite': cubes('sylvite', (8, 2, 2), (8, 7, 6)),
     'fluorite': facets('fluorite', 3, 0.25, octahedron(9.6, 6.2, 4.9, 5), octahedron(4.6, 11.2, 3, 2.9, (7.4, 6.4, 5.2, 4), 1)),
-    'borax': facets('borax', 5, 0.35, spike(11, 4.6, 12.8, 3.8, 1, 1.8, 1.2), spike(4.6, 6, 12.8, 3.6, -0.9, 1.8, 1.2), spike(7.8, 2.2, 14, 4.6, 0.2, 2.2, 1.4, (7.4, 6.4, 4.6))),
+    'borax': facets('borax', 5, 0.3, spike(4, 4.8, 13, 3, -1.6, 1.8, 1.2, (7.2, 6.2, 4.4)), spike(11.8, 5.6, 13, 3, 1.6, 1.8, 1.2, (7.2, 6.2, 4.4)),
+                    spike(8, 1.8, 14.2, 4, 0.2, 2.2, 1.4, (7.4, 6.4, 4.6))),
     'apatite': facets('apatite', 2, 0.45, spike(11.4, 5.4, 13.2, 3.8, 1.2), spike(4.4, 6.8, 12.8, 3.6, -1.2), spike(7.8, 1.8, 14.2, 5, 0.3, 3)),
-    'stibnite': facets('stibnite', 2, 0.3, blade((7.8, 13.6), (2.6, 4.4), 2.2), blade((8.2, 13.6), (13.6, 5.2), 2.2), blade((8, 14), (5.4, 2.4), 2.3),
-                       blade((8.2, 14), (10.8, 3), 2.3), blade((8, 14.4), (8.2, 1.4), 2.5)),
+    'stibnite': facets('stibnite', 2, 0.25, spike(3.9, 5.4, 13.4, 2.4, -1.5, 2, 1), spike(12, 4.6, 13.4, 2.4, 1.6, 2, 1), spike(5.9, 7.8, 14, 2.2, -0.6, 1.6, 1),
+                       spike(10.2, 8.4, 14, 2.2, 0.6, 1.6, 1), spike(8, 1.4, 14.4, 3, 0, 2.4, 1.2)),
     'cinnabar': facets('cinnabar', 6, 0.45, [
         ([(9.6, 2.2), (12.4, 2.2), (13.4, 4.4), (11, 5.6)], 7.6), ([(9.6, 2.2), (11, 5.6), (5.6, 13), (3.4, 10.4)], 6), ([(11, 5.6), (13.4, 4.4), (8.4, 13.2), (5.6, 13)], 4)], [
         ([(3.6, 7.4), (5.6, 6.6), (6.6, 8.4), (4.6, 9.4)], 7.4), ([(3.6, 7.4), (4.6, 9.4), (3.8, 12.6), (2.2, 10.8)], 5.8), ([(4.6, 9.4), (6.6, 8.4), (5.4, 12.4), (3.8, 12.6)], 4)]),
