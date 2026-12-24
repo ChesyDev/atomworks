@@ -1,6 +1,5 @@
 """Sprites, language and data of tools, armour and gadgets. The 3D models are in equipment_models."""
 from art import equipment
-from art.sprites import lit_outline
 from gen.generator import NS
 
 TOOLS = ('sword', 'pickaxe', 'axe', 'shovel', 'hoe')
@@ -8,7 +7,7 @@ TOOLS = ('sword', 'pickaxe', 'axe', 'shovel', 'hoe')
 
 def sprites(g):
     for id in equipment.SPRITES:
-        g.texture('item/' + id, lit_outline(getattr(equipment, id)()))
+        g.texture('item/' + id, equipment.icon(id))
         g.flat_item(id, parent='minecraft:item/handheld' if id.rsplit('_', 1)[-1] in TOOLS else 'minecraft:item/generated')
 
 

@@ -3,8 +3,9 @@ import math
 
 import numpy as np
 
-from .brush import CHUNKS, field
+from . import pixels, pixels_items
 from .core import Canvas, from_oklch, oklch
+from .palette import fine_ramp, solid_ramp
 
 SIZE = 16
 EMPTY = -1
@@ -102,26 +103,6 @@ class Sprite:
                 self.mat[y, x] = self.mat[y + ny, x + nx]
         return self
 
-    def pic(self, rows, x=0, y=0):
-        """Drawing with several materials: 0 to 8 are tones of the first one, a to i of the second, j to r of the third, A to I and J to R of the next."""
-        for dy, row in enumerate(rows):
-            for dx, ch in enumerate(row):
-                if ch == '.':
-                    continue
-                for mat, first in enumerate('0ajAJ'):
-                    if 0 <= ord(ch) - ord(first) < 9:
-                        self.set(x + dx, y + dy, ord(ch) - ord(first), mat)
-                        break
-        return self
-
-    def tint(self, rows, x=0, y=0, least=4):
-        """Digits pick the material of pixels that are already there, the tone stays."""
-        for dy, row in enumerate(rows):
-            for dx, ch in enumerate(row):
-                if ch != '.' and 0 <= x + dx < SIZE and 0 <= y + dy < SIZE and self.ix[y + dy, x + dx] >= least:
-                    self.mat[y + dy, x + dx] = int(ch)
-        return self
-
     def over(self, other):
         """Puts another drawing on top."""
         drawn = other.ix != EMPTY
@@ -165,49 +146,34 @@ def disc(cx, cy, r):
     return s, at
 
 
-# The basic shapes stay the same for every metal, players know them from Minecraft, Create and other mods.
-# 0 to 2 outline, 3 and 4 front, 5 end, 6 top, 7 lit edge, 8 glint. The glint is rare, a white edge all around looks like plastic.
-INGOT = [
-    '................',
-    '................',
-    '.........2221...',
-    '......22266671..',
-    '....222666666671',
-    '..22666666666741',
-    '.287666666677440',
-    '2587666777433440',
-    '2558877433333440',
-    '255558743333400.',
-    '.2555743333400..',
-    '..155743300.....',
-    '...14500........',
-    '....000.........',
-]
-PLATE = [
-    '................',
-    '................',
-    '................',
-    '..........22....',
-    '.......222671...',
-    '....2226666671..',
-    '.22266666666671.',
-    '.286666666666651',
-    '..28666666667750',
-    '...187667777500.',
-    '....187775500...',
-    '.....1155000....',
-    '......000.......',
-]
-NUGGET = [
-    '.......22.......',
-    '......2672......',
-    '.....276661.....',
-    '.....2866740....',
-    '.....1887440....',
-    '......155430....',
-    '.......14300....',
-    '........00......',
-]
+# Every character of the drawings as (tone, material).
+MARKS = {ch: (tone, mat) for mat, chars in enumerate((pixels.TONES, 'ABCDEFGHIJKLMN', 'efghijklmnopqr')) for tone, ch in enumerate(chars)}
+MARKS.update({ch: (tone, 3) for tone, ch in enumerate('OPQRSTUVWXYZ', 1)})
+
+
+def drawing(rows, x=0, y=0):
+    """A picture of pixels.py or pixels_items.py in fourteen tones."""
+    s = Sprite()
+    for dy, row in enumerate(rows):
+        for dx, ch in enumerate(row):
+            if ch != '.':
+                s.set(x + dx, y + dy, *MARKS[ch])
+    return s
+
+
+def ingot(finish='soft'):
+    return drawing(pixels.INGOTS[finish], 0, 2)
+
+
+def plate(finish='soft'):
+    return drawing(pixels.PLATES.get(finish, pixels.PLATES['soft']), 0, 3)
+
+
+def nugget(finish='soft'):
+    return drawing(pixels.NUGGETS[finish], 0, 4)
+
+
+# Dust is the one drawing in nine tones, for metal_ramp of the palette.
 HEAP = [
     '.......22.......',
     '......2761......',
@@ -225,39 +191,7 @@ HEAP = [
 SPARKS = ((8, 5), (5, 8), (9, 8), (4, 11), (7, 11), (11, 10), (6, 11))
 
 
-def finished(rows, top, finish, seed, crease=5):
-    """Polished metal gets bands of light, rough metal some dents, a radioactive one glowing grains of material 1."""
-    s = Sprite().art(rows, 0, top)
-    noise = field(seed, CHUNKS, 0.3)
-    if finish == 'polished':
-        across = np.add.outer(np.arange(SIZE), np.arange(SIZE))
-        flat = s.ix == 6
-        s.ix[flat & np.isin(across, (11, 12, 17))] = 7
-        s.ix[flat & np.isin(across, (14, 15))] = crease
-    elif finish == 'rough':
-        flat = np.isin(s.ix, (4, 5, 6))
-        s.ix[flat & (noise < -0.75)] -= 1
-        s.ix[flat & (noise > 1.1)] += 1
-    elif finish == 'glow':
-        places = sorted(((noise[y, x], int(y), int(x)) for y, x in np.argwhere(np.isin(s.ix, (4, 5, 6)))), reverse=True)
-        for n, (_, y, x) in enumerate(places[:max(3, len(places) // 8)]):
-            s.set(x, y, 8 if n < len(places) // 30 else 7 if s.ix[y, x] == 6 else 6, 1)
-    return s
-
-
-def ingot(finish='plain'):
-    return finished(INGOT, 0, finish, 5)
-
-
-def plate(finish='plain'):
-    return finished(PLATE, 0, finish, 5, crease=6)
-
-
-def nugget(finish='plain'):
-    return finished(NUGGET, 3, finish, 3)
-
-
-def dust(finish='plain'):
+def dust(finish='soft'):
     s = Sprite().art(HEAP, 0, 3)
     for x, y in SPARKS if finish == 'glow' else ():
         s.set(x, y, 7 if s.ix[y, x] > 4 else 5, 1)
@@ -265,33 +199,24 @@ def dust(finish='plain'):
 
 
 EMPTY_TRAP = ['11122211', '11222111', '12221111', '12211112', '11111122', '11111222', '11112221', '11122211']
+# The nine tones of the views in atoms.py on the scale of fourteen.
+VIEW = (1, 3, 5, 6, 7, 9, 10, 12, 13)
+
+
+TRAP_RAMPS = fine_ramp(solid_ramp('#a9b4c4', '#39435a')), fine_ramp(solid_ramp('#e08a58', '#6e2a1c'))
 
 
 def ion_trap(view=EMPTY_TRAP):
-    """Capsule with two copper coils. Materials: 0 steel, 1 copper, 2 the trapped atoms. The view is eight by eight pixels."""
-    s = Sprite().art(['7' + '1' * 8 + '4'] * 8, 3, 4, 0)
-    s.art([row.replace('.', '1') for row in view], 4, 4, 2)
-    s.outline()
+    """Glass capsule between two copper coils. Materials: 0 steel, 1 copper, 2 the trapped atoms. The view is eight by eight pixels."""
+    s = Sprite()
+    for y, row in enumerate(view):
+        s.set(3, 4 + y, (12, 11, 10, 11, 9, 10, 9, 8)[y], 0)
+        s.set(12, 4 + y, (8, 7, 7, 6, 7, 6, 5, 5)[y], 0)
+        for x, ch in enumerate(row):
+            # Empty space gets darker to the lower right, two pixels of the glass reflect the light.
+            back = 4 if (x, y) in ((0, 1), (1, 0)) else 3 if x + y < 6 else 2
+            s.set(4 + x, 4 + y, back if ch == '.' else VIEW[int(ch)], 2)
+    s.outline(2, 1, 0)
     for y in (2, 12):
-        s.over(Sprite().art(['8757646554', '6535424332'], 3, y, 1).outline())
+        s.over(drawing(pixels_items.COIL, 3, y).outline(3, 2, 0))
     return s
-
-
-def lit_outline(canvas, share=0.3):
-    """Makes a plain dark outline one tone lighter where the light comes from, above and on the left."""
-    px = canvas.px.copy()
-    solid = px[..., 3] > 127
-    lit = {}
-    for y in range(SIZE):
-        for x in range(SIZE):
-            free = lambda dx, dy: not (0 <= x + dx < SIZE and 0 <= y + dy < SIZE and solid[y + dy, x + dx])
-            if free(0, 0) or not (free(-1, 0) or free(0, -1)) or free(1, 0) or free(0, 1):
-                continue
-            inner = max((px[y + dy, x + dx, :3].astype(float) for dx, dy in ((1, 0), (0, 1))), key=sum)
-            if sum(inner) > sum(px[y, x, :3].astype(float)):
-                lit.setdefault(tuple(px[y, x, :3]), []).append((x, y, inner))
-    for dark, places in lit.items():
-        light = np.mean([inner for _, _, inner in places], axis=0)
-        for x, y, _ in places:
-            canvas.px[y, x, :3] = (np.array(dark) * (1 - share) + light * share).round()
-    return canvas

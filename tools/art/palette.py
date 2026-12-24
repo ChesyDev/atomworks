@@ -1,5 +1,5 @@
 """Two colors for every metal: the lit top and the shadow. Other mods and Create paint metals this way, each one gets a hue of its own."""
-from .core import mix_lab, oklch, relight
+from .core import from_oklch, mix_lab, oklch, relight
 
 # id: (body, shadow, finish). Finishes: polished, plain, rough, glow.
 METALS = {
@@ -87,18 +87,21 @@ METALS = {
 EXISTING = {'iron': ('#dcdad8', '#565254'), 'copper': ('#f08a62', '#7c2e22'), 'zinc': ('#bfe6c6', '#33564f'), 'gold': ('#fde35a', '#a85a12')}
 # Solids that are no metal: (body, shadow).
 CRYSTALS = {
-    'boron': ('#8a6d59', '#241a20'),
+    'boron': ('#75686e', '#221a22'),
     'graphite': ('#5f5b66', '#1b171d'),
     'silicon': ('#a9b4cc', '#2b3350'),
     'phosphorus': ('#d8442e', '#4a0a1a'),
     'sulfur': ('#fae54c', '#a36c0c'),
     'germanium': ('#c8c2d6', '#4a4266'),
-    'arsenic': ('#bdbf9a', '#4a4a2a'),
+    'arsenic': ('#babdb0', '#44473e'),
     'selenium': ('#c4626a', '#401830'),
-    'tellurium': ('#e2d2bc', '#6e5658'),
+    'tellurium': ('#d6cfcc', '#625660'),
     'iodine': ('#9a5fd0', '#2a1050'),
     'astatine': ('#8a6a8c', '#241830'),
 }
+
+# Crystals whose powder has another color than the piece.
+POWDERS = {'boron': ('#8a6d59', '#241a20'), 'arsenic': ('#bdbf9a', '#4a4a2a'), 'tellurium': ('#e2d2bc', '#6e5658')}
 
 # (body, shadow, spots of the other mineral in it).
 MINERALS = {
@@ -123,7 +126,7 @@ MINERALS = {
     'borax': ('#f4f7ea', '#5a665b', None),
     'apatite': ('#5cdacb', '#0e5662', None),
     'stibnite': ('#b4c6e2', '#36446c', None),
-    'cinnabar': ('#f04850', '#660c30', None),
+    'cinnabar': ('#d8323c', '#660c30', '#b8a79c'),
 }
 
 # The light that radioactive metals give off.
@@ -132,6 +135,52 @@ GLOW = {
     'thorium': '#9cf07c', 'protactinium': '#e6ff66', 'uranium': '#ccff52', 'neptunium': '#7ceaff', 'plutonium': '#ffb03c', 'americium': '#ffc890',
     'curium': '#ff94ee', 'astatine': '#ff7ab8', 'berkelium': '#e8ff5c', 'californium': '#fff06a', 'einsteinium': '#d8f8ff',
 }
+
+
+def turned(hue, target, share, most):
+    """Hue on the short way to another one, never further than the limit."""
+    delta = (target - hue + 540) % 360 - 180
+    return hue + max(-most, min(most, delta * share))
+
+
+# Lightness as a share of the body, chroma as a factor and how far the hue goes to the shadow color.
+SHADES = ((0.34, 0.85, 1.0), (0.43, 1.05, 0.9), (0.53, 1.2, 0.75), (0.60, 1.32, 0.65), (0.73, 1.34, 0.45), (0.87, 1.18, 0.2), (1.0, 1.0, 0.0))
+
+
+def solid_ramp(body, shadow, contrast=1.0):
+    """Nine tones of an item. The dark ones stay in the family of the body color: a yellow metal with a green shadow looks dirty."""
+    light, chroma, hue = oklch(body)
+    dark = oklch(shadow)
+    chroma = chroma * 1.08 if chroma > 0.03 else chroma
+    target = dark[2] if dark[1] > 0.02 else hue
+    result = []
+    for share, strength, turn in SHADES:
+        value = light * (1 - (1 - share) * contrast)
+        color = min(chroma * strength, 0.2) + (0.012 * (1 - share) if chroma < 0.03 else 0)
+        result.append(from_oklch(max(0.13, value), color, turned(hue if chroma > 0.012 else target, target, turn, 28)))
+    rest = 1 - light
+    result.append(from_oklch(light + max(0.05, rest * 0.5), chroma * 0.62, hue))
+    result.append(from_oklch(min(0.99, light + max(0.12, rest * 0.88)), chroma * 0.25, hue))
+    return result
+
+
+# Place of the fourteen tones of pixels.py on the nine of solid_ramp.
+FINE = (0, 0.6, 1.3, 2.1, 2.7, 3.3, 3.9, 4.5, 5.2, 6, 6.45, 6.95, 7.4, 8)
+
+
+def fine_ramp(ramp):
+    """Fourteen close tones between the nine of an item ramp, so that a surface can have a grain without getting loud."""
+    result = []
+    for place in FINE:
+        low = min(7, int(place))
+        result.append(mix_lab(ramp[low], ramp[low + 1], place - low))
+    return result
+
+
+def light_ramp(ramp, id):
+    """The light of a radioactive metal, brighter to the end."""
+    glow = GLOW[id]
+    return [mix_lab(c, glow, 0.6) for c in ramp[:4]] + [mix_lab(ramp[4], glow, 0.7), mix_lab(ramp[5], glow, 0.85), glow, mix_lab(glow, '#ffffff', 0.35), mix_lab(glow, '#ffffff', 0.75)]
 
 
 def metal_ramp(body, shadow):
@@ -145,21 +194,7 @@ def metal_ramp(body, shadow):
     ]
 
 
-def bar_ramp(body, shadow):
-    """For ingots, plates and nuggets: a dark front, a calm top and white only in the glint."""
-    light = oklch(body)[0]
-    lifted = [mix_lab(body, '#ffffff', min(0.92, step / max(0.001, 1 - light))) for step in (0.045, 0.13)]
-    outline = [relight(shadow, oklch(shadow)[0] * share) for share in (0.78, 0.93)]
-    return outline + [mix_lab(shadow, body, t) for t in (0.14, 0.16, 0.36, 0.64, 0.93)] + lifted
-
-
 def glow_over(ramp, id):
     """The same metal where its own light shines through."""
     glow = GLOW[id]
     return [mix_lab(c, glow, 0.7) for c in ramp[:6]] + [mix_lab(ramp[6], glow, 0.75), glow, mix_lab(glow, '#ffffff', 0.5)]
-
-
-def gem_ramp(body, shadow):
-    """Like a metal, but the light faces keep more color."""
-    ramp = metal_ramp(body, shadow)
-    return ramp[:7] + [mix_lab(body, ramp[7], 0.75), mix_lab(ramp[7], ramp[8], 0.4)]

@@ -46,7 +46,7 @@ The most common reason for "it looks weird" is a texture that was built with a r
 - **White is rare.** One to three pixels at the corner that faces the light. The rest of a lit edge is only one tone lighter than the face.
 - **Dark front, light top.** On an ingot the front is 4 to 5 pixels high and clearly darker (about 0.6 lightness when the top has 0.9).
 
-`tools/art/brush.py` paints strokes like this: a random field made of waves, sorted into tones with fixed shares. Try 10 to 30 seeds, look at all of them, pick by eye.
+The materials are drawn pixel by pixel in `tools/art/pixels.py`, fourteen tones for items and ten for blocks. A plane is never one flat tone: it has two or three close ones in clusters of 2 to 4 pixels that follow the surface. Streaks on polished metal, pits on rough metal, columns on crystals. A field of noise or a polygon filled with one tone looks like a computer made it.
 
 ## Items
 
@@ -57,9 +57,9 @@ The most common reason for "it looks weird" is a texture that was built with a r
 | Colours | 5 to 10 |
 | Outline | One closed line, tinted like the material, never black. Light above and left, dark below and right. |
 
-- **Ingot, plate, nugget, dust:** one fixed shape for all metals, see `sprites.py`. Polished metals get two light strokes across the top, rough ones a few dents, radioactive ones glowing grains.
-- **Raw ore:** two or three lumps with a dark gap between them. Every lump is light at its upper left, the brush breaks up the light. Grains of a second colour tell the minerals apart. Smooth shading looks like a potato.
-- **Crystal:** build it from facets with one tone each, points at the top, uneven feet. Neighbour crystals have different heights. A flat bottom looks like a skyline, round tips like candles.
+- **Ingot, plate, nugget, dust:** one fixed outline for all metals, the surface tells the group: polished, soft, forged, minted, bars, riveted or glow, the same groups as the storage blocks. See `pixels.py`. Dust keeps its own simple heap in nine tones, `HEAP` in `sprites.py`.
+- **Raw ore:** two or three lumps with a dark gap between them. Every lump is light at its upper left, the brush breaks up the light. Grains of a second colour tell the minerals apart. Smooth shading looks like a potato. Draw only the inside in `pixels.py`, `gems.edged` adds an outline that is a dark version of the pixel next to it.
+- **Crystal:** columns or facets with a light, a middle and a dark side, points at the top, uneven feet. Use the shape of the real mineral: cubes for salt, leaves for mica, needles for stibnite. Neighbour crystals have different heights. A flat bottom looks like a skyline, round tips like candles.
 - **Chip and board:** tilted, with legs on the front edge. Flat from above looks like an icon.
 - **Tools:** the size of the game's tools. A head that touches the border looks swollen.
 
@@ -75,10 +75,10 @@ L is OKLab lightness from 0 to 1. "Range" is the distance between the 5th and 95
 | Tiles, bricks | 3 to 14 | up to 0.30 | up to 0.065 | quartz 0.07, Create industrial iron 0.23 |
 | Casings with a frame, glowing marks | 3 to 18 | up to 0.50 | up to 0.085 | Create andesite casing 0.30, brass casing 0.68 |
 
-- **Ore:** the pieces sit in a hollow of the rock. The rock is darker right above a piece and lighter right below it, with gaps. The piece itself is dark at the top edge and light in the lower middle. Six to nine separate pieces, 25 to 30 % of the face. Balls with a light upper left and a dark lower right look like stickers. No bright dot in the middle, that looks like an eye.
+- **Ore:** the maps in `ores.py` are drawn, the light comes from the upper left and the rock is darker right below a piece. Six to nine separate pieces, 25 % of the face, no single bright dot in the middle, that looks like an eye. Every mineral has pieces in the shape of its item.
 - **Crystal block:** strokes or clumps of 5 to 7 tones, no outlines between pieces.
 - **Family:** the pattern shows the group, the colour shows the material. With 70 metals use five or six patterns.
-- **Tile it.** Look at a 3 by 3 wall. Nothing may jump out as a grid except a wanted panel edge.
+- **Tile it, then step back.** Look at a 3 by 3 wall and at a block ten steps away in the game, a pattern can turn into a face or a stick man. Nothing may jump out as a grid except a wanted panel edge.
 
 ## Machines
 

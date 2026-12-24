@@ -1,10 +1,10 @@
-"""Item sprites and armour layers of the equipment. Every item has its own drawing.
+"""Icons and armour layers of the equipment. The icons are drawn in pixels_items.py.
 
 Digits are the eight shades of the main ramp from dark to light, a to h, i to p and q to x the next ramps.
 """
 from .core import Canvas, ramp
-from .palette import metal_ramp
-from .sprites import Sprite
+from .gems import paint
+from .pixels_items import HANDBOOK, HAZMAT_SUIT, TITANIUM_SUIT, TOOLS
 
 KEYS = ('01234567', 'abcdefgh', 'ijklmnop', 'qrstuvwx')
 
@@ -26,353 +26,25 @@ FILTER = shades('#76808c', '#e6ebee', contrast=1.0)
 BRASS = shades('#dba850', '#fff4c4', contrast=1.0, cool=30)
 
 
-def draw(rows, *ramps, **extra):
-    if len(rows) > 16 or max(map(len, rows)) > 16:
-        raise ValueError('too big: ' + ' '.join('%d:%d' % (i, len(r)) for i, r in enumerate(rows) if len(r) > 16))
-    colors = {}
-    for keys, shade in zip(KEYS, ramps):
-        colors.update(zip(keys, shade))
-    colors.update(extra)
-    return Canvas(16, 16).stamp(rows, 0, 0, colors)
+# Body and shadow of the materials of the icons. The worn layers below use the shades above.
+TITANIUM_TOOL = ('#c9adf2', '#4a3a92'), ('#5588f6', '#182a86'), ('#6a6d84', '#1c1d2c')
+CARBIDE_TOOL = ('#8fa09f', '#1e2c32'), ('#f4bc48', '#8a4a14'), ('#ea7c30', '#6a2410')
+HAZMAT_CLOTH = ('#f8c834', '#8a4512'), ('#52c4d4', '#123e5c'), ('#5e6176', '#1b1c28'), ('#b0bac4', '#3e4654')
+BOOK = ('#4b7fd8', '#16245c'), ('#ffd95e', '#94521a'), ('#f2e6ca', '#8c7458')
+
+SPRITES = {
+    **{'titanium_' + tool: (TOOLS[tool], TITANIUM_TOOL) for tool in ('sword', 'pickaxe', 'axe', 'shovel', 'hoe')},
+    'tungsten_carbide_sword': (TOOLS['heavy_sword'], CARBIDE_TOOL),
+    **{'tungsten_carbide_' + tool: (TOOLS[tool], CARBIDE_TOOL) for tool in ('pickaxe', 'axe', 'shovel')},
+    **{'titanium_' + piece: (rows, TITANIUM_TOOL) for piece, rows in TITANIUM_SUIT.items()},
+    **{'hazmat_' + piece: (rows, HAZMAT_CLOTH) for piece, rows in HAZMAT_SUIT.items()},
+    'periodic_handbook': (HANDBOOK, BOOK),
+}
 
 
-# Tools share their form, as in Minecraft: 0 to 7 metal, a to h the hard edge, i to p the grip.
-PICKAXE = [
-    '................',
-    '................',
-    '......22222.....',
-    '.....2gf7665ki..',
-    '......000665nki.',
-    '..........n6640.',
-    '.........kni6640',
-    '........kni.0650',
-    '.......kni..0640',
-    '......kni...0650',
-    '.....kni....0fe0',
-    '....kni......0g0',
-    '...kni........0.',
-    '..kni...........',
-    '..ii............',
-    '................',
-]
-AXE = [
-    '................',
-    '.........222....',
-    '........2g762...',
-    '.......2gf7662..',
-    '......2gf766652.',
-    '......0gf766641.',
-    '.......0ge766540',
-    '........kn066540',
-    '.......kni.0540.',
-    '......kni...00..',
-    '.....kni........',
-    '....kni.........',
-    '...kni..........',
-    '..kni...........',
-    '..ii............',
-    '................',
-]
-SHOVEL = [
-    '................',
-    '................',
-    '...........2222.',
-    '.........2277750',
-    '........27766650',
-    '........27666540',
-    '........2666540.',
-    '........ge5400..',
-    '.......kne00....',
-    '......kni.......',
-    '.....kni........',
-    '....kni.........',
-    '...kni..........',
-    '..kni...........',
-    '..ii............',
-    '................',
-]
-HOE = [
-    '................',
-    '.......2222.....',
-    '......2gf7652...',
-    '.......0006642..',
-    '..........n6540.',
-    '.........kni00..',
-    '........kni.....',
-    '.......kni......',
-    '......kni.......',
-    '.....kni........',
-    '....kni.........',
-    '...kni..........',
-    '..kni...........',
-    '..ii............',
-    '................',
-    '................',
-]
-
-
-def titanium_sword():
-    return draw([
-        '..............00',
-        '............0760',
-        '...........07650',
-        '..........07640.',
-        '.........07640..',
-        '........07640...',
-        '..00...0764d....',
-        '.0fe0.0764d.....',
-        '..0ed0764d0.....',
-        '...0dc64d0......',
-        '....0cdc0.......',
-        '...im0cdc0......',
-        '..ikj.0cdb0.....',
-        '.imj...0bb0.....',
-        '05j.....00......',
-        '020.............',
-    ], TITANIUM, ANODIZED, RUBBER)
-
-
-def titanium_pickaxe():
-    return draw(PICKAXE, TITANIUM, ANODIZED, RUBBER)
-
-
-def titanium_axe():
-    return draw(AXE, TITANIUM, ANODIZED, RUBBER)
-
-
-def titanium_shovel():
-    return draw(SHOVEL, TITANIUM, ANODIZED, RUBBER)
-
-
-def titanium_hoe():
-    return draw(HOE, TITANIUM, ANODIZED, RUBBER)
-
-
-def tungsten_carbide_sword():
-    return draw([
-        '............000.',
-        '...........0gfe0',
-        '..........0f55d0',
-        '.........0f543d0',
-        '........0f543d0.',
-        '.......0f543d0..',
-        '..00..0f543d0...',
-        '.07500f543d0....',
-        '.0540f543d0.....',
-        '..05405430......',
-        '...054020.......',
-        '...i05430.......',
-        '..ilk05430......',
-        '.ilk..05440.....',
-        '05j....0550.....',
-        '020.....00......',
-    ], CARBIDE, NITRIDE, GRIP)
-
-
-def tungsten_carbide_pickaxe():
-    return draw(PICKAXE, CARBIDE, NITRIDE, GRIP)
-
-
-def tungsten_carbide_axe():
-    return draw(AXE, CARBIDE, NITRIDE, GRIP)
-
-
-def tungsten_carbide_shovel():
-    return draw(SHOVEL, CARBIDE, NITRIDE, GRIP)
-
-
-def titanium_helmet():
-    return draw([
-        '................',
-        '................',
-        '................',
-        '.....222222.....',
-        '....27766652....',
-        '...2777666540...',
-        '...2766665440...',
-        '...2hggggffe0...',
-        '...2gfffeeed0...',
-        '...2650000430...',
-        '...2540000330...',
-        '....00....00....',
-        '................',
-        '................',
-        '................',
-        '................',
-    ], TITANIUM, ANODIZED, RUBBER)
-
-
-def titanium_chestplate():
-    return draw([
-        '................',
-        '..0000....0000..',
-        '.077760..065540.',
-        '0777665005554430',
-        '0766555665544330',
-        '0654066665440330',
-        '0dc0076ed5400cb0',
-        '.000076fe540000.',
-        '....06655440....',
-        '....04333220....',
-        '....07665540....',
-        '....0de54dc0....',
-        '....06554430....',
-        '....05443320....',
-        '.....000000.....',
-        '................',
-    ], TITANIUM, ANODIZED, RUBBER)
-
-
-def titanium_leggings():
-    return draw([
-        '................',
-        '...0000000000...',
-        '...0cdeffedc0...',
-        '...0776655440...',
-        '...0766555430...',
-        '...0766005430...',
-        '...0765005430...',
-        '...0ded00dcb0...',
-        '...0cdc00cbb0...',
-        '...0765005430...',
-        '...0655004430...',
-        '...0654004330...',
-        '...0554004320...',
-        '...0543004320...',
-        '...0000000000...',
-        '................',
-    ], TITANIUM, ANODIZED, RUBBER)
-
-
-def titanium_boots():
-    return draw([
-        '................',
-        '................',
-        '...0000..0000...',
-        '...0760..0540...',
-        '...0de0..0dc0...',
-        '...0760..0540...',
-        '...0750..0430...',
-        '...0650..0430...',
-        '..07650..05430..',
-        '.077650..054430.',
-        '.076550..054430.',
-        '.0cddc0..0dcbb0.',
-        '.000000..000000.',
-        '................',
-        '................',
-        '................',
-    ], TITANIUM, ANODIZED, RUBBER)
-
-
-def hazmat_helmet():
-    return draw([
-        '................',
-        '.....000000.....',
-        '...0066655400...',
-        '..076665555440..',
-        '..066555555430..',
-        '.06jjjjjjjjj430.',
-        '.05jeggfeedck30.',
-        '.05jefeeedcck30.',
-        '.05jdeeddccbj30.',
-        '.054jjcccbjj320.',
-        '.0644jqttrj4330.',
-        '..0534tvusq320..',
-        '..0423susrq220..',
-        '...000qrrq000...',
-        '.....0qqqq0.....',
-        '................',
-    ], HAZMAT, VISOR, RUBBER, FILTER)
-
-
-def hazmat_chestplate():
-    return draw([
-        '................',
-        '..0000....0000..',
-        '.066650..055440.',
-        '0666555005554430',
-        '0655555ll5544330',
-        '0554065kk5440330',
-        '0mk0065kk5400lj0',
-        '.0000wwkkvu0000.',
-        '....0vukkut0....',
-        '....0665k440....',
-        '....0655k440....',
-        '....0lkxwkj0....',
-        '....0655k430....',
-        '....0554k330....',
-        '.....000000.....',
-        '................',
-    ], HAZMAT, VISOR, RUBBER, FILTER)
-
-
-def hazmat_leggings():
-    return draw([
-        '................',
-        '...0000000000...',
-        '...0lkkxwkkj0...',
-        '...0665555440...',
-        '...0655554430...',
-        '...0655005430...',
-        '...0655005430...',
-        '...0wvu00vut0...',
-        '...0655005430...',
-        '...0lkk00kkj0...',
-        '...0kkj00kjj0...',
-        '...0655004430...',
-        '...0554004330...',
-        '...0444003330...',
-        '...0000000000...',
-        '................',
-    ], HAZMAT, VISOR, RUBBER, FILTER)
-
-
-def hazmat_boots():
-    return draw([
-        '................',
-        '................',
-        '...0000..0000...',
-        '...0660..0540...',
-        '...0550..0440...',
-        '...ikji..ikji...',
-        '...inli..imki...',
-        '...imki..ilji...',
-        '..imlki..ilkji..',
-        '.inmlki..illkji.',
-        '.immlki..ilkkji.',
-        '.i4455i..i5443i.',
-        '.iiiiii..iiiiii.',
-        '................',
-        '................',
-        '................',
-    ], HAZMAT, VISOR, RUBBER, FILTER)
-
-
-def periodic_handbook():
-    """Closed book that lies tilted: blue cover with a golden atom, cream pages at the edge."""
-    (lx, ly), (tx, ty), (bx, by) = (1.4, 7.0), (9.0, 1.6), (6.8, 11.6)
-    ax, ay, cx, cy = tx - lx, ty - ly, bx - lx, by - ly
-    size = ax * cy - ay * cx
-    s = Sprite()
-    for y in range(16):
-        for x in range(16):
-            for drop in range(3, -1, -1):
-                px, py = x + 0.5 - lx, y + 0.5 - drop - ly
-                u, v = (px * cy - py * cx) / size, (ax * py - ay * px) / size
-                if not (0 <= u <= 1 and 0 <= v <= 1):
-                    continue
-                if drop == 0:
-                    edge = u < 0.1 or v < 0.1
-                    s.set(x, y, 7 if edge else 6 if u + v < 1.1 else 5, 0)
-                elif drop == 3 or u < 0.14:
-                    s.set(x, y, 4 if u < 0.14 else 3, 0)
-                else:
-                    s.set(x, y, 7 if drop == 1 else 5, 1)
-    s.outline()
-    for x, y, tone in ((7, 5, 7), (8, 5, 7), (9, 5, 6), (6, 6, 7), (10, 6, 6), (6, 7, 6), (8, 7, 8), (10, 7, 5), (7, 8, 6), (8, 8, 5), (9, 8, 5), (8, 6, 8)):
-        s.set(x, y, tone, 2)
-    return s.canvas(metal_ramp('#4b7fd0', '#141f4c'), metal_ramp('#f6ead0', '#8c7458'), metal_ramp('#ffd95e', '#94521a'))
+def icon(id):
+    rows, colors = SPRITES[id]
+    return paint(rows, *colors, x=0, y=0, grip=2 if rows in TOOLS.values() else None)
 
 
 class Layer:
@@ -556,9 +228,3 @@ def hud():
     for i, rows in enumerate(flames):
         c.stamp(rows, 36, i * 9, {'w': '#f4fbff', 'c': '#9fdcff', 'b': '#4f8cff'})
     return c
-
-
-SPRITES = ('titanium_sword', 'titanium_pickaxe', 'titanium_axe', 'titanium_shovel', 'titanium_hoe',
-           'tungsten_carbide_sword', 'tungsten_carbide_pickaxe', 'tungsten_carbide_axe', 'tungsten_carbide_shovel',
-           'titanium_helmet', 'titanium_chestplate', 'titanium_leggings', 'titanium_boots',
-           'hazmat_helmet', 'hazmat_chestplate', 'hazmat_leggings', 'hazmat_boots', 'periodic_handbook')

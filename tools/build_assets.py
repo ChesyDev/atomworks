@@ -4,7 +4,6 @@
 python3 tools/build_assets.py: build all modules in tools/content
 python3 tools/build_assets.py ores gas: build only these modules, lang and tags are still merged from all
 """
-import fcntl
 import importlib
 import json
 import pkgutil
@@ -14,6 +13,11 @@ import traceback
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+try:
+    import fcntl
+except ImportError:  # Windows has no fcntl, builds must not run at the same time there.
+    fcntl = None
 
 import content
 from gen.generator import ROOT, Gen, write_atomic
@@ -73,7 +77,8 @@ def main():
             failed.append(name)
             traceback.print_exc()
     with open(CACHE / 'merge.lock', 'w') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+        if fcntl:
+            fcntl.flock(lock, fcntl.LOCK_EX)
         merge(names)
     if failed:
         print('FAILED: ' + ', '.join(failed))
