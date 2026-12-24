@@ -116,7 +116,7 @@ MINERALS = {
     'iridosmine': ('#d8eef2', '#486c90', '#86baf4'),
     'zircon': ('#ee8c5c', '#7a2622', None),
     'lepidolite': ('#deaef4', '#683890', None),
-    'barite': ('#dceefa', '#587ca0', None),
+    'barite': ('#c2def2', '#3d6690', None),
     'halite': ('#ffdccf', '#ae6470', None),
     'sylvite': ('#ffb074', '#a0442e', None),
     'fluorite': ('#ba8af8', '#422290', '#6ce4ca'),
