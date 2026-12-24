@@ -1,0 +1,34 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/barite",
+      "count": 2
+    },
+    {
+      "tag": "minecraft:coals"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:barium_dust",
+      "count": 3
+    },
+    {
+      "id": "atomworks:strontium_dust",
+      "chance": 0.5
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:sulfur_dioxide",
+      "amount": 250
+    },
+    {
+      "id": "atomworks:carbon_dioxide",
+      "amount": 250
+    }
+  ],
+  "duration": 300,
+  "heat": "heated"
+}

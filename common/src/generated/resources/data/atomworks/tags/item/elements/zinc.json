@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:dusts/zinc",
+    "#c:ingots/zinc",
+    "#c:nuggets/zinc",
+    "#c:storage_blocks/zinc"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "type": "atomworks:centrifuging",
+  "ingredients": [
+    {
+      "item": "atomworks:heavy_lanthanide_concentrate"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:hydrochloric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:yttrium_dust",
+      "chance": 0.6
+    },
+    {
+      "id": "atomworks:gadolinium_dust",
+      "chance": 0.25
+    },
+    {
+      "id": "atomworks:dysprosium_dust",
+      "chance": 0.25
+    },
+    {
+      "id": "atomworks:erbium_dust",
+      "chance": 0.2
+    },
+    {
+      "id": "atomworks:ytterbium_dust",
+      "chance": 0.2
+    },
+    {
+      "id": "atomworks:terbium_dust",
+      "chance": 0.1
+    }
+  ],
+  "duration": 240
+}

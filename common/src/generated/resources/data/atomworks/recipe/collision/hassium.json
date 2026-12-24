@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:collision",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/lead"
+    },
+    {
+      "tag": "c:dusts/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:hassium_ion_trap",
+      "chance": 0.51
+    }
+  ],
+  "duration": 400,
+  "energy": 96,
+  "container": {
+    "item": "atomworks:empty_ion_trap"
+  }
+}

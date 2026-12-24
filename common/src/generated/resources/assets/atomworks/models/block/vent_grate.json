@@ -1,0 +1,7 @@
+{
+  "parent": "atomworks:block/template/grate",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "all": "atomworks:block/vent_grate"
+  }
+}

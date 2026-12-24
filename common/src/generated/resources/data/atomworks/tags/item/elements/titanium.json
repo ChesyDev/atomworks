@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/titanium",
+    "#c:nuggets/titanium",
+    "#c:dusts/titanium",
+    "#c:plates/titanium",
+    "#c:storage_blocks/titanium"
+  ]
+}

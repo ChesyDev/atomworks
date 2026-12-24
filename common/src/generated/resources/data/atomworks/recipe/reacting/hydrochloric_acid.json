@@ -1,0 +1,24 @@
+{
+  "type": "atomworks:reacting",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:hydrogen",
+      "amount": 250
+    },
+    {
+      "fluid": "atomworks:chlorine",
+      "amount": 250
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:hydrochloric_acid",
+      "amount": 500
+    }
+  ],
+  "duration": 200
+}

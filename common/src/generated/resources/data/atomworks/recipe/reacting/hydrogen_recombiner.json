@@ -1,0 +1,23 @@
+{
+  "type": "atomworks:reacting",
+  "catalyst": {
+    "tag": "c:dusts/palladium"
+  },
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:hydrogen",
+      "amount": 250
+    },
+    {
+      "fluid": "atomworks:oxygen",
+      "amount": 125
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "duration": 60
+}

@@ -1,0 +1,17 @@
+{
+  "parent": "atomworks:block/accumulator/item",
+  "overrides": [
+    {
+      "predicate": {
+        "atomworks:charge": 0.05
+      },
+      "model": "atomworks:block/accumulator/item_half"
+    },
+    {
+      "predicate": {
+        "atomworks:charge": 0.55
+      },
+      "model": "atomworks:block/accumulator/item_full"
+    }
+  ]
+}

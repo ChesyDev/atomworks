@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "atomworks:minerals/stibnite"
+  },
+  "result": {
+    "id": "atomworks:antimony_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

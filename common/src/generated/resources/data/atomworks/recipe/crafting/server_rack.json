@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PCP",
+    "PEP",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "C": {
+      "item": "atomworks:basic_circuit"
+    },
+    "E": {
+      "tag": "c:nuggets/erbium"
+    }
+  },
+  "result": {
+    "id": "atomworks:server_rack",
+    "count": 2
+  }
+}

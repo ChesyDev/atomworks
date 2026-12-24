@@ -1,0 +1,36 @@
+{
+  "type": "atomworks:centrifuging",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:lepidolite_slurry",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:lithium_dust",
+      "count": 2
+    },
+    {
+      "id": "atomworks:alumina",
+      "chance": 0.75
+    },
+    {
+      "id": "atomworks:potassium_dust",
+      "chance": 0.5
+    },
+    {
+      "id": "atomworks:rubidium_dust",
+      "chance": 0.25
+    },
+    {
+      "id": "atomworks:cesium_dust",
+      "chance": 0.15
+    },
+    {
+      "id": "atomworks:beryllium_dust",
+      "chance": 0.08
+    }
+  ],
+  "duration": 240
+}

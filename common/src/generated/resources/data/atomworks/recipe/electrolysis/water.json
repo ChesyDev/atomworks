@@ -1,0 +1,20 @@
+{
+  "type": "atomworks:electrolysis",
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:hydrogen",
+      "amount": 250
+    },
+    {
+      "id": "atomworks:oxygen",
+      "amount": 125
+    }
+  ],
+  "duration": 400
+}

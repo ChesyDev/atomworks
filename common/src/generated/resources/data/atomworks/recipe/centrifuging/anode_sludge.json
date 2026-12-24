@@ -1,0 +1,41 @@
+{
+  "type": "atomworks:centrifuging",
+  "ingredients": [
+    {
+      "item": "atomworks:anode_sludge"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:sulfuric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:selenium_dust",
+      "chance": 0.5
+    },
+    {
+      "id": "atomworks:silver_dust",
+      "chance": 0.5
+    },
+    {
+      "id": "atomworks:copper_dust",
+      "chance": 0.4
+    },
+    {
+      "id": "atomworks:tellurium_dust",
+      "chance": 0.35
+    },
+    {
+      "id": "atomworks:gold_dust",
+      "chance": 0.15
+    },
+    {
+      "id": "atomworks:platinum_group_residue",
+      "chance": 0.1
+    }
+  ],
+  "duration": 240
+}

@@ -1,0 +1,39 @@
+{
+  "type": "atomworks:centrifuging",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/iridosmine"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:aqua_regia",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:iridium_dust"
+    },
+    {
+      "id": "atomworks:osmium_dust"
+    },
+    {
+      "id": "atomworks:iridium_dust",
+      "chance": 0.6
+    },
+    {
+      "id": "atomworks:ruthenium_dust",
+      "chance": 0.35
+    },
+    {
+      "id": "atomworks:rhodium_dust",
+      "chance": 0.2
+    },
+    {
+      "id": "atomworks:platinum_dust",
+      "chance": 0.1
+    }
+  ],
+  "duration": 240
+}

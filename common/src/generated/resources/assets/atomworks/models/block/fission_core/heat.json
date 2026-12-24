@@ -1,0 +1,122 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "atomworks:block/fission_core_particle",
+    "0": "atomworks:block/fission_core"
+  },
+  "elements": [
+    {
+      "from": [
+        3.5,
+        3,
+        0.21
+      ],
+      "to": [
+        12.5,
+        13,
+        0.21
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7.75,
+            9,
+            10,
+            11.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        0.21,
+        3,
+        3.5
+      ],
+      "to": [
+        0.21,
+        13,
+        12.5
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "west": {
+          "uv": [
+            7.75,
+            9,
+            10,
+            11.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        3,
+        15.79
+      ],
+      "to": [
+        12.5,
+        13,
+        15.79
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "south": {
+          "uv": [
+            7.75,
+            9,
+            10,
+            11.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        15.79,
+        3,
+        3.5
+      ],
+      "to": [
+        15.79,
+        13,
+        12.5
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7.75,
+            9,
+            10,
+            11.5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

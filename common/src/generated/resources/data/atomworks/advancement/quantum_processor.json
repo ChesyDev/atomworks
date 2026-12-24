@@ -1,0 +1,30 @@
+{
+  "parent": "atomworks:processor",
+  "display": {
+    "icon": {
+      "id": "atomworks:quantum_processor"
+    },
+    "title": {
+      "translate": "advancement.atomworks.quantum_processor"
+    },
+    "description": {
+      "translate": "advancement.atomworks.quantum_processor.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "atomworks:quantum_processor"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

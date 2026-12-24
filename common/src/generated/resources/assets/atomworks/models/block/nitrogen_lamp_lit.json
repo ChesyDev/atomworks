@@ -1,0 +1,7 @@
+{
+  "parent": "atomworks:block/template/lamp_lit",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "tube": "atomworks:block/nitrogen_lamp_lit"
+  }
+}

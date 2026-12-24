@@ -1,0 +1,32 @@
+{
+  "type": "atomworks:distillation",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:noble_gas_mix",
+      "amount": 200
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:xenon",
+      "amount": 20
+    },
+    {
+      "id": "atomworks:krypton",
+      "amount": 30
+    },
+    {
+      "id": "atomworks:argon",
+      "amount": 40
+    },
+    {
+      "id": "atomworks:neon",
+      "amount": 60
+    },
+    {
+      "id": "atomworks:helium",
+      "amount": 50
+    }
+  ],
+  "duration": 200
+}

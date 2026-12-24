@@ -1,0 +1,24 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "com.chesy.atomworks.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "equipment.LivingEntityMixin",
+        "equipment.ServerGamePacketListenerAccessor"
+    ],
+    "client": [
+        "equipment.HumanoidArmorLayerMixin",
+        "equipment.ItemColorsMixin",
+        "equipment.ItemRendererMixin",
+        "equipment.LevelRendererAccessor",
+        "equipment.ParticleEngineMixin",
+        "knowledge.ClientAdvancementsAccessor",
+        "knowledge.GuiGraphicsMixin"
+    ],
+    "server": [
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

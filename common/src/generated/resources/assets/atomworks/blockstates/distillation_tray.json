@@ -1,0 +1,73 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "atomworks:block/distillation_tray/block"
+      }
+    },
+    {
+      "when": {
+        "cap": "false"
+      },
+      "apply": {
+        "model": "atomworks:block/distillation_tray/upper"
+      }
+    },
+    {
+      "when": {
+        "cap": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/distillation_tray/cap"
+      }
+    },
+    {
+      "when": {
+        "level": "1"
+      },
+      "apply": {
+        "model": "atomworks:block/distillation_tray/level_1"
+      }
+    },
+    {
+      "when": {
+        "level": "2"
+      },
+      "apply": {
+        "model": "atomworks:block/distillation_tray/level_2"
+      }
+    },
+    {
+      "when": {
+        "level": "3"
+      },
+      "apply": {
+        "model": "atomworks:block/distillation_tray/level_3"
+      }
+    },
+    {
+      "when": {
+        "level": "4"
+      },
+      "apply": {
+        "model": "atomworks:block/distillation_tray/level_4"
+      }
+    },
+    {
+      "when": {
+        "level": "5"
+      },
+      "apply": {
+        "model": "atomworks:block/distillation_tray/level_5"
+      }
+    },
+    {
+      "when": {
+        "level": "6"
+      },
+      "apply": {
+        "model": "atomworks:block/distillation_tray/level_6"
+      }
+    }
+  ]
+}

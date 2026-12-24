@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "atomworks:titanium_hoe",
+      "required": false
+    }
+  ]
+}

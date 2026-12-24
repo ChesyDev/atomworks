@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "item": "atomworks:mendelevium_ion_trap"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:empty_ion_trap"
+    }
+  ],
+  "duration": 12000,
+  "energy": 6144,
+  "speed": 128
+}

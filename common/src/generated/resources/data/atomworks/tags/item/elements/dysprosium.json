@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/dysprosium",
+    "#c:nuggets/dysprosium",
+    "#c:dusts/dysprosium",
+    "#c:storage_blocks/dysprosium"
+  ]
+}

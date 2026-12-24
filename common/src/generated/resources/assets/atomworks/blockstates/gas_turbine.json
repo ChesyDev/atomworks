@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "atomworks:block/gas_turbine/block"
+    },
+    "facing=east": {
+      "model": "atomworks:block/gas_turbine/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "atomworks:block/gas_turbine/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "atomworks:block/gas_turbine/block",
+      "y": 270
+    }
+  }
+}

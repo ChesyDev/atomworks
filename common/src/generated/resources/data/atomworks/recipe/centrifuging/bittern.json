@@ -1,0 +1,41 @@
+{
+  "type": "atomworks:centrifuging",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:bittern",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:magnesium_dust"
+    },
+    {
+      "id": "atomworks:potassium_dust",
+      "chance": 0.5
+    },
+    {
+      "id": "atomworks:lithium_dust",
+      "chance": 0.25
+    },
+    {
+      "id": "atomworks:boron_dust",
+      "chance": 0.15
+    },
+    {
+      "id": "atomworks:iodine_dust",
+      "chance": 0.15
+    },
+    {
+      "id": "atomworks:strontium_dust",
+      "chance": 0.05
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "minecraft:water",
+      "amount": 400
+    }
+  ],
+  "duration": 240
+}

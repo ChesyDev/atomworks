@@ -1,0 +1,70 @@
+package com.chesy.atomworks.platform;
+
+import com.chesy.atomworks.machine.UpperHalfBlockEntity;
+import com.chesy.atomworks.platform.services.IStorageHelper;
+import com.chesy.atomworks.platform.storage.ContainerStorage;
+import com.chesy.atomworks.platform.storage.TankStorage;
+import com.chesy.atomworks.storage.MachineStorage;
+import com.chesy.atomworks.storage.MachineTank;
+import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorageUtil;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.material.Fluid;
+
+import java.util.List;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+
+public class FabricStorageHelper implements IStorageHelper {
+    @Override
+    public <T extends BlockEntity & MachineStorage> void registerBlockEntity(Supplier<BlockEntityType<T>> type) {
+        ItemStorage.SIDED.registerForBlockEntity((storage, side) -> {
+            WorldlyContainer items = storage.getItems(side);
+            return items == null || items.getContainerSize() == 0 ? null : InventoryStorage.of(items, side == null ? Direction.UP : side);
+        }, type.get());
+        FluidStorage.SIDED.registerForBlockEntity((storage, side) -> {
+            List<MachineTank> tanks = storage.getTanks(side);
+            return tanks.isEmpty() ? null : TankStorage.of(tanks);
+        }, type.get());
+    }
+
+    /** Fabric looks up by block, so the entry of the lower half already covers both. */
+    @Override
+    public void registerUpperHalf(Supplier<BlockEntityType<UpperHalfBlockEntity>> type) {
+    }
+
+    @Override
+    public void registerFluidContainer(Supplier<? extends Item> item, int capacity, Predicate<Fluid> filter) {
+        FluidStorage.ITEM.registerForItems((stack, context) -> new ContainerStorage(context, capacity, filter), item.get());
+    }
+
+    @Override
+    public boolean useFluidContainer(Level level, BlockPos pos, Player player, InteractionHand hand, Direction side) {
+        Storage<FluidVariant> storage = FluidStorage.SIDED.find(level, pos, side);
+        if (storage == null || !isFluidContainer(player, hand)) {
+            return false;
+        }
+        if (!level.isClientSide) {
+            FluidStorageUtil.interactWithFluidStorage(storage, player, hand);
+        }
+        return true;
+    }
+
+    @Override
+    public boolean isFluidContainer(Player player, InteractionHand hand) {
+        return ContainerItemContext.forPlayerInteraction(player, hand).find(FluidStorage.ITEM) != null;
+    }
+}

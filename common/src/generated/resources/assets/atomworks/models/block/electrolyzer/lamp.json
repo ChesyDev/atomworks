@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "atomworks:block/electrolyzer_particle",
+    "0": "atomworks:block/electrolyzer"
+  },
+  "elements": [
+    {
+      "from": [
+        9.62,
+        1,
+        -0.06
+      ],
+      "to": [
+        10.38,
+        2,
+        0.5
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "down": {
+          "uv": [
+            4.765,
+            3.0275,
+            4.86,
+            3.0975
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4.765,
+            3.0275,
+            4.86,
+            3.0975
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            4.765,
+            3,
+            4.86,
+            3.125
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4.7775,
+            3,
+            4.8475,
+            3.125
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4.7775,
+            3,
+            4.8475,
+            3.125
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

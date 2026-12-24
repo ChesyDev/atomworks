@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "atomworks:end_iridosmine_ore",
+      "required": false
+    }
+  ]
+}

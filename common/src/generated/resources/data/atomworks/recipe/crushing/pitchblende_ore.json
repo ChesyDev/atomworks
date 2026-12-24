@@ -1,0 +1,26 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:pitchblende_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:pitchblende"
+    },
+    {
+      "id": "atomworks:pitchblende",
+      "chance": 0.75
+    },
+    {
+      "id": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "id": "minecraft:cobblestone",
+      "chance": 0.125
+    }
+  ],
+  "processing_time": 250
+}

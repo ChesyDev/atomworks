@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/molybdenum",
+    "#c:nuggets/molybdenum",
+    "#c:dusts/molybdenum",
+    "#c:plates/molybdenum",
+    "#c:storage_blocks/molybdenum"
+  ]
+}

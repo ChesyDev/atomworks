@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "atomworks:block/distillation_base/block"
+    },
+    "facing=east": {
+      "model": "atomworks:block/distillation_base/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "atomworks:block/distillation_base/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "atomworks:block/distillation_base/block",
+      "y": 270
+    }
+  }
+}

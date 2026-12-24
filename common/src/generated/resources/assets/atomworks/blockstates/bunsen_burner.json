@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "atomworks:block/bunsen_burner/block"
+    },
+    "facing=east": {
+      "model": "atomworks:block/bunsen_burner/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "atomworks:block/bunsen_burner/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "atomworks:block/bunsen_burner/block",
+      "y": 270
+    }
+  }
+}

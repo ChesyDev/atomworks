@@ -1,0 +1,26 @@
+{
+  "type": "atomworks:reacting",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:chlorosilane",
+      "amount": 500
+    },
+    {
+      "fluid": "atomworks:hydrogen",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:silicon"
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:hydrochloric_acid",
+      "amount": 750
+    }
+  ],
+  "duration": 300,
+  "heat": "superheated"
+}

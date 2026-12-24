@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/molybdenite"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:molybdenum_dust"
+    },
+    {
+      "id": "atomworks:sulfur_dust",
+      "chance": 0.4
+    },
+    {
+      "id": "atomworks:rhenium_dust",
+      "chance": 0.02
+    }
+  ],
+  "processing_time": 300
+}

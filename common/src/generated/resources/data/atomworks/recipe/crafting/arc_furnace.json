@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EEE",
+    "SCS",
+    "MBM"
+  ],
+  "key": {
+    "E": {
+      "item": "atomworks:graphite_electrode"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "C": {
+      "item": "atomworks:stainless_steel_casing"
+    },
+    "M": {
+      "tag": "c:ingots/magnesium"
+    },
+    "B": {
+      "item": "create:basin"
+    }
+  },
+  "result": {
+    "id": "atomworks:arc_furnace",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/zirconium",
+    "#c:nuggets/zirconium",
+    "#c:dusts/zirconium",
+    "#c:plates/zirconium",
+    "#c:storage_blocks/zirconium"
+  ]
+}

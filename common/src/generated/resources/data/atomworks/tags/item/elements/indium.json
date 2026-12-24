@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/indium",
+    "#c:nuggets/indium",
+    "#c:dusts/indium",
+    "#c:storage_blocks/indium"
+  ]
+}

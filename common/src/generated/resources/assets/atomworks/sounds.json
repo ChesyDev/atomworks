@@ -1,0 +1,103 @@
+{
+  "electrolyzer_hum": {
+    "subtitle": "subtitles.atomworks.electrolyzer_hum",
+    "sounds": [
+      "atomworks:electrolyzer_hum"
+    ]
+  },
+  "arc_crackle": {
+    "subtitle": "subtitles.atomworks.arc_crackle",
+    "sounds": [
+      "atomworks:arc_crackle"
+    ]
+  },
+  "centrifuge_spin": {
+    "subtitle": "subtitles.atomworks.centrifuge_spin",
+    "sounds": [
+      "atomworks:centrifuge_spin"
+    ]
+  },
+  "laser_etch": {
+    "subtitle": "subtitles.atomworks.laser_etch",
+    "sounds": [
+      "atomworks:laser_etch"
+    ]
+  },
+  "turbine_loop": {
+    "subtitle": "subtitles.atomworks.turbine_loop",
+    "sounds": [
+      "atomworks:turbine_loop"
+    ]
+  },
+  "cryo_pump": {
+    "subtitle": "subtitles.atomworks.cryo_pump",
+    "sounds": [
+      "atomworks:cryo_pump"
+    ]
+  },
+  "gas_hiss": {
+    "subtitle": "subtitles.atomworks.gas_hiss",
+    "sounds": [
+      "atomworks:gas_hiss"
+    ]
+  },
+  "crystal_chime": {
+    "subtitle": "subtitles.atomworks.crystal_chime",
+    "sounds": [
+      "atomworks:crystal_chime"
+    ]
+  },
+  "reactor_hum": {
+    "subtitle": "subtitles.atomworks.reactor_hum",
+    "sounds": [
+      "atomworks:reactor_hum"
+    ]
+  },
+  "reactor_alarm": {
+    "subtitle": "subtitles.atomworks.reactor_alarm",
+    "sounds": [
+      "atomworks:reactor_alarm"
+    ]
+  },
+  "geiger_click": {
+    "subtitle": "subtitles.atomworks.geiger_click",
+    "sounds": [
+      {
+        "name": "atomworks:geiger_click",
+        "pitch": 0.96
+      },
+      {
+        "name": "atomworks:geiger_click",
+        "pitch": 1.0
+      },
+      {
+        "name": "atomworks:geiger_click",
+        "pitch": 1.05
+      }
+    ]
+  },
+  "accelerator_pulse": {
+    "subtitle": "subtitles.atomworks.accelerator_pulse",
+    "sounds": [
+      "atomworks:accelerator_pulse"
+    ]
+  },
+  "collision": {
+    "subtitle": "subtitles.atomworks.collision",
+    "sounds": [
+      "atomworks:collision"
+    ]
+  },
+  "fusion_loop": {
+    "subtitle": "subtitles.atomworks.fusion_loop",
+    "sounds": [
+      "atomworks:fusion_loop"
+    ]
+  },
+  "discover": {
+    "subtitle": "subtitles.atomworks.discover",
+    "sounds": [
+      "atomworks:discover"
+    ]
+  }
+}

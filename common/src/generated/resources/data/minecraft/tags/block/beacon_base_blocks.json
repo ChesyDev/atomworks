@@ -1,0 +1,53 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "atomworks:steel_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:stainless_steel_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:superalloy_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:tungsten_carbide_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:titanium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:tungsten_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:silver_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:platinum_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:palladium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:rhodium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:osmium_block",
+      "required": false
+    },
+    {
+      "id": "atomworks:iridium_block",
+      "required": false
+    }
+  ]
+}

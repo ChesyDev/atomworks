@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TET",
+    "CPC"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:nuggets/tin"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "P": {
+      "item": "atomworks:polymer_sheet"
+    }
+  },
+  "result": {
+    "id": "atomworks:basic_circuit",
+    "count": 1
+  }
+}

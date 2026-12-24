@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:nuggets/einsteinium"
+    }
+  },
+  "result": {
+    "id": "atomworks:einsteinium_ingot",
+    "count": 1
+  }
+}

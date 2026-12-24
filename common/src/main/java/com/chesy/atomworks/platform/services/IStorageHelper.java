@@ -1,0 +1,45 @@
+package com.chesy.atomworks.platform.services;
+
+import com.chesy.atomworks.machine.UpperHalfBlockEntity;
+import com.chesy.atomworks.storage.MachineStorage;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.material.Fluid;
+
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+
+/** Connects {@link MachineStorage} to the item and fluid systems of the loader. */
+public interface IStorageHelper {
+    /** Makes slots and tanks of the block entity visible to belts, funnels, hoppers and pipes. */
+    <T extends BlockEntity & MachineStorage> void registerBlockEntity(Supplier<BlockEntityType<T>> type);
+
+    /** Lets pipes and funnels use the upper half of tall machines too. */
+    default void registerUpperHalf(Supplier<BlockEntityType<UpperHalfBlockEntity>> type) {
+        registerBlockEntity(type);
+    }
+
+    /** Lets pipes, spouts and drains fill and empty an item that stores its contents in the fluid_contents component. */
+    default void registerFluidContainer(Supplier<? extends Item> item, int capacity) {
+        registerFluidContainer(item, capacity, fluid -> true);
+    }
+
+    /** The same for items that only take some fluids. */
+    void registerFluidContainer(Supplier<? extends Item> item, int capacity, Predicate<Fluid> filter);
+
+    /** Makes pipes and funnels ask again what the sides of a block offer. NeoForge lets them keep the old answer after the block was turned. */
+    default void sidesChanged(BlockEntity entity) {
+    }
+
+    /** Fills or empties the held item at a block. Returns true if something moved. */
+    boolean useFluidContainer(Level level, BlockPos pos, Player player, InteractionHand hand, Direction side);
+
+    /** True if the held item can hold fluids. */
+    boolean isFluidContainer(Player player, InteractionHand hand);
+}

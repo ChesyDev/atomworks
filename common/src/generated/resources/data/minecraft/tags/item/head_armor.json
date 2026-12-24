@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "atomworks:titanium_helmet",
+      "required": false
+    },
+    {
+      "id": "atomworks:hazmat_helmet",
+      "required": false
+    }
+  ]
+}

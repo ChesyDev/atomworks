@@ -1,0 +1,24 @@
+{
+  "type": "atomworks:crystal_growing",
+  "ingredients": [
+    {
+      "item": "atomworks:alumina",
+      "count": 6
+    },
+    {
+      "tag": "c:dusts/chromium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:oxygen",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:ruby_boule"
+    }
+  ],
+  "duration": 1000
+}

@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "atomworks:block/chemical_reactor_particle",
+    "0": "atomworks:block/chemical_reactor"
+  },
+  "elements": [
+    {
+      "from": [
+        12.2,
+        28,
+        2.45
+      ],
+      "to": [
+        12.8,
+        30.4,
+        2.8
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            4.15,
+            7.6656,
+            4.225,
+            7.7094
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4.15,
+            7.6656,
+            4.225,
+            7.7094
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            1.9,
+            7.5375,
+            1.975,
+            7.8375
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            1.9,
+            7.5375,
+            1.975,
+            7.8375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            1.9156,
+            7.5375,
+            1.9594,
+            7.8375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            1.9156,
+            7.5375,
+            1.9594,
+            7.8375
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "atomworks:titanium_ingot",
+      "required": false
+    },
+    {
+      "id": "atomworks:platinum_ingot",
+      "required": false
+    },
+    {
+      "id": "atomworks:palladium_ingot",
+      "required": false
+    },
+    {
+      "id": "atomworks:rhodium_ingot",
+      "required": false
+    },
+    {
+      "id": "atomworks:iridium_ingot",
+      "required": false
+    }
+  ]
+}

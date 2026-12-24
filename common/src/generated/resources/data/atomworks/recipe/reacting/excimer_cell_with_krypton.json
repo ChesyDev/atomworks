@@ -1,0 +1,28 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "item": "atomworks:empty_excimer_cell"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:krypton",
+      "amount": 50
+    },
+    {
+      "fluid": "atomworks:fluorine",
+      "amount": 50
+    },
+    {
+      "fluid": "atomworks:neon",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:excimer_cell"
+    }
+  ],
+  "duration": 200
+}

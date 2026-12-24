@@ -1,0 +1,26 @@
+{
+  "parent": "atomworks:elements_60",
+  "display": {
+    "icon": {
+      "id": "atomworks:uranium_ingot"
+    },
+    "title": {
+      "translate": "advancement.atomworks.elements_90"
+    },
+    "description": {
+      "translate": "advancement.atomworks.elements_90.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "atomworks:elements_found",
+      "conditions": {
+        "count": 90
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

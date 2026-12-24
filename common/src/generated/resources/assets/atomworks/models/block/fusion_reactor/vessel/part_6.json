@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "atomworks:block/fusion_reactor/vessel_particle",
+    "0": "atomworks:block/fusion_reactor/vessel"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        11,
+        0
+      ],
+      "to": [
+        16,
+        13,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            8.875,
+            0,
+            10.875,
+            2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12.875,
+            0.5,
+            14.875,
+            0.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12.375,
+            5.625,
+            14.375,
+            5.875
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            8.375,
+            5.125,
+            10.375,
+            7.125
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

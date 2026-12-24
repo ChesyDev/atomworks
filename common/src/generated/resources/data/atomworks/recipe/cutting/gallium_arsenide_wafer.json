@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "atomworks:gallium_arsenide_boule"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:gallium_arsenide_wafer",
+      "count": 6
+    }
+  ],
+  "processing_time": 400
+}

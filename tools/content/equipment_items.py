@@ -1,0 +1,88 @@
+"""Sprites, language and data of tools, armour and gadgets. The 3D models are in equipment_models."""
+from art import equipment
+from art.sprites import lit_outline
+from gen.generator import NS
+
+TOOLS = ('sword', 'pickaxe', 'axe', 'shovel', 'hoe')
+
+
+def sprites(g):
+    for id in equipment.SPRITES:
+        g.texture('item/' + id, lit_outline(getattr(equipment, id)()))
+        g.flat_item(id, parent='minecraft:item/handheld' if id.rsplit('_', 1)[-1] in TOOLS else 'minecraft:item/generated')
+
+
+def worn(g):
+    for id in equipment.LAYERS:
+        g.texture('models/armor/' + id, getattr(equipment, id)())
+
+
+def effects(g):
+    for frame in range(6):
+        g.texture('particle/gas_%d' % frame, equipment.gas_puff(frame))
+    g.texture('gui/equipment', equipment.hud())
+
+
+def damage(g):
+    g.data('damage_type/corrosion', {'message_id': NS + '.corrosion', 'exhaustion': 0.1, 'scaling': 'when_caused_by_living_non_player', 'effects': 'burning'})
+    g.lang('death.attack.atomworks.corrosion', '%1$s was dissolved by acid')
+    g.lang('death.attack.atomworks.corrosion.player', '%1$s was dissolved by acid while fighting %2$s')
+
+
+def tags(g):
+    """The usual tool and armour tags are in tags_base."""
+    g.tag('item', 'minecraft:trimmable_armor', *('?titanium_' + piece for piece in ('helmet', 'chestplate', 'leggings', 'boots')))
+    for kind in ('mining', 'mining_loot'):
+        g.tag('item', 'minecraft:enchantable/' + kind, '?plasma_cutter')
+
+
+def text(g):
+    g.lang('item.atomworks.canister.filled', '%s Canister')
+    g.lang('tooltip.atomworks.tank', '%s / %s mB')
+    g.lang('tooltip.atomworks.tank_empty', 'Empty, holds %s mB')
+    for id, name in {'flammable': 'Flammable', 'toxic': 'Toxic', 'corrosive': 'Corrosive', 'oxidizer': 'Oxidizer', 'cryogenic': 'Very Cold', 'radioactive': 'Radioactive'}.items():
+        g.lang('hazard.atomworks.' + id, name)
+    g.lang('message.atomworks.dose', 'Radiation: %s ')
+    g.lang('message.atomworks.dose_shielded', ' (%s through your suit)')
+    for id, name in {'clean': 'Clean', 'low': 'Low', 'high': 'High', 'deadly': 'Deadly'}.items():
+        g.lang('message.atomworks.dose_' + id, name)
+    g.lang('spectrometer.atomworks.traces', 'Traces')
+
+
+def tooltip(g, id, summary, *pairs):
+    """Text behind the shift key, words between underscores are highlighted."""
+    key = 'item.atomworks.%s.tooltip.' % id
+    g.lang(key + 'summary', summary)
+    for i, (condition, behaviour) in enumerate(pairs, 1):
+        g.lang(key + 'condition%d' % i, condition)
+        g.lang(key + 'behaviour%d' % i, behaviour)
+
+
+def tooltips(g):
+    tooltip(g, 'canister', 'Holds _2000 mB_ of any _liquid_ or _gas_. Works with _pipes_, _spouts_, _drains_ and all machines.',
+            ('When used while sneaking', 'Opens the valve and _blows_ the contents out. Be careful with _toxic_ and _flammable_ gases.'),
+            ('When used on a liquid', 'Takes a _source block_ like a bucket.'))
+    tooltip(g, 'geiger_counter', '_Clicks_ faster near _radiation_. Works in the hand and in the hotbar.', ('When used', 'Shows the exact _dose_.'))
+    tooltip(g, 'spectrometer', 'Finds out which _elements_ something is made of.',
+            ('When used on a block or creature', 'Lists the elements with their _share_ of the mass. _Sneak_ in front of blocks that open a menu.'), ('When used in the air while sneaking', 'Measures _yourself_.'))
+    tooltip(g, 'plasma_cutter', 'Cuts _3 by 3_ blocks of stone, ore, metal and soil. Runs on _argon_ or _hydrogen_ and never wears out.',
+            ('When sneaking', 'Cuts only _one block_.'), ('When filled with hydrogen', 'Cuts _faster_ but needs a little more gas.'))
+    tooltip(g, 'hydrogen_jetpack', 'Burns _hydrogen_ to lift you into the air. Fill it like a canister.',
+            ('When holding jump', '_Rises_ and slows down a fall.'), ('When sneaking in the air', '_Hovers_ at the same height with half of the gas.'))
+    suit = 'Every piece stops _a quarter_ of the radiation. The full suit also keeps out _toxic_, _corrosive_ and _very cold_ gases.'
+    tooltip(g, 'hazmat_helmet', suit, ('When worn', 'The visor works like _goggles_.'))
+    for id in ('hazmat_chestplate', 'hazmat_leggings', 'hazmat_boots'):
+        tooltip(g, id, suit)
+    tooltip(g, 'fertilizer', 'Feeds all plants in a _3 by 3_ area, _stronger_ than bone meal.')
+    tooltip(g, 'iodine_tablets', 'Eat them to cure _radiation sickness_.')
+    tooltip(g, 'periodic_handbook', 'Everything about all _118 elements_, where to find them and what to do with them.')
+
+
+def build(g):
+    sprites(g)
+    worn(g)
+    effects(g)
+    damage(g)
+    tags(g)
+    text(g)
+    tooltips(g)

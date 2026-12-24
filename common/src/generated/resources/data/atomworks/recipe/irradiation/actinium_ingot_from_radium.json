@@ -1,0 +1,14 @@
+{
+  "type": "atomworks:irradiation",
+  "ingredients": [
+    {
+      "tag": "c:ingots/radium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:actinium_ingot"
+    }
+  ],
+  "duration": 9000
+}

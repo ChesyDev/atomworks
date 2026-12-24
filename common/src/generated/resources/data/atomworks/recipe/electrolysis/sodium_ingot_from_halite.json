@@ -1,0 +1,26 @@
+{
+  "type": "atomworks:electrolysis",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/halite"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:molten_salt",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:sodium_ingot"
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:chlorine",
+      "amount": 250
+    }
+  ],
+  "duration": 200
+}

@@ -1,0 +1,26 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/borax",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:hydrochloric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:boron_dust",
+      "count": 4
+    },
+    {
+      "id": "atomworks:halite"
+    }
+  ],
+  "duration": 300,
+  "heat": "heated"
+}

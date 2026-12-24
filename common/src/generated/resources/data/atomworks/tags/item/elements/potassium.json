@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/potassium",
+    "#c:nuggets/potassium",
+    "#c:dusts/potassium",
+    "#c:storage_blocks/potassium"
+  ]
+}

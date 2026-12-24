@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "atomworks:block/empty_lamp",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "atomworks:block/empty_lamp"
+    },
+    "axis=z": {
+      "model": "atomworks:block/empty_lamp",
+      "x": 90
+    }
+  }
+}

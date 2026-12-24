@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:hydrogen",
+    "atomworks:helium",
+    "atomworks:nitrogen",
+    "atomworks:oxygen",
+    "atomworks:fluorine",
+    "atomworks:neon",
+    "atomworks:chlorine",
+    "atomworks:argon",
+    "atomworks:krypton",
+    "atomworks:xenon",
+    "atomworks:radon",
+    "atomworks:air",
+    "atomworks:nether_air",
+    "atomworks:end_air",
+    "atomworks:noble_gas_mix",
+    "atomworks:natural_gas",
+    "atomworks:methane",
+    "atomworks:carbon_dioxide",
+    "atomworks:sulfur_dioxide",
+    "atomworks:ammonia",
+    "atomworks:chlorosilane",
+    "atomworks:uranium_hexafluoride",
+    "atomworks:enriched_uranium_hexafluoride",
+    "atomworks:deuterium",
+    "atomworks:tritium"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "atomworks:block/template/ore",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "minecraft:block/end_stone",
+    "end": "minecraft:block/end_stone",
+    "overlay": "atomworks:block/ore/iridosmine"
+  }
+}

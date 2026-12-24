@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:collision",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/californium"
+    },
+    {
+      "tag": "c:dusts/boron"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:lawrencium_ion_trap",
+      "chance": 0.66
+    }
+  ],
+  "duration": 400,
+  "energy": 45,
+  "container": {
+    "item": "atomworks:empty_ion_trap"
+  }
+}

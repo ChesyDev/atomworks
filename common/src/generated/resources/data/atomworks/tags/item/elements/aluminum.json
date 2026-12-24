@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/aluminum",
+    "#c:nuggets/aluminum",
+    "#c:dusts/aluminum",
+    "#c:plates/aluminum",
+    "#c:storage_blocks/aluminum"
+  ]
+}

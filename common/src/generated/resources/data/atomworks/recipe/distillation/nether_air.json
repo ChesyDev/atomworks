@@ -1,0 +1,28 @@
+{
+  "type": "atomworks:distillation",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:nether_air",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:sulfur_dioxide",
+      "amount": 350
+    },
+    {
+      "id": "atomworks:radon",
+      "amount": 10
+    },
+    {
+      "id": "atomworks:carbon_dioxide",
+      "amount": 500
+    },
+    {
+      "id": "atomworks:nitrogen",
+      "amount": 140
+    }
+  ],
+  "duration": 200
+}

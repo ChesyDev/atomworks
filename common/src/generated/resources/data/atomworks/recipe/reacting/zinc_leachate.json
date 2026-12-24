@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "item": "create:crushed_raw_zinc",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:sulfuric_acid",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:zinc_leachate",
+      "amount": 1000
+    }
+  ],
+  "duration": 300
+}

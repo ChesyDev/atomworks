@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/arsenic"
+    }
+  ],
+  "result": {
+    "id": "atomworks:arsenic",
+    "count": 9
+  }
+}

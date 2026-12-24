@@ -1,0 +1,30 @@
+{
+  "type": "atomworks:reacting",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:bittern",
+      "amount": 500
+    },
+    {
+      "fluid": "atomworks:chlorine",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:iodine_dust",
+      "chance": 0.4
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:bromine",
+      "amount": 100
+    },
+    {
+      "id": "atomworks:brine",
+      "amount": 400
+    }
+  ],
+  "duration": 200
+}

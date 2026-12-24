@@ -1,0 +1,25 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "c:dusts/vanadium",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/calcium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:argon",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:vanadium_ingot",
+      "count": 4
+    }
+  ],
+  "duration": 400
+}

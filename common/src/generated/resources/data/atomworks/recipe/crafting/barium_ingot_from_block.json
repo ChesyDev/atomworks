@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/barium"
+    }
+  ],
+  "result": {
+    "id": "atomworks:barium_ingot",
+    "count": 9
+  }
+}

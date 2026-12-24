@@ -1,0 +1,21 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "item": "atomworks:polymer_sheet"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:nitrogen",
+      "amount": 125
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:carbon_fiber"
+    }
+  ],
+  "duration": 200,
+  "heat": "superheated"
+}

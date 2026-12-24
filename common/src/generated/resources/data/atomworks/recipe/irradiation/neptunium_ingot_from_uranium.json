@@ -1,0 +1,14 @@
+{
+  "type": "atomworks:irradiation",
+  "ingredients": [
+    {
+      "tag": "c:ingots/uranium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:neptunium_ingot"
+    }
+  ],
+  "duration": 9000
+}

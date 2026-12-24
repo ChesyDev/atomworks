@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:nuggets/ytterbium"
+    }
+  },
+  "result": {
+    "id": "atomworks:ytterbium_ingot",
+    "count": 1
+  }
+}

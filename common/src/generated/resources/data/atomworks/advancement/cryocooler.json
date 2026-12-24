@@ -1,0 +1,28 @@
+{
+  "parent": "atomworks:atmospheric_intake",
+  "display": {
+    "icon": {
+      "id": "atomworks:cryocooler"
+    },
+    "title": {
+      "translate": "advancement.atomworks.cryocooler"
+    },
+    "description": {
+      "translate": "advancement.atomworks.cryocooler.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:cryocooler"
+          }
+        ]
+      }
+    }
+  }
+}

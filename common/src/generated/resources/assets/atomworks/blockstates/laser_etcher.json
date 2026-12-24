@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "atomworks:block/laser_etcher/block"
+    },
+    "facing=east": {
+      "model": "atomworks:block/laser_etcher/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "atomworks:block/laser_etcher/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "atomworks:block/laser_etcher/block",
+      "y": 270
+    }
+  }
+}

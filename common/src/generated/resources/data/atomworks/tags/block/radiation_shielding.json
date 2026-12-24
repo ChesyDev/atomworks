@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:lead_lined_casing",
+    "atomworks:lead_glass",
+    "atomworks:lead_block"
+  ]
+}

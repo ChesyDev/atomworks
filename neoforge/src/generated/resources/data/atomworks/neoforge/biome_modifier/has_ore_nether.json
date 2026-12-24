@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#atomworks:has_ore/nether",
+  "features": [
+    "atomworks:ore_cinnabar",
+    "atomworks:ore_native_sulfur"
+  ],
+  "step": "underground_ores"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "c:dusts/germanium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:hydrogen",
+      "amount": 125
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:germanium"
+    }
+  ],
+  "duration": 200
+}

@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:astatine"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:astatine_dust"
+    }
+  ],
+  "processing_time": 150
+}

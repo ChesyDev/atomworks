@@ -1,0 +1,27 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "c:dusts/potassium"
+    },
+    {
+      "tag": "c:dusts/sulfur"
+    },
+    {
+      "tag": "minecraft:coals"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:nitric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gunpowder",
+      "count": 6
+    }
+  ],
+  "duration": 200
+}

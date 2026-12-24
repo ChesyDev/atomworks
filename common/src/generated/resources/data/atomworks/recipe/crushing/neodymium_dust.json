@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/neodymium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:neodymium_dust"
+    }
+  ],
+  "processing_time": 200
+}

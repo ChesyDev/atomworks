@@ -1,0 +1,28 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron",
+      "count": 8
+    },
+    {
+      "tag": "c:dusts/manganese"
+    },
+    {
+      "tag": "c:dusts/graphite"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:liquid_oxygen",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:steel_ingot",
+      "count": 9
+    }
+  ],
+  "duration": 400
+}

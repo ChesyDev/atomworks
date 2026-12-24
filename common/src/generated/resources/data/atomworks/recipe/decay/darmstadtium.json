@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "item": "atomworks:darmstadtium_ion_trap"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:hassium_ion_trap"
+    }
+  ],
+  "duration": 800,
+  "energy": 28672,
+  "speed": 128
+}

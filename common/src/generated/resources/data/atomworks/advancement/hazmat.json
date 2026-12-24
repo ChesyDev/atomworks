@@ -1,0 +1,36 @@
+{
+  "parent": "atomworks:yellowcake",
+  "display": {
+    "icon": {
+      "id": "atomworks:hazmat_helmet"
+    },
+    "title": {
+      "translate": "advancement.atomworks.hazmat"
+    },
+    "description": {
+      "translate": "advancement.atomworks.hazmat.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "atomworks:hazmat_helmet"
+          },
+          {
+            "items": "atomworks:hazmat_chestplate"
+          },
+          {
+            "items": "atomworks:hazmat_leggings"
+          },
+          {
+            "items": "atomworks:hazmat_boots"
+          }
+        ]
+      }
+    }
+  }
+}

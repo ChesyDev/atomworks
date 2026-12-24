@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "atomworks:block/atmospheric_intake/block"
+    },
+    "facing=east": {
+      "model": "atomworks:block/atmospheric_intake/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "atomworks:block/atmospheric_intake/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "atomworks:block/atmospheric_intake/block",
+      "y": 270
+    }
+  }
+}

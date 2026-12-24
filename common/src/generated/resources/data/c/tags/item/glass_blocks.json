@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "atomworks:reinforced_glass",
+      "required": false
+    },
+    {
+      "id": "atomworks:lead_glass",
+      "required": false
+    },
+    {
+      "id": "atomworks:fusion_glass",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/bauxite"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:alumina"
+    },
+    {
+      "id": "atomworks:alumina",
+      "chance": 0.25
+    },
+    {
+      "id": "atomworks:iron_dust",
+      "chance": 0.1
+    },
+    {
+      "id": "atomworks:gallium_dust",
+      "chance": 0.04
+    }
+  ],
+  "processing_time": 300
+}

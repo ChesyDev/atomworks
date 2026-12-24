@@ -1,0 +1,23 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/cassiterite",
+      "count": 2
+    },
+    {
+      "tag": "minecraft:coals"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:tin_ingot",
+      "count": 3
+    },
+    {
+      "id": "atomworks:slag",
+      "chance": 0.5
+    }
+  ],
+  "duration": 300
+}

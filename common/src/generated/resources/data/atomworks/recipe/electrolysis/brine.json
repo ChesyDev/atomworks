@@ -1,0 +1,25 @@
+{
+  "type": "atomworks:electrolysis",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:brine",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:caustic_soda"
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:hydrogen",
+      "amount": 250
+    },
+    {
+      "id": "atomworks:chlorine",
+      "amount": 250
+    }
+  ],
+  "duration": 200
+}

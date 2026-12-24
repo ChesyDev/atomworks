@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "atomworks:block/solar_array_particle",
+    "0": "atomworks:block/solar_array"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        3.5,
+        3.7
+      ],
+      "to": [
+        5.75,
+        4.5,
+        4
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "down": {
+          "uv": [
+            4.2812,
+            11.5875,
+            4.4688,
+            11.6625
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4.2812,
+            11.5875,
+            4.4688,
+            11.6625
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            4.2812,
+            11.5,
+            4.4688,
+            11.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4.2812,
+            11.5,
+            4.4688,
+            11.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4.3375,
+            11.5,
+            4.4125,
+            11.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4.3375,
+            11.5,
+            4.4125,
+            11.75
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

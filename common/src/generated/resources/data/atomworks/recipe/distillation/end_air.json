@@ -1,0 +1,28 @@
+{
+  "type": "atomworks:distillation",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:end_air",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:xenon",
+      "amount": 60
+    },
+    {
+      "id": "atomworks:tritium",
+      "amount": 5
+    },
+    {
+      "id": "atomworks:hydrogen",
+      "amount": 535
+    },
+    {
+      "id": "atomworks:helium",
+      "amount": 400
+    }
+  ],
+  "duration": 200
+}

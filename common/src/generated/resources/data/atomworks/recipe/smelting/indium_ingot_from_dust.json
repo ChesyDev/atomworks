@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "c:dusts/indium"
+  },
+  "result": {
+    "id": "atomworks:indium_ingot"
+  },
+  "experience": 0,
+  "cookingtime": 200
+}

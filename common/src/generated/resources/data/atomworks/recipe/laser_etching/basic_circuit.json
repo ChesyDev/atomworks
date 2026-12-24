@@ -1,0 +1,18 @@
+{
+  "type": "atomworks:laser_etching",
+  "ingredients": [
+    {
+      "item": "atomworks:silicon_wafer"
+    }
+  ],
+  "catalyst": {
+    "item": "atomworks:ruby_lens"
+  },
+  "results": [
+    {
+      "id": "atomworks:basic_circuit",
+      "count": 2
+    }
+  ],
+  "duration": 200
+}

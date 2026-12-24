@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "atomworks:block/thorium_block"
+    }
+  }
+}

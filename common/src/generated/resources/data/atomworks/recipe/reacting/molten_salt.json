@@ -1,0 +1,26 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "c:dusts/lithium",
+      "count": 2
+    },
+    {
+      "tag": "c:dusts/beryllium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:hydrofluoric_acid",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:molten_salt",
+      "amount": 2000
+    }
+  ],
+  "duration": 200,
+  "heat": "heated"
+}

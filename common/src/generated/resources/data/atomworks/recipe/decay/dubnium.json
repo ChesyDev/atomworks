@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "item": "atomworks:dubnium_ion_trap"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:lawrencium_ion_trap"
+    }
+  ],
+  "duration": 6000,
+  "energy": 12288,
+  "speed": 128
+}

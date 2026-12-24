@@ -1,0 +1,34 @@
+{
+  "type": "atomworks:centrifuging",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:coltan_slurry",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:niobium_dust"
+    },
+    {
+      "id": "atomworks:tantalum_dust"
+    },
+    {
+      "id": "atomworks:niobium_dust",
+      "chance": 0.6
+    },
+    {
+      "id": "atomworks:tantalum_dust",
+      "chance": 0.2
+    },
+    {
+      "id": "atomworks:manganese_dust",
+      "chance": 0.3
+    },
+    {
+      "id": "atomworks:iron_dust",
+      "chance": 0.3
+    }
+  ],
+  "duration": 240
+}

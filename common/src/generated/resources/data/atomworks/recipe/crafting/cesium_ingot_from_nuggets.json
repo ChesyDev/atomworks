@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:nuggets/cesium"
+    }
+  },
+  "result": {
+    "id": "atomworks:cesium_ingot",
+    "count": 1
+  }
+}

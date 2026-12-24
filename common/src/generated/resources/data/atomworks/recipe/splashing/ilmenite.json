@@ -1,0 +1,25 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/ilmenite"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:titanium_dust"
+    },
+    {
+      "id": "atomworks:iron_dust",
+      "chance": 0.3
+    },
+    {
+      "id": "atomworks:zircon",
+      "chance": 0.08
+    },
+    {
+      "id": "atomworks:monazite",
+      "chance": 0.05
+    }
+  ]
+}

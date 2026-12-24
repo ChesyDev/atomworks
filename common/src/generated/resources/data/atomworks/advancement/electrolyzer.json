@@ -1,0 +1,28 @@
+{
+  "parent": "atomworks:stainless_steel",
+  "display": {
+    "icon": {
+      "id": "atomworks:electrolyzer"
+    },
+    "title": {
+      "translate": "advancement.atomworks.electrolyzer"
+    },
+    "description": {
+      "translate": "advancement.atomworks.electrolyzer.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:electrolyzer"
+          }
+        ]
+      }
+    }
+  }
+}

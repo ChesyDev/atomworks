@@ -1,0 +1,21 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "item": "atomworks:yellowcake"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:hydrogen",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:uranium_dust"
+    }
+  ],
+  "duration": 200,
+  "heat": "heated"
+}

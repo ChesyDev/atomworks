@@ -1,0 +1,21 @@
+{
+  "type": "atomworks:distillation",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:brine",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:halite"
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "minecraft:water",
+      "amount": 450
+    }
+  ],
+  "duration": 200
+}

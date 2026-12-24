@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/zirconium"
+    }
+  },
+  "result": {
+    "id": "atomworks:zirconium_block",
+    "count": 1
+  }
+}

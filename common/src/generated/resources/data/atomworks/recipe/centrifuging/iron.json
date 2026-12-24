@@ -1,0 +1,29 @@
+{
+  "type": "atomworks:centrifuging",
+  "ingredients": [
+    {
+      "item": "create:crushed_raw_iron"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:hydrochloric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:iron_dust",
+      "count": 2
+    },
+    {
+      "id": "atomworks:manganese_dust",
+      "chance": 0.1
+    },
+    {
+      "id": "atomworks:vanadium_dust",
+      "chance": 0.05
+    }
+  ],
+  "duration": 240
+}

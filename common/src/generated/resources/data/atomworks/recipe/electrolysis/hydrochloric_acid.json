@@ -1,0 +1,20 @@
+{
+  "type": "atomworks:electrolysis",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:hydrochloric_acid",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:hydrogen",
+      "amount": 250
+    },
+    {
+      "id": "atomworks:chlorine",
+      "amount": 250
+    }
+  ],
+  "duration": 300
+}

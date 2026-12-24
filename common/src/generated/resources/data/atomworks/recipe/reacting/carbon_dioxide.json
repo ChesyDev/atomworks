@@ -1,0 +1,21 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "minecraft:coals"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:oxygen",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:carbon_dioxide",
+      "amount": 500
+    }
+  ],
+  "duration": 100
+}

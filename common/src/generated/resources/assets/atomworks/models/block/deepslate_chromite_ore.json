@@ -1,0 +1,9 @@
+{
+  "parent": "atomworks:block/template/ore",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "minecraft:block/deepslate",
+    "end": "minecraft:block/deepslate_top",
+    "overlay": "atomworks:block/ore/chromite_deepslate"
+  }
+}

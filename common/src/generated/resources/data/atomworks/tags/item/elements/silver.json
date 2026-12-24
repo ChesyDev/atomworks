@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/silver",
+    "#c:nuggets/silver",
+    "#c:dusts/silver",
+    "#c:plates/silver",
+    "#c:storage_blocks/silver"
+  ]
+}

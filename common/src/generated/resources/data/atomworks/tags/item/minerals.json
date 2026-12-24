@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:minerals/bauxite",
+    "#atomworks:minerals/cassiterite",
+    "#atomworks:minerals/galena",
+    "#atomworks:minerals/ilmenite",
+    "#atomworks:minerals/chromite",
+    "#atomworks:minerals/pentlandite",
+    "#atomworks:minerals/wolframite",
+    "#atomworks:minerals/molybdenite",
+    "#atomworks:minerals/monazite",
+    "#atomworks:minerals/pitchblende",
+    "#atomworks:minerals/coltan",
+    "#atomworks:minerals/zircon",
+    "#atomworks:minerals/lepidolite",
+    "#atomworks:minerals/barite",
+    "#atomworks:minerals/halite",
+    "#atomworks:minerals/sylvite",
+    "#atomworks:minerals/fluorite",
+    "#atomworks:minerals/borax",
+    "#atomworks:minerals/apatite",
+    "#atomworks:minerals/stibnite",
+    "#atomworks:minerals/cinnabar",
+    "#atomworks:minerals/native_sulfur",
+    "#atomworks:minerals/iridosmine",
+    "#atomworks:minerals/manganese_nodule"
+  ]
+}

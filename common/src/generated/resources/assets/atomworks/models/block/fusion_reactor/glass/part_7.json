@@ -1,0 +1,102 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "atomworks:block/fusion_reactor/glass_particle",
+    "0": "atomworks:block/fusion_reactor/glass"
+  },
+  "elements": [
+    {
+      "from": [
+        -4.8225,
+        3.5,
+        1.6157
+      ],
+      "to": [
+        25.1775,
+        4,
+        22.6157
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          10.1775,
+          3.75,
+          12.1157
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            7.5,
+            5.25
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        -2.1572,
+        1,
+        21.6262
+      ],
+      "to": [
+        12.5623,
+        5,
+        26.6262
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          5.2026,
+          3,
+          24.1262
+        ]
+      },
+      "faces": {
+        "down": {
+          "uv": [
+            0.0351,
+            14,
+            3.7149,
+            15.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            11.2851,
+            14.25,
+            14.9649,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            12.2851,
+            11,
+            15.9649,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12.2851,
+            12,
+            15.9649,
+            13
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "minecraft:coals",
+      "count": 4
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:nitrogen",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:graphite",
+      "count": 4
+    }
+  ],
+  "duration": 400
+}

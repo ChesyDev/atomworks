@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "atomworks:block/centrifuge_particle",
+    "0": "atomworks:block/centrifuge"
+  },
+  "elements": [
+    {
+      "from": [
+        9.62,
+        1,
+        -0.06
+      ],
+      "to": [
+        10.38,
+        2,
+        0.5
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "down": {
+          "uv": [
+            6.53,
+            8.305,
+            6.72,
+            8.445
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.53,
+            8.305,
+            6.72,
+            8.445
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            6.53,
+            8.25,
+            6.72,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.555,
+            8.25,
+            6.695,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.555,
+            8.25,
+            6.695,
+            8.5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

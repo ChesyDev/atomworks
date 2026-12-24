@@ -1,0 +1,32 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/apatite",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:phosphorus_dust",
+      "count": 3
+    },
+    {
+      "id": "atomworks:calcium_dust"
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:hydrofluoric_acid",
+      "amount": 100
+    }
+  ],
+  "duration": 300,
+  "heat": "heated"
+}

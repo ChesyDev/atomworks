@@ -1,0 +1,28 @@
+{
+  "parent": "atomworks:chemical_reactor",
+  "display": {
+    "icon": {
+      "id": "atomworks:centrifuge"
+    },
+    "title": {
+      "translate": "advancement.atomworks.centrifuge"
+    },
+    "description": {
+      "translate": "advancement.atomworks.centrifuge.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:centrifuge"
+          }
+        ]
+      }
+    }
+  }
+}

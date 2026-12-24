@@ -1,0 +1,25 @@
+{
+  "type": "atomworks:reacting",
+  "catalyst": {
+    "tag": "c:dusts/cobalt"
+  },
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:methane",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:graphite_dust"
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:hydrogen",
+      "amount": 500
+    }
+  ],
+  "duration": 200,
+  "heat": "superheated"
+}

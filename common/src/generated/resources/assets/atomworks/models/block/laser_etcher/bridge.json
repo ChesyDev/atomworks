@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "atomworks:block/laser_etcher_particle",
+    "0": "atomworks:block/laser_etcher"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0.25,
+        6.5
+      ],
+      "to": [
+        14,
+        2.25,
+        9.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            4.5,
+            7,
+            7.5,
+            7.75
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            7,
+            7.5,
+            7.75
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            2,
+            7.75,
+            5,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            2,
+            7.75,
+            5,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            8.25,
+            4.75,
+            8.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            8.25,
+            4.75,
+            8.75
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

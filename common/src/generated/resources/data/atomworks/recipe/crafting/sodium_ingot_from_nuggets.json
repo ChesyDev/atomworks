@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:nuggets/sodium"
+    }
+  },
+  "result": {
+    "id": "atomworks:sodium_ingot",
+    "count": 1
+  }
+}

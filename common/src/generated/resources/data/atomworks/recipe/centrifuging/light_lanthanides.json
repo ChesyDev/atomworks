@@ -1,0 +1,41 @@
+{
+  "type": "atomworks:centrifuging",
+  "ingredients": [
+    {
+      "item": "atomworks:light_lanthanide_concentrate"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:hydrochloric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:cerium_dust",
+      "chance": 0.6
+    },
+    {
+      "id": "atomworks:lanthanum_dust",
+      "chance": 0.35
+    },
+    {
+      "id": "atomworks:neodymium_dust",
+      "chance": 0.3
+    },
+    {
+      "id": "atomworks:praseodymium_dust",
+      "chance": 0.12
+    },
+    {
+      "id": "atomworks:samarium_dust",
+      "chance": 0.1
+    },
+    {
+      "id": "atomworks:europium_dust",
+      "chance": 0.05
+    }
+  ],
+  "duration": 240
+}

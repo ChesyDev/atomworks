@@ -1,0 +1,32 @@
+{
+  "type": "atomworks:centrifuging",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:ilmenite_slurry",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:titanium_dust",
+      "count": 2
+    },
+    {
+      "id": "atomworks:iron_dust",
+      "chance": 0.75
+    },
+    {
+      "id": "atomworks:titanium_dust",
+      "chance": 0.25
+    },
+    {
+      "id": "atomworks:vanadium_dust",
+      "chance": 0.2
+    },
+    {
+      "id": "atomworks:scandium_dust",
+      "chance": 0.08
+    }
+  ],
+  "duration": 240
+}

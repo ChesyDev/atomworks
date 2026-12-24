@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/lutetium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:lutetium_dust"
+    }
+  ],
+  "processing_time": 200
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "atomworks:block/crystal_puller/block"
+    },
+    "facing=east": {
+      "model": "atomworks:block/crystal_puller/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "atomworks:block/crystal_puller/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "atomworks:block/crystal_puller/block",
+      "y": 270
+    }
+  }
+}

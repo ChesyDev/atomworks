@@ -1,0 +1,40 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "axis": "z"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_magnet/block"
+      }
+    },
+    {
+      "when": {
+        "axis": "x"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_magnet/block",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "cold": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_magnet/frost"
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "cold": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_magnet/frost",
+        "y": 90
+      }
+    }
+  ]
+}

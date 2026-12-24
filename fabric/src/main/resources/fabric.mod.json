@@ -1,0 +1,49 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${version}",
+    "name": "${mod_name}",
+    "description": "${description}",
+    "authors": [
+        "${mod_author}"
+    ],
+    "license": "${license}",
+    "icon": "${mod_id}.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "com.chesy.atomworks.AtomworksFabric"
+        ],
+        "client": [
+            "com.chesy.atomworks.AtomworksFabricClient"
+        ],
+        "server": [
+            "com.chesy.atomworks.gametest.FabricGameTests"
+        ],
+        "jei_mod_plugin": [
+            "com.chesy.atomworks.compat.jei.AtomworksJei"
+        ],
+        "emi": [
+            "com.chesy.atomworks.compat.emi.AtomworksEmiPlugin"
+        ],
+        "rei_client": [
+            "com.chesy.atomworks.compat.rei.AtomworksReiPlugin"
+        ],
+        "jade": [
+            "com.chesy.atomworks.compat.jade.AtomworksJade"
+        ]
+    },
+    "mixins": [
+        "${mod_id}.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=0.16.0",
+        "fabric-api": "*",
+        "minecraft": "~${minecraft_version}",
+        "java": ">=${java_version}",
+        "create": ">=6.0.6 <6.1.0"
+    },
+    "suggests": {
+        "jei": "*"
+    }
+}

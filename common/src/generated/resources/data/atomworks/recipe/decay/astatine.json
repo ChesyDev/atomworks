@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "item": "atomworks:astatine"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:bismuth_ingot"
+    }
+  ],
+  "duration": 6000,
+  "energy": 4096,
+  "speed": 32
+}

@@ -1,0 +1,14 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "c:dusts/palladium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:palladium_ingot"
+    }
+  ],
+  "duration": 200
+}

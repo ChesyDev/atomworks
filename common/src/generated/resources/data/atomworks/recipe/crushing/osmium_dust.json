@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/osmium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:osmium_dust"
+    }
+  ],
+  "processing_time": 200
+}

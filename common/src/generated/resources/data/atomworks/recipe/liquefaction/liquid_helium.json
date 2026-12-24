@@ -1,0 +1,17 @@
+{
+  "type": "atomworks:liquefaction",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:helium",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:liquid_helium",
+      "amount": 250
+    }
+  ],
+  "duration": 300,
+  "min_speed": 128
+}

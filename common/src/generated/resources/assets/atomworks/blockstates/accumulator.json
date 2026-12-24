@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "atomworks:block/accumulator/standing"
+    },
+    "axis=z": {
+      "model": "atomworks:block/accumulator/lying"
+    },
+    "axis=x": {
+      "model": "atomworks:block/accumulator/lying",
+      "y": 90
+    }
+  }
+}

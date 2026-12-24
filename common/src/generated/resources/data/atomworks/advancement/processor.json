@@ -1,0 +1,27 @@
+{
+  "parent": "atomworks:laser_etcher",
+  "display": {
+    "icon": {
+      "id": "atomworks:processor"
+    },
+    "title": {
+      "translate": "advancement.atomworks.processor"
+    },
+    "description": {
+      "translate": "advancement.atomworks.processor.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "atomworks:processor"
+          }
+        ]
+      }
+    }
+  }
+}

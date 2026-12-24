@@ -1,0 +1,17 @@
+{
+  "type": "atomworks:liquefaction",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:hydrogen",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:liquid_hydrogen",
+      "amount": 250
+    }
+  ],
+  "duration": 200,
+  "min_speed": 96
+}

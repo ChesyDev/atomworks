@@ -1,0 +1,29 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/chromite",
+      "count": 2
+    },
+    {
+      "item": "atomworks:caustic_soda"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:oxygen",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:chromium_dust",
+      "count": 3
+    },
+    {
+      "id": "atomworks:iron_dust"
+    }
+  ],
+  "duration": 300,
+  "heat": "heated"
+}

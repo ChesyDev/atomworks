@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/uranium"
+    }
+  },
+  "result": {
+    "id": "atomworks:uranium_block",
+    "count": 1
+  }
+}

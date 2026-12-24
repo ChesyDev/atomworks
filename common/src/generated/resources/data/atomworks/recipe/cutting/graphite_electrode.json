@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/graphite"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:graphite_electrode",
+      "count": 4
+    }
+  ],
+  "processing_time": 200
+}

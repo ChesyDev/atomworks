@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/lithium",
+    "#c:nuggets/lithium",
+    "#c:dusts/lithium",
+    "#c:storage_blocks/lithium"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PLP",
+    "P P",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "atomworks:polymer_sheet"
+    },
+    "L": {
+      "tag": "c:plates/lead"
+    }
+  },
+  "result": {
+    "id": "atomworks:hazmat_leggings",
+    "count": 1
+  }
+}

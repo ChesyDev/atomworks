@@ -1,0 +1,233 @@
+{
+  "parent": "atomworks:superconductor",
+  "display": {
+    "icon": {
+      "id": "atomworks:fermium_ion_trap"
+    },
+    "title": {
+      "translate": "advancement.atomworks.ion_trap"
+    },
+    "description": {
+      "translate": "advancement.atomworks.ion_trap.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "fermium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/fermium"
+          }
+        ]
+      }
+    },
+    "mendelevium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/mendelevium"
+          }
+        ]
+      }
+    },
+    "nobelium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/nobelium"
+          }
+        ]
+      }
+    },
+    "lawrencium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/lawrencium"
+          }
+        ]
+      }
+    },
+    "rutherfordium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/rutherfordium"
+          }
+        ]
+      }
+    },
+    "dubnium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/dubnium"
+          }
+        ]
+      }
+    },
+    "seaborgium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/seaborgium"
+          }
+        ]
+      }
+    },
+    "bohrium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/bohrium"
+          }
+        ]
+      }
+    },
+    "hassium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/hassium"
+          }
+        ]
+      }
+    },
+    "meitnerium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/meitnerium"
+          }
+        ]
+      }
+    },
+    "darmstadtium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/darmstadtium"
+          }
+        ]
+      }
+    },
+    "roentgenium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/roentgenium"
+          }
+        ]
+      }
+    },
+    "copernicium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/copernicium"
+          }
+        ]
+      }
+    },
+    "nihonium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/nihonium"
+          }
+        ]
+      }
+    },
+    "flerovium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/flerovium"
+          }
+        ]
+      }
+    },
+    "moscovium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/moscovium"
+          }
+        ]
+      }
+    },
+    "livermorium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/livermorium"
+          }
+        ]
+      }
+    },
+    "tennessine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/tennessine"
+          }
+        ]
+      }
+    },
+    "oganesson": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#atomworks:elements/oganesson"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fermium",
+      "mendelevium",
+      "nobelium",
+      "lawrencium",
+      "rutherfordium",
+      "dubnium",
+      "seaborgium",
+      "bohrium",
+      "hassium",
+      "meitnerium",
+      "darmstadtium",
+      "roentgenium",
+      "copernicium",
+      "nihonium",
+      "flerovium",
+      "moscovium",
+      "livermorium",
+      "tennessine",
+      "oganesson"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

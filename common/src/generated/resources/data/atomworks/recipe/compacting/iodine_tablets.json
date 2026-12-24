@@ -1,0 +1,20 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:dusts/iodine"
+    },
+    {
+      "tag": "c:dusts/potassium"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:iodine_tablets",
+      "count": 8
+    }
+  ]
+}

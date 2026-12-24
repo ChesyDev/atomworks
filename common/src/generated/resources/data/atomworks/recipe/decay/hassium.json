@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "item": "atomworks:hassium_ion_trap"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:seaborgium_ion_trap"
+    }
+  ],
+  "duration": 800,
+  "energy": 20480,
+  "speed": 128
+}

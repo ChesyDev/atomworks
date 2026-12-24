@@ -1,0 +1,28 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "item": "atomworks:platinum_group_residue"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:aqua_regia",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:silver_dust",
+      "chance": 0.2
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:platinum_group_slurry",
+      "amount": 500
+    }
+  ],
+  "duration": 300,
+  "heat": "heated"
+}

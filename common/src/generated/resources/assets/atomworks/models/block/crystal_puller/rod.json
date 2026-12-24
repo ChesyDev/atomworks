@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "atomworks:block/crystal_puller_particle",
+    "0": "atomworks:block/crystal_puller"
+  },
+  "elements": [
+    {
+      "from": [
+        7.375,
+        0,
+        7.375
+      ],
+      "to": [
+        8.625,
+        1,
+        8.625
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            8.4219,
+            2.9219,
+            8.5781,
+            3.0781
+          ],
+          "texture": "#0",
+          "cullface": "down"
+        },
+        "up": {
+          "uv": [
+            8.4219,
+            2.9219,
+            8.5781,
+            3.0781
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            6.9219,
+            8.375,
+            7.0781,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.9219,
+            8.375,
+            7.0781,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.9219,
+            8.375,
+            7.0781,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.9219,
+            8.375,
+            7.0781,
+            8.5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

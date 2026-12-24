@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/strontium",
+    "#c:nuggets/strontium",
+    "#c:dusts/strontium",
+    "#c:storage_blocks/strontium"
+  ]
+}

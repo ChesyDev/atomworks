@@ -1,0 +1,21 @@
+{
+  "type": "atomworks:electrolysis",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:bittern",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:magnesium_ingot"
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:chlorine",
+      "amount": 250
+    }
+  ],
+  "duration": 300
+}

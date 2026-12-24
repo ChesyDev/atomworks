@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#atomworks:has_ore/end",
+  "features": [
+    "atomworks:ore_iridosmine"
+  ],
+  "step": "underground_ores"
+}

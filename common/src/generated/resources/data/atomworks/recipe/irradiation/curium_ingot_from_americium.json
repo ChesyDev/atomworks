@@ -1,0 +1,14 @@
+{
+  "type": "atomworks:irradiation",
+  "ingredients": [
+    {
+      "tag": "c:ingots/americium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:curium_ingot"
+    }
+  ],
+  "duration": 15000
+}

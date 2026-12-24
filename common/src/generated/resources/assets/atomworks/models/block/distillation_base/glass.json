@@ -1,0 +1,51 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "atomworks:block/distillation_base_particle",
+    "0": "atomworks:block/distillation_base"
+  },
+  "elements": [
+    {
+      "from": [
+        2.5,
+        4.6,
+        0.4
+      ],
+      "to": [
+        6.5,
+        9.4,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.5,
+            0.025,
+            15.5,
+            1.225
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            14.55,
+            2.775,
+            14.7,
+            3.975
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14.55,
+            2.775,
+            14.7,
+            3.975
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

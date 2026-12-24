@@ -1,0 +1,14 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "atomworks:block/centrifuge/block"
+      }
+    },
+    {
+      "apply": {
+        "model": "atomworks:block/centrifuge/glass"
+      }
+    }
+  ]
+}

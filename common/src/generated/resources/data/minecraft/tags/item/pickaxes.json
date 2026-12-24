@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "atomworks:titanium_pickaxe",
+      "required": false
+    },
+    {
+      "id": "atomworks:tungsten_carbide_pickaxe",
+      "required": false
+    }
+  ]
+}

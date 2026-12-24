@@ -1,0 +1,34 @@
+package com.chesy.atomworks.element;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+
+import java.util.List;
+
+public class ElementItem extends Item implements ElementHolder {
+    private final Element element;
+
+    public ElementItem(Element element, Properties properties) {
+        super(properties);
+        this.element = element;
+    }
+
+    @Override
+    public Element getElement(ItemStack stack) {
+        return element;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(describe(element));
+    }
+
+    public static Component describe(Element element) {
+        return Component.literal(element.symbol).withColor(element.category.color)
+            .append(Component.literal(" " + element.number + " ").withStyle(ChatFormatting.GRAY))
+            .append(element.category.displayName().withStyle(ChatFormatting.DARK_GRAY));
+    }
+}

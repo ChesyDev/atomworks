@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "minecraft:sand",
+      "count": 4
+    },
+    {
+      "tag": "minecraft:coals"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:silicon_dust",
+      "count": 2
+    },
+    {
+      "id": "atomworks:slag"
+    }
+  ],
+  "duration": 400
+}

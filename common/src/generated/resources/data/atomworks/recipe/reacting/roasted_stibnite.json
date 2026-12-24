@@ -1,0 +1,33 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/stibnite",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:oxygen",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:antimony_dust",
+      "count": 3
+    },
+    {
+      "id": "atomworks:arsenic_dust",
+      "chance": 0.5
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:sulfur_dioxide",
+      "amount": 500
+    }
+  ],
+  "duration": 300,
+  "heat": "heated"
+}

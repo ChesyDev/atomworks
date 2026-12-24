@@ -1,0 +1,14 @@
+{
+  "type": "atomworks:irradiation",
+  "ingredients": [
+    {
+      "tag": "c:ingots/bismuth"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:polonium_ingot"
+    }
+  ],
+  "duration": 12000
+}

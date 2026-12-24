@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:hazmat_helmet",
+    "atomworks:hazmat_chestplate",
+    "atomworks:hazmat_leggings",
+    "atomworks:hazmat_boots"
+  ]
+}

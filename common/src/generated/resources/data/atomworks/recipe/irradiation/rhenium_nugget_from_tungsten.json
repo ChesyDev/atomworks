@@ -1,0 +1,15 @@
+{
+  "type": "atomworks:irradiation",
+  "ingredients": [
+    {
+      "tag": "c:ingots/tungsten"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:rhenium_nugget",
+      "count": 3
+    }
+  ],
+  "duration": 12000
+}

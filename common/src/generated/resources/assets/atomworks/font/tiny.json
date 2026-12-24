@@ -1,0 +1,23 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        " ": 2
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "atomworks:font/tiny.png",
+      "height": 6,
+      "ascent": 6,
+      "chars": [
+        "0123456789ABCDEF",
+        "GHIJKLMNOPQRSTUV",
+        "WXYZabcdefghijkl",
+        "mnopqrstuvwxyz.,",
+        ":-+%/()[]?!°'=\u0000\u0000"
+      ]
+    }
+  ]
+}

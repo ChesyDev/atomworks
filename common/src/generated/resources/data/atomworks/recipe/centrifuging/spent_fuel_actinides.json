@@ -1,0 +1,43 @@
+{
+  "type": "atomworks:centrifuging",
+  "ingredients": [
+    {
+      "item": "atomworks:polymer_sheet"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:spent_fuel_slurry",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:depleted_uranium"
+    },
+    {
+      "id": "atomworks:plutonium_dust",
+      "chance": 0.4
+    },
+    {
+      "id": "atomworks:neptunium_dust",
+      "chance": 0.2
+    },
+    {
+      "id": "atomworks:americium_dust",
+      "chance": 0.12
+    },
+    {
+      "id": "atomworks:curium_dust",
+      "chance": 0.06
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:xenon",
+      "amount": 50
+    }
+  ],
+  "duration": 400,
+  "min_speed": 64
+}

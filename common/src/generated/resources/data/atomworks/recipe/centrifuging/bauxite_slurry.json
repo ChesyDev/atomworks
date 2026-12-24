@@ -1,0 +1,36 @@
+{
+  "type": "atomworks:centrifuging",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:bauxite_slurry",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:alumina",
+      "count": 2
+    },
+    {
+      "id": "atomworks:alumina",
+      "chance": 0.5
+    },
+    {
+      "id": "atomworks:caustic_soda",
+      "chance": 0.4
+    },
+    {
+      "id": "atomworks:iron_dust",
+      "chance": 0.3
+    },
+    {
+      "id": "atomworks:gallium_dust",
+      "chance": 0.12
+    },
+    {
+      "id": "atomworks:scandium_dust",
+      "chance": 0.04
+    }
+  ],
+  "duration": 240
+}

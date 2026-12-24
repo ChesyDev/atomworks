@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "item": "atomworks:flerovium_ion_trap"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:copernicium_ion_trap"
+    }
+  ],
+  "duration": 500,
+  "energy": 45056,
+  "speed": 128
+}

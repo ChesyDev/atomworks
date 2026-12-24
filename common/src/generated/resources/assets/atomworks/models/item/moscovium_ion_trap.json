@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "atomworks:item/moscovium_ion_trap"
+  }
+}

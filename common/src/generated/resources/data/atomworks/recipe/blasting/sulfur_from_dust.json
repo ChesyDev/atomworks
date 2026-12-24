@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "c:dusts/sulfur"
+  },
+  "result": {
+    "id": "atomworks:sulfur"
+  },
+  "experience": 0,
+  "cookingtime": 100
+}

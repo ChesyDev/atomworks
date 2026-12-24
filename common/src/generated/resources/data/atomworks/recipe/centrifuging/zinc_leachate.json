@@ -1,0 +1,36 @@
+{
+  "type": "atomworks:centrifuging",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:zinc_leachate",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:zinc_dust",
+      "count": 2
+    },
+    {
+      "id": "atomworks:cadmium_dust",
+      "chance": 0.4
+    },
+    {
+      "id": "atomworks:indium_dust",
+      "chance": 0.15
+    },
+    {
+      "id": "atomworks:germanium_dust",
+      "chance": 0.1
+    },
+    {
+      "id": "atomworks:gallium_dust",
+      "chance": 0.05
+    },
+    {
+      "id": "atomworks:thallium_dust",
+      "chance": 0.03
+    }
+  ],
+  "duration": 240
+}

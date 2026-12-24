@@ -1,0 +1,25 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/cassiterite"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:tin_dust"
+    },
+    {
+      "id": "atomworks:tin_dust",
+      "chance": 0.2
+    },
+    {
+      "id": "atomworks:wolframite",
+      "chance": 0.05
+    },
+    {
+      "id": "atomworks:coltan",
+      "chance": 0.05
+    }
+  ]
+}

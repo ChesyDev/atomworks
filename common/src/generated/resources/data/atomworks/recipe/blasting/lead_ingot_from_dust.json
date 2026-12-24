@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "c:dusts/lead"
+  },
+  "result": {
+    "id": "atomworks:lead_ingot"
+  },
+  "experience": 0,
+  "cookingtime": 100
+}

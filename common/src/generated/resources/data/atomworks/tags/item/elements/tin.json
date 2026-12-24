@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/tin",
+    "#c:nuggets/tin",
+    "#c:dusts/tin",
+    "#c:plates/tin",
+    "#c:storage_blocks/tin"
+  ]
+}

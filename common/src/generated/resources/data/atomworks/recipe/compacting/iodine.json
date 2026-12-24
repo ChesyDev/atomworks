@@ -1,0 +1,13 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:dusts/iodine"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:iodine"
+    }
+  ]
+}

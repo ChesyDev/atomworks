@@ -1,0 +1,24 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "c:dusts/thulium"
+    },
+    {
+      "tag": "c:nuggets/calcium",
+      "count": 3
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:argon",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:thulium_ingot"
+    }
+  ],
+  "duration": 200
+}

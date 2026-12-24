@@ -1,0 +1,23 @@
+{
+  "parent": "atomworks:elements_118",
+  "display": {
+    "icon": {
+      "id": "atomworks:element_display"
+    },
+    "title": {
+      "translate": "advancement.atomworks.mendeleev"
+    },
+    "description": {
+      "translate": "advancement.atomworks.mendeleev.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "wall": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 1000
+  }
+}
