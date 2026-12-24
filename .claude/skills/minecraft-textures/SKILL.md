@@ -74,7 +74,7 @@ Players know tools by their outline, so keep the proportions of the game and be 
 - **Axe:** a bar across the end of the handle whose upper left end widens to the blade. The edge runs along the handle and is the lightest part. Without the narrow neck it looks like a mushroom.
 - **Shovel:** an oval along the handle. A square looks like a hammer.
 - **Sword:** the blade is 3 to 5 pixels wide, light above the middle line and dark below it. The guard is as dark as the outline or has the second colour.
-- **Armour icon:** draw the left half and mirror it, the right half is one tone darker. Dark armpits separate sleeves and body. One accent colour in one or two places.
+- **Armour icon:** draw the left half and mirror the shape, not the light. The right half is one tone darker and also has its light pixels on the left side of every part. Dark armpits separate sleeves and body. One accent colour in one or two places.
 - **Worn sheet:** one calm colour, one light patch at the upper left of a face, dark joints, one accent. Stripes in a third colour look like a toy. Highlights keep the hue of the metal, because white turns grey in the shade.
 
 `equipment.py` has `handle`, `folded` (draws the half above the handle, adds the shaded half) and `mirrored` for this.
