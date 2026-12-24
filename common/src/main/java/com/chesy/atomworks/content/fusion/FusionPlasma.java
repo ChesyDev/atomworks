@@ -264,21 +264,24 @@ public final class FusionPlasma {
             }
             float sin = Mth.sin(coil * TURN / COILS);
             float cos = Mth.cos(coil * TURN / COILS);
-            int first = (int) (hash(coil, window, 5) * (COIL_POINTS - 9));
+            int first = 1 + (int) (hash(coil, window, 5) * (COIL_POINTS - 11));
             float bright = 1 - age * 0.7f;
             float lastX = 0;
             float lastY = 0;
             float lastZ = 0;
             for (int i = 0; i <= 8; i++) {
                 float loose = i == 0 || i == 8 ? 0 : 1;
-                float side = (hash(coil, window, 20 + i) - 0.5f) * 9 * PIXEL;
-                float lift = 1 + loose * hash(coil, window, 40 + i) * 0.045f;
-                float radius = COIL_OUT[first + i] * lift;
+                int point = first + i;
+                float outward = COIL_UP[point + 1] - COIL_UP[point - 1];
+                float upward = COIL_OUT[point - 1] - COIL_OUT[point + 1];
+                float lift = (0.5f + loose * hash(coil, window, 40 + i) * 2.5f) * PIXEL / Mth.sqrt(outward * outward + upward * upward);
+                float side = ((hash(coil, window, 3) - 0.5f) * 5 + (hash(coil, window, 20 + i) - 0.5f) * 4) * PIXEL;
+                float radius = COIL_OUT[point] + outward * lift;
                 float px = sin * radius + cos * side;
-                float py = COIL_UP[first + i] + loose * hash(coil, window, 60 + i) * 2.5f * PIXEL;
+                float py = COIL_UP[point] + upward * lift;
                 float pz = -cos * radius + sin * side;
                 if (i > 0) {
-                    ribbon(out, lastX, lastY, lastZ, px, py, pz, 1.3f * PIXEL, bright);
+                    ribbon(out, lastX, lastY, lastZ, px, py, pz, 1.1f * PIXEL, bright);
                 }
                 lastX = px;
                 lastY = py;
@@ -295,6 +298,16 @@ public final class FusionPlasma {
             return;
         }
         side.normalize(half);
+        float over = 0.12f;
+        float ox = (x1 - x0) * over;
+        float oy = (y1 - y0) * over;
+        float oz = (z1 - z0) * over;
+        x0 -= ox;
+        y0 -= oy;
+        z0 -= oz;
+        x1 += ox;
+        y1 += oy;
+        z1 += oz;
         float r = Mth.lerp(0.55f, tint[0], 1) * strength;
         float g = Mth.lerp(0.55f, tint[1], 1) * strength;
         float b = strength;

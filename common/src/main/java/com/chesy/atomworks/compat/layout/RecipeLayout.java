@@ -43,6 +43,8 @@ public final class RecipeLayout {
     private static final int COLUMNS = 3;
     private static final int COLUMN_X = 70;
     private static final int MAX_TRAY = 20;
+    /** The fusion controller never starts with less, recipes can ask for more. */
+    private static final int IGNITION_SPEED = 128;
 
     /** Entry of the status line. */
     public record Stat(Icon icon, Component text, List<Component> tooltip) {
@@ -402,8 +404,10 @@ public final class RecipeLayout {
                 stats.add(new Stat(Stat.Icon.TIME, ViewerText.time(recipe.duration()), lines("beam_time")));
             }
             case FUSION -> {
+                int ignition = Math.max(IGNITION_SPEED, recipe.minSpeed());
                 stats.add(new Stat(Stat.Icon.ENERGY, ViewerText.of("su", ViewerText.compact(recipe.energy())), lines("generates", ViewerText.number(recipe.energy()))));
-                addMachineSpeed();
+                stats.add(new Stat(Stat.Icon.SPEED, ViewerText.of("rpm", ignition), lines("ignition", ignition)));
+                stats.add(new Stat(Stat.Icon.TIME, ViewerText.time(recipe.duration()), lines("burn_time")));
             }
             default -> {
                 if (recipe.heat() != HeatRequirement.NONE) {

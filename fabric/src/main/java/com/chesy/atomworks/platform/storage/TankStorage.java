@@ -9,13 +9,17 @@ import net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedStorage;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
+import net.minecraft.world.level.material.Fluid;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/** Shows one machine tank to pipes. Tanks count whole mB, so droplets are only moved in steps of 81. */
-public class TankStorage extends SnapshotParticipant<FluidAmount> implements SingleSlotStorage<FluidVariant> {
+/** Shows one machine tank to pipes. Create asks for single droplets to find out what is in a tank, so they have to count too. */
+public class TankStorage extends SnapshotParticipant<TankStorage.State> implements SingleSlotStorage<FluidVariant> {
     public static final long DROPLETS = FluidConstants.BUCKET / 1000;
+
+    record State(FluidAmount contents, int fraction) {
+    }
 
     private final MachineTank tank;
 
@@ -50,32 +54,38 @@ public class TankStorage extends SnapshotParticipant<FluidAmount> implements Sin
 
     @Override
     public long insert(FluidVariant resource, long maxAmount, TransactionContext transaction) {
-        if (!resource.getComponents().isEmpty()) {
+        Fluid fluid = resource.getFluid();
+        if (!tank.isInput() || !tank.accepts(fluid) || !resource.getComponents().isEmpty() || !tank.isEmpty() && tank.fluid() != fluid) {
             return 0;
         }
-        int wanted = (int) Math.min(maxAmount / DROPLETS, Integer.MAX_VALUE);
-        int inserted = tank.insert(resource.getFluid(), wanted, true);
+        long inserted = Math.min(maxAmount, getCapacity() - getAmount());
+        if (tank.isEmpty()) {
+            inserted -= inserted % DROPLETS;
+        }
         if (inserted <= 0) {
             return 0;
         }
         updateSnapshots(transaction);
-        tank.restore(new FluidAmount(resource.getFluid(), tank.amount() + inserted));
-        return inserted * DROPLETS;
+        setDroplets(fluid, getAmount() + inserted);
+        return inserted;
     }
 
     @Override
     public long extract(FluidVariant resource, long maxAmount, TransactionContext transaction) {
-        if (tank.isEmpty() || resource.getFluid() != tank.fluid()) {
-            return 0;
-        }
-        int extracted = tank.extract((int) Math.min(maxAmount / DROPLETS, Integer.MAX_VALUE), true);
-        if (extracted <= 0) {
+        long extracted = Math.min(maxAmount, getAmount());
+        if (!tank.isOutput() || extracted <= 0 || resource.getFluid() != tank.fluid()) {
             return 0;
         }
         updateSnapshots(transaction);
-        int rest = tank.amount() - extracted;
-        tank.restore(rest == 0 ? FluidAmount.EMPTY : new FluidAmount(tank.fluid(), rest));
-        return extracted * DROPLETS;
+        setDroplets(tank.fluid(), getAmount() - extracted);
+        return extracted;
+    }
+
+    /** A rest below one mB is dropped. */
+    private void setDroplets(Fluid fluid, long droplets) {
+        int amount = (int) (droplets / DROPLETS);
+        tank.restore(amount == 0 ? FluidAmount.EMPTY : new FluidAmount(fluid, amount));
+        tank.setFraction((int) (droplets % DROPLETS));
     }
 
     @Override
@@ -90,7 +100,7 @@ public class TankStorage extends SnapshotParticipant<FluidAmount> implements Sin
 
     @Override
     public long getAmount() {
-        return tank.amount() * DROPLETS;
+        return tank.amount() * DROPLETS + tank.fraction();
     }
 
     @Override
@@ -109,13 +119,14 @@ public class TankStorage extends SnapshotParticipant<FluidAmount> implements Sin
     }
 
     @Override
-    protected FluidAmount createSnapshot() {
-        return tank.snapshot();
+    protected State createSnapshot() {
+        return new State(tank.snapshot(), tank.fraction());
     }
 
     @Override
-    protected void readSnapshot(FluidAmount snapshot) {
-        tank.restore(snapshot);
+    protected void readSnapshot(State state) {
+        tank.restore(state.contents);
+        tank.setFraction(state.fraction);
     }
 
     @Override

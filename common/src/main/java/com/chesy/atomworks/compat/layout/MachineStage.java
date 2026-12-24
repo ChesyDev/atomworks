@@ -1,6 +1,7 @@
 package com.chesy.atomworks.compat.layout;
 
 import com.chesy.atomworks.Constants;
+import com.chesy.atomworks.content.accelerator.BeamEnergy;
 import com.chesy.atomworks.content.accelerator.BeamRing;
 import com.chesy.atomworks.content.chemistry.ElectrolyzerBlockEntity;
 import com.chesy.atomworks.content.fusion.FusionPattern;
@@ -211,10 +212,11 @@ final class MachineStage extends SchematicLevel {
     private void accelerate() {
         BeamRing ring = BeamRing.scan(this, machine.getBlockPos());
         change(machine, tag -> {
-            tag.putFloat("Speed", 256);
+            tag.putFloat("Speed", BeamEnergy.FULL_SPEED);
             tag.putBoolean("Running", true);
             tag.put("Ring", ring.save());
             tag.putFloat("Energy", 0);
+            tag.putInt("Needed", Math.round(BeamEnergy.strongest(BeamEnergy.FULL_SPEED, ring.length(), ring.coldMagnets())));
             tag.putInt("Ramp", BEAM_RUN);
         });
     }

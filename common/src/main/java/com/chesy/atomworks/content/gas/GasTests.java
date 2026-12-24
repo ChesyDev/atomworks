@@ -208,7 +208,8 @@ final class GasTests {
         helper.setBlock(source.east(2), AllBlocks.GLASS_FLUID_PIPE.get().defaultBlockState().setValue(GlassFluidPipeBlock.AXIS, Direction.Axis.X));
         helper.setBlock(source.east().above(), AllBlocks.COGWHEEL.get().defaultBlockState().setValue(CogWheelBlock.AXIS, Direction.Axis.X));
         MachineTests.motor(helper, source.east(2).above(), Direction.WEST, 128);
-        helper.<DistillationTrayBlockEntity>getBlockEntity(source).tank().set(ModFluids.get(fluid), 4000);
+        DistillationTrayBlockEntity tray = helper.getBlockEntity(source);
+        helper.onEachTick(() -> tray.tank().set(ModFluids.get(fluid), 4000));
         return helper.spawnWithNoFreeWill(EntityType.PIG, PIG);
     }
 }

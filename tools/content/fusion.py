@@ -52,6 +52,8 @@ def numbering():
 
 
 PARTS = numbering()
+# Top of the base plate, everything on it needs no underside.
+DECK = 13
 
 
 class Ring(Part):
@@ -80,6 +82,8 @@ class Ring(Part):
         turn = rotation_matrix('y', -angle)
         middle = turn @ np.array([(t[0] + t[1]) / 2, (y[0] + y[1]) / 2, -(r[0] + r[1]) / 2])
         half = np.array([t[1] - t[0], y[1] - y[0], r[1] - r[0]]) / 2
+        if y[0] == DECK:
+            options.setdefault('down', None)
         return self.box(middle - half, middle + half, paint, rot=('y', -angle, middle) if angle else None, **options)
 
     def settle(self, only=None):
@@ -212,15 +216,15 @@ def torus(r, front=False):
         if coil:
             r.seg(a, (58, 64), (-64 * ROUND, 64 * ROUND), (13, 33), armor([('h', 6), ('h', 13)]), south=graphite.panel(1))
             for s in (-1, 1) if a or not front else ():
-                r.seg(a, (64, 66), tuple(sorted((s * 8.5, s * 10.5))), (13, 32), rubber.round() if s < 0 else copper.round())
+                r.seg(a, (64, 66), tuple(sorted((s * 8.5, s * 10.5))), (13, 32), rubber.round() if s < 0 else copper.round(), south=None)
                 for y in (17, 27):
-                    r.seg(a, (64, 66.5), tuple(sorted((s * 8, s * 11))), (y, y + 1.5), brass)
+                    r.seg(a, (64, 66.5), tuple(sorted((s * 8, s * 11))), (y, y + 1.5), brass, south=None)
         else:
             for s in (-1, 1):
                 r.seg(a, (58, 65), tuple(sorted((s * 9.5, s * 65 * ROUND))), (13, 33), titanium + rivets(1, 6, sides='lr'), south=graphite)
             r.seg(a, (58, 65), (-9.5, 9.5), (13, 16), armor(), south=graphite, up=dark_steel)
             r.seg(a, (61, 61.5), (-9.5, 9.5), (16, 33), None, north=pane(), solid=False, ao=False)
-        r.seg(a, (58, 63), (-63 * ROUND, 63 * ROUND), (33, 37 + up), armor([('v', None)] if not coil else []), south=graphite, down=dark_steel)
+        r.seg(a, (58, 63), (-63 * ROUND, 63 * ROUND), (33 - up, 37 + up), armor([('v', None)] if not coil else []), south=graphite, down=dark_steel)
         r.at(*TOP[a])
         if coil:
             r.seg(a, (36, 59), (-8.5, 8.5), (34, 38.5), armor([('h', 7), ('h', 15)]), down=graphite)
@@ -228,22 +232,29 @@ def torus(r, front=False):
                 r.seg(a, rr, (-4, 4), (38.5, 43.6), titanium + rivets(1))
         else:
             r.seg(a, (37, 58), (-15, 15), (35.5, 36), None, up=pane('flat'), solid=False, ao=False)
-        r.seg(a, (32, 37), (-37 * ROUND, 37 * ROUND), (33, 37 + up), titanium, north=graphite, down=graphite)
+        r.seg(a, (32, 37), (-37 * ROUND, 37 * ROUND), (33 - up, 37 + up), titanium, north=graphite, down=graphite)
         r.at(*INNER[a])
-        r.seg(a, (30, 35), (-35 * ROUND, 35 * ROUND), (13, 33), titanium.panel(1), north=graphite.panel(1))
+        r.seg(a, (30, 35), (-35 * ROUND, 35 * ROUND), (13, 33 + up), titanium.panel(1), north=graphite.panel(1))
 
 
 def straps(r, front=False):
+    top = max(range(len(COIL_PATH)), key=lambda i: COIL_PATH[i][3])
     for a in COILS:
         for i, (r0, r1, y0, y1) in enumerate(COIL_PATH):
             if front and not a and i < 4:
                 continue
             r.at(*(OUTER if i < 4 else TOP if i < 9 else INNER)[a])
-            r.seg(a, (r0, r1), (-5, 5), (y0, y1), strands())
-            low, high = (0, 0.6) if i < 6 else ((0, 0) if i == 6 else (0.6, 0))
+            outside = {'north': 1, 'south': 0} if i < top else {'north': 0, 'south': 1} if i > top else {'north': 0, 'south': 0}
+            hide = {'west': None, 'east': None}
+            r.seg(a, (r0, r1), (-5, 5), (y0, y1), strands(), **hide)
+            # Neighbours overlap, so every second plate is a hair wider and the tape a hair higher.
+            step = 0.05 * (i % 2)
+            low, high = 0.6 * outside['south'], 0.6 * outside['north']
+            lift = 0.6 if 0 < i < len(COIL_PATH) - 1 and i != top else 0
             for s in (-1, 1):
-                r.seg(a, (r0 - low, r1 + high), tuple(sorted((s * 5, s * 6.5))), (y0, y1 + (0.6 if 0 < i < 9 and i != 6 else 0)), titanium)
-            r.seg(a, (r0 - low / 2, r1 + high / 2), (-1, 1), (y0, y1 + (0.3 if 0 < i < 9 else 0)), tape())
+                r.seg(a, (r0 - low, r1 + high), tuple(sorted((s * (5 - step), s * (6.5 + step)))), (y0, y1 + lift), titanium)
+            faces = {face: None for face, seen in outside.items() if not seen}
+            r.seg(a, (r0 - low / 2, r1 + high / 2), (-1, 1), (y0, y1 + (0.3 if lift else 0.25)), tape(), down=None, **faces, **hide)
         for cell, rr, yy in ((OUTER[a], (65.5, 73), (13, 16)), (OUTER[a], (65.5, 73), (23, 26)), (TOP[a], (43.5, 46.5), (43, 48.7)), (INNER[a], (24, 31), (24, 27))):
             if front and not a and cell == OUTER[a]:
                 continue
@@ -255,11 +266,11 @@ def console(r):
     """Takes the place of the outer coil in front. The shaft goes in at the middle, the renderer writes on the screen."""
     r.at(*OUTER[0])
     r.seg(0, (62, 71), (-13, 13), (13, 15), titanium)
-    left = r.box((-11, 15, -69), (-6, 33, -62), dark_steel.panel(1, 0) + gauge(None, 2, 5) + gauge(None, 9, 5, 70))
-    right = r.box((6, 15, -69), (11, 33, -62), dark_steel.panel(1, 0) + hazard(1, 13, 3, 3, 2))
-    r.box((-6, 15, -68), (6, 33, -62), steel + rivets(1, material=brass))
+    left = r.box((-11, 15, -69), (-6, 32.8, -62), dark_steel.panel(1, 0) + gauge(None, 2, 5) + gauge(None, 9, 5, 70))
+    right = r.box((6, 15, -69), (11, 32.8, -62), dark_steel.panel(1, 0) + hazard(1, 13, 3, 3, 2))
+    r.box((-6, 15, -68), (6, 32.8, -62), steel + rivets(1, material=brass))
     for s in (-1, 1):
-        r.box(*zip(*(sorted((s * 11, s * 13)), (15, 35), (-70, -62))), titanium + rivets(0, 6, sides='l'))
+        r.box(*zip(*(sorted((s * 11, s * 12.95)), (15, 35), (-70, -62))), titanium + rivets(0, 6, sides='l'))
     for y in (2, 5, 8):
         r.decal(right, 'north', 1, y, 1, 2, lamps('green' if y < 8 else 'yellow'), depth=0.5)
         r.decal(right, 'north', 3, y, 1, 2, brass, depth=0.8)
@@ -267,12 +278,12 @@ def console(r):
     r.box((-3.5, 20.5, -68.05), (3.5, 27.5, -68.05), None, solid=False, ao=False, north=void())
     hinge = (0, 35, -62)
     lean = ('x', 22.5, hinge)
-    r.box((-12, 34, -68), (12, 46, -63), dark_steel, rot=lean, north=dark_steel + inset(1, 1, 22, 10, screen_glass(), None))
+    r.box((-11.9, 34, -68), (11.9, 46, -63), dark_steel, rot=lean, west=None, east=None, north=dark_steel + inset(1, 1, 22, 10, screen_glass(), None))
     for s in (-1, 1):
         r.box(*zip(*(sorted((s * 12, s * 13)), (33.5, 46.5), (-68.6, -62.5))), titanium, rot=lean)
     r.box((-12, 45.5, -68.6), (12, 46.6, -62.6), titanium, rot=lean)
     r.box((-12, 33.4, -68.6), (12, 34.4, -62.6), titanium, rot=lean)
-    r.box((-4, 36, -63), (4, 44, -57), dark_steel, rot=None)
+    r.box((-4, 37, -62.9), (4, 44, -57), dark_steel)
 
 
 def screen_glass():
@@ -386,9 +397,27 @@ def shield(b, faces=FACES, low=(0, 0, 0), high=(16, 16, 16)):
                 b.box((x - 0.02, y - 0.02, z - 0.02), (x + 2.02, y + 2.02, z + 2.02), titanium.plate(bevel=1))
 
 
+def joints(part, depth):
+    """Lets the game skip faces inside a joint together with the side they are seen through."""
+    sides = {'west': (0, 0), 'east': (0, 16), 'down': (1, 0), 'up': (1, 16), 'north': (2, 0), 'south': (2, 16)}
+    for face in part.bake():
+        middle = (face.box.a + face.box.b) / 2
+        axis, level = sides[face.name]
+        own = (face.box.b if level else face.box.a)[axis]
+        middle[axis] = own
+        if abs(own - level) <= depth:
+            face.cull = face.name
+            continue
+        near = [(abs(middle[k] - at), name) for name, (k, at) in sides.items() if k != axis]
+        if min(near)[0] <= depth:
+            face.cull = min(near)[1]
+
+
 def vessel(g):
     m = Machine(g, 'fusion_vessel', particle=ceramic.plate(bevel=0))
-    shield(m.part('block'))
+    b = m.part('block')
+    shield(b)
+    joints(b, 1.1)
     m.item('block')
     m.save()
 
@@ -438,8 +467,8 @@ def controller(g):
         b.box((x, 15.5, 3.4), (x + 1, 25.4, 8.4), titanium, rot=lean)
     for y in (15.4, 24.6):
         b.box((1, y, 3.4), (15, y + 0.8, 8.4), titanium, rot=lean)
-    picture = ['...aabbaa...', '.aab....baa.', 'aab..cc..baa', 'aab..cc..baa', '.aab....baa.', '...aabbaa...']
-    colors = {'a': GLOW['cyan'][2], 'b': GLOW['cyan'][4], 'c': GLOW['magenta'][3]}
+    picture = ['...bbbbbb...', '.bbwwwwwwbb.', 'bbww....wwbb', 'aabb....bbaa', '.aabbbbbbaa.', '...aaaaaa...']
+    colors = {'a': GLOW['cyan'][1], 'b': GLOW['cyan'][2], 'w': GLOW['cyan'][4]}
 
     def lit(i):
         i.box((2, 17, 3.95), (14, 23, 3.95), None, rot=lean, solid=False, ao=False, north=Paint('ringpicture', lambda w, h, rnd, edges: Canvas(w, h).stamp(picture, 0, 0, colors), glow=True, ao=False))
@@ -482,7 +511,7 @@ def glow_texture():
     d = np.sqrt((xx - 7.5) ** 2 + (yy - 7.5) ** 2) / 8
     out.px[:, :16, :3] = (np.clip(1 - d, 0, 1)[..., None] ** 1.8 * 255).astype(np.uint8)
     beam = np.clip(1 - np.abs(np.arange(16) - 7.5) / 8, 0, 1)
-    out.px[:, 16:, :3] = (np.clip(beam ** 3 * 1.15, 0, 1)[:, None, None] * 255).astype(np.uint8)
+    out.px[:, 16:, :3] = (np.clip(beam ** 3 * 1.15, 0, 1)[None, :, None] * 255).astype(np.uint8)
     out.px[..., 3] = 255
     return out
 

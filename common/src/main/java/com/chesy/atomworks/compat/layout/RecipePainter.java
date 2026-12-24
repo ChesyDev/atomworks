@@ -10,6 +10,7 @@ import com.chesy.atomworks.content.knowledge.client.GuiCanvas.Face;
 import com.chesy.atomworks.content.knowledge.client.HandbookSprites;
 import com.chesy.atomworks.content.knowledge.client.Sprite;
 import com.chesy.atomworks.recipe.MachineRecipe;
+import it.unimi.dsi.fastutil.objects.Reference2ObjectLinkedOpenHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -18,9 +19,7 @@ import net.minecraft.network.chat.TextColor;
 import net.minecraft.util.Mth;
 
 import java.lang.ref.SoftReference;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Draws a {@link RecipeLayout}. A recipe viewer calls draw first, then it draws the ingredients at the slots, and drawLabels at the end.
@@ -31,12 +30,7 @@ public final class RecipePainter {
     private static final int LABEL_DEPTH = 260;
     private static final int STAT_GAP = 9;
     private static final int GLASS = 0x33FFFFFF;
-    private static final Map<MachineRecipe, RecipePainter> PAINTERS = new LinkedHashMap<>(REMEMBERED, 0.75F, true) {
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<MachineRecipe, RecipePainter> eldest) {
-            return size() > REMEMBERED;
-        }
-    };
+    private static final Reference2ObjectLinkedOpenHashMap<MachineRecipe, RecipePainter> PAINTERS = new Reference2ObjectLinkedOpenHashMap<>();
 
     private final RecipeLayout layout;
     /** Soft, so a world that was left does not stay in memory. */
@@ -46,9 +40,17 @@ public final class RecipePainter {
         this.layout = layout;
     }
 
-    /** The last ones are kept, so machines go on running when a page is drawn again. Only for the render thread. */
-    public static RecipePainter of(MachineRecipe recipe) {
-        return PAINTERS.computeIfAbsent(recipe, key -> new RecipePainter(RecipeLayout.of(key)));
+    /** The last ones are kept, so machines go on running when a page is drawn again. */
+    public static synchronized RecipePainter of(MachineRecipe recipe) {
+        RecipePainter painter = PAINTERS.getAndMoveToLast(recipe);
+        if (painter == null) {
+            painter = new RecipePainter(RecipeLayout.of(recipe));
+            PAINTERS.putAndMoveToLast(recipe, painter);
+            if (PAINTERS.size() > REMEMBERED) {
+                PAINTERS.removeFirst();
+            }
+        }
+        return painter;
     }
 
     public RecipeLayout layout() {

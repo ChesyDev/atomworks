@@ -18,6 +18,7 @@ public class MachineTank {
     private Predicate<Fluid> filter = fluid -> true;
     private Fluid fluid = Fluids.EMPTY;
     private int amount;
+    private int fraction;
 
     public MachineTank(int capacity, boolean input, boolean output, Runnable onChange) {
         this.capacity = capacity;
@@ -104,6 +105,9 @@ public class MachineTank {
         if (newFluid == fluid && newAmount == amount) {
             return;
         }
+        if (newFluid != fluid) {
+            fraction = 0;
+        }
         fluid = newFluid;
         amount = newAmount;
         onChange.run();
@@ -113,6 +117,15 @@ public class MachineTank {
     public void restore(FluidAmount snapshot) {
         fluid = snapshot.fluid();
         amount = snapshot.amount();
+    }
+
+    /** Fabric pipes move droplets, 81 of them are one mB. This is the part below one mB, machines ignore it. */
+    public int fraction() {
+        return fraction;
+    }
+
+    public void setFraction(int droplets) {
+        fraction = isEmpty() ? 0 : droplets;
     }
 
     public FluidAmount snapshot() {

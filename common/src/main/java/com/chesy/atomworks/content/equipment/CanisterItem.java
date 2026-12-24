@@ -56,6 +56,7 @@ public class CanisterItem extends TankItem {
         FluidContainerItem.describe(stack, tooltip, false);
     }
 
+    /** One click empties or fills the whole canister at a tank or machine. */
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();

@@ -35,7 +35,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 final class HeatTests {
-    private static final BlockPos ETCHER = new BlockPos(4, 3, 4);
+    private static final BlockPos ETCHER = new BlockPos(4, 4, 4);
     private static final BlockPos DEPOT = ETCHER.below(2);
     private static final String WAFER = "silicon_wafer";
 

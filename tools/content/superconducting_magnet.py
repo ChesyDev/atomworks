@@ -50,8 +50,10 @@ def body(b):
     drum[2].paints['up'] = drum[2].paints['up'] + Deco(emblem)
     drum[3].paints['east'] = drum[3].paints['east'] + Deco(emblem)
     for z in (4, 10):
-        b.box((1.5, 0, z), (14.5, 1, z + 2), dark_steel)
-        b.box((2.5, 1, z), (13.5, 4, z + 2), dark_steel)
+        for outer, inner in ((1.5, 4), (14.5, 12)):
+            b.box((min(outer, inner), 0, z), (max(outer, inner), 1, z + 2), dark_steel)
+            step = outer + (1 if outer < inner else -1)
+            b.box((min(step, inner), 1, z), (max(step, inner), 4, z + 2), dark_steel)
     b.stub('up', 14, w=6, collar=8, length=0.9)
     b.stub('down', 2, w=6, collar=8, length=0.9)
 

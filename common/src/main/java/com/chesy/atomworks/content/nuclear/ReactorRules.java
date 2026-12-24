@@ -28,6 +28,9 @@ final class ReactorRules {
     private static final float SALT_COOLING = 0.01f;
     private static final float COOLANT_START = 500;
     private static final float DEGREES_PER_HEAT = 4.5f;
+    /** A cold core reacts faster, so it starts within seconds while a meltdown still leaves time to act. */
+    private static final float COLD_BOOST = 2.5f;
+    private static final float WARM = 300;
 
     /** What the six blocks around a core add. The rod factor is 1 without control rods and 0 with a rod that is all the way in. */
     record Surroundings(float cores, float moderators, float rods) {
@@ -79,7 +82,7 @@ final class ReactorRules {
     /** The boiler share is the part of the offered heat that the boiler really takes. */
     static float nextTemperature(float temperature, float heat, float boilerShare, float coolantLoss) {
         float loss = AIR_COOLING * (temperature - AMBIENT) + BOILER_COOLING * boilerShare * Math.max(0, temperature - 100) + coolantLoss;
-        float next = temperature + (heat - loss) * DEGREES_PER_HEAT;
+        float next = temperature + (heat - loss) * DEGREES_PER_HEAT * (temperature < WARM ? COLD_BOOST : 1);
         return Math.abs(next - AMBIENT) < 0.5f && heat == 0 ? AMBIENT : Math.max(AMBIENT, next);
     }
 }

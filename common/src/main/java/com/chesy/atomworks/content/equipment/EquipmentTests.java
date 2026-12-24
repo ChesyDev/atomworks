@@ -21,6 +21,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -47,7 +48,7 @@ final class EquipmentTests {
         ModGameTests.add("equipment_formula", 20, EquipmentTests::formula);
     }
 
-    /** Fills a Create tank from a full canister in two clicks and takes everything back out. */
+    /** One click moves all of it: from the full canister into a Create tank and back again. */
     private static void canisterAtTank(GameTestHelper helper) {
         helper.setBlock(MIDDLE, AllBlocks.FLUID_TANK.get());
         helper.runAfterDelay(5, () -> {
@@ -55,11 +56,8 @@ final class EquipmentTests {
             Fluid oxygen = ModFluids.get("oxygen");
             player.setItemInHand(InteractionHand.MAIN_HAND, FluidContainerItem.filled(new ItemStack(EquipmentContent.CANISTER.get()), oxygen));
             click(helper, player);
-            amount(helper, player, 1000, "after the first click");
-            click(helper, player);
-            amount(helper, player, 0, "after the second click");
+            amount(helper, player, 0, "after emptying it");
             helper.assertTrue(player.getMainHandItem().getMaxStackSize() == 16, "Empty canisters have to stack");
-            click(helper, player);
             click(helper, player);
             amount(helper, player, CanisterItem.CAPACITY, "after filling it again");
             helper.assertTrue(ModComponents.fluid(player.getMainHandItem()).fluid() == oxygen, "Wrong fluid in the canister");
@@ -124,6 +122,7 @@ final class EquipmentTests {
         helper.assertBlockPresent(Blocks.CHEST, center.offset(-1, 1, 0));
         helper.assertTrue(gone == left, "Cut " + gone + " blocks instead of " + left);
         helper.assertTrue(used == left * 4, "Used " + used + " mB instead of " + left * 4);
+        helper.assertItemEntityCountIs(Items.COBBLESTONE, center, 5, left);
         helper.succeed();
     }
 

@@ -140,7 +140,7 @@ final class NuclearTests {
         helper.succeedWhen(() -> {
             helper.assertTrue(core.inventory().isEmpty(), "The fuel is still there, countdown " + core.countdown());
             helper.assertBlockPresent(NuclearContent.FISSION_CORE.get(), CORE);
-            helper.assertBlockPresent(Blocks.SMOOTH_STONE, new BlockPos(4, 0, 4));
+            helper.assertBlockPresent(Blocks.SMOOTH_STONE, CORE.below());
             float dose = RadiationData.of(helper.getLevel()).strengthAt(helper.getLevel(), helper.absoluteVec(Vec3.atCenterOf(CORE.above(2))));
             helper.assertTrue(dose > 2, "The area is not contaminated, " + dose);
             ModConfig.meltdownDestroysBlocks = true;

@@ -71,7 +71,7 @@ public final class FusionPattern {
     /** One place of the reactor. The quarter is seen with the controller in the north, part is the number in the blockstates. */
     public record Cell(Kind kind, Direction quarter, Spot spot, int part) {
         public Direction direction(Direction front) {
-            return Direction.from2DDataValue(quarter.get2DDataValue() + front.get2DDataValue() - Direction.NORTH.get2DDataValue());
+            return Direction.from2DDataValue(Math.floorMod(quarter.get2DDataValue() + front.get2DDataValue() - Direction.NORTH.get2DDataValue(), 4));
         }
 
         /** Position relative to the center on the ground. */
