@@ -1,12 +1,16 @@
-"""Item sprites and armour layers of the equipment. Every item has its own drawing.
+"""Sprites and worn sheets of tools and armour.
 
-Digits are the eight shades of the main ramp from dark to light, a to h, i to p and q to x the next ramps.
+A map has nine tones per ramp: 0 to 8 the first, a to i the second, j to r the third, A to I the fourth.
+0 to 2 are the outline from the dark to the lit side, 3 to 6 lead from the shade to the plain color, 7 and 8 are light.
 """
-from .core import Canvas, ramp
+from itertools import groupby
+
+from .core import Canvas, mix_lab, oklch, ramp, relight
 from .palette import metal_ramp
 from .sprites import Sprite
 
-KEYS = ('01234567', 'abcdefgh', 'ijklmnop', 'qrstuvwx')
+FIRST = '0ajA'
+DOTS = '.' * 16
 
 
 def shades(base, spark, mid=4, **options):
@@ -14,339 +18,331 @@ def shades(base, spark, mid=4, **options):
     return ramp(base, 7, mid=mid, **options) + [spark]
 
 
-TITANIUM = shades('#b49fe0', '#fcf8ff', contrast=1.05, cool=20)
-ANODIZED = shades('#4f7df0', '#d9f6ff', contrast=0.85, cool=10)
-CARBIDE = shades('#5d6a70', '#d6dfdf', contrast=1.0, chroma=1.2)
-NITRIDE = shades('#eaae3c', '#fff6cd', contrast=1.0, cool=30)
-RUBBER = shades('#4a4d60', '#a6a9b8', contrast=0.9)
-GRIP = shades('#e67a2e', '#ffe0b8', contrast=1.0, cool=14)
-HAZMAT = shades('#f4bf2c', '#fff3a8', contrast=1.0, cool=34)
-VISOR = shades('#4fb4c8', '#eafdff', contrast=1.05, cool=30)
-FILTER = shades('#76808c', '#e6ebee', contrast=1.0)
+def coated(body, shadow):
+    """A metal ramp whose highlights keep their color, for large plates that would look grey in the shade."""
+    light = oklch(body)[0]
+    return metal_ramp(body, shadow)[:7] + [relight(body, light + 0.05), mix_lab(relight(body, light + 0.09), '#ffffff', 0.35)]
+
+
+TITANIUM = coated('#cdb2f0', '#43337f')
+COMPOSITE = metal_ramp('#5a6690', '#17182f')
+UNDERSUIT = metal_ramp('#5a5e74', '#12121b')
+ANODIZED = metal_ramp('#5cb4ff', '#123a86')
+CARBIDE = metal_ramp('#72828a', '#131d25')
+NITRIDE = metal_ramp('#f2bd42', '#6a390d')
+GRIP = metal_ramp('#5d5f6c', '#111116')
+STEEL = metal_ramp('#c9d0d6', '#454d5a')
+HAZMAT = coated('#f4bd34', '#6f380e')
+VISOR = metal_ramp('#5fd0dc', '#0c3a56')
+
 BRASS = shades('#dba850', '#fff4c4', contrast=1.0, cool=30)
+RUBBER = shades('#4a4d60', '#a6a9b8', contrast=0.9)
+FILTER = shades('#76808c', '#e6ebee', contrast=1.0)
 
 
-def draw(rows, *ramps, **extra):
-    if len(rows) > 16 or max(map(len, rows)) > 16:
-        raise ValueError('too big: ' + ' '.join('%d:%d' % (i, len(r)) for i, r in enumerate(rows) if len(r) > 16))
-    colors = {}
-    for keys, shade in zip(KEYS, ramps):
-        colors.update(zip(keys, shade))
-    colors.update(extra)
-    return Canvas(16, 16).stamp(rows, 0, 0, colors)
+def tone(key):
+    """Ramp and tone of a map key, or None for an empty pixel."""
+    for index, first in enumerate(FIRST):
+        if 0 <= ord(key) - ord(first) < 9:
+            return index, ord(key) - ord(first)
+    return None
 
 
-# Tools share their form, as in Minecraft: 0 to 7 metal, a to h the hard edge, i to p the grip.
-PICKAXE = [
-    '................',
-    '................',
-    '......22222.....',
-    '.....2gf7665ki..',
-    '......000665nki.',
-    '..........n6640.',
-    '.........kni6640',
-    '........kni.0650',
-    '.......kni..0640',
-    '......kni...0650',
-    '.....kni....0fe0',
-    '....kni......0g0',
-    '...kni........0.',
-    '..kni...........',
-    '..ii............',
-    '................',
-]
-AXE = [
-    '................',
-    '.........222....',
-    '........2g762...',
-    '.......2gf7662..',
-    '......2gf766652.',
-    '......0gf766641.',
-    '.......0ge766540',
-    '........kn066540',
-    '.......kni.0540.',
-    '......kni...00..',
-    '.....kni........',
-    '....kni.........',
-    '...kni..........',
-    '..kni...........',
-    '..ii............',
-    '................',
-]
-SHOVEL = [
-    '................',
-    '................',
-    '...........2222.',
-    '.........2277750',
-    '........27766650',
-    '........27666540',
-    '........2666540.',
-    '........ge5400..',
-    '.......kne00....',
-    '......kni.......',
-    '.....kni........',
-    '....kni.........',
-    '...kni..........',
-    '..kni...........',
-    '..ii............',
-    '................',
-]
-HOE = [
-    '................',
-    '.......2222.....',
-    '......2gf7652...',
-    '.......0006642..',
-    '..........n6540.',
-    '.........kni00..',
-    '........kni.....',
-    '.......kni......',
-    '......kni.......',
-    '.....kni........',
-    '....kni.........',
-    '...kni..........',
-    '..kni...........',
-    '..ii............',
-    '................',
-    '................',
-]
+def key(index, step):
+    return chr(ord(FIRST[index]) + step)
 
 
-def titanium_sword():
-    return draw([
-        '..............00',
-        '............0760',
-        '...........07650',
-        '..........07640.',
-        '.........07640..',
-        '........07640...',
-        '..00...0764d....',
-        '.0fe0.0764d.....',
-        '..0ed0764d0.....',
-        '...0dc64d0......',
-        '....0cdc0.......',
-        '...im0cdc0......',
-        '..ikj.0cdb0.....',
-        '.imj...0bb0.....',
-        '05j.....00......',
-        '020.............',
-    ], TITANIUM, ANODIZED, RUBBER)
+def in_shade(char, steps=1):
+    """The same pixel on the side that turns away from the light."""
+    found = tone(char)
+    if not found:
+        return char
+    index, step = found
+    return key(index, max(3, step - steps) if step > 2 else 0)
 
 
-def titanium_pickaxe():
-    return draw(PICKAXE, TITANIUM, ANODIZED, RUBBER)
+def grid(text, width=16):
+    rows = text.split()
+    wrong = [(i, len(row)) for i, row in enumerate(rows) if len(row) != width]
+    if wrong or len(rows) > 16:
+        raise ValueError('rows of a wrong length: %s' % wrong)
+    return rows + ['.' * width] * (16 - len(rows))
 
 
-def titanium_axe():
-    return draw(AXE, TITANIUM, ANODIZED, RUBBER)
+def lit_from_left(row):
+    """Sorts neighbours of one ramp from light to dark, outlines stay where they are."""
+    result = []
+    for (index, solid), run in groupby(row, lambda c: (tone(c)[0], tone(c)[1] > 2) if tone(c) else (None, False)):
+        result += sorted(run, key=lambda c: -tone(c)[1]) if solid else run
+    return ''.join(result)
 
 
-def titanium_shovel():
-    return draw(SHOVEL, TITANIUM, ANODIZED, RUBBER)
+def mirrored(text):
+    """Armour is drawn as its left half. The right half has the same shape in shade, with the light from the left as well."""
+    rows = grid(text, 8)
+    return [row + lit_from_left([key(tone(c)[0], 1) if tone(c) and tone(c)[1] == 2 else in_shade(c) for c in reversed(row)]) for row in rows]
 
 
-def titanium_hoe():
-    return draw(HOE, TITANIUM, ANODIZED, RUBBER)
+def folded(text):
+    """Tools are drawn as the half above their handle, the half below is the same in shade."""
+    rows = grid(text)
+    cells = [list(row) for row in rows]
+    for y in range(16):
+        for x in range(15 - y):
+            if rows[y][x] != '.':
+                cells[15 - x][15 - y] = in_shade(rows[y][x], 2)
+    return [''.join(row) for row in cells]
 
 
-def tungsten_carbide_sword():
-    return draw([
-        '............000.',
-        '...........0gfe0',
-        '..........0f55d0',
-        '.........0f543d0',
-        '........0f543d0.',
-        '.......0f543d0..',
-        '..00..0f543d0...',
-        '.07500f543d0....',
-        '.0540f543d0.....',
-        '..05405430......',
-        '...054020.......',
-        '...i05430.......',
-        '..ilk05430......',
-        '.ilk..05440.....',
-        '05j....0550.....',
-        '020.....00......',
-    ], CARBIDE, NITRIDE, GRIP)
+def handle(top):
+    """Grip along the diagonal from the row top down to a cap of the metal of the head."""
+    cells = [list(DOTS) for _ in range(16)]
+    for y in range(top, 13):
+        x = 15 - y
+        cells[y][x - 1], cells[y][x], cells[y][x + 1] = 'b', 'fg'[y % 2], 'a'
+    for y, cap in ((12, '..250'), (13, '.274.'), (14, '.100.')):
+        for x, char in enumerate(cap):
+            if char != '.':
+                cells[y][x] = char
+    return [''.join(row) for row in cells]
 
 
-def tungsten_carbide_pickaxe():
-    return draw(PICKAXE, CARBIDE, NITRIDE, GRIP)
+def over(under, top):
+    return [''.join(b if b != '.' else a for a, b in zip(*rows)) for rows in zip(under, top)]
 
 
-def tungsten_carbide_axe():
-    return draw(AXE, CARBIDE, NITRIDE, GRIP)
+def draw(rows, *ramps):
+    canvas = Canvas(16, 16)
+    colors = {key(index, step): color for index, shade in enumerate(ramps) for step, color in enumerate(shade)}
+    return canvas.stamp(rows, 0, 0, colors)
 
 
-def tungsten_carbide_shovel():
-    return draw(SHOVEL, CARBIDE, NITRIDE, GRIP)
+def titanium(rows):
+    return draw(rows, TITANIUM, COMPOSITE, ANODIZED)
 
 
-def titanium_helmet():
-    return draw([
-        '................',
-        '................',
-        '................',
-        '.....222222.....',
-        '....27766652....',
-        '...2777666540...',
-        '...2766665440...',
-        '...2hggggffe0...',
-        '...2gfffeeed0...',
-        '...2650000430...',
-        '...2540000330...',
-        '....00....00....',
-        '................',
-        '................',
-        '................',
-        '................',
-    ], TITANIUM, ANODIZED, RUBBER)
+def carbide(rows):
+    return draw(rows, CARBIDE, GRIP, NITRIDE)
 
 
-def titanium_chestplate():
-    return draw([
-        '................',
-        '..0000....0000..',
-        '.077760..065540.',
-        '0777665005554430',
-        '0766555665544330',
-        '0654066665440330',
-        '0dc0076ed5400cb0',
-        '.000076fe540000.',
-        '....06655440....',
-        '....04333220....',
-        '....07665540....',
-        '....0de54dc0....',
-        '....06554430....',
-        '....05443320....',
-        '.....000000.....',
-        '................',
-    ], TITANIUM, ANODIZED, RUBBER)
-
-
-def titanium_leggings():
-    return draw([
-        '................',
-        '...0000000000...',
-        '...0cdeffedc0...',
-        '...0776655440...',
-        '...0766555430...',
-        '...0766005430...',
-        '...0765005430...',
-        '...0ded00dcb0...',
-        '...0cdc00cbb0...',
-        '...0765005430...',
-        '...0655004430...',
-        '...0654004330...',
-        '...0554004320...',
-        '...0543004320...',
-        '...0000000000...',
-        '................',
-    ], TITANIUM, ANODIZED, RUBBER)
-
-
-def titanium_boots():
-    return draw([
-        '................',
-        '................',
-        '...0000..0000...',
-        '...0760..0540...',
-        '...0de0..0dc0...',
-        '...0760..0540...',
-        '...0750..0430...',
-        '...0650..0430...',
-        '..07650..05430..',
-        '.077650..054430.',
-        '.076550..054430.',
-        '.0cddc0..0dcbb0.',
-        '.000000..000000.',
-        '................',
-        '................',
-        '................',
-    ], TITANIUM, ANODIZED, RUBBER)
-
-
-def hazmat_helmet():
-    return draw([
-        '................',
-        '.....000000.....',
-        '...0066655400...',
-        '..076665555440..',
-        '..066555555430..',
-        '.06jjjjjjjjj430.',
-        '.05jeggfeedck30.',
-        '.05jefeeedcck30.',
-        '.05jdeeddccbj30.',
-        '.054jjcccbjj320.',
-        '.0644jqttrj4330.',
-        '..0534tvusq320..',
-        '..0423susrq220..',
-        '...000qrrq000...',
-        '.....0qqqq0.....',
-        '................',
-    ], HAZMAT, VISOR, RUBBER, FILTER)
-
-
-def hazmat_chestplate():
-    return draw([
-        '................',
-        '..0000....0000..',
-        '.066650..055440.',
-        '0666555005554430',
-        '0655555ll5544330',
-        '0554065kk5440330',
-        '0mk0065kk5400lj0',
-        '.0000wwkkvu0000.',
-        '....0vukkut0....',
-        '....0665k440....',
-        '....0655k440....',
-        '....0lkxwkj0....',
-        '....0655k430....',
-        '....0554k330....',
-        '.....000000.....',
-        '................',
-    ], HAZMAT, VISOR, RUBBER, FILTER)
-
-
-def hazmat_leggings():
-    return draw([
-        '................',
-        '...0000000000...',
-        '...0lkkxwkkj0...',
-        '...0665555440...',
-        '...0655554430...',
-        '...0655005430...',
-        '...0655005430...',
-        '...0wvu00vut0...',
-        '...0655005430...',
-        '...0lkk00kkj0...',
-        '...0kkj00kjj0...',
-        '...0655004430...',
-        '...0554004330...',
-        '...0444003330...',
-        '...0000000000...',
-        '................',
-    ], HAZMAT, VISOR, RUBBER, FILTER)
-
-
-def hazmat_boots():
-    return draw([
-        '................',
-        '................',
-        '...0000..0000...',
-        '...0660..0540...',
-        '...0550..0440...',
-        '...ikji..ikji...',
-        '...inli..imki...',
-        '...imki..ilji...',
-        '..imlki..ilkji..',
-        '.inmlki..illkji.',
-        '.immlki..ilkkji.',
-        '.i4455i..i5443i.',
-        '.iiiiii..iiiiii.',
-        '................',
-        '................',
-        '................',
-    ], HAZMAT, VISOR, RUBBER, FILTER)
+SPRITES = {
+    'titanium_sword': titanium(over(handle(10), folded('''
+        .............222
+        ............288.
+        ...........287..
+        ..........286...
+        .........276....
+        ........276.....
+        ...bb..276......
+        ...bfb266.......
+        ....bfg5........
+        .....bgf........
+    '''))),
+    'titanium_pickaxe': titanium(over(handle(5), folded('''
+        ................
+        ....22222.......
+        ...28776622.....
+        ....000055622...
+        .......00055....
+    '''))),
+    'titanium_axe': titanium(over(handle(6), grid('''
+        .......222......
+        ......28872.....
+        .....287762.....
+        ....28776652....
+        ....277665540...
+        ....27650005540.
+        ....250....0440.
+        .....0......00..
+    '''))),
+    'titanium_shovel': titanium(over(handle(7), folded('''
+        ................
+        ..........2222..
+        .........287766.
+        ........287665..
+        .......287654...
+        .......27654....
+        ........255.....
+    '''))),
+    'titanium_hoe': titanium(over(handle(5), grid('''
+        ................
+        .....22222......
+        ....2877662.....
+        .....0055662....
+        .......005560...
+        .........0440...
+        ..........00....
+    '''))),
+    'tungsten_carbide_sword': carbide(over(handle(10), folded('''
+        ............2222
+        ...........2888.
+        ..........2876..
+        .........2765...
+        ........2765....
+        .......2765.....
+        ...lk.2665......
+        ..lqpk665.......
+        ...kpoo5........
+        ....kkpn........
+    '''))),
+    'tungsten_carbide_pickaxe': carbide(over(handle(5), folded('''
+        ................
+        ....lll222......
+        ...lqrp77622....
+        ....kkk5555622..
+        .......0004562..
+        ..........45....
+    '''))),
+    'tungsten_carbide_axe': carbide(over(handle(6), grid('''
+        .......llll.....
+        ......lqrk2.....
+        .....lqr7662....
+        ....lqp766552...
+        ....kqo6655550..
+        ....kpo50004540.
+        ....kpk0...0440.
+        .....k......00..
+    '''))),
+    'tungsten_carbide_shovel': carbide(over(handle(7), folded('''
+        ................
+        ..........llll..
+        .........lrrqq..
+        ........287667..
+        .......287665...
+        .......27655....
+        ........255.....
+    '''))),
+    'titanium_helmet': draw(mirrored('''
+        ........
+        ........
+        .....222
+        ...22667
+        ...26678
+        ..226677
+        ..256667
+        ..245555
+        ..1cqqpp
+        ..1cponn
+        ..245ccc
+        ..25540b
+        ..1440..
+        ...100..
+    '''), TITANIUM, UNDERSUIT, ANODIZED),
+    'titanium_chestplate': draw(mirrored('''
+        ........
+        ..2222..
+        .276662.
+        .2766652
+        .2665567
+        .1554178
+        .1441677
+        ..100676
+        ....2566
+        ....1ddq
+        ....2665
+        ....2655
+        ....1554
+        ....1444
+        .....000
+    '''), TITANIUM, UNDERSUIT, ANODIZED),
+    'titanium_leggings': draw(mirrored('''
+        ........
+        ...22222
+        ...26667
+        ...1dddq
+        ...26666
+        ...26655
+        ...26600
+        ...2650.
+        ...1dd0.
+        ...2870.
+        ...2660.
+        ...2650.
+        ...1540.
+        ...000..
+    '''), TITANIUM, UNDERSUIT, ANODIZED),
+    'titanium_boots': draw(mirrored('''
+        ........
+        ........
+        ........
+        ...2222.
+        ...2760.
+        ...1dd0.
+        ...2760.
+        ...2660.
+        ...2650.
+        ..27650.
+        .278650.
+        .266540.
+        .1cccb0.
+        ..0000..
+    '''), TITANIUM, UNDERSUIT, ANODIZED),
+    'hazmat_helmet': draw(mirrored('''
+        ........
+        ........
+        .....222
+        ...22667
+        ..266778
+        ..266666
+        ..25bbbb
+        ..2bqqpp
+        ..2bpooo
+        ..25bnnn
+        ..155bbb
+        ..1245bG
+        ...124bF
+        ....000b
+    '''), HAZMAT, UNDERSUIT, VISOR, STEEL),
+    'hazmat_chestplate': draw(mirrored('''
+        ........
+        ..2222..
+        .276662b
+        .27666bd
+        .26655bd
+        .155456b
+        .1440666
+        ..100666
+        ....2666
+        ....1GGG
+        ....1EEE
+        ....2665
+        ....2655
+        ....1444
+        .....000
+    '''), HAZMAT, UNDERSUIT, VISOR, STEEL),
+    'hazmat_leggings': draw(mirrored('''
+        ........
+        ...22222
+        ...1dddG
+        ...26666
+        ...26666
+        ...26655
+        ...26600
+        ...2650.
+        ...1GF0.
+        ...1ED0.
+        ...2650.
+        ...2550.
+        ...1440.
+        ...000..
+    '''), HAZMAT, UNDERSUIT, VISOR, STEEL),
+    'hazmat_boots': draw(mirrored('''
+        ........
+        ........
+        ........
+        ...2222.
+        ...2660.
+        ...cfea.
+        ...beda.
+        ...beda.
+        ...beda.
+        ..bfeda.
+        .bfeeda.
+        .beedda.
+        .176650.
+        ..0000..
+    '''), HAZMAT, UNDERSUIT, VISOR, STEEL),
+}
 
 
 def periodic_handbook():
@@ -383,11 +379,9 @@ class Layer:
 
     PARTS = {'head': (0, 0, 8, 8, 8), 'hat': (32, 0, 8, 8, 8), 'leg': (0, 16, 4, 12, 4), 'body': (16, 16, 8, 12, 4), 'arm': (40, 16, 4, 12, 4)}
 
-    def __init__(self, *ramps, **extra):
+    def __init__(self, *ramps):
         self.canvas = Canvas(64, 32)
-        self.colors = dict(extra)
-        for keys, shade in zip(KEYS, ramps):
-            self.colors.update(zip(keys, shade))
+        self.colors = {key(index, step): color for index, shade in enumerate(ramps) for step, color in enumerate(shade)}
 
     def face(self, part, side):
         u, v, w, h, d = self.PARTS[part]
@@ -395,8 +389,9 @@ class Layer:
                 'left': (u + d + w, v + d, d, h), 'back': (u + d * 2 + w, v + d, w, h)}[side]
 
     def draw(self, part, side, rows, y=0):
-        """Rows start at y from the top of the face. Dots stay transparent."""
+        """Rows are separated by spaces and start at y from the top of the face. Dots stay transparent."""
         u, v, w, h = self.face(part, side)
+        rows = rows.split()
         if len(rows) + y > h or any(len(row) != w for row in rows):
             raise ValueError('%s %s needs rows of %d: %s' % (part, side, w, [(i, len(r)) for i, r in enumerate(rows) if len(r) != w]))
         self.canvas.stamp(rows, u, v + y, self.colors)
@@ -405,103 +400,100 @@ class Layer:
     def sides(self, part, rows, y=0):
         """The same drawing on the right and mirrored on the left side."""
         self.draw(part, 'right', rows, y)
-        return self.draw(part, 'left', [row[::-1] for row in rows], y)
+        return self.draw(part, 'left', ' '.join(row[::-1] for row in rows.split()), y)
 
 
 def titanium_layer_1():
-    a = Layer(TITANIUM, ANODIZED, RUBBER)
-    a.draw('head', 'front', ['66677655', '65566554', '54455443', 'abbbbbba', 'bdgfeedb', 'acddddca', '54344343', '43233232'])
-    a.sides('head', ['56666655', '45555554', '4455544a', '45444bbc', '454444ab', '4454444a', '44444433', '23333332'])
-    a.draw('head', 'back', ['56677655', '45566554', '45566554', '44555544', '44433444', '34ibbi43', '34ibbi43', '23333332'])
-    a.draw('head', 'top', ['45577554', '56577565', '56577565', '56577565', '66577566', '66577566', '66577566', '56677665'])
-    a.draw('head', 'bottom', ['22222222'] * 8)
-    a.sides('hat', ['..665...', '.65543..', '.5ed43..', '.5dc32..', '..322...'], 2)
-    a.draw('hat', 'front', ['........', '.665554.', '5......3'], 0)
-    a.draw('body', 'front', ['66j00j55', '7665554 '.replace(' ', '4'), '766bb554', '66bgfb44', '65acca43', '32111123', '27655441', '2de44dc1', '26554431', '15544331', '2aabbaa2', '13322221'])
-    a.draw('body', 'back', ['55666655', '56566554', '55544555', '45555554', '44433444', '32111123', '25544431', '25544431', '24444331', '14433321', '2aabbaa2', '13322221'])
-    a.sides('body', ['5555', '4554', '3443', '1331', 'ijji', 'ikki', '1441', '1cb1', '1431', '1331', 'abba', '1221'])
-    a.draw('body', 'top', ['56666665', '66677666', '66600666', '55000055'])
-    a.draw('body', 'bottom', ['11111111'] * 4)
-    plate = ['6765', '6655', '5544', 'cdcb', '1221', 'ikji', 'iljj', '1221', '5654', '5cc4', '4543', '3332']
-    a.draw('arm', 'front', plate)
-    a.draw('arm', 'back', plate)
-    a.draw('arm', 'right', ['6776', '6665', '5dc4', 'cdcb', '1221', 'ikji', 'iljj', '1221', '5654', '5cc4', '4543', '3332'])
-    a.draw('arm', 'left', ['5555', '4444', '3333', 'abba', '1111', 'ijji', 'ijji', '1111', '4443', '4333', '3332', '2222'])
-    a.draw('arm', 'top', ['5665', '6776', '6776', '5665'])
-    a.draw('arm', 'bottom', ['1ii1'] * 4)
-    a.draw('leg', 'front', ['0bb0', '6765', '6654', '5cc4', '5544', '3332'], 6)
-    a.draw('leg', 'back', ['0bb0', '5554', '5444', '4443', '4433', '2222'], 6)
-    a.sides('leg', ['0bb0', '5665', '5555', '4554', 'accb', '2222'], 6)
-    a.draw('leg', 'bottom', ['1ii1', 'ijji', 'ijji', '1ii1'])
+    a = Layer(TITANIUM, COMPOSITE, ANODIZED)
+    a.draw('head', 'front', '66777666 67877665 67766665 56666655 bqqpppob bponnnmb 66cbbc65 55cbbc54')
+    a.sides('head', '66666666 66787666 66777665 566dc665 566cb6on 555665nm 45555566 44455555')
+    a.draw('head', 'back', '66666665 67876665 67776665 66766665 66666655 56666555 45555554 4cbbbbc4')
+    a.draw('head', 'top', '66666666 66777666 67787666 67777666 66777766 66777666 66666666 66777666')
+    a.draw('head', 'bottom', 'bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb')
+    a.draw('body', 'front', '55cbbc55 57876665 58777665 57766655 566qp655 55666555 45555544 bc4554cb bc6665cb bc4554cb bc6655cb bb4444bb')
+    a.draw('body', 'back', '55555555 56777665 57766655 56666655 56666555 55666555 45555544 bc4554cb bc6655cb bc4554cb bc6655cb bb4444bb')
+    a.sides('body', '4555 5665 5665 5665 4555 4554 4444 bccb bccb bccb bccb bbbb')
+    a.draw('body', 'top', '66666666 67cccc76 67cbbc76 66cbbc66')
+    a.draw('body', 'bottom', 'bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb')
+    a.draw('arm', 'front', '5665 6876 6776 6665 4554 cddc cddc bccb 5665 6765 5655 4444')
+    a.draw('arm', 'back', '5555 6766 6665 5665 4444 cddc cddc bccb 5555 6655 5554 4444')
+    a.draw('arm', 'right', '5665 6876 6776 5665 4554 cddc cddc bccb 5665 6765 5655 4444')
+    a.draw('arm', 'left', '4444 5555 5555 4555 3444 bccb bccb bbbb 4444 5554 4444 3333')
+    a.draw('arm', 'top', '6666 6776 6876 6776')
+    a.draw('arm', 'bottom', '3333 3443 3443 3333')
+    a.draw('leg', 'front', 'cddc 6876 6766 5665 4554 bccb', 6)
+    a.draw('leg', 'back', 'cddc 6665 5655 5554 4444 bccb', 6)
+    a.draw('leg', 'right', 'cddc 5676 6766 5666 4455 bccb', 6)
+    a.draw('leg', 'left', 'bccb 5554 5555 5554 4444 abba', 6)
+    a.draw('leg', 'bottom', 'abba abba abba abba')
     return a.canvas
 
 
 def titanium_layer_2():
-    a = Layer(TITANIUM, ANODIZED, RUBBER)
-    a.draw('body', 'front', ['iiiiiiii', '6654ii45', 'cbbdebbc', '5543ii34'], 8)
-    a.draw('body', 'back', ['iiiiiiii', '55544555', 'cbbbbbbc', '44433444'], 8)
-    a.sides('body', ['iiii', '4554', 'bccb', '3443'], 8)
-    a.draw('leg', 'front', ['6654', '7665', '6655', '5544', '1331', 'bdcb', 'acdb', '1221', '6655', '5544', '5443', '4433'])
-    a.draw('leg', 'back', ['5554', '5544', '4444', '4433', 'ijji', 'ikki', 'ikki', 'ijji', '5544', '5444', '4443', '3333'])
-    a.draw('leg', 'right', ['5665', '5665', '5dc4', '5dc4', '1441', 'ikki', 'ikki', '1221', '5654', '4544', '4543', '3332'])
-    a.draw('leg', 'left', ['3333', '3333', '3333', '2222', '1111', 'ijji', 'ijji', '1111', '4433', '4333', '3333', '2222'])
-    a.draw('leg', 'top', ['4444'] * 4)
+    a = Layer(TITANIUM, COMPOSITE, ANODIZED)
+    a.draw('body', 'front', 'cccccccc 56666655 cddqpddc 45555544', 8)
+    a.draw('body', 'back', 'cccccccc 56666655 cddddddc 45555544', 8)
+    a.sides('body', 'cccc 5665 cddc 4554', 8)
+    a.draw('leg', 'front', '5665 6876 6766 6665 5554 4444 cddc cddc 6766 6665 5554 4444')
+    a.draw('leg', 'back', '5555 6665 6655 5554 5544 4444 cddc cddc 6655 5554 4444 4444')
+    a.draw('leg', 'right', '5665 6776 6766 5665 5555 4444 cddc cddc 6766 5665 4554 4444')
+    a.draw('leg', 'left', '5555 5555 5555 4554 4554 4444 bccb bccb 4554 4554 4444 4444')
+    a.draw('leg', 'top', '5555 5555 5555 5555')
     return a.canvas
 
 
 def hazmat_layer_1():
-    a = Layer(HAZMAT, VISOR, RUBBER, FILTER)
-    a.draw('head', 'front', ['55666554', '5jjjjjj4', 'jdegfdcj', 'jefeedcj', 'jdedccbj', '5jkkkkj4', '4jlkkjj3', '34jjjj33'])
-    a.sides('head', ['45555554', '55555545', '4555554j', '4555554j', '4455544j', '44jjjjjj', '44444433', '33333332'])
-    a.draw('head', 'back', ['45566554', '45566554', '45544554', '45544554', '44544544', '44jjjj44', '44444444', '33333333'])
-    a.draw('head', 'top', ['45544554', '55544555', '55544555', '56644665', '56644665', '56644665', '56644665', '55666655'])
-    a.draw('head', 'bottom', ['33333333'] * 8)
-    a.draw('hat', 'front', ['66666655', '5......4', 'j......j', 'j......j', '........', 'j......j'], 0)
-    a.sides('hat', ['55555566', '5444444j', '.......j', '.......j'], 0)
-    a.draw('hat', 'back', ['55555555', '44444444'], 0)
-    a.draw('hat', 'top', ['45544554', '55544555', '55544555', '56644665', '56644665', '56644665', '66644666', '66666666'])
-    a.draw('body', 'front', ['5jjjjjj4', '565jj554', '665kj554', '665kk544', 'wwvkkvut', 'vuukjtts', '655kj443', '655kk443', 'jkjxwjji', 'jjiusiii', '554jj433', '444jj333'])
-    a.draw('body', 'back', ['5jjjjjj4', 'jj5555jj', 'jjj55jjj', '5jj54jj4', 'wvvjjvut', 'vuujjuts', '55jjjj44', '5jjjjjj4', 'jkkjjjji', 'jjjiiiii', '54444443', '44433333'])
-    a.sides('body', ['4554', '4554', '4444', '4444', 'uvvu', 'tuut', '4444', '4444', 'ijji', 'iiii', '4443', '3333'])
-    a.draw('body', 'top', ['45555554', '555jj555', '55jjjj55', '5jjjjjj5'])
-    a.draw('body', 'bottom', ['33333333'] * 4)
-    a.draw('arm', 'front', ['5665', '6655', '6555', 'wvvu', 'vuut', '6554', '5544', '5444', 'jjji', 'jkkj', 'kllj', 'jkji'])
-    a.draw('arm', 'back', ['4554', '5555', '5554', 'vvvu', 'uuut', '5544', '4444', '4443', 'jjji', 'jkkj', 'kkkj', 'jjji'])
-    a.draw('arm', 'right', ['5665', '5665', '5555', 'vwwv', 'uvvu', '5555', '4554', '4444', 'jjjj', 'jkkj', 'kllk', 'jkkj'])
-    a.draw('arm', 'left', ['4444', '4444', '4444', 'uuuu', 'tttt', '4444', '3443', '3333', 'iiii', 'jjjj', 'jkkj', 'ijji'])
-    a.draw('arm', 'top', ['4554', '5665', '5665', '4554'])
-    a.draw('arm', 'bottom', ['ijji', 'jkkj', 'jkkj', 'ijji'])
-    a.draw('leg', 'front', ['6554', 'jjji', 'kmkj', 'klkj', 'klkj', '5544'], 6)
-    a.draw('leg', 'back', ['5544', 'jjji', 'jkkj', 'jkkj', 'jkjj', '4443'], 6)
-    a.sides('leg', ['4554', 'ijjj', 'jkkk', 'jkkk', 'jklk', '4455'], 6)
-    a.draw('leg', 'bottom', ['iiii', 'ijji', 'ijji', 'iiii'])
+    a = Layer(HAZMAT, UNDERSUIT, VISOR, STEEL)
+    a.draw('head', 'front', '66776666 6bbbbbb6 bqqpppob bqpooonb bponnnmb 6bbbbbb5 66bGFb55 55bFEb54')
+    a.sides('head', '66666666 6677666c 6667766c 6666666c 5666666c 5566665c 55555555 44555555')
+    a.draw('head', 'back', '66666666 67766666 67776666 66766665 66666665 56666655 55665555 45555554')
+    a.draw('head', 'top', '66666666 66766666 67776666 67876666 66776666 66666766 66666666 66666666')
+    a.draw('head', 'bottom', '44444444 44444444 44444444 44444444 44444444 44444444 44444444 44444444')
+    a.draw('body', 'front', '6cbbbbc6 67cbbc66 677cc665 66666655 HHGGGGFF FFEEEEDD 66666655 eddHGddc dccGFccb 66666655 66655554 55555444')
+    a.draw('body', 'back', '66666666 66776666 67766665 66666655 GGGGGGFF EEEEEEDD 66666655 eddddddc dccccccb 66666555 66555554 55555444')
+    a.sides('body', '5666 6676 6666 5665 FGGF DEED 5665 dddd cccc 5665 5555 4444')
+    a.draw('body', 'top', '66666666 67cccc76 67cbbc76 66cbbc66')
+    a.draw('body', 'bottom', '44444444 44444444 44444444 44444444')
+    a.draw('arm', 'front', '6766 6776 6766 6665 HGGF FEED 6665 6655 5554 cddc deed cddc')
+    a.draw('arm', 'back', '5665 6776 6766 5665 GGFF EEDD 5665 5655 5554 cddc cddc bccb')
+    a.draw('arm', 'right', '6666 6776 6766 5665 GHHG EFFE 5665 5665 5555 cddc deed cddc')
+    a.draw('arm', 'left', '5555 5555 5555 4554 FFFF DDDD 5555 4554 4444 bccb cddc bccb')
+    a.draw('arm', 'top', '6666 6776 6766 6666')
+    a.draw('arm', 'bottom', 'cddc cddc cddc cddc')
+    a.draw('leg', 'front', '6765 dddc deed cddc cddc 6765', 6)
+    a.draw('leg', 'back', '5665 cddc cddc cddc bccb 5655', 6)
+    a.draw('leg', 'right', '5676 cddd deee cdde ccdd 5666', 6)
+    a.draw('leg', 'left', '5555 bccb cddc bccb bccb 4555', 6)
+    a.draw('leg', 'bottom', 'bccb bccb bccb bccb')
     return a.canvas
 
 
 def hazmat_layer_2():
-    a = Layer(HAZMAT, VISOR, RUBBER, FILTER)
-    a.draw('body', 'front', ['55555544', '65555444', '55544443', '44433333'], 8)
-    a.draw('body', 'back', ['55555554', '55544554', '54444444', '44433333'], 8)
-    a.sides('body', ['4554', '4554', '4444', '3333'], 8)
-    a.draw('leg', 'front', ['6554', '6554', '5555', 'wvvu', 'vuut', '1jj1', 'jlkj', 'jkkj', '1jj1', '5544', '5444', '4443'])
-    a.draw('leg', 'back', ['5554', '5544', '5544', 'vvuu', 'uutt', '4544', '5444', '4444', '4444', '4443', '4433', '4333'])
-    a.draw('leg', 'right', ['5665', '5555', '5555', 'vwwv', 'uvvu', '4554', '4554', '4544', '4444', '4444', '4443', '3333'])
-    a.draw('leg', 'left', ['4444', '4444', '4444', 'uuuu', 'tttt', '4444', '4444', '3444', '3443', '3333', '3333', '3333'])
-    a.draw('leg', 'top', ['4444'] * 4)
+    a = Layer(HAZMAT, UNDERSUIT, VISOR, STEEL)
+    a.draw('body', 'front', '66666655 66666655 66666555 55555544', 8)
+    a.draw('body', 'back', '66666655 66666655 66666555 55555544', 8)
+    a.sides('body', '5665 5665 5555 4554', 8)
+    a.draw('leg', 'front', '6766 6776 6666 6665 5665 HGGF FEED 6665 6655 5655 5555 4554')
+    a.draw('leg', 'back', '5665 6666 6665 5665 5655 GGFF EEDD 5665 5665 5555 5554 4444')
+    a.draw('leg', 'right', '6666 6766 6776 5666 5665 GHHG EFFE 5666 5665 5555 5555 4554')
+    a.draw('leg', 'left', '5555 5555 5555 4554 4554 FFFF DDDD 4554 4554 4444 4444 4444')
+    a.draw('leg', 'top', '5555 5555 5555 5555')
     return a.canvas
 
 
 def hydrogen_jetpack_layer_1():
     """Only the harness, the tanks are a model of their own."""
-    a = Layer(BRASS, GRIP, RUBBER, FILTER)
-    a.draw('body', 'front', ['.jk..kj.', '.jl..lj.', '.65..54.', '.jk..kj.', '.jl..lj.', '.jkjjkj.', '.jkl5kj.', '.jk..kj.', 'jkkkkkkj', 'jj5665ji', '..3443..'])
-    a.draw('body', 'back', ['.jk..kj.', '.jk..kj.', '.rrrrrr.', '.rssssr.', '.rssssr.', '.rssssr.', '.rssssr.', '.rrrrrr.', 'jkkkkkkj', 'jjjjjjji'])
-    a.sides('body', ['jkkj', 'ijji'], 8)
-    a.draw('body', 'top', ['.jk..kj.', '.jl..lj.', '.jl..lj.', '.jk..kj.'])
+    a = Layer(BRASS, RUBBER, FILTER)
+    a.draw('body', 'front', '.bc..cb. .bd..db. .65..54. .bc..cb. .bd..db. .bcbbcb. .bcd5cb. .bc..cb. bccccccb bb5665ba ..3443..')
+    a.draw('body', 'back', '.bc..cb. .bc..cb. .kkkkkk. .kllllk. .kllllk. .kllllk. .kllllk. .kkkkkk. bccccccb bbbbbbba')
+    a.sides('body', 'bccb abba', 8)
+    a.draw('body', 'top', '.bc..cb. .bd..db. .bd..db. .bc..cb.')
     return a.canvas
 
 
 LAYERS = ('titanium_layer_1', 'titanium_layer_2', 'hazmat_layer_1', 'hazmat_layer_2', 'hydrogen_jetpack_layer_1')
+
+
 def gas_puff(frame):
     """Six frames of a cloud that swells and breaks up. White, the particle takes its color from the fluid."""
     rows = [
@@ -556,9 +548,3 @@ def hud():
     for i, rows in enumerate(flames):
         c.stamp(rows, 36, i * 9, {'w': '#f4fbff', 'c': '#9fdcff', 'b': '#4f8cff'})
     return c
-
-
-SPRITES = ('titanium_sword', 'titanium_pickaxe', 'titanium_axe', 'titanium_shovel', 'titanium_hoe',
-           'tungsten_carbide_sword', 'tungsten_carbide_pickaxe', 'tungsten_carbide_axe', 'tungsten_carbide_shovel',
-           'titanium_helmet', 'titanium_chestplate', 'titanium_leggings', 'titanium_boots',
-           'hazmat_helmet', 'hazmat_chestplate', 'hazmat_leggings', 'hazmat_boots', 'periodic_handbook')

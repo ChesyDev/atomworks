@@ -7,8 +7,8 @@ TOOLS = ('sword', 'pickaxe', 'axe', 'shovel', 'hoe')
 
 
 def sprites(g):
-    for id in equipment.SPRITES:
-        g.texture('item/' + id, lit_outline(getattr(equipment, id)()))
+    for id, sprite in {**equipment.SPRITES, 'periodic_handbook': lit_outline(equipment.periodic_handbook())}.items():
+        g.texture('item/' + id, sprite)
         g.flat_item(id, parent='minecraft:item/handheld' if id.rsplit('_', 1)[-1] in TOOLS else 'minecraft:item/generated')
 
 
