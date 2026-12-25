@@ -3,14 +3,17 @@ import io
 import math
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageChops, ImageFilter
 
 from art.core import Canvas, hex_rgb, mix
 from art.materials import GLOW, brass, dark_steel, steel
 from gen.generator import ELEMENT, ELEMENTS, ROOT, write_atomic
 
 CYAN = GLOW['cyan']
+ELECTRIC = [*CYAN[:2], '#1792b8', *CYAN[2:]]
 PROTON = ['#6e1b12', '#b83716', '#ee6a1c', '#ffa63c', '#ffe08a']
+DRAFT = ['#0b1a33', '#122a4d', '#163259', '#1a3a66', '#1f4a80', '#2a5f9e', '#ffffff']
+SPARK = ['#c8761a', '#f2a62e', '#ffd34f', '#fff0a0', '#ffffff']
 NEUTRON = ['#3a4454', '#66758a', '#9fb0c0', '#d3dfe6', '#ffffff']
 
 
@@ -85,7 +88,8 @@ def nucleus(c, cx, cy, size):
 class Orbit:
     """Ellipse with an electron. For every pixel it knows the distance to the line and the place along it."""
 
-    def __init__(self, c, cx, cy, a, b, tilt, spot, line, way=1):
+    def __init__(self, c, cx, cy, a, b, tilt, spot, line, way=1, tones=ELECTRIC):
+        self.tones = tones
         self.line, self.spot, self.way = line, math.radians(spot), way
         tilt = math.radians(tilt)
         t = np.linspace(0, 2 * math.pi, 3000, endpoint=False)
@@ -112,22 +116,22 @@ class Orbit:
         if edge:
             fill(c, only & (self.near < self.line + 1.05), edge)
         else:
-            lay(c, only & (self.near >= self.line) & (self.near < self.line + 1.7), CYAN[1], 0.30)
-        for low, color in ((0.0, CYAN[1]), (0.22, '#1792b8'), (0.44, CYAN[2]), (0.68, CYAN[3]), (0.88, CYAN[4])):
+            lay(c, only & (self.near >= self.line) & (self.near < self.line + 1.7), self.tones[1], 0.30)
+        for low, color in ((0.0, self.tones[1]), (0.22, self.tones[2]), (0.44, self.tones[3]), (0.68, self.tones[4]), (0.88, self.tones[5])):
             fill(c, only & (self.near < self.line) & (1 - behind * 1.35 >= low - 0.35 * (low == 0)), color)
 
     def electron(self, c, radius):
         dx, dy = grid(c, round(self.x), round(self.y))
         r = np.hypot(dx, dy)
-        lay(c, r < radius * 2.2, CYAN[2], 0.32)
-        lay(c, r < radius * 1.55, CYAN[3], 0.5)
-        fill(c, r < radius, CYAN[4])
-        fill(c, r < radius * 0.72, CYAN[5])
+        lay(c, r < radius * 2.2, self.tones[3], 0.32)
+        lay(c, r < radius * 1.55, self.tones[4], 0.5)
+        fill(c, r < radius, self.tones[5])
+        fill(c, r < radius * 0.72, self.tones[6])
 
 
-def atom(c, cx, cy, size, teeth=8, line=0.95):
+def atom(c, cx, cy, size, teeth=8, line=0.95, tones=ELECTRIC, sparks=None):
     """Size is half the length of an orbit. One orbit passes in front of the cog, the others go behind it."""
-    orbits = [Orbit(c, cx, cy, size, size * 0.38, tilt, spot, line, way) for tilt, spot, way in ((90, 200, 1), (30, 12, -1), (150, 330, 1))]
+    orbits = [Orbit(c, cx, cy, size, size * 0.38, tilt, spot, line, way, tones) for tilt, spot, way in ((90, 200, 1), (30, 12, -1), (150, 330, 1))]
     for o in orbits:
         o.draw(c)
     gear(c, cx, cy, size * 0.66, size * 0.52, size * 0.31, teeth, max(1, round(size * 0.05)))
@@ -137,38 +141,44 @@ def atom(c, cx, cy, size, teeth=8, line=0.95):
     dx, dy = grid(c, cx, cy)
     front.draw(c, part & (np.hypot(dx, dy) < size * 0.70), '#1c1420')
     for o in orbits:
-        o.electron(c, line * 2.5)
+        if sparks:
+            ball(c, round(o.x), round(o.y), line * 2.6, sparks, tones[0])
+        else:
+            o.electron(c, line * 2.5)
 
 
-def plate(size, cut=4):
-    """Dark steel plate with a sunken field that glows a little in the middle."""
+def blueprint(size):
+    """Round blue drawing board with grid lines, brighter in the middle. Transparent outside, smooth at the rim."""
+    yy, xx = (np.mgrid[0:size, 0:size] + 0.5) / size - 0.5
+    r = np.hypot(xx, yy) / 0.492
+    color = np.zeros((size, size, 3))
+    for i, (inner, outer) in enumerate(zip((94, 166, 224), (36, 92, 148))):
+        color[..., i] = inner + (outer - inner) * np.clip(r, 0, 1) ** 2.6
+    for at, half, share in ((-0.25, 0.018, 0.5), (0.25, 0.007, 0.3), (0, 0.005, 0.3)):
+        for axis in (xx, yy):
+            color += (np.array((140, 212, 255)) - color) * (share * (np.abs(axis - at) < half))[..., None]
+    color += (255 - color) * np.clip((r - 0.965) * size * 0.492 + 0.5, 0, 1)[..., None]
+    alpha = np.clip((1 - r) * size * 0.492 + 0.5, 0, 1) * 255
+    return Image.fromarray(np.dstack([color, alpha]).round().astype(np.uint8), 'RGBA')
+
+
+def icon(size=64, scale=8):
+    """The atom as a sticker with a white edge on a blueprint, the usual look of Create addons."""
     c = Canvas(size, size)
-    dx, dy = grid(c, size / 2, size / 2)
-    xx, yy = np.mgrid[0:size, 0:size][1], np.mgrid[0:size, 0:size][0]
-    near = np.minimum(xx, size - 1 - xx) + np.minimum(yy, size - 1 - yy)
-    ring = np.minimum(np.minimum(np.minimum(xx, size - 1 - xx), np.minimum(yy, size - 1 - yy)), (near - cut + 1) / 1.414)
-    shape = near >= cut
-    ramp = dark_steel.ramp
-    upper = xx + yy < size - 1
-    fill(c, shape, '#0d0e13')
-    fill(c, shape & (ring >= 1), ramp[3])
-    fill(c, shape & (ring >= 1) & (ring < 2) & upper, ramp[6])
-    fill(c, shape & (ring >= 1) & (ring < 2) & ~upper, ramp[1])
-    field = np.zeros_like(shape)
-    field[5:size - 5, 5:size - 5] = True
-    c.rect(4, 4, size - 8, size - 8, ramp[5])
-    c.rect(4, 4, size - 9, size - 9, ramp[0])
-    r = np.hypot(dx, dy)
-    for reach, color in ((99, '#191b23'), (0.44, '#1b222c'), (0.36, '#1b2a36'), (0.27, '#1c3442')):
-        wave = r + ((xx + yy) % 2) * 1.0
-        fill(c, field & (wave < reach * size), color)
-    return c
-
-
-def icon():
-    c = plate(64)
-    atom(c, 32, 32, 24.6)
-    return c
+    atom(c, size / 2, size / 2, 24.4, line=1.0, tones=DRAFT, sparks=SPARK)
+    solid = c.px[..., 3] > 0
+    rim = solid.copy()
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        rim |= moved(solid, dx, dy)
+    fill(c, rim & ~solid, '#f4f8fb')
+    sticker = c.image().resize((size * scale,) * 2, Image.NEAREST)
+    shadow = Image.new('RGBA', sticker.size, '#0c2c52')
+    shadow.putalpha(sticker.getchannel('A').filter(ImageFilter.GaussianBlur(scale)).point(lambda a: a * 0.55))
+    board = blueprint(size * scale)
+    board.paste(shadow.convert('RGB'), (0, scale), ImageChops.multiply(shadow.getchannel('A'), ImageChops.offset(board.getchannel('A'), 0, -scale)))
+    board.putalpha(blueprint(size * scale).getchannel('A'))
+    board.alpha_composite(sticker)
+    return board
 
 
 CATEGORY = {
@@ -346,12 +356,12 @@ def banner():
     return c
 
 
-def png(canvas, scale):
+def png(image):
     buffer = io.BytesIO()
-    canvas.image().resize((canvas.w * scale, canvas.h * scale), Image.NEAREST).save(buffer, 'PNG', optimize=True)
+    image.save(buffer, 'PNG', optimize=True)
     return buffer.getvalue()
 
 
 def build(g):
-    write_atomic(ROOT / 'common/src/main/resources/atomworks.png', png(icon(), 8))
-    write_atomic(ROOT / 'docs/banner.png', png(banner(), 4))
+    write_atomic(ROOT / 'common/src/main/resources/atomworks.png', png(icon()))
+    write_atomic(ROOT / 'docs/banner.png', png(banner().image().resize((1280, 640), Image.NEAREST)))
