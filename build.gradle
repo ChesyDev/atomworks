@@ -1,4 +1,50 @@
 plugins {
     id 'net.fabricmc.fabric-loom-remap' version '1.14-SNAPSHOT' apply false
     id 'net.neoforged.moddev' version '2.0.147' apply false
+    id 'me.modmuss50.mod-publish-plugin' version '2.2.1'
+}
+
+// Upload to CurseForge with ./gradlew publishMods, normally started by .github/workflows/curseforge.yml
+def modVersion = project.version.toString()
+def notes = file('CHANGELOG.md').text.normalize().split(/(?m)^## /).find { it.startsWith(modVersion + '\n') }
+
+publishMods {
+    version = modVersion
+    type = providers.environmentVariable('RELEASE_TYPE').orElse('beta').map { me.modmuss50.mpp.ReleaseType.of(it) }
+    changelog = notes ? notes.substring(notes.indexOf('\n')).trim() : ''
+    dryRun = providers.environmentVariable('CURSEFORGE_TOKEN').getOrElse('').isEmpty()
+
+    def common = curseforgeOptions {
+        accessToken = providers.environmentVariable('CURSEFORGE_TOKEN')
+        projectId = providers.environmentVariable('CURSEFORGE_PROJECT_ID')
+        minecraftVersions.add(minecraft_version)
+        javaVersions.add(JavaVersion.toVersion(java_version))
+        clientRequired = true
+        serverRequired = true
+    }
+    curseforge('curseforgeNeoforge') {
+        from common
+        file = project(':neoforge').layout.buildDirectory.file("libs/${mod_id}-neoforge-${minecraft_version}-${modVersion}.jar")
+        displayName = "${mod_name} ${modVersion} (NeoForge)"
+        modLoaders.add('neoforge')
+        requires('create')
+        optional('jei', 'emi', 'roughly-enough-items', 'jade')
+    }
+    curseforge('curseforgeFabric') {
+        from common
+        file = project(':fabric').layout.buildDirectory.file("libs/${mod_id}-fabric-${minecraft_version}-${modVersion}.jar")
+        displayName = "${mod_name} ${modVersion} (Fabric)"
+        modLoaders.add('fabric')
+        requires('fabric-api')
+        optional('jei', 'emi', 'roughly-enough-items', 'jade')
+    }
+}
+
+tasks.withType(me.modmuss50.mpp.PublishModTask).configureEach {
+    dependsOn(':neoforge:build', ':fabric:build')
+    doFirst {
+        if (!notes) {
+            throw new GradleException("CHANGELOG.md has no section '## ${modVersion}'")
+        }
+    }
 }

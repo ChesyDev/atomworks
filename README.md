@@ -70,6 +70,13 @@ Optional: JEI, EMI or REI for recipes, Jade for tooltips. NEI has no version for
 
 Hold Shift on a machine for a short description, press W on it for its Ponder scene, and wear Engineer's Goggles to see what a machine is waiting for.
 
+## New release
+
+1. Raise `version` in `gradle.properties` and add a section with the same number to `CHANGELOG.md`.
+2. Merge it into `main`. GitHub builds both jars, uploads them to CurseForge and sets the tag.
+
+Needs the repository secret `CURSEFORGE_TOKEN` and the repository variable `CURSEFORGE_PROJECT_ID`. Files are marked as beta, set the variable `CURSEFORGE_RELEASE_TYPE` to `stable` to change that. The workflow "Upload to CurseForge" can also be started by hand.
+
 ## Development
 
 Needs Java 21, Python 3 with numpy and Pillow, and Node 22 for the test scripts.
