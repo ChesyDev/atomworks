@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/rhenium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:rhenium_dust"
+    }
+  ],
+  "processingTime": 200
+}

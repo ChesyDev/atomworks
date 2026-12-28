@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:barium_ingot",
+    {
+      "id": "#forge:ingots/barium",
+      "required": false
+    },
+    {
+      "id": "#c:barium_ingots",
+      "required": false
+    }
+  ]
+}

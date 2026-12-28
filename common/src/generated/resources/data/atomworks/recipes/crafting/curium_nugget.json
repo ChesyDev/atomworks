@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/curium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:curium_nugget",
+    "count": 9
+  }
+}

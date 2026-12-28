@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:iridium_nugget",
+    {
+      "id": "#forge:nuggets/iridium",
+      "required": false
+    },
+    {
+      "id": "#c:iridium_nuggets",
+      "required": false
+    }
+  ]
+}

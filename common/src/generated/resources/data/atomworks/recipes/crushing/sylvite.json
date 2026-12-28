@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/sylvite"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:potassium_dust"
+    },
+    {
+      "item": "atomworks:sodium_dust",
+      "chance": 0.1
+    },
+    {
+      "item": "atomworks:rubidium_dust",
+      "chance": 0.01
+    }
+  ],
+  "processingTime": 300
+}

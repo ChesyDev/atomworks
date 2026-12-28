@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:rhenium_nugget",
+    {
+      "id": "#forge:nuggets/rhenium",
+      "required": false
+    },
+    {
+      "id": "#c:rhenium_nuggets",
+      "required": false
+    }
+  ]
+}

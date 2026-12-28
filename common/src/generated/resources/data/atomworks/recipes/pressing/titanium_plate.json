@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/titanium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:titanium_plate"
+    }
+  ]
+}

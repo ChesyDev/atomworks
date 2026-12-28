@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:arsenic"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:arsenic_dust"
+    }
+  ],
+  "processingTime": 150
+}

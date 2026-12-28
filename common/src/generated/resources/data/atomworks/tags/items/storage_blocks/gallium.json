@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:gallium_block",
+    {
+      "id": "#forge:storage_blocks/gallium",
+      "required": false
+    },
+    {
+      "id": "#c:gallium_blocks",
+      "required": false
+    }
+  ]
+}

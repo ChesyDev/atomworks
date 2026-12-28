@@ -1,0 +1,14 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/graphite"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:graphite"
+    }
+  ],
+  "heatRequirement": "heated"
+}

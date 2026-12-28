@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/nickel",
+    "#atomworks:nuggets/nickel",
+    "#atomworks:dusts/nickel",
+    "#atomworks:plates/nickel",
+    "#atomworks:storage_blocks/nickel"
+  ]
+}

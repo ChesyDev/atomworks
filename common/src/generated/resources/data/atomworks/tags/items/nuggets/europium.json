@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:europium_nugget",
+    {
+      "id": "#forge:nuggets/europium",
+      "required": false
+    },
+    {
+      "id": "#c:europium_nuggets",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:tungsten_dust",
+    {
+      "id": "#forge:dusts/tungsten",
+      "required": false
+    },
+    {
+      "id": "#c:tungsten_dusts",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:deepslate_halite_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:halite",
+      "count": 6
+    },
+    {
+      "item": "atomworks:halite",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:cobbled_deepslate",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}

@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/rhodium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:rhodium_dust"
+    }
+  ],
+  "processingTime": 200
+}

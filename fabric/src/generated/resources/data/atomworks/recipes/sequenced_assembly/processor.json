@@ -1,0 +1,92 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "atomworks:silicon_wafer"
+  },
+  "transitionalItem": {
+    "item": "atomworks:silicon_wafer"
+  },
+  "loops": 2,
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "atomworks:silicon_wafer"
+        },
+        {
+          "fluid": "atomworks:polymer_resin",
+          "amount": 4050
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:silicon_wafer"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "atomworks:silicon_wafer"
+        },
+        {
+          "item": "atomworks:excimer_cell"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:silicon_wafer"
+        }
+      ],
+      "keepHeldItem": true
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "atomworks:silicon_wafer"
+        },
+        {
+          "tag": "atomworks:nuggets/gold"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:silicon_wafer"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "atomworks:silicon_wafer"
+        },
+        {
+          "tag": "atomworks:nuggets/tantalum"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:silicon_wafer"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:processor",
+      "chance": 90.0
+    },
+    {
+      "item": "atomworks:silicon_dust",
+      "chance": 6.0
+    },
+    {
+      "item": "atomworks:basic_circuit",
+      "chance": 4.0
+    }
+  ]
+}

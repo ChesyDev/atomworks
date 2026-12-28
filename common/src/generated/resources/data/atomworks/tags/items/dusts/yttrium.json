@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:yttrium_dust",
+    {
+      "id": "#forge:dusts/yttrium",
+      "required": false
+    },
+    {
+      "id": "#c:yttrium_dusts",
+      "required": false
+    }
+  ]
+}

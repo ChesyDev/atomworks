@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "atomworks:sulfur"
+    }
+  },
+  "result": {
+    "item": "atomworks:sulfur_block",
+    "count": 1
+  }
+}

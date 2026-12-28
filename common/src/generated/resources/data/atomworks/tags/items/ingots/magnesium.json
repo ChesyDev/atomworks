@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:magnesium_ingot",
+    {
+      "id": "#forge:ingots/magnesium",
+      "required": false
+    },
+    {
+      "id": "#c:magnesium_ingots",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/potassium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:potassium_nugget",
+    "count": 9
+  }
+}

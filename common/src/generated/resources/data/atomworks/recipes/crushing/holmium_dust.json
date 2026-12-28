@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/holmium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:holmium_dust"
+    }
+  ],
+  "processingTime": 200
+}

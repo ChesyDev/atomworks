@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:storage_blocks/yttrium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:yttrium_ingot",
+    "count": 9
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:nuggets/plutonium"
+    }
+  },
+  "result": {
+    "item": "atomworks:plutonium_ingot",
+    "count": 1
+  }
+}

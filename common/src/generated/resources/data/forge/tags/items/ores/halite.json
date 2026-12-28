@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:halite_ore",
+    "atomworks:deepslate_halite_ore"
+  ]
+}

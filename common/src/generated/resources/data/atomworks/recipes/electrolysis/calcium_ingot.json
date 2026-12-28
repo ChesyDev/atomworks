@@ -1,0 +1,20 @@
+{
+  "type": "atomworks:electrolysis",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/calcium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:molten_salt",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:calcium_ingot"
+    }
+  ],
+  "duration": 200
+}

@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/iron"
+    },
+    {
+      "tag": "atomworks:ingots/iron"
+    },
+    {
+      "tag": "minecraft:coals"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:steel_ingot",
+      "count": 2
+    }
+  ],
+  "heatRequirement": "heated"
+}

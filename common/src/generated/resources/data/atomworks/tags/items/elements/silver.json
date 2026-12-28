@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/silver",
+    "#atomworks:nuggets/silver",
+    "#atomworks:dusts/silver",
+    "#atomworks:plates/silver",
+    "#atomworks:storage_blocks/silver"
+  ]
+}

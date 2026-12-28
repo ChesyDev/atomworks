@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:neodymium_dust",
+    {
+      "id": "#forge:dusts/neodymium",
+      "required": false
+    },
+    {
+      "id": "#c:neodymium_dusts",
+      "required": false
+    }
+  ]
+}

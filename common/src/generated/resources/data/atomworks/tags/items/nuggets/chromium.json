@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:chromium_nugget",
+    {
+      "id": "#forge:nuggets/chromium",
+      "required": false
+    },
+    {
+      "id": "#c:chromium_nuggets",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "I",
+    "S",
+    "S"
+  ],
+  "key": {
+    "I": {
+      "tag": "atomworks:ingots/titanium"
+    },
+    "S": {
+      "tag": "atomworks:rods/wooden"
+    }
+  },
+  "result": {
+    "item": "atomworks:titanium_shovel",
+    "count": 1
+  }
+}

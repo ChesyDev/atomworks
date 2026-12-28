@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:holmium_ingot",
+    {
+      "id": "#forge:ingots/holmium",
+      "required": false
+    },
+    {
+      "id": "#c:holmium_ingots",
+      "required": false
+    }
+  ]
+}

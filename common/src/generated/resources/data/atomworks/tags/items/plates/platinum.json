@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:platinum_plate",
+    {
+      "id": "#forge:plates/platinum",
+      "required": false
+    },
+    {
+      "id": "#c:platinum_plates",
+      "required": false
+    }
+  ]
+}

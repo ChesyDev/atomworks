@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:nuggets/technetium"
+    }
+  },
+  "result": {
+    "item": "atomworks:technetium_ingot",
+    "count": 1
+  }
+}

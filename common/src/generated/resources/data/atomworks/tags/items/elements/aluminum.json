@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/aluminum",
+    "#atomworks:nuggets/aluminum",
+    "#atomworks:dusts/aluminum",
+    "#atomworks:plates/aluminum",
+    "#atomworks:storage_blocks/aluminum"
+  ]
+}

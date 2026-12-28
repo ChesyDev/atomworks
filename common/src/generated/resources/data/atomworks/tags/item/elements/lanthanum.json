@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/lanthanum",
-    "#c:nuggets/lanthanum",
-    "#c:dusts/lanthanum",
-    "#c:storage_blocks/lanthanum"
-  ]
-}

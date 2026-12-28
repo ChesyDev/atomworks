@@ -1,0 +1,15 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:storage_blocks/coal"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:graphite",
+      "count": 4
+    }
+  ],
+  "heatRequirement": "heated"
+}

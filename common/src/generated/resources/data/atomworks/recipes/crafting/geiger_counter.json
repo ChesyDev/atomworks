@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " A ",
+    "SCS",
+    "SLS"
+  ],
+  "key": {
+    "A": {
+      "item": "atomworks:argon_lamp"
+    },
+    "S": {
+      "tag": "atomworks:plates/stainless_steel"
+    },
+    "C": {
+      "item": "atomworks:basic_circuit"
+    },
+    "L": {
+      "item": "atomworks:lithium_cell"
+    }
+  },
+  "result": {
+    "item": "atomworks:geiger_counter",
+    "count": 1
+  }
+}

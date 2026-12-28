@@ -1,0 +1,34 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/pentlandite"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:nickel_dust"
+    },
+    {
+      "item": "atomworks:nickel_dust",
+      "chance": 0.2
+    },
+    {
+      "item": "atomworks:iron_dust",
+      "chance": 0.25
+    },
+    {
+      "item": "atomworks:cobalt_dust",
+      "chance": 0.15
+    },
+    {
+      "item": "atomworks:palladium_dust",
+      "chance": 0.02
+    },
+    {
+      "item": "atomworks:platinum_dust",
+      "chance": 0.02
+    }
+  ],
+  "processingTime": 300
+}

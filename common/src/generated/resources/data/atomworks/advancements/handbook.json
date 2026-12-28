@@ -1,0 +1,29 @@
+{
+  "parent": "atomworks:root",
+  "display": {
+    "icon": {
+      "item": "atomworks:periodic_handbook"
+    },
+    "title": {
+      "translate": "advancement.atomworks.handbook"
+    },
+    "description": {
+      "translate": "advancement.atomworks.handbook.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atomworks:periodic_handbook"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

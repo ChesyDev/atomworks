@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/lutetium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:lutetium_nugget",
+    "count": 9
+  }
+}

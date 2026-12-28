@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:bismuth_nugget",
+    {
+      "id": "#forge:nuggets/bismuth",
+      "required": false
+    },
+    {
+      "id": "#c:bismuth_nuggets",
+      "required": false
+    }
+  ]
+}

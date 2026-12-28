@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:erbium_dust",
+    {
+      "id": "#forge:dusts/erbium",
+      "required": false
+    },
+    {
+      "id": "#c:erbium_dusts",
+      "required": false
+    }
+  ]
+}

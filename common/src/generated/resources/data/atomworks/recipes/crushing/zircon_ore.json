@@ -1,0 +1,26 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:zircon_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:zircon"
+    },
+    {
+      "item": "atomworks:zircon",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:cobblestone",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 250
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/rhenium",
+    "#atomworks:nuggets/rhenium",
+    "#atomworks:dusts/rhenium",
+    "#atomworks:storage_blocks/rhenium"
+  ]
+}

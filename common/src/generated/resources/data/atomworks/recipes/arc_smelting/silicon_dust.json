@@ -1,0 +1,19 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "atomworks:gems/quartz",
+      "count": 2
+    },
+    {
+      "tag": "minecraft:coals"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:silicon_dust",
+      "count": 2
+    }
+  ],
+  "duration": 300
+}

@@ -24,34 +24,34 @@ def packing(g):
     for m in [e for e in ELEMENTS if e['kind'] == 'metal'] + ALLOYS:
         id = m['id']
         if m.get('nugget', True):
-            g.shaped(id + '_ingot_from_nuggets', ['###', '###', '###'], {'#': '#c:nuggets/' + id}, id + '_ingot')
-            g.shapeless(id + '_nugget', ['#c:ingots/' + id], id + '_nugget', 9)
+            g.shaped(id + '_ingot_from_nuggets', ['###', '###', '###'], {'#': '#nuggets/' + id}, id + '_ingot')
+            g.shapeless(id + '_nugget', ['#ingots/' + id], id + '_nugget', 9)
         if m['block']:
-            g.shaped(id + '_block', ['###', '###', '###'], {'#': '#c:ingots/' + id}, id + '_block', category='building')
-            g.shapeless(id + '_ingot_from_block', ['#c:storage_blocks/' + id], id + '_ingot', 9)
+            g.shaped(id + '_block', ['###', '###', '###'], {'#': '#ingots/' + id}, id + '_block', category='building')
+            g.shapeless(id + '_ingot_from_block', ['#storage_blocks/' + id], id + '_ingot', 9)
         if m['plate']:
-            g.create_recipe(id + '_plate', 'pressing', ['#c:ingots/' + id], out=[id + '_plate'])
+            g.create_recipe(id + '_plate', 'pressing', ['#ingots/' + id], out=[id + '_plate'])
     for e in ELEMENTS:
         if e['kind'] == 'crystal':
             id = crystal_id(e)
             g.create_recipe(id + '_dust', 'crushing', [id], out=[id + '_dust'], time=150)
             if e['block']:
                 g.shaped(id + '_block', ['###', '###', '###'], {'#': id}, id + '_block', category='building')
-                g.shapeless(id + '_from_block', ['#c:storage_blocks/' + id], id, 9)
+                g.shapeless(id + '_from_block', ['#storage_blocks/' + id], id, 9)
         elif e['kind'] in ('metal', 'existing'):
-            g.create_recipe(e['id'] + '_dust', 'crushing', ['#c:ingots/' + e['id']], out=[e['id'] + '_dust'], time=200)
+            g.create_recipe(e['id'] + '_dust', 'crushing', ['#ingots/' + e['id']], out=[e['id'] + '_dust'], time=200)
 
 
 def melting(g):
     """No experience, ingots can be crushed to dust again."""
     for id in FURNACE:
-        g.smelting(id + '_ingot_from_dust', '#c:dusts/' + id, INGOTS.get(id, id + '_ingot'), xp=0)
+        g.smelting(id + '_ingot_from_dust', '#dusts/' + id, INGOTS.get(id, id + '_ingot'), xp=0)
     for id in ('sulfur', 'arsenic', 'selenium', 'tellurium'):
-        g.smelting(id + '_from_dust', '#c:dusts/' + id, id, xp=0)
+        g.smelting(id + '_from_dust', '#dusts/' + id, id, xp=0)
     for id in ('iodine', 'astatine'):
-        g.create_recipe(id, 'compacting', ['#c:dusts/' + id], out=[id])
-    g.create_recipe('graphite', 'compacting', ['#c:dusts/graphite'], out=['graphite'], heat='heated')
-    g.create_recipe('graphite_from_coal', 'compacting', ['#c:storage_blocks/coal'], out=[('graphite', 4)], heat='heated')
+        g.create_recipe(id, 'compacting', ['#dusts/' + id], out=[id])
+    g.create_recipe('graphite', 'compacting', ['#dusts/graphite'], out=['graphite'], heat='heated')
+    g.create_recipe('graphite_from_coal', 'compacting', ['#storage_blocks/coal'], out=[('graphite', 4)], heat='heated')
 
 
 def electrolysis(g):
@@ -59,12 +59,12 @@ def electrolysis(g):
     def cell(id, item, salt=50, gas=(), duration=200):
         g.machine_recipe(id, 'electrolysis', items=[item], fluids=[('molten_salt', salt)], out=[id.split('_from_')[0]], fluids_out=gas, duration=duration)
     for id in MOLTEN_SALT:
-        cell(id + '_ingot', '#c:dusts/' + id)
+        cell(id + '_ingot', '#dusts/' + id)
     cell('aluminum_ingot_from_alumina', 'alumina', gas=[('oxygen', 125)])
     cell('sodium_ingot_from_halite', '#atomworks:minerals/halite', gas=[('chlorine', 250)])
     cell('potassium_ingot_from_sylvite', '#atomworks:minerals/sylvite', gas=[('chlorine', 250)])
-    cell('titanium_ingot_from_dust', '#c:dusts/titanium', salt=250, duration=600)
-    g.machine_recipe('radium_ingot', 'electrolysis', items=['#c:dusts/radium'], fluids=[('mercury', 50)], out=['radium_ingot'], fluids_out=[('mercury', 40)],
+    cell('titanium_ingot_from_dust', '#dusts/titanium', salt=250, duration=600)
+    g.machine_recipe('radium_ingot', 'electrolysis', items=['#dusts/radium'], fluids=[('mercury', 50)], out=['radium_ingot'], fluids_out=[('mercury', 40)],
                      duration=400)
 
 
@@ -72,49 +72,49 @@ def arc_furnace(g):
     def arc(id, items, out, gas=None, amount=100, duration=200, **extra):
         g.machine_recipe(id, 'arc_smelting', items=items, fluids=[(gas, amount)] if gas else (), out=out, duration=duration, **extra)
     for id, metal in REDUCED.items():
-        arc(id + '_ingot', [('#c:dusts/' + id, 4), '#c:ingots/' + metal], [(id + '_ingot', 4)], 'argon', 200, 400)
+        arc(id + '_ingot', [('#dusts/' + id, 4), '#ingots/' + metal], [(id + '_ingot', 4)], 'argon', 200, 400)
     for id, metal in RARE_REDUCED.items():
-        arc(id + '_ingot', ['#c:dusts/' + id, ('#c:nuggets/' + metal, 3)], [id + '_ingot'], 'argon', 50)
+        arc(id + '_ingot', ['#dusts/' + id, ('#nuggets/' + metal, 3)], [id + '_ingot'], 'argon', 50)
     for id in HYDROGEN:
-        arc(id + '_ingot', ['#c:dusts/' + id], [id + '_ingot'], 'hydrogen', 125, min_speed=64)
+        arc(id + '_ingot', ['#dusts/' + id], [id + '_ingot'], 'hydrogen', 125, min_speed=64)
     for id in MELTED:
-        arc(id + '_ingot', ['#c:dusts/' + id], [id + '_ingot'])
+        arc(id + '_ingot', ['#dusts/' + id], [id + '_ingot'])
     for id in ('niobium', 'chromium'):
-        arc(id + '_ingot', [('#c:dusts/' + id, 4), '#c:ingots/aluminum'], [(id + '_ingot', 4), 'alumina'], duration=400)
+        arc(id + '_ingot', [('#dusts/' + id, 4), '#ingots/aluminum'], [(id + '_ingot', 4), 'alumina'], duration=400)
 
-    arc('boron', [('#c:dusts/boron', 4), '#c:ingots/magnesium'], [('boron', 4)], 'argon', 200, 400)
-    arc('germanium', ['#c:dusts/germanium'], ['germanium'], 'hydrogen', 125)
-    arc('phosphorus', [('#c:dusts/phosphorus', 2), '#minecraft:sand', '#minecraft:coals'], [('phosphorus', 2), ('slag', 1, 0.5)], duration=300)
+    arc('boron', [('#dusts/boron', 4), '#ingots/magnesium'], [('boron', 4)], 'argon', 200, 400)
+    arc('germanium', ['#dusts/germanium'], ['germanium'], 'hydrogen', 125)
+    arc('phosphorus', [('#dusts/phosphorus', 2), '#minecraft:sand', '#minecraft:coals'], [('phosphorus', 2), ('slag', 1, 0.5)], duration=300)
     arc('phosphorus_from_apatite', [('#atomworks:minerals/apatite', 2), ('#minecraft:sand', 2), '#minecraft:coals'], [('phosphorus', 3), 'slag'], duration=400)
     arc('reinforced_glass', [('#minecraft:sand', 4), '#atomworks:minerals/borax'], [('reinforced_glass', 4)], duration=300)
-    arc('silicon_dust', [('#c:gems/quartz', 2), '#minecraft:coals'], [('silicon_dust', 2)], duration=300)
+    arc('silicon_dust', [('#gems/quartz', 2), '#minecraft:coals'], [('silicon_dust', 2)], duration=300)
     arc('silicon_dust_from_sand', [('#minecraft:sand', 4), '#minecraft:coals'], [('silicon_dust', 2), 'slag'], duration=400)
     arc('graphite', [('#minecraft:coals', 4)], [('graphite', 4)], 'nitrogen', 100, 400)
     arc('tin_ingot_from_cassiterite', [('#atomworks:minerals/cassiterite', 2), '#minecraft:coals'], [('tin_ingot', 3), ('slag', 1, 0.5)], duration=300)
 
 
 def alloys(g):
-    g.create_recipe('steel_ingot', 'mixing', [('#c:ingots/iron', 2), '#minecraft:coals'], out=[('steel_ingot', 2)], heat='heated')
-    g.create_recipe('steel_ingot_from_graphite', 'mixing', [('#c:ingots/iron', 4), '#c:dusts/graphite'], out=[('steel_ingot', 4)], heat='heated')
-    g.create_recipe('stainless_steel_ingot', 'mixing', [('#c:ingots/steel', 3), '#c:dusts/chromium', '#c:dusts/nickel'], out=[('stainless_steel_ingot', 4)],
+    g.create_recipe('steel_ingot', 'mixing', [('#ingots/iron', 2), '#minecraft:coals'], out=[('steel_ingot', 2)], heat='heated')
+    g.create_recipe('steel_ingot_from_graphite', 'mixing', [('#ingots/iron', 4), '#dusts/graphite'], out=[('steel_ingot', 4)], heat='heated')
+    g.create_recipe('stainless_steel_ingot', 'mixing', [('#ingots/steel', 3), '#dusts/chromium', '#dusts/nickel'], out=[('stainless_steel_ingot', 4)],
                     heat='heated')
 
     def melt(id, items, out, gas, amount=100, duration=400, **extra):
         g.machine_recipe(id, 'arc_smelting', items=items, fluids=[(gas, amount)], out=out, duration=duration, **extra)
     melt('steel_ingot', [('create:crushed_raw_iron', 4), '#minecraft:coals'], [('steel_ingot', 4), 'slag'], 'oxygen', 250)
-    melt('manganese_steel_ingot', [('#c:ingots/iron', 8), '#c:dusts/manganese', '#c:dusts/graphite'], [('steel_ingot', 9)], 'liquid_oxygen', 50)
-    melt('stainless_steel_ingot', [('#c:ingots/steel', 6), ('#c:dusts/chromium', 2), '#c:dusts/nickel'], [('stainless_steel_ingot', 9)], 'argon')
-    melt('superalloy_ingot', [('#c:ingots/nickel', 5), ('#c:ingots/chromium', 2), '#c:ingots/niobium', '#c:ingots/molybdenum'], [('superalloy_ingot', 8)],
+    melt('manganese_steel_ingot', [('#ingots/iron', 8), '#dusts/manganese', '#dusts/graphite'], [('steel_ingot', 9)], 'liquid_oxygen', 50)
+    melt('stainless_steel_ingot', [('#ingots/steel', 6), ('#dusts/chromium', 2), '#dusts/nickel'], [('stainless_steel_ingot', 9)], 'argon')
+    melt('superalloy_ingot', [('#ingots/nickel', 5), ('#ingots/chromium', 2), '#ingots/niobium', '#ingots/molybdenum'], [('superalloy_ingot', 8)],
          'argon', 200, 600)
-    melt('superalloy_ingot_from_cobalt', [('#c:ingots/cobalt', 5), ('#c:ingots/chromium', 2), '#c:ingots/tantalum', '#c:ingots/tungsten'],
+    melt('superalloy_ingot_from_cobalt', [('#ingots/cobalt', 5), ('#ingots/chromium', 2), '#ingots/tantalum', '#ingots/tungsten'],
          [('superalloy_ingot', 8)], 'argon', 200, 600)
-    melt('tungsten_carbide_ingot', [('#c:dusts/tungsten', 4), ('#c:dusts/graphite', 4), '#c:dusts/cobalt'], [('tungsten_carbide_ingot', 4)], 'argon',
+    melt('tungsten_carbide_ingot', [('#dusts/tungsten', 4), ('#dusts/graphite', 4), '#dusts/cobalt'], [('tungsten_carbide_ingot', 4)], 'argon',
          min_speed=64)
-    melt('neodymium_alloy_ingot', ['#c:ingots/neodymium', ('#c:ingots/iron', 4), '#c:dusts/boron'], [('neodymium_alloy_ingot', 4)], 'argon')
-    melt('neodymium_alloy_ingot_from_praseodymium', ['#c:ingots/praseodymium', ('#c:ingots/iron', 4), '#c:dusts/boron'], [('neodymium_alloy_ingot', 4)], 'argon')
-    melt('neodymium_alloy_ingot_with_dysprosium', [('#c:ingots/neodymium', 2), ('#c:ingots/iron', 8), '#c:dusts/boron', '#c:nuggets/dysprosium'],
+    melt('neodymium_alloy_ingot', ['#ingots/neodymium', ('#ingots/iron', 4), '#dusts/boron'], [('neodymium_alloy_ingot', 4)], 'argon')
+    melt('neodymium_alloy_ingot_from_praseodymium', ['#ingots/praseodymium', ('#ingots/iron', 4), '#dusts/boron'], [('neodymium_alloy_ingot', 4)], 'argon')
+    melt('neodymium_alloy_ingot_with_dysprosium', [('#ingots/neodymium', 2), ('#ingots/iron', 8), '#dusts/boron', '#nuggets/dysprosium'],
          [('neodymium_alloy_ingot', 10)], 'argon')
-    melt('niobium_titanium_ingot', ['#c:ingots/niobium', '#c:ingots/titanium'], [('niobium_titanium_ingot', 2)], 'argon')
+    melt('niobium_titanium_ingot', ['#ingots/niobium', '#ingots/titanium'], [('niobium_titanium_ingot', 2)], 'argon')
 
 
 def build(g):

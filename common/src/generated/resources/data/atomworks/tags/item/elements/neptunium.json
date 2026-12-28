@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/neptunium",
-    "#c:nuggets/neptunium",
-    "#c:dusts/neptunium",
-    "#c:storage_blocks/neptunium"
-  ]
-}

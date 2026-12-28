@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/superalloy"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:superalloy_plate"
+    }
+  ]
+}

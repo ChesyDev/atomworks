@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:radium_nugget",
+    {
+      "id": "#forge:nuggets/radium",
+      "required": false
+    },
+    {
+      "id": "#c:radium_nuggets",
+      "required": false
+    }
+  ]
+}

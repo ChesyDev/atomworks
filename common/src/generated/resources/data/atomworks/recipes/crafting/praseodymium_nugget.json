@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/praseodymium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:praseodymium_nugget",
+    "count": 9
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:superalloy_ingot",
+    {
+      "id": "#forge:ingots/superalloy",
+      "required": false
+    },
+    {
+      "id": "#c:superalloy_ingots",
+      "required": false
+    }
+  ]
+}

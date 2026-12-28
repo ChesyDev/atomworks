@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:dysprosium_nugget",
+    {
+      "id": "#forge:nuggets/dysprosium",
+      "required": false
+    },
+    {
+      "id": "#c:dysprosium_nuggets",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/iridium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:iridium_dust"
+    }
+  ],
+  "processingTime": 200
+}

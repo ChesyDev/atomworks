@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/cobalt"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:cobalt_dust"
+    }
+  ],
+  "processingTime": 200
+}

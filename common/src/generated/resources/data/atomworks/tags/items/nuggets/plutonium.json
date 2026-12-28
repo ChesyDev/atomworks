@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:plutonium_nugget",
+    {
+      "id": "#forge:nuggets/plutonium",
+      "required": false
+    },
+    {
+      "id": "#c:plutonium_nuggets",
+      "required": false
+    }
+  ]
+}

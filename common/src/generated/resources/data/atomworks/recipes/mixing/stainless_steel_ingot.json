@@ -1,0 +1,27 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/steel"
+    },
+    {
+      "tag": "atomworks:ingots/steel"
+    },
+    {
+      "tag": "atomworks:ingots/steel"
+    },
+    {
+      "tag": "atomworks:dusts/chromium"
+    },
+    {
+      "tag": "atomworks:dusts/nickel"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:stainless_steel_ingot",
+      "count": 4
+    }
+  ],
+  "heatRequirement": "heated"
+}

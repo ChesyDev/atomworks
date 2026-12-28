@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:graphite"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:graphite_dust"
+    }
+  ],
+  "processingTime": 150
+}

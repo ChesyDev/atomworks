@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:tungsten_ingot",
+    {
+      "id": "#forge:ingots/tungsten",
+      "required": false
+    },
+    {
+      "id": "#c:tungsten_ingots",
+      "required": false
+    }
+  ]
+}

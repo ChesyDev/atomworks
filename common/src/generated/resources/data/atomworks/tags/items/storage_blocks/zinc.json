@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "create:zinc_block",
+    {
+      "id": "#forge:storage_blocks/zinc",
+      "required": false
+    },
+    {
+      "id": "#c:zinc_blocks",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/osmium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:osmium_nugget",
+    "count": 9
+  }
+}

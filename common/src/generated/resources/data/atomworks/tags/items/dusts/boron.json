@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:boron_dust",
+    {
+      "id": "#forge:dusts/boron",
+      "required": false
+    },
+    {
+      "id": "#c:boron_dusts",
+      "required": false
+    }
+  ]
+}

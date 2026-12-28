@@ -1,8 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#atomworks:has_vent/brimstone",
-  "features": [
-    "atomworks:brimstone_vent"
-  ],
-  "step": "local_modifications"
-}

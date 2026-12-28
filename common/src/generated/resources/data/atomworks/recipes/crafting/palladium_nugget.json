@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/palladium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:palladium_nugget",
+    "count": 9
+  }
+}

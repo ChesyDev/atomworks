@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/cadmium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:cadmium_nugget",
+    "count": 9
+  }
+}

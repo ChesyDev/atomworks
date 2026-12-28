@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/ytterbium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:ytterbium_dust"
+    }
+  ],
+  "processingTime": 200
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "atomworks:arc_furnace",
+  "display": {
+    "icon": {
+      "item": "atomworks:tungsten_ingot"
+    },
+    "title": {
+      "translate": "advancement.atomworks.tungsten"
+    },
+    "description": {
+      "translate": "advancement.atomworks.tungsten.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atomworks:tungsten_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

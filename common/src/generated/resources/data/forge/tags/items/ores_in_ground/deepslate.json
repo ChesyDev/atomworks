@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:deepslate_bauxite_ore",
+    "atomworks:deepslate_cassiterite_ore",
+    "atomworks:deepslate_galena_ore",
+    "atomworks:deepslate_ilmenite_ore",
+    "atomworks:deepslate_chromite_ore",
+    "atomworks:deepslate_pentlandite_ore",
+    "atomworks:deepslate_wolframite_ore",
+    "atomworks:deepslate_molybdenite_ore",
+    "atomworks:deepslate_monazite_ore",
+    "atomworks:deepslate_pitchblende_ore",
+    "atomworks:deepslate_coltan_ore",
+    "atomworks:deepslate_zircon_ore",
+    "atomworks:deepslate_lepidolite_ore",
+    "atomworks:deepslate_barite_ore",
+    "atomworks:deepslate_halite_ore",
+    "atomworks:deepslate_sylvite_ore",
+    "atomworks:deepslate_fluorite_ore",
+    "atomworks:deepslate_borax_ore",
+    "atomworks:deepslate_apatite_ore",
+    "atomworks:deepslate_stibnite_ore"
+  ]
+}

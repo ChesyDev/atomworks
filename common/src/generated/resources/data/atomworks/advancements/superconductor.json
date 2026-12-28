@@ -1,0 +1,29 @@
+{
+  "parent": "atomworks:quantum_processor",
+  "display": {
+    "icon": {
+      "item": "atomworks:superconducting_coil"
+    },
+    "title": {
+      "translate": "advancement.atomworks.superconductor"
+    },
+    "description": {
+      "translate": "advancement.atomworks.superconductor.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atomworks:superconducting_coil"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

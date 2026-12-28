@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "SGS",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "tag": "atomworks:plates/stainless_steel"
+    },
+    "B": {
+      "item": "atomworks:boron"
+    },
+    "G": {
+      "item": "atomworks:graphite"
+    }
+  },
+  "result": {
+    "item": "atomworks:control_rod",
+    "count": 2
+  }
+}

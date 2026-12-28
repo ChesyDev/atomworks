@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:praseodymium_dust",
+    {
+      "id": "#forge:dusts/praseodymium",
+      "required": false
+    },
+    {
+      "id": "#c:praseodymium_dusts",
+      "required": false
+    }
+  ]
+}

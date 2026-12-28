@@ -74,7 +74,7 @@ public final class HeatClient {
 
     private static <T extends KineticBlockEntity> void shaftStub(Supplier<BlockEntityType<T>> type) {
         SimpleBlockEntityVisualizer.builder(type.get())
-            .factory(OrientedRotatingVisual.backHorizontal(SHAFT_STUB))
+            .factory((context, entity, partialTick) -> OrientedRotatingVisual.<T>backHorizontal(SHAFT_STUB).create(context, entity, partialTick))
             .skipVanillaRender(entity -> false)
             .apply();
     }

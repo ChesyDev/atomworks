@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "create:zinc_ingot",
+    {
+      "id": "#forge:ingots/zinc",
+      "required": false
+    },
+    {
+      "id": "#c:zinc_ingots",
+      "required": false
+    }
+  ]
+}

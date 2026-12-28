@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:promethium_nugget",
+    {
+      "id": "#forge:nuggets/promethium",
+      "required": false
+    },
+    {
+      "id": "#c:promethium_nuggets",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:magnesium_dust",
+    {
+      "id": "#forge:dusts/magnesium",
+      "required": false
+    },
+    {
+      "id": "#c:magnesium_dusts",
+      "required": false
+    }
+  ]
+}

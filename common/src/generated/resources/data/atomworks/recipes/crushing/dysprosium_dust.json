@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/dysprosium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:dysprosium_dust"
+    }
+  ],
+  "processingTime": 200
+}

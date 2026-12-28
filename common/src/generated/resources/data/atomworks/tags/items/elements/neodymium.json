@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/neodymium",
+    "#atomworks:nuggets/neodymium",
+    "#atomworks:dusts/neodymium",
+    "#atomworks:storage_blocks/neodymium"
+  ]
+}

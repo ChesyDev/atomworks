@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:cassiterite_ore",
+    "atomworks:deepslate_cassiterite_ore"
+  ]
+}

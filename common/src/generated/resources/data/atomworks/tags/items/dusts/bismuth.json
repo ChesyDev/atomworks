@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:bismuth_dust",
+    {
+      "id": "#forge:dusts/bismuth",
+      "required": false
+    },
+    {
+      "id": "#c:bismuth_dusts",
+      "required": false
+    }
+  ]
+}

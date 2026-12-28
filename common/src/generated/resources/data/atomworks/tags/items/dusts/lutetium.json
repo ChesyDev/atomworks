@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:lutetium_dust",
+    {
+      "id": "#forge:dusts/lutetium",
+      "required": false
+    },
+    {
+      "id": "#c:lutetium_dusts",
+      "required": false
+    }
+  ]
+}

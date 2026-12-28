@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:dysprosium_ingot",
+    {
+      "id": "#forge:ingots/dysprosium",
+      "required": false
+    },
+    {
+      "id": "#c:dysprosium_ingots",
+      "required": false
+    }
+  ]
+}

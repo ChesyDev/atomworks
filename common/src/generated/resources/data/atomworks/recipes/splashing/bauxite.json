@@ -1,0 +1,21 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/bauxite"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:alumina"
+    },
+    {
+      "item": "minecraft:clay_ball",
+      "chance": 0.5
+    },
+    {
+      "item": "atomworks:ilmenite",
+      "chance": 0.05
+    }
+  ]
+}

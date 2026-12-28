@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:cobalt_block",
+    {
+      "id": "#forge:storage_blocks/cobalt",
+      "required": false
+    },
+    {
+      "id": "#c:cobalt_blocks",
+      "required": false
+    }
+  ]
+}

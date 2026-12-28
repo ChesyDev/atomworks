@@ -1,0 +1,24 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/samarium"
+    },
+    {
+      "tag": "atomworks:nuggets/lanthanum",
+      "count": 3
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:argon",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:samarium_ingot"
+    }
+  ],
+  "duration": 200
+}

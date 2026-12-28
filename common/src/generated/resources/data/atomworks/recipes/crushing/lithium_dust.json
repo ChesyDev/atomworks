@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/lithium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:lithium_dust"
+    }
+  ],
+  "processingTime": 200
+}

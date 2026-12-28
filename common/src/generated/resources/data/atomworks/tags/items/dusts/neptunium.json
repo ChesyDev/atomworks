@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:neptunium_dust",
+    {
+      "id": "#forge:dusts/neptunium",
+      "required": false
+    },
+    {
+      "id": "#c:neptunium_dusts",
+      "required": false
+    }
+  ]
+}

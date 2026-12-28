@@ -1,0 +1,28 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:ores/bauxite",
+    "#forge:ores/cassiterite",
+    "#forge:ores/galena",
+    "#forge:ores/ilmenite",
+    "#forge:ores/chromite",
+    "#forge:ores/pentlandite",
+    "#forge:ores/wolframite",
+    "#forge:ores/molybdenite",
+    "#forge:ores/monazite",
+    "#forge:ores/pitchblende",
+    "#forge:ores/coltan",
+    "#forge:ores/zircon",
+    "#forge:ores/lepidolite",
+    "#forge:ores/barite",
+    "#forge:ores/halite",
+    "#forge:ores/sylvite",
+    "#forge:ores/fluorite",
+    "#forge:ores/borax",
+    "#forge:ores/apatite",
+    "#forge:ores/stibnite",
+    "#forge:ores/cinnabar",
+    "#forge:ores/native_sulfur",
+    "#forge:ores/iridosmine"
+  ]
+}

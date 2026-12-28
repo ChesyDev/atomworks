@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:phosphorus"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:phosphorus_dust"
+    }
+  ],
+  "processingTime": 150
+}

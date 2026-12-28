@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/einsteinium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:einsteinium_nugget",
+    "count": 9
+  }
+}

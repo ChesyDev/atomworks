@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:cobalt_dust",
+    {
+      "id": "#forge:dusts/cobalt",
+      "required": false
+    },
+    {
+      "id": "#c:cobalt_dusts",
+      "required": false
+    }
+  ]
+}

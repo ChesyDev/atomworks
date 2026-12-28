@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/niobium",
+    "#atomworks:nuggets/niobium",
+    "#atomworks:dusts/niobium",
+    "#atomworks:plates/niobium",
+    "#atomworks:storage_blocks/niobium"
+  ]
+}

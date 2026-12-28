@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:nuggets/steel"
+    }
+  },
+  "result": {
+    "item": "atomworks:steel_ingot",
+    "count": 1
+  }
+}

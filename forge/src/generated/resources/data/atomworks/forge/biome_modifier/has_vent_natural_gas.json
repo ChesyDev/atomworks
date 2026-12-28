@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#atomworks:has_vent/natural_gas",
+  "features": [
+    "atomworks:natural_gas_vent"
+  ],
+  "step": "local_modifications"
+}

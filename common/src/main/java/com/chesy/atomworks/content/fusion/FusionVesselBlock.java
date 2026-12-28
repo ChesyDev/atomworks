@@ -77,6 +77,10 @@ public class FusionVesselBlock extends BaseEntityBlock implements FusionPart {
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         removed(level, pos, state, newState);
         super.onRemove(state, level, pos, newState, moved);
+        // Minecraft only removes the block entity when the block itself changes, not for a state without one.
+        if (newState.is(this) && newBlockEntity(pos, newState) == null) {
+            level.removeBlockEntity(pos);
+        }
     }
 
     @Override

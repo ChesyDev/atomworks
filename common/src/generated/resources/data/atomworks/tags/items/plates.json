@@ -1,0 +1,28 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:plates/aluminum",
+    {
+      "id": "#forge:plates",
+      "required": false
+    },
+    {
+      "id": "#c:plates",
+      "required": false
+    },
+    "#atomworks:plates/titanium",
+    "#atomworks:plates/nickel",
+    "#atomworks:plates/zirconium",
+    "#atomworks:plates/niobium",
+    "#atomworks:plates/molybdenum",
+    "#atomworks:plates/silver",
+    "#atomworks:plates/tin",
+    "#atomworks:plates/tantalum",
+    "#atomworks:plates/tungsten",
+    "#atomworks:plates/platinum",
+    "#atomworks:plates/lead",
+    "#atomworks:plates/steel",
+    "#atomworks:plates/stainless_steel",
+    "#atomworks:plates/superalloy"
+  ]
+}

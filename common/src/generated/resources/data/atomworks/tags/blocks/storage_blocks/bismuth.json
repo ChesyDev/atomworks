@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:bismuth_block",
+    {
+      "id": "#forge:storage_blocks/bismuth",
+      "required": false
+    },
+    {
+      "id": "#c:bismuth_blocks",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/aluminum"
+    }
+  ],
+  "result": {
+    "item": "atomworks:aluminum_nugget",
+    "count": 9
+  }
+}

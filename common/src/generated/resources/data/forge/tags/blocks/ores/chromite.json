@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:chromite_ore",
+    "atomworks:deepslate_chromite_ore"
+  ]
+}

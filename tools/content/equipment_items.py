@@ -31,9 +31,7 @@ def damage(g):
 
 def tags(g):
     """The usual tool and armour tags are in tags_base."""
-    g.tag('item', 'minecraft:trimmable_armor', *('?titanium_' + piece for piece in ('helmet', 'chestplate', 'leggings', 'boots')))
-    for kind in ('mining', 'mining_loot'):
-        g.tag('item', 'minecraft:enchantable/' + kind, '?plasma_cutter')
+    g.tag('items', 'minecraft:trimmable_armor', *('?titanium_' + piece for piece in ('helmet', 'chestplate', 'leggings', 'boots')))
 
 
 def text(g):

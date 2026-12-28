@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/thulium",
+    "#atomworks:nuggets/thulium",
+    "#atomworks:dusts/thulium",
+    "#atomworks:storage_blocks/thulium"
+  ]
+}

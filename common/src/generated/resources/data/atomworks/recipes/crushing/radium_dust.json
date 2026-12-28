@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/radium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:radium_dust"
+    }
+  ],
+  "processingTime": 200
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:silicon_block",
+    {
+      "id": "#forge:storage_blocks/silicon",
+      "required": false
+    },
+    {
+      "id": "#c:silicon_blocks",
+      "required": false
+    }
+  ]
+}

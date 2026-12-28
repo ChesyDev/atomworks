@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:zirconium_nugget",
+    {
+      "id": "#forge:nuggets/zirconium",
+      "required": false
+    },
+    {
+      "id": "#c:zirconium_nuggets",
+      "required": false
+    }
+  ]
+}

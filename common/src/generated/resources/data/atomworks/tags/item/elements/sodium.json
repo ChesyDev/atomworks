@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/sodium",
-    "#c:nuggets/sodium",
-    "#c:dusts/sodium",
-    "#c:storage_blocks/sodium"
-  ]
-}

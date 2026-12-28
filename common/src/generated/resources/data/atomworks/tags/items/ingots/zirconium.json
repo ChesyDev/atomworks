@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:zirconium_ingot",
+    {
+      "id": "#forge:ingots/zirconium",
+      "required": false
+    },
+    {
+      "id": "#c:zirconium_ingots",
+      "required": false
+    }
+  ]
+}

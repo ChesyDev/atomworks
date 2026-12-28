@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/polonium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:polonium_nugget",
+    "count": 9
+  }
+}

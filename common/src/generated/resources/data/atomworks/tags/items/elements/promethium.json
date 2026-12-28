@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/promethium",
+    "#atomworks:nuggets/promethium",
+    "#atomworks:dusts/promethium",
+    "#atomworks:storage_blocks/promethium"
+  ]
+}

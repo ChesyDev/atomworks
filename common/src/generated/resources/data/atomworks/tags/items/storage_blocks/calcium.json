@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:calcium_block",
+    {
+      "id": "#forge:storage_blocks/calcium",
+      "required": false
+    },
+    {
+      "id": "#c:calcium_blocks",
+      "required": false
+    }
+  ]
+}

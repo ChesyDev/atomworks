@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:tellurium_dust",
+    {
+      "id": "#forge:dusts/tellurium",
+      "required": false
+    },
+    {
+      "id": "#c:tellurium_dusts",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/cinnabar"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:red_dye",
+      "count": 2
+    },
+    {
+      "item": "atomworks:sulfur_dust",
+      "chance": 0.4
+    }
+  ],
+  "processingTime": 300
+}

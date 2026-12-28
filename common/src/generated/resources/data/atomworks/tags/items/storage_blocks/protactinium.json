@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:protactinium_block",
+    {
+      "id": "#forge:storage_blocks/protactinium",
+      "required": false
+    },
+    {
+      "id": "#c:protactinium_blocks",
+      "required": false
+    }
+  ]
+}

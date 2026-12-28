@@ -1,0 +1,40 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "category": "misc",
+  "key": {
+    "T": {
+      "tag": "atomworks:plates/titanium"
+    },
+    "P": {
+      "item": "atomworks:processor"
+    },
+    "G": {
+      "item": "atomworks:fusion_glass"
+    },
+    "O": {
+      "tag": "atomworks:ingots/osmium"
+    },
+    "Q": {
+      "item": "atomworks:quantum_processor"
+    },
+    "C": {
+      "item": "atomworks:titanium_casing"
+    },
+    "R": {
+      "item": "atomworks:server_rack"
+    }
+  },
+  "pattern": [
+    " TTT ",
+    "TPGPT",
+    "OQCQO",
+    "TPRPT",
+    " TTT "
+  ],
+  "result": {
+    "count": 1,
+    "item": "atomworks:fusion_controller"
+  },
+  "show_notification": false
+}

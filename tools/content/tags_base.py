@@ -1,6 +1,6 @@
 """Common tags for all materials, element samples, ores, tools and block properties."""
 from gen import ids
-from gen.generator import ALLOYS, ELEMENTS, FLUIDS, MINERALS
+from gen.generator import ALLOYS, ELEMENTS, FLUIDS, FORGE_NAMES, MINERALS, fabric_name
 
 FORMS = {'ingot': 'ingots', 'nugget': 'nuggets', 'dust': 'dusts', 'plate': 'plates'}
 SHEETS = ('iron', 'copper', 'gold')
@@ -14,15 +14,25 @@ BEACON_BLOCKS = ('steel', 'stainless_steel', 'superalloy', 'tungsten_carbide', '
                  'osmium', 'iridium')
 BEACON_INGOTS = ('titanium', 'platinum', 'palladium', 'rhodium', 'iridium')
 GLASS = ('reinforced_glass', 'lead_glass', 'fusion_glass')
-ARMOR = {'head_armor': 'helmet', 'chest_armor': 'chestplate', 'leg_armor': 'leggings', 'foot_armor': 'boots'}
+ARMOR = ('helmet', 'chestplate', 'leggings', 'boots')
+BASE_METALS = {
+    'minecraft:%s': ('ingots/copper', 'ingots/gold', 'ingots/iron', 'nuggets/gold', 'nuggets/iron', 'storage_blocks/coal', 'storage_blocks/copper', 'storage_blocks/diamond',
+                     'storage_blocks/gold', 'storage_blocks/iron'),
+    'create:%s': ('ingots/zinc', 'nuggets/zinc', 'nuggets/copper', 'storage_blocks/zinc', 'plates/brass', 'plates/copper', 'plates/iron')}
+OTHER_BASICS = {
+    'plates/gold': 'create:golden_sheet', 'dusts/redstone': 'minecraft:redstone', 'dyes/black': 'minecraft:black_dye', 'dyes/white': 'minecraft:white_dye',
+    'gems/diamond': 'minecraft:diamond', 'gems/emerald': 'minecraft:emerald', 'gems/quartz': 'minecraft:quartz', 'glass_blocks/colorless': 'minecraft:glass',
+    'glass_panes/colorless': 'minecraft:glass_pane', 'gravels': 'minecraft:gravel', 'rods/wooden': 'minecraft:stick'}
+ITEM_FORMS = {'ingots': 'ingot', 'nuggets': 'nugget', 'plates': 'sheet', 'storage_blocks': 'block'}
+WOODS = ('oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry')
 
 
-def common(g, folder, id, value, label, registries=('item',)):
-    """Adds a value to c:folder/id, links it to the parent tag and names the tag for recipe viewers."""
+def common(g, folder, id, value, label, registries=('items',)):
+    """Adds a value to folder/id, links it to the parent tag and names the tag for recipe viewers."""
     for registry in registries:
-        g.tag(registry, 'c:%s/%s' % (folder, id), value)
-        g.tag(registry, 'c:' + folder, '#c:%s/%s' % (folder, id))
-        g.lang('tag.%s.c.%s.%s' % (registry, folder, id), label)
+        g.material_tag(registry, '%s/%s' % (folder, id), value)
+        g.material_tag(registry, folder, '#%s/%s' % (folder, id))
+        g.lang('tag.%s.atomworks.%s.%s' % (registry[:-1], folder, id), label)
 
 
 def shared(g, registry, tag, *values):
@@ -31,7 +41,7 @@ def shared(g, registry, tag, *values):
 
 
 def storage_block(g, id, name):
-    common(g, 'storage_blocks', id, id + '_block', 'Blocks of ' + name, ('item', 'block'))
+    common(g, 'storage_blocks', id, id + '_block', 'Blocks of ' + name, ('items', 'blocks'))
 
 
 def element_tags(g, e):
@@ -46,18 +56,18 @@ def element_tags(g, e):
         form = item.rsplit('_', 1)[-1]
         if form in FORMS:
             common(g, FORMS[form], item[:-len(form) - 1], item, label + 's')
-            sample.append('#c:%s/%s' % (FORMS[form], item[:-len(form) - 1]))
+            sample.append('#%s/%s' % (FORMS[form], item[:-len(form) - 1]))
     if e['block']:
         storage_block(g, base, ids.CRYSTAL_NAME.get(id, name))
-        sample.append('#c:storage_blocks/' + base)
+        sample.append('#storage_blocks/' + base)
     if e['kind'] == 'existing':
-        sample += ['#c:%s/%s' % (folder, id) for folder in ('ingots', 'nuggets', 'storage_blocks')]
+        sample += ['#%s/%s' % (folder, id) for folder in ('ingots', 'nuggets', 'storage_blocks')]
         if id in SHEETS:
-            sample.append('#c:plates/' + id)
+            sample.append('#plates/' + id)
     if id == 'carbon':
-        sample += ['#minecraft:coals', '#c:storage_blocks/coal', '#c:gems/diamond', '#c:storage_blocks/diamond']
+        sample += ['#minecraft:coals', '#storage_blocks/coal', '#gems/diamond', '#storage_blocks/diamond']
     if sample:
-        g.tag('item', 'elements/' + id, *sample)
+        g.tag('items', 'elements/' + id, *sample)
         g.lang('tag.item.atomworks.elements.' + id, name + ' Samples')
 
 
@@ -71,74 +81,84 @@ def material_tags(g):
         if a['block']:
             storage_block(g, a['id'], a['name'])
     for tag, id, name in (('gems/sulfur', 'sulfur', 'Sulfur'), ('silicon', 'silicon', 'Silicon')):
-        g.tag('item', 'c:' + tag, id)
-        g.lang('tag.item.c.' + tag.replace('/', '.'), name)
+        g.material_tag('items', tag, id)
+        g.lang('tag.item.atomworks.' + tag.replace('/', '.'), name)
+
+
+def basic_tags(g):
+    """Vanilla and Create materials. The loaders and Create only fill their own tags, so ours get the plain item and both of those."""
+    basics = dict(OTHER_BASICS)
+    for item, tags in BASE_METALS.items():
+        for tag in tags:
+            folder, metal = tag.split('/')
+            basics[tag] = item % (metal + '_' + ITEM_FORMS[folder])
+    for tag, item in basics.items():
+        g.tag('items', tag, item, '?#forge:' + FORGE_NAMES.get(tag, tag), '?#c:' + fabric_name(tag))
+    for tag, forms in (('stripped_logs', ('log', 'stem')), ('stripped_woods', ('wood', 'hyphae'))):
+        blocks = ['minecraft:stripped_%s_%s' % (wood, forms[0]) for wood in WOODS] + ['minecraft:stripped_%s_%s' % (wood, forms[1]) for wood in ('crimson', 'warped')]
+        g.tag('items', tag, *blocks, '?#forge:' + FORGE_NAMES.get(tag, tag), '?#c:' + fabric_name(tag))
 
 
 def ore_tags(g):
     for block, (mineral, stone, _) in ids.ores().items():
         name = next(m['name'] for m in MINERALS if m['id'] == mineral)
-        common(g, 'ores', mineral, block, name + ' Ores', ('item', 'block'))
-        for registry in ('item', 'block'):
-            g.tag(registry, 'c:ores_in_ground/' + STONES[stone], block)
+        common(g, 'ores', mineral, block, name + ' Ores', ('items', 'blocks'))
+        for registry in ('items', 'blocks'):
+            g.tag(registry, 'forge:ores_in_ground/' + STONES[stone], block)
+            g.tag(registry, 'c:%s_ores_in_ground' % STONES[stone], block)
         if mineral in IRON_TOOL_ORES:
-            shared(g, 'block', 'minecraft:needs_iron_tool', block)
+            shared(g, 'blocks', 'minecraft:needs_iron_tool', block)
         elif mineral in DIAMOND_TOOL_ORES:
-            shared(g, 'block', 'minecraft:needs_diamond_tool', block)
+            shared(g, 'blocks', 'minecraft:needs_diamond_tool', block)
         else:
-            shared(g, 'block', 'minecraft:needs_stone_tool', block)
+            shared(g, 'blocks', 'minecraft:needs_stone_tool', block)
     for m in MINERALS:
         id = 'sulfur' if m['id'] == 'native_sulfur' else m['id']
-        g.tag('item', 'minerals/' + m['id'], id)
-        g.tag('item', 'minerals', '#atomworks:minerals/' + m['id'])
+        g.tag('items', 'minerals/' + m['id'], id)
+        g.tag('items', 'minerals', '#atomworks:minerals/' + m['id'])
         g.lang('tag.item.atomworks.minerals.' + m['id'], m['name'])
         if id in GEMS:
-            g.tag('item', 'c:gems/' + id, id)
-            g.tag('item', 'minerals/' + id, '?#c:gems/' + id)
-            g.lang('tag.item.c.gems.' + id, m['name'])
+            g.material_tag('items', 'gems/' + id, id)
+            g.tag('items', 'minerals/' + id, '?#gems/' + id)
+            g.lang('tag.item.atomworks.gems.' + id, m['name'])
     g.lang('tag.item.atomworks.minerals', 'Minerals')
-    for registry in ('item', 'block'):
-        g.lang('tag.%s.c.ores_in_ground.end_stone' % registry, 'End Stone Ores')
 
 
 def block_tags(g):
-    shared(g, 'block', 'minecraft:mineable/pickaxe', *ids.all_blocks())
+    shared(g, 'blocks', 'minecraft:mineable/pickaxe', *ids.all_blocks())
     for id in [e['id'] for e in ELEMENTS] + [a['id'] for a in ALLOYS]:
         id = ids.CRYSTAL_ITEM.get(id, id)
         if id + '_block' in ids.all_blocks():
-            shared(g, 'block', 'minecraft:needs_iron_tool' if id in HARD_BLOCKS else 'minecraft:needs_stone_tool', id + '_block')
-    shared(g, 'block', 'minecraft:beacon_base_blocks', *(id + '_block' for id in BEACON_BLOCKS))
-    shared(g, 'block', 'minecraft:infiniburn_overworld', 'sulfur_block', 'phosphorus_block')
-    for registry in ('item', 'block'):
+            shared(g, 'blocks', 'minecraft:needs_iron_tool' if id in HARD_BLOCKS else 'minecraft:needs_stone_tool', id + '_block')
+    shared(g, 'blocks', 'minecraft:beacon_base_blocks', *(id + '_block' for id in BEACON_BLOCKS))
+    shared(g, 'blocks', 'minecraft:infiniburn_overworld', 'sulfur_block', 'phosphorus_block')
+    for registry in ('items', 'blocks'):
+        shared(g, registry, 'forge:glass', *GLASS)
         shared(g, registry, 'c:glass_blocks', *GLASS)
         shared(g, registry, 'create:casing', 'stainless_steel_casing', 'titanium_casing', 'lead_lined_casing')
-    shared(g, 'block', 'minecraft:impermeable', *GLASS)
-    shared(g, 'block', 'create:fan_transparent', 'vent_grate')
+    shared(g, 'blocks', 'minecraft:impermeable', *GLASS)
+    shared(g, 'blocks', 'create:fan_transparent', 'vent_grate')
     movable = [id for id in ids.MACHINES if not id.endswith('_vent')]
-    shared(g, 'block', 'create:wrench_pickup', *movable, *ids.LAMPS, *(id for id in ids.DECOR if id.endswith(('_panel', '_grate', '_rack'))))
+    shared(g, 'blocks', 'create:wrench_pickup', *movable, *ids.LAMPS, *(id for id in ids.DECOR if id.endswith(('_panel', '_grate', '_rack'))))
 
 
 def equipment_tags(g):
     for tool in ('sword', 'pickaxe', 'axe', 'shovel', 'hoe'):
         found = [m + '_' + tool for m in ('titanium', 'tungsten_carbide') if m + '_' + tool in ids.EQUIPMENT]
-        shared(g, 'item', 'minecraft:%ss' % tool, *found)
-        if tool == 'pickaxe':
-            shared(g, 'item', 'c:tools/mining_tool', *found, 'plasma_cutter')
-        if tool in ('sword', 'axe'):
-            shared(g, 'item', 'c:tools/melee_weapon', *found)
-    for tag, piece in ARMOR.items():
-        shared(g, 'item', 'minecraft:' + tag, 'titanium_' + piece, 'hazmat_' + piece)
-        shared(g, 'item', 'minecraft:freeze_immune_wearables', 'hazmat_' + piece)
-        g.tag('item', 'radiation_armor', 'hazmat_' + piece)
-    shared(g, 'item', 'minecraft:chest_armor', 'hydrogen_jetpack')
+        shared(g, 'items', 'minecraft:%ss' % tool, *found)
+    for piece in ARMOR:
+        shared(g, 'items', 'minecraft:trimmable_armor', 'titanium_' + piece, 'hazmat_' + piece)
+        shared(g, 'items', 'minecraft:freeze_immune_wearables', 'hazmat_' + piece)
+        g.tag('items', 'radiation_armor', 'hazmat_' + piece)
     g.lang('tag.item.atomworks.radiation_armor', 'Radiation Protection')
-    shared(g, 'item', 'minecraft:beacon_payment_items', *(id + '_ingot' for id in BEACON_INGOTS))
-    shared(g, 'item', 'minecraft:piglin_loved', 'gold_dust')
+    shared(g, 'items', 'minecraft:beacon_payment_items', *(id + '_ingot' for id in BEACON_INGOTS))
+    shared(g, 'items', 'minecraft:piglin_loved', 'gold_dust')
 
 
 def build(g):
     material_tags(g)
+    basic_tags(g)
     ore_tags(g)
     block_tags(g)
     equipment_tags(g)
-    g.tag('fluid', 'c:gaseous', *(f['id'] for f in FLUIDS if f['kind'] == 'gas'))
+    g.material_tag('fluids', 'gaseous', *(f['id'] for f in FLUIDS if f['kind'] == 'gas'))

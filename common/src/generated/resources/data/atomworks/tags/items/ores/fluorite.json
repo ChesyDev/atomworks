@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:fluorite_ore",
+    {
+      "id": "#forge:ores/fluorite",
+      "required": false
+    },
+    {
+      "id": "#c:fluorite_ores",
+      "required": false
+    },
+    "atomworks:deepslate_fluorite_ore"
+  ]
+}

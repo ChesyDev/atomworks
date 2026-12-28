@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:thulium_ingot",
+    {
+      "id": "#forge:ingots/thulium",
+      "required": false
+    },
+    {
+      "id": "#c:thulium_ingots",
+      "required": false
+    }
+  ]
+}

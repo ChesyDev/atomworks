@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:nuggets/lithium"
+    }
+  },
+  "result": {
+    "item": "atomworks:lithium_ingot",
+    "count": 1
+  }
+}

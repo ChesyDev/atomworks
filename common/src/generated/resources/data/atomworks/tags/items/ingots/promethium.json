@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:promethium_ingot",
+    {
+      "id": "#forge:ingots/promethium",
+      "required": false
+    },
+    {
+      "id": "#c:promethium_ingots",
+      "required": false
+    }
+  ]
+}

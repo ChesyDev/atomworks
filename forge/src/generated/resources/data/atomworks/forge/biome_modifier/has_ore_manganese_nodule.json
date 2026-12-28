@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#atomworks:has_ore/manganese_nodule",
+  "features": [
+    "atomworks:manganese_nodules"
+  ],
+  "step": "vegetal_decoration"
+}

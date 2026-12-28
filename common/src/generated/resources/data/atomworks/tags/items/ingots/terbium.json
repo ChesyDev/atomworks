@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:terbium_ingot",
+    {
+      "id": "#forge:ingots/terbium",
+      "required": false
+    },
+    {
+      "id": "#c:terbium_ingots",
+      "required": false
+    }
+  ]
+}

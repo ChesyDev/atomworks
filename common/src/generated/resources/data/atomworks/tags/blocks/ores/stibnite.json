@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:stibnite_ore",
+    {
+      "id": "#forge:ores/stibnite",
+      "required": false
+    },
+    {
+      "id": "#c:stibnite_ores",
+      "required": false
+    },
+    "atomworks:deepslate_stibnite_ore"
+  ]
+}

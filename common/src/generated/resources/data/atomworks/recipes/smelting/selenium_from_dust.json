@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "atomworks:dusts/selenium"
+  },
+  "result": "atomworks:selenium",
+  "experience": 0,
+  "cookingtime": 200
+}

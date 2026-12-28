@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:collision",
+  "ingredients": [
+    {
+      "tag": "atomworks:nuggets/curium"
+    },
+    {
+      "tag": "atomworks:dusts/graphite"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:nobelium_ion_trap",
+      "chance": 0.69
+    }
+  ],
+  "duration": 400,
+  "energy": 36,
+  "container": {
+    "item": "atomworks:empty_ion_trap"
+  }
+}

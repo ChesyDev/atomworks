@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/technetium",
+    "#atomworks:nuggets/technetium",
+    "#atomworks:dusts/technetium",
+    "#atomworks:storage_blocks/technetium"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:nuggets/thallium"
+    }
+  },
+  "result": {
+    "item": "atomworks:thallium_ingot",
+    "count": 1
+  }
+}

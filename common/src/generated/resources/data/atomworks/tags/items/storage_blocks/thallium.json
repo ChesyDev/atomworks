@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:thallium_block",
+    {
+      "id": "#forge:storage_blocks/thallium",
+      "required": false
+    },
+    {
+      "id": "#c:thallium_blocks",
+      "required": false
+    }
+  ]
+}

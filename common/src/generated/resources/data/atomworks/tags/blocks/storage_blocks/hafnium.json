@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:hafnium_block",
+    {
+      "id": "#forge:storage_blocks/hafnium",
+      "required": false
+    },
+    {
+      "id": "#c:hafnium_blocks",
+      "required": false
+    }
+  ]
+}

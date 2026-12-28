@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:nuggets/tin"
+    }
+  },
+  "result": {
+    "item": "atomworks:tin_ingot",
+    "count": 1
+  }
+}

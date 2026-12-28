@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:pitchblende_ore",
+    {
+      "id": "#forge:ores/pitchblende",
+      "required": false
+    },
+    {
+      "id": "#c:pitchblende_ores",
+      "required": false
+    },
+    "atomworks:deepslate_pitchblende_ore"
+  ]
+}

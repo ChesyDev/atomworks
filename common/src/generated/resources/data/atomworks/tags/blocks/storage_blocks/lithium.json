@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:lithium_block",
+    {
+      "id": "#forge:storage_blocks/lithium",
+      "required": false
+    },
+    {
+      "id": "#c:lithium_blocks",
+      "required": false
+    }
+  ]
+}

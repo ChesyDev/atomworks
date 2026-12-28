@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:einsteinium_nugget",
+    {
+      "id": "#forge:nuggets/einsteinium",
+      "required": false
+    },
+    {
+      "id": "#c:einsteinium_nuggets",
+      "required": false
+    }
+  ]
+}

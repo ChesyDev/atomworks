@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/zirconium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:zirconium_plate"
+    }
+  ]
+}

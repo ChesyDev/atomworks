@@ -1,0 +1,21 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/chromite"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:chromium_dust"
+    },
+    {
+      "item": "atomworks:iron_dust",
+      "chance": 0.3
+    },
+    {
+      "item": "atomworks:platinum_dust",
+      "chance": 0.03
+    }
+  ]
+}

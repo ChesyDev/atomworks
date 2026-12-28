@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:nuggets/promethium"
+    }
+  },
+  "result": {
+    "item": "atomworks:promethium_ingot",
+    "count": 1
+  }
+}

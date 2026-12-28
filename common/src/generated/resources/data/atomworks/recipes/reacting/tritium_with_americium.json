@@ -1,0 +1,25 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/lithium"
+    },
+    {
+      "tag": "atomworks:nuggets/beryllium"
+    }
+  ],
+  "catalyst": {
+    "tag": "atomworks:ingots/americium"
+  },
+  "fluid_results": [
+    {
+      "id": "atomworks:tritium",
+      "amount": 50
+    },
+    {
+      "id": "atomworks:helium",
+      "amount": 50
+    }
+  ],
+  "duration": 600
+}

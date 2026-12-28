@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:yttrium_block",
+    {
+      "id": "#forge:storage_blocks/yttrium",
+      "required": false
+    },
+    {
+      "id": "#c:yttrium_blocks",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:lead_block",
+    {
+      "id": "#forge:storage_blocks/lead",
+      "required": false
+    },
+    {
+      "id": "#c:lead_blocks",
+      "required": false
+    }
+  ]
+}

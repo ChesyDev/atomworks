@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:molybdenum_plate",
+    {
+      "id": "#forge:plates/molybdenum",
+      "required": false
+    },
+    {
+      "id": "#c:molybdenum_plates",
+      "required": false
+    }
+  ]
+}

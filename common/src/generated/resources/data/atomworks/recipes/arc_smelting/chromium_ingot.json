@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/chromium",
+      "count": 4
+    },
+    {
+      "tag": "atomworks:ingots/aluminum"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:chromium_ingot",
+      "count": 4
+    },
+    {
+      "id": "atomworks:alumina"
+    }
+  ],
+  "duration": 400
+}

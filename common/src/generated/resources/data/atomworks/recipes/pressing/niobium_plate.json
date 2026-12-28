@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/niobium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:niobium_plate"
+    }
+  ]
+}

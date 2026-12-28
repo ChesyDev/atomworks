@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/calcium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:calcium_dust"
+    }
+  ],
+  "processingTime": 200
+}

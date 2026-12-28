@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:ingots/cadmium"
+    }
+  },
+  "result": {
+    "item": "atomworks:cadmium_block",
+    "count": 1
+  }
+}

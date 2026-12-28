@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:stainless_steel_block",
+    {
+      "id": "#forge:storage_blocks/stainless_steel",
+      "required": false
+    },
+    {
+      "id": "#c:stainless_steel_blocks",
+      "required": false
+    }
+  ]
+}

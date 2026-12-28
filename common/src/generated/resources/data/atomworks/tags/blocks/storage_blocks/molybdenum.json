@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:molybdenum_block",
+    {
+      "id": "#forge:storage_blocks/molybdenum",
+      "required": false
+    },
+    {
+      "id": "#c:molybdenum_blocks",
+      "required": false
+    }
+  ]
+}

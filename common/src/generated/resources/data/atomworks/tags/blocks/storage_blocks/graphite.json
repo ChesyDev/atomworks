@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:graphite_block",
+    {
+      "id": "#forge:storage_blocks/graphite",
+      "required": false
+    },
+    {
+      "id": "#c:graphite_blocks",
+      "required": false
+    }
+  ]
+}

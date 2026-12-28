@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:germanium",
+    "#atomworks:dusts/germanium",
+    "#atomworks:storage_blocks/germanium"
+  ]
+}

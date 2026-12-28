@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:californium_nugget",
+    {
+      "id": "#forge:nuggets/californium",
+      "required": false
+    },
+    {
+      "id": "#c:californium_nuggets",
+      "required": false
+    }
+  ]
+}

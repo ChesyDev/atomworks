@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:rhodium_block",
+    {
+      "id": "#forge:storage_blocks/rhodium",
+      "required": false
+    },
+    {
+      "id": "#c:rhodium_blocks",
+      "required": false
+    }
+  ]
+}

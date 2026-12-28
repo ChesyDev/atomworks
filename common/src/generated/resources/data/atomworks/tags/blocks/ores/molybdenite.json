@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:molybdenite_ore",
+    {
+      "id": "#forge:ores/molybdenite",
+      "required": false
+    },
+    {
+      "id": "#c:molybdenite_ores",
+      "required": false
+    },
+    "atomworks:deepslate_molybdenite_ore"
+  ]
+}

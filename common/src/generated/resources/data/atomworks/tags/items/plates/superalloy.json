@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:superalloy_plate",
+    {
+      "id": "#forge:plates/superalloy",
+      "required": false
+    },
+    {
+      "id": "#c:superalloy_plates",
+      "required": false
+    }
+  ]
+}

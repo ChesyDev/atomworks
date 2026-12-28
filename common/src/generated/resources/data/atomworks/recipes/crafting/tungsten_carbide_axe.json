@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "II",
+    "IS",
+    " S"
+  ],
+  "key": {
+    "I": {
+      "tag": "atomworks:ingots/tungsten_carbide"
+    },
+    "S": {
+      "tag": "atomworks:ingots/steel"
+    }
+  },
+  "result": {
+    "item": "atomworks:tungsten_carbide_axe",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:pentlandite_ore",
+    {
+      "id": "#forge:ores/pentlandite",
+      "required": false
+    },
+    {
+      "id": "#c:pentlandite_ores",
+      "required": false
+    },
+    "atomworks:deepslate_pentlandite_ore"
+  ]
+}

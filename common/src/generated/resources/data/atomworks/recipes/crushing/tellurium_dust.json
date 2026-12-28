@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:tellurium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:tellurium_dust"
+    }
+  ],
+  "processingTime": 150
+}

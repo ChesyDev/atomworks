@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/niobium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:niobium_dust"
+    }
+  ],
+  "processingTime": 200
+}

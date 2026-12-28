@@ -1,0 +1,17 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/niobium_titanium"
+    },
+    {
+      "tag": "atomworks:plates/copper"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:superconducting_wire",
+      "count": 2
+    }
+  ]
+}

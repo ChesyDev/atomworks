@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:cadmium_block",
+    {
+      "id": "#forge:storage_blocks/cadmium",
+      "required": false
+    },
+    {
+      "id": "#c:cadmium_blocks",
+      "required": false
+    }
+  ]
+}

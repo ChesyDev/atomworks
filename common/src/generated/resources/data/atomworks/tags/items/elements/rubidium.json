@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/rubidium",
+    "#atomworks:nuggets/rubidium",
+    "#atomworks:dusts/rubidium",
+    "#atomworks:storage_blocks/rubidium"
+  ]
+}

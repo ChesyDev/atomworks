@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:antimony_dust",
+    {
+      "id": "#forge:dusts/antimony",
+      "required": false
+    },
+    {
+      "id": "#c:antimony_dusts",
+      "required": false
+    }
+  ]
+}

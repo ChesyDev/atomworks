@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:technetium_nugget",
+    {
+      "id": "#forge:nuggets/technetium",
+      "required": false
+    },
+    {
+      "id": "#c:technetium_nuggets",
+      "required": false
+    }
+  ]
+}

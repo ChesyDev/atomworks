@@ -1,0 +1,26 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/yttrium",
+      "count": 2
+    },
+    {
+      "tag": "atomworks:dusts/europium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:oxygen",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:red_phosphor",
+      "count": 8
+    }
+  ],
+  "duration": 300,
+  "heat": "heated"
+}

@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/barium",
-    "#c:nuggets/barium",
-    "#c:dusts/barium",
-    "#c:storage_blocks/barium"
-  ]
-}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:protactinium_nugget",
+    {
+      "id": "#forge:nuggets/protactinium",
+      "required": false
+    },
+    {
+      "id": "#c:protactinium_nuggets",
+      "required": false
+    }
+  ]
+}

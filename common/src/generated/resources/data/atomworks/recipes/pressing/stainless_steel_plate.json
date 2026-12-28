@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/stainless_steel"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:stainless_steel_plate"
+    }
+  ]
+}

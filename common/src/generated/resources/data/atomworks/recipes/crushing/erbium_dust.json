@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/erbium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:erbium_dust"
+    }
+  ],
+  "processingTime": 200
+}

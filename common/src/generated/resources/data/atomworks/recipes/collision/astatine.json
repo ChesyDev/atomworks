@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:collision",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/bismuth"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:helium",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:astatine_dust",
+      "chance": 0.9
+    }
+  ],
+  "duration": 400,
+  "energy": 8
+}

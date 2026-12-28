@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:gadolinium_dust",
+    {
+      "id": "#forge:dusts/gadolinium",
+      "required": false
+    },
+    {
+      "id": "#c:gadolinium_dusts",
+      "required": false
+    }
+  ]
+}

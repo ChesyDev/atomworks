@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/sodium",
+    "#atomworks:nuggets/sodium",
+    "#atomworks:dusts/sodium",
+    "#atomworks:storage_blocks/sodium"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/ruthenium",
+    "#atomworks:nuggets/ruthenium",
+    "#atomworks:dusts/ruthenium",
+    "#atomworks:storage_blocks/ruthenium"
+  ]
+}

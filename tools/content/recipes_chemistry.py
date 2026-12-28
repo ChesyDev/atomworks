@@ -51,47 +51,47 @@ def reactor(g):
     def react(id, items=(), fluids=(), out=(), fluids_out=(), heat='none', duration=200, **extra):
         g.machine_recipe(id, 'reacting', items=items, fluids=fluids, out=out, fluids_out=fluids_out, heat=heat, duration=duration, **extra)
 
-    react('sulfur_dioxide', ['#c:dusts/sulfur'], [('oxygen', 500)], fluids_out=[('sulfur_dioxide', 500)], duration=100)
-    react('sulfur_dioxide_from_air', ['#c:dusts/sulfur'], [('air', 1000)], fluids_out=[('sulfur_dioxide', 500), ('nitrogen', 750)])
+    react('sulfur_dioxide', ['#dusts/sulfur'], [('oxygen', 500)], fluids_out=[('sulfur_dioxide', 500)], duration=100)
+    react('sulfur_dioxide_from_air', ['#dusts/sulfur'], [('air', 1000)], fluids_out=[('sulfur_dioxide', 500), ('nitrogen', 750)])
     react('sulfuric_acid_lead_chamber', fluids=[('sulfur_dioxide', 500), ('air', 1000), (WATER, 500)], fluids_out=[('sulfuric_acid', 250)],
-          catalyst='#c:plates/lead', duration=600)
-    react('sulfuric_acid', fluids=[('sulfur_dioxide', 500), ('oxygen', 250), (WATER, 500)], fluids_out=[('sulfuric_acid', 500)], catalyst='#c:dusts/vanadium',
+          catalyst='#plates/lead', duration=600)
+    react('sulfuric_acid', fluids=[('sulfur_dioxide', 500), ('oxygen', 250), (WATER, 500)], fluids_out=[('sulfuric_acid', 500)], catalyst='#dusts/vanadium',
           heat='heated')
     react('hydrochloric_acid', fluids=[('hydrogen', 250), ('chlorine', 250), (WATER, 250)], fluids_out=[('hydrochloric_acid', 500)])
     react('hydrochloric_acid_from_halite', [('#atomworks:minerals/halite', 2)], [('sulfuric_acid', 250)], ['sodium_dust'], [('hydrochloric_acid', 500)], 'heated')
     react('hydrofluoric_acid', ['#atomworks:minerals/fluorite'], [('sulfuric_acid', 250)], [('calcium_dust', 1, 0.75)], [('hydrofluoric_acid', 500)], 'heated')
-    react('ammonia', fluids=[('nitrogen', 250), ('hydrogen', 750)], fluids_out=[('ammonia', 500)], catalyst='#c:dusts/iron', heat='heated', duration=300)
-    react('ammonia_with_ruthenium', fluids=[('nitrogen', 250), ('hydrogen', 750)], fluids_out=[('ammonia', 500)], catalyst='#c:dusts/ruthenium')
-    react('nitric_acid', fluids=[('ammonia', 250), ('oxygen', 500)], fluids_out=[('nitric_acid', 250), (WATER, 250)], catalyst='#c:dusts/platinum', heat='heated')
-    react('nitric_acid_with_rhodium', fluids=[('ammonia', 250), ('oxygen', 500)], fluids_out=[('nitric_acid', 250), (WATER, 250)], catalyst='#c:dusts/rhodium',
+    react('ammonia', fluids=[('nitrogen', 250), ('hydrogen', 750)], fluids_out=[('ammonia', 500)], catalyst='#dusts/iron', heat='heated', duration=300)
+    react('ammonia_with_ruthenium', fluids=[('nitrogen', 250), ('hydrogen', 750)], fluids_out=[('ammonia', 500)], catalyst='#dusts/ruthenium')
+    react('nitric_acid', fluids=[('ammonia', 250), ('oxygen', 500)], fluids_out=[('nitric_acid', 250), (WATER, 250)], catalyst='#dusts/platinum', heat='heated')
+    react('nitric_acid_with_rhodium', fluids=[('ammonia', 250), ('oxygen', 500)], fluids_out=[('nitric_acid', 250), (WATER, 250)], catalyst='#dusts/rhodium',
           heat='heated', duration=100)
     react('aqua_regia', fluids=[('nitric_acid', 100), ('hydrochloric_acid', 300)], fluids_out=[('aqua_regia', 400)], duration=100)
     react('bromine', fluids=[('bittern', 500), ('chlorine', 100)], out=[('iodine_dust', 1, 0.4)], fluids_out=[('bromine', 100), ('brine', 400)])
-    react('molten_salt', [('#c:dusts/lithium', 2), '#c:dusts/beryllium'], [('hydrofluoric_acid', 500)], fluids_out=[('molten_salt', 2000)], heat='heated')
-    react('beryllium_from_emerald', ['#c:gems/emerald'], [('sulfuric_acid', 250)], ['beryllium_dust', 'alumina'], heat='heated')
+    react('molten_salt', [('#dusts/lithium', 2), '#dusts/beryllium'], [('hydrofluoric_acid', 500)], fluids_out=[('molten_salt', 2000)], heat='heated')
+    react('beryllium_from_emerald', ['#gems/emerald'], [('sulfuric_acid', 250)], ['beryllium_dust', 'alumina'], heat='heated')
 
     react('carbon_dioxide', ['#minecraft:coals'], [('oxygen', 500)], fluids_out=[('carbon_dioxide', 500)], duration=100)
     react('quicklime', ['#atomworks:carbonates'], out=['calcium_dust'], fluids_out=[('carbon_dioxide', 250)], heat='heated')
-    react('steam_reforming', fluids=[('methane', 250), (WATER, 500)], fluids_out=[('hydrogen', 1000), ('carbon_dioxide', 250)], catalyst='#c:dusts/nickel',
+    react('steam_reforming', fluids=[('methane', 250), (WATER, 500)], fluids_out=[('hydrogen', 1000), ('carbon_dioxide', 250)], catalyst='#dusts/nickel',
           heat='heated')
-    react('methane', fluids=[('carbon_dioxide', 250), ('hydrogen', 1000)], fluids_out=[('methane', 250), (WATER, 500)], catalyst='#c:dusts/nickel')
-    react('methane_pyrolysis', fluids=[('methane', 250)], out=['graphite_dust'], fluids_out=[('hydrogen', 500)], catalyst='#c:dusts/cobalt', heat='superheated')
-    react('hydrogen_recombiner', fluids=[('hydrogen', 250), ('oxygen', 125)], fluids_out=[(WATER, 250)], catalyst='#c:dusts/palladium', duration=60)
+    react('methane', fluids=[('carbon_dioxide', 250), ('hydrogen', 1000)], fluids_out=[('methane', 250), (WATER, 500)], catalyst='#dusts/nickel')
+    react('methane_pyrolysis', fluids=[('methane', 250)], out=['graphite_dust'], fluids_out=[('hydrogen', 500)], catalyst='#dusts/cobalt', heat='superheated')
+    react('hydrogen_recombiner', fluids=[('hydrogen', 250), ('oxygen', 125)], fluids_out=[(WATER, 250)], catalyst='#dusts/palladium', duration=60)
 
     react('polymer_resin', fluids=[('methane', 500), ('ammonia', 250), ('oxygen', 500)], fluids_out=[('polymer_resin', 500), (WATER, 500)],
-          catalyst='#c:dusts/bismuth', heat='heated', duration=300)
-    react('flame_retardant_polymer', ['#c:dusts/antimony'], [('polymer_resin', 1000), ('bromine', 50)], [('polymer_sheet', 6)])
+          catalyst='#dusts/bismuth', heat='heated', duration=300)
+    react('flame_retardant_polymer', ['#dusts/antimony'], [('polymer_resin', 1000), ('bromine', 50)], [('polymer_sheet', 6)])
     react('carbon_fiber', ['polymer_sheet'], [('nitrogen', 125)], ['carbon_fiber'], heat='superheated')
     g.create_recipe('polymer_sheet', 'compacting', fluids=[('polymer_resin', 250)], out=['polymer_sheet'])
 
-    react('chlorosilane', ['#c:dusts/silicon'], [('hydrochloric_acid', 750)], fluids_out=[('chlorosilane', 500), ('hydrogen', 250)], catalyst='#c:dusts/copper',
+    react('chlorosilane', ['#dusts/silicon'], [('hydrochloric_acid', 750)], fluids_out=[('chlorosilane', 500), ('hydrogen', 250)], catalyst='#dusts/copper',
           heat='heated')
     react('silicon', fluids=[('chlorosilane', 500), ('hydrogen', 250)], out=['silicon'], fluids_out=[('hydrochloric_acid', 750)], heat='superheated', duration=300)
 
     react('fertilizer', ['#atomworks:minerals/apatite', '#atomworks:minerals/sylvite'], [('ammonia', 250), ('carbon_dioxide', 125)], [('fertilizer', 8)])
-    react('gunpowder', ['#c:dusts/potassium', '#c:dusts/sulfur', '#minecraft:coals'], [('nitric_acid', 100)], [('minecraft:gunpowder', 6)])
+    react('gunpowder', ['#dusts/potassium', '#dusts/sulfur', '#minecraft:coals'], [('nitric_acid', 100)], [('minecraft:gunpowder', 6)])
     react('paper', ['#minecraft:logs', 'caustic_soda'], [(WATER, 500)], [('minecraft:paper', 12)], heat='heated')
-    g.tag('item', 'carbonates', 'minecraft:calcite', 'minecraft:dripstone_block', 'create:limestone')
+    g.tag('items', 'carbonates', 'minecraft:calcite', 'minecraft:dripstone_block', 'create:limestone')
     g.lang('tag.item.atomworks.carbonates', 'Carbonate Rocks')
 
 
@@ -108,9 +108,9 @@ def turbine_fuels(g):
 
 def vanilla_extras(g):
     for metal, color in PIGMENTS.items():
-        g.create_recipe(metal + '_pigment', 'milling', ['#c:dusts/' + metal], out=[('minecraft:%s_dye' % color, 4)], time=100)
-    g.create_recipe('bone_meal', 'mixing', ['#c:dusts/calcium', '#c:dusts/phosphorus'], out=[('minecraft:bone_meal', 6)])
-    g.create_recipe('slag_concrete', 'mixing', ['slag', ('#minecraft:sand', 4), ('#c:gravels', 4)], out=[('minecraft:light_gray_concrete_powder', 12)])
+        g.create_recipe(metal + '_pigment', 'milling', ['#dusts/' + metal], out=[('minecraft:%s_dye' % color, 4)], time=100)
+    g.create_recipe('bone_meal', 'mixing', ['#dusts/calcium', '#dusts/phosphorus'], out=[('minecraft:bone_meal', 6)])
+    g.create_recipe('slag_concrete', 'mixing', ['slag', ('#minecraft:sand', 4), ('#gravels', 4)], out=[('minecraft:light_gray_concrete_powder', 12)])
     g.create_recipe('packed_ice', 'mixing', fluids=[(WATER, 1000), ('liquid_nitrogen', 100)], out=['minecraft:packed_ice'])
     g.create_recipe('blue_ice', 'filling', ['minecraft:packed_ice'], [('liquid_nitrogen', 500)], out=['minecraft:blue_ice'])
     g.create_recipe('obsidian', 'mixing', fluids=[('minecraft:lava', 1000), ('liquid_nitrogen', 100)], out=['minecraft:obsidian'])

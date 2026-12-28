@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/vanadium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:vanadium_dust"
+    }
+  ],
+  "processingTime": 200
+}

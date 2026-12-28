@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:osmium_ingot",
+    {
+      "id": "#forge:ingots/osmium",
+      "required": false
+    },
+    {
+      "id": "#c:osmium_ingots",
+      "required": false
+    }
+  ]
+}

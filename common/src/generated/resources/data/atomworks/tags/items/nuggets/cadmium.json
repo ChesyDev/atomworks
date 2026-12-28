@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:cadmium_nugget",
+    {
+      "id": "#forge:nuggets/cadmium",
+      "required": false
+    },
+    {
+      "id": "#c:cadmium_nuggets",
+      "required": false
+    }
+  ]
+}

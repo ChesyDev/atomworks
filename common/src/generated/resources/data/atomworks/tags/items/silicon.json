@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:silicon",
+    {
+      "id": "#forge:silicon",
+      "required": false
+    },
+    {
+      "id": "#c:silicon",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/samarium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:samarium_nugget",
+    "count": 9
+  }
+}

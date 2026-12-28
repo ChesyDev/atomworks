@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/scandium",
-    "#c:nuggets/scandium",
-    "#c:dusts/scandium",
-    "#c:storage_blocks/scandium"
-  ]
-}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:vanadium_nugget",
+    {
+      "id": "#forge:nuggets/vanadium",
+      "required": false
+    },
+    {
+      "id": "#c:vanadium_nuggets",
+      "required": false
+    }
+  ]
+}

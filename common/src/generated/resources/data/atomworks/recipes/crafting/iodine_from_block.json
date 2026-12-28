@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:storage_blocks/iodine"
+    }
+  ],
+  "result": {
+    "item": "atomworks:iodine",
+    "count": 9
+  }
+}

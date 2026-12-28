@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/barite"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:barium_dust"
+    },
+    {
+      "item": "atomworks:sulfur_dust",
+      "chance": 0.3
+    },
+    {
+      "item": "atomworks:strontium_dust",
+      "chance": 0.2
+    }
+  ],
+  "processingTime": 300
+}

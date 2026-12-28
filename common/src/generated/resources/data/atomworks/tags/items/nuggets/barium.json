@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:barium_nugget",
+    {
+      "id": "#forge:nuggets/barium",
+      "required": false
+    },
+    {
+      "id": "#c:barium_nuggets",
+      "required": false
+    }
+  ]
+}

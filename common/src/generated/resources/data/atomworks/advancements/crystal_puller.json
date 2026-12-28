@@ -1,0 +1,28 @@
+{
+  "parent": "atomworks:arc_furnace",
+  "display": {
+    "icon": {
+      "item": "atomworks:crystal_puller"
+    },
+    "title": {
+      "translate": "advancement.atomworks.crystal_puller"
+    },
+    "description": {
+      "translate": "advancement.atomworks.crystal_puller.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:crystal_puller"
+          }
+        ]
+      }
+    }
+  }
+}

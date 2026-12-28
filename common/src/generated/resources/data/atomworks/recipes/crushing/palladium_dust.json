@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/palladium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:palladium_dust"
+    }
+  ],
+  "processingTime": 200
+}

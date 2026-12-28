@@ -1,0 +1,23 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:slag"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:gravel"
+    },
+    {
+      "item": "minecraft:iron_nugget",
+      "count": 2,
+      "chance": 0.5
+    },
+    {
+      "item": "atomworks:calcium_dust",
+      "chance": 0.1
+    }
+  ],
+  "processingTime": 250
+}

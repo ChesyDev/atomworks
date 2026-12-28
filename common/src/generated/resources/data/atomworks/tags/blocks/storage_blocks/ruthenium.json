@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:ruthenium_block",
+    {
+      "id": "#forge:storage_blocks/ruthenium",
+      "required": false
+    },
+    {
+      "id": "#c:ruthenium_blocks",
+      "required": false
+    }
+  ]
+}

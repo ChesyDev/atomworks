@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:tantalum_dust",
+    {
+      "id": "#forge:dusts/tantalum",
+      "required": false
+    },
+    {
+      "id": "#c:tantalum_dusts",
+      "required": false
+    }
+  ]
+}

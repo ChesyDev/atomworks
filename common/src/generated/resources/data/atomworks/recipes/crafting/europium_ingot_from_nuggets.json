@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:nuggets/europium"
+    }
+  },
+  "result": {
+    "item": "atomworks:europium_ingot",
+    "count": 1
+  }
+}

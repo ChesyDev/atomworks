@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:tellurium_block",
+    {
+      "id": "#forge:storage_blocks/tellurium",
+      "required": false
+    },
+    {
+      "id": "#c:tellurium_blocks",
+      "required": false
+    }
+  ]
+}

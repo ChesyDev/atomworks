@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:manganese_ingot",
+    {
+      "id": "#forge:ingots/manganese",
+      "required": false
+    },
+    {
+      "id": "#c:manganese_ingots",
+      "required": false
+    }
+  ]
+}

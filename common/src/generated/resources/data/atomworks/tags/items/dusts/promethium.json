@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:promethium_dust",
+    {
+      "id": "#forge:dusts/promethium",
+      "required": false
+    },
+    {
+      "id": "#c:promethium_dusts",
+      "required": false
+    }
+  ]
+}

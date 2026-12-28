@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/borax"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:boron_dust"
+    },
+    {
+      "item": "atomworks:boron_dust",
+      "chance": 0.5
+    },
+    {
+      "item": "atomworks:sodium_dust",
+      "chance": 0.3
+    }
+  ],
+  "processingTime": 300
+}

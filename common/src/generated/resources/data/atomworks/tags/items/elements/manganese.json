@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/manganese",
+    "#atomworks:nuggets/manganese",
+    "#atomworks:dusts/manganese",
+    "#atomworks:storage_blocks/manganese"
+  ]
+}

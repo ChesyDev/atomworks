@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:zircon_ore",
+    {
+      "id": "#forge:ores/zircon",
+      "required": false
+    },
+    {
+      "id": "#c:zircon_ores",
+      "required": false
+    },
+    "atomworks:deepslate_zircon_ore"
+  ]
+}

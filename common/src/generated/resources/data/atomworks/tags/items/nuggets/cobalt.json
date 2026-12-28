@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:cobalt_nugget",
+    {
+      "id": "#forge:nuggets/cobalt",
+      "required": false
+    },
+    {
+      "id": "#c:cobalt_nuggets",
+      "required": false
+    }
+  ]
+}

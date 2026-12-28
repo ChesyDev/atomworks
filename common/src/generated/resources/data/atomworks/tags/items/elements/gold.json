@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:dusts/gold",
+    "#atomworks:ingots/gold",
+    "#atomworks:nuggets/gold",
+    "#atomworks:storage_blocks/gold",
+    "#atomworks:plates/gold"
+  ]
+}

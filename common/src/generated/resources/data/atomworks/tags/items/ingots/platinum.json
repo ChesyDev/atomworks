@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:platinum_ingot",
+    {
+      "id": "#forge:ingots/platinum",
+      "required": false
+    },
+    {
+      "id": "#c:platinum_ingots",
+      "required": false
+    }
+  ]
+}

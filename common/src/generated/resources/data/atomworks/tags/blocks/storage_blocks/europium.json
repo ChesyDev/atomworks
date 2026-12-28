@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:europium_block",
+    {
+      "id": "#forge:storage_blocks/europium",
+      "required": false
+    },
+    {
+      "id": "#c:europium_blocks",
+      "required": false
+    }
+  ]
+}

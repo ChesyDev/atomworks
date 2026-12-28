@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:silicon_dust",
+    {
+      "id": "#forge:dusts/silicon",
+      "required": false
+    },
+    {
+      "id": "#c:silicon_dusts",
+      "required": false
+    }
+  ]
+}

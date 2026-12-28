@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "atomworks:titanium_helmet",
+      "required": false
+    },
+    {
+      "id": "atomworks:titanium_chestplate",
+      "required": false
+    },
+    {
+      "id": "atomworks:titanium_leggings",
+      "required": false
+    },
+    {
+      "id": "atomworks:titanium_boots",
+      "required": false
+    },
+    {
+      "id": "atomworks:hazmat_helmet",
+      "required": false
+    },
+    {
+      "id": "atomworks:hazmat_chestplate",
+      "required": false
+    },
+    {
+      "id": "atomworks:hazmat_leggings",
+      "required": false
+    },
+    {
+      "id": "atomworks:hazmat_boots",
+      "required": false
+    }
+  ]
+}

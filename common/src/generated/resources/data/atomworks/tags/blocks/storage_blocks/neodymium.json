@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:neodymium_block",
+    {
+      "id": "#forge:storage_blocks/neodymium",
+      "required": false
+    },
+    {
+      "id": "#c:neodymium_blocks",
+      "required": false
+    }
+  ]
+}

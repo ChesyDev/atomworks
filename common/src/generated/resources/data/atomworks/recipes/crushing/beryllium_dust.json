@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/beryllium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:beryllium_dust"
+    }
+  ],
+  "processingTime": 200
+}

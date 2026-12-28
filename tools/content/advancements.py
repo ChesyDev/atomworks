@@ -8,12 +8,12 @@ TRAPPED = [e['id'] for e in ELEMENTS if e['kind'] == 'trapped']
 
 def has(*items):
     """All of these items in the inventory at once. Tags start with #."""
-    return {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': '#' + rl(i[1:]) if i.startswith('#') else rl(i)} for i in items]}}
+    return {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'tag': rl(i[1:])} if i.startswith('#') else {'items': [rl(i)]} for i in items]}}
 
 
 def has_fluid(fluid):
     """Any container that holds this fluid, the amount does not matter."""
-    return {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'predicates': {'atomworks:contains_fluid': {'fluid': rl(fluid)}}}]}}
+    return {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'nbt': '{Fluid:{Id:"%s"}}' % rl(fluid)}]}}
 
 
 def placed(block):
@@ -25,7 +25,7 @@ def found(count):
 
 
 def canister(fluid):
-    return {'id': 'atomworks:canister', 'components': {'atomworks:fluid_contents': {'id': rl(fluid), 'amount': 2000}}}
+    return {'item': 'atomworks:canister', 'nbt': '{Fluid:{Id:"%s",Amount:2000}}' % rl(fluid)}
 
 
 def entry(g, id, parent, icon, title, text, criteria, frame='task', any_of=False, xp=0):
@@ -35,7 +35,7 @@ def entry(g, id, parent, icon, title, text, criteria, frame='task', any_of=False
     key = 'advancement.atomworks.' + id
     g.lang(key, title)
     g.lang(key + '.text', text)
-    display = {'icon': icon if isinstance(icon, dict) else {'id': rl(icon)}, 'title': {'translate': key}, 'description': {'translate': key + '.text'}, 'frame': frame}
+    display = {'icon': icon if isinstance(icon, dict) else {'item': rl(icon)}, 'title': {'translate': key}, 'description': {'translate': key + '.text'}, 'frame': frame}
     data = {'display': display, 'criteria': criteria}
     if parent:
         data = {'parent': rl(parent), **data}
@@ -45,7 +45,7 @@ def entry(g, id, parent, icon, title, text, criteria, frame='task', any_of=False
         data['requirements'] = [list(criteria)]
     if xp:
         data['rewards'] = {'experience': xp}
-    g.data('advancement/' + id, data)
+    g.data('advancements/' + id, data)
 
 
 def discovery(g):
@@ -53,8 +53,8 @@ def discovery(g):
     criteria = {}
     for e in ELEMENTS:
         criteria[e['id']] = has_fluid(e['id']) if e['kind'] == 'fluid' else has('#elements/' + e['id'])
-    g.data('advancement/elements', {'criteria': criteria})
-    g.data('advancement/elements_visible', {'parent': 'atomworks:elements', 'criteria': {'always': {'trigger': 'minecraft:tick'}}})
+    g.data('advancements/elements', {'criteria': criteria})
+    g.data('advancements/elements_visible', {'parent': 'atomworks:elements', 'criteria': {'always': {'trigger': 'minecraft:tick'}}})
 
 
 def build(g):

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:thorium_ingot",
+    {
+      "id": "#forge:ingots/thorium",
+      "required": false
+    },
+    {
+      "id": "#c:thorium_ingots",
+      "required": false
+    }
+  ]
+}

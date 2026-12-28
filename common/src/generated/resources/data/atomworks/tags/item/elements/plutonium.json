@@ -1,8 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/plutonium",
-    "#c:nuggets/plutonium",
-    "#c:dusts/plutonium"
-  ]
-}

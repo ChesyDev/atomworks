@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:cinnabar",
+    {
+      "id": "#forge:gems/cinnabar",
+      "required": false
+    },
+    {
+      "id": "#c:cinnabar_gems",
+      "required": false
+    }
+  ]
+}

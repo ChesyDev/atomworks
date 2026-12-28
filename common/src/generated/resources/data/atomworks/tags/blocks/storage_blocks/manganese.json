@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:manganese_block",
+    {
+      "id": "#forge:storage_blocks/manganese",
+      "required": false
+    },
+    {
+      "id": "#c:manganese_blocks",
+      "required": false
+    }
+  ]
+}

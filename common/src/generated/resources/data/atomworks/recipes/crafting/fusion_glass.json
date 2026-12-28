@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GAG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "atomworks:lead_glass"
+    },
+    "A": {
+      "item": "atomworks:alumina"
+    }
+  },
+  "result": {
+    "item": "atomworks:fusion_glass",
+    "count": 4
+  }
+}

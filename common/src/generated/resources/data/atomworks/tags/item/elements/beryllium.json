@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/beryllium",
-    "#c:nuggets/beryllium",
-    "#c:dusts/beryllium",
-    "#c:storage_blocks/beryllium"
-  ]
-}

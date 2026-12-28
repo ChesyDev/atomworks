@@ -577,12 +577,12 @@ def structures(g):
     """Empty room for the game tests and a loose reactor for /place template atomworks:fusion_reactor."""
     size = 13
     room = Structure(size, 8, size).fill(0, 0, 0, size - 1, 0, size - 1, 'minecraft:smooth_stone').fill(0, 1, 0, size - 1, 7, size - 1, 'minecraft:air')
-    g.binary('data/atomworks/structure/fusion_room.nbt', room.bytes())
+    g.binary('data/atomworks/structures/fusion_room.nbt', room.bytes())
     kit = Structure(9, 3, 9)
     for (x, y, z), key, _ in pattern():
         state = {'K': ('atomworks:fusion_controller', {'facing': 'north', 'formed': 'false'}), ' ': 'minecraft:air'}.get(key) or 'atomworks:' + KINDS[key]
         kit.set(x + 4, y, z + 4, state)
-    g.binary('data/atomworks/structure/fusion_reactor.nbt', kit.bytes())
+    g.binary('data/atomworks/structures/fusion_reactor.nbt', kit.bytes())
 
 
 def build(g):

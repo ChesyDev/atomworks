@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/tantalum"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:tantalum_dust"
+    }
+  ],
+  "processingTime": 200
+}

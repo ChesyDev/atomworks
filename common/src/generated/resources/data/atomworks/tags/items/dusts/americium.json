@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:americium_dust",
+    {
+      "id": "#forge:dusts/americium",
+      "required": false
+    },
+    {
+      "id": "#c:americium_dusts",
+      "required": false
+    }
+  ]
+}

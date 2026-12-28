@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/protactinium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:enriched_uranium"
+    }
+  ],
+  "duration": 72000,
+  "energy": 512,
+  "speed": 16
+}

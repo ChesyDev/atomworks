@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:cadmium_ingot",
+    {
+      "id": "#forge:ingots/cadmium",
+      "required": false
+    },
+    {
+      "id": "#c:cadmium_ingots",
+      "required": false
+    }
+  ]
+}

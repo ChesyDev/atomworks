@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/lutetium",
+    "#atomworks:nuggets/lutetium",
+    "#atomworks:dusts/lutetium",
+    "#atomworks:storage_blocks/lutetium"
+  ]
+}

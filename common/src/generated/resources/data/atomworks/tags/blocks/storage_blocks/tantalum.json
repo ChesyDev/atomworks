@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:tantalum_block",
+    {
+      "id": "#forge:storage_blocks/tantalum",
+      "required": false
+    },
+    {
+      "id": "#c:tantalum_blocks",
+      "required": false
+    }
+  ]
+}

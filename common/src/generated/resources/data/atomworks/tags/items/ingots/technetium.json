@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:technetium_ingot",
+    {
+      "id": "#forge:ingots/technetium",
+      "required": false
+    },
+    {
+      "id": "#c:technetium_ingots",
+      "required": false
+    }
+  ]
+}

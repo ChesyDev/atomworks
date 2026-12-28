@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/tin",
+    "#atomworks:nuggets/tin",
+    "#atomworks:dusts/tin",
+    "#atomworks:plates/tin",
+    "#atomworks:storage_blocks/tin"
+  ]
+}

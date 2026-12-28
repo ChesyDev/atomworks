@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/dysprosium",
+    "#atomworks:nuggets/dysprosium",
+    "#atomworks:dusts/dysprosium",
+    "#atomworks:storage_blocks/dysprosium"
+  ]
+}

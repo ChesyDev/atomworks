@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:gallium_nugget",
+    {
+      "id": "#forge:nuggets/gallium",
+      "required": false
+    },
+    {
+      "id": "#c:gallium_nuggets",
+      "required": false
+    }
+  ]
+}

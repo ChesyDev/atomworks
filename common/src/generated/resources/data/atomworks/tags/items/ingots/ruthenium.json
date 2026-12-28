@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:ruthenium_ingot",
+    {
+      "id": "#forge:ingots/ruthenium",
+      "required": false
+    },
+    {
+      "id": "#c:ruthenium_ingots",
+      "required": false
+    }
+  ]
+}

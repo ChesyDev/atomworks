@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:nuggets/actinium"
+    }
+  },
+  "result": {
+    "item": "atomworks:actinium_ingot",
+    "count": 1
+  }
+}

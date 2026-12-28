@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/nickel"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:nickel_plate"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:strontium_ingot",
+    {
+      "id": "#forge:ingots/strontium",
+      "required": false
+    },
+    {
+      "id": "#c:strontium_ingots",
+      "required": false
+    }
+  ]
+}

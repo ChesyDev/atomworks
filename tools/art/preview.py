@@ -159,7 +159,7 @@ def quads(id):
     for e in model['elements'] or ():
         a, b = np.array(e['from'], dtype=float), np.array(e['to'], dtype=float)
         matrix, origin = element_transform(e.get('rotation'))
-        light = e.get('neoforge_data', e.get('forge_data', {})).get('block_light', 0)
+        light = e.get('forge_data', {}).get('block_light', 0)
         for face, f in e['faces'].items():
             name = f['texture']
             seen = 0
@@ -176,7 +176,7 @@ def quads(id):
             uv = np.array([ring[(i + shift) % 4] for i in range(4)]) * (w / 16, h / 16)
             normal = matrix @ np.array(NORMAL[face], dtype=float)
             shade = None if e.get('shade') is False else 0
-            glow = max(light, f.get('neoforge_data', {}).get('block_light', 0)) >= 12
+            glow = max(light, f.get('forge_data', {}).get('block_light', 0)) >= 12
             result.append((points, uv, texture, shade, glow, normal, layer))
     return result
 

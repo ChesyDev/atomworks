@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/gold"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:gold_dust"
+    }
+  ],
+  "processingTime": 200
+}

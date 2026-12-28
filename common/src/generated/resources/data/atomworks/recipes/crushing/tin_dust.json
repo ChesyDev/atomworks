@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/tin"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:tin_dust"
+    }
+  ],
+  "processingTime": 200
+}

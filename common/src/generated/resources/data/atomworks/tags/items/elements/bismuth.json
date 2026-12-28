@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/bismuth",
+    "#atomworks:nuggets/bismuth",
+    "#atomworks:dusts/bismuth",
+    "#atomworks:storage_blocks/bismuth"
+  ]
+}

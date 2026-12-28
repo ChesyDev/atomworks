@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/potassium",
+    "#atomworks:nuggets/potassium",
+    "#atomworks:dusts/potassium",
+    "#atomworks:storage_blocks/potassium"
+  ]
+}

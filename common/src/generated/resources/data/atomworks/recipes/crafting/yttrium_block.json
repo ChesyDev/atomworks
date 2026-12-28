@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:ingots/yttrium"
+    }
+  },
+  "result": {
+    "item": "atomworks:yttrium_block",
+    "count": 1
+  }
+}

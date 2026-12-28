@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:collision",
+  "ingredients": [
+    {
+      "tag": "atomworks:nuggets/californium"
+    },
+    {
+      "tag": "atomworks:dusts/calcium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:oganesson_ion_trap",
+      "chance": 0.2
+    }
+  ],
+  "duration": 400,
+  "energy": 250,
+  "container": {
+    "item": "atomworks:empty_ion_trap"
+  }
+}

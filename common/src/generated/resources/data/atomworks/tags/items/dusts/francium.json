@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:francium_dust",
+    {
+      "id": "#forge:dusts/francium",
+      "required": false
+    },
+    {
+      "id": "#c:francium_dusts",
+      "required": false
+    }
+  ]
+}

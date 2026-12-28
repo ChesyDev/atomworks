@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:barite_ore",
+    {
+      "id": "#forge:ores/barite",
+      "required": false
+    },
+    {
+      "id": "#c:barite_ores",
+      "required": false
+    },
+    "atomworks:deepslate_barite_ore"
+  ]
+}

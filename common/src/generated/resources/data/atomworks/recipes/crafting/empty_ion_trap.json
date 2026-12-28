@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "MCM",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "tag": "atomworks:plates/gold"
+    },
+    "M": {
+      "item": "atomworks:samarium_magnet"
+    },
+    "C": {
+      "item": "atomworks:basic_circuit"
+    }
+  },
+  "result": {
+    "item": "atomworks:empty_ion_trap",
+    "count": 2
+  }
+}

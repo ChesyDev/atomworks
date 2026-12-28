@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:magnesium_nugget",
+    {
+      "id": "#forge:nuggets/magnesium",
+      "required": false
+    },
+    {
+      "id": "#c:magnesium_nuggets",
+      "required": false
+    }
+  ]
+}

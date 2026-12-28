@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:ruthenium_dust",
+    {
+      "id": "#forge:dusts/ruthenium",
+      "required": false
+    },
+    {
+      "id": "#c:ruthenium_dusts",
+      "required": false
+    }
+  ]
+}

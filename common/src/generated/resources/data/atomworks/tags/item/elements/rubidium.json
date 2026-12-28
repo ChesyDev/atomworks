@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/rubidium",
-    "#c:nuggets/rubidium",
-    "#c:dusts/rubidium",
-    "#c:storage_blocks/rubidium"
-  ]
-}

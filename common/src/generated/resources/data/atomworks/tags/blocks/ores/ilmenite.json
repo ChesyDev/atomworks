@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:ilmenite_ore",
+    {
+      "id": "#forge:ores/ilmenite",
+      "required": false
+    },
+    {
+      "id": "#c:ilmenite_ores",
+      "required": false
+    },
+    "atomworks:deepslate_ilmenite_ore"
+  ]
+}

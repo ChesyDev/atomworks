@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:potassium_block",
+    {
+      "id": "#forge:storage_blocks/potassium",
+      "required": false
+    },
+    {
+      "id": "#c:potassium_blocks",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/galena"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:lead_dust"
+    },
+    {
+      "item": "atomworks:lead_dust",
+      "chance": 0.3
+    },
+    {
+      "item": "atomworks:silver_dust",
+      "chance": 0.08
+    },
+    {
+      "item": "atomworks:bismuth_dust",
+      "chance": 0.06
+    },
+    {
+      "item": "atomworks:thallium_dust",
+      "chance": 0.02
+    }
+  ],
+  "processingTime": 300
+}

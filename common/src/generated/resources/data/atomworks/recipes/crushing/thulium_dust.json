@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/thulium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:thulium_dust"
+    }
+  ],
+  "processingTime": 200
+}

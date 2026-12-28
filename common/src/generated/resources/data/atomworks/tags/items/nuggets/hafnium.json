@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:hafnium_nugget",
+    {
+      "id": "#forge:nuggets/hafnium",
+      "required": false
+    },
+    {
+      "id": "#c:hafnium_nuggets",
+      "required": false
+    }
+  ]
+}

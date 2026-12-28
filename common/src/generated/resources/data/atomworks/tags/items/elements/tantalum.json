@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/tantalum",
+    "#atomworks:nuggets/tantalum",
+    "#atomworks:dusts/tantalum",
+    "#atomworks:plates/tantalum",
+    "#atomworks:storage_blocks/tantalum"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:titanium_block",
+    {
+      "id": "#forge:storage_blocks/titanium",
+      "required": false
+    },
+    {
+      "id": "#c:titanium_blocks",
+      "required": false
+    }
+  ]
+}

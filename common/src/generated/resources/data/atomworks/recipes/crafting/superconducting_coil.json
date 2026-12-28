@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "WSW",
+    "WWW"
+  ],
+  "key": {
+    "W": {
+      "item": "atomworks:superconducting_wire"
+    },
+    "S": {
+      "tag": "atomworks:ingots/stainless_steel"
+    }
+  },
+  "result": {
+    "item": "atomworks:superconducting_coil",
+    "count": 1
+  }
+}

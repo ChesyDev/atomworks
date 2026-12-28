@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:platinum_nugget",
+    {
+      "id": "#forge:nuggets/platinum",
+      "required": false
+    },
+    {
+      "id": "#c:platinum_nuggets",
+      "required": false
+    }
+  ]
+}

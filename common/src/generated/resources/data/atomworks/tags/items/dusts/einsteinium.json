@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:einsteinium_dust",
+    {
+      "id": "#forge:dusts/einsteinium",
+      "required": false
+    },
+    {
+      "id": "#c:einsteinium_dusts",
+      "required": false
+    }
+  ]
+}

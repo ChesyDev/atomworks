@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:iridium_block",
+    {
+      "id": "#forge:storage_blocks/iridium",
+      "required": false
+    },
+    {
+      "id": "#c:iridium_blocks",
+      "required": false
+    }
+  ]
+}

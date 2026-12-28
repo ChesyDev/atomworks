@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/thallium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:thallium_nugget",
+    "count": 9
+  }
+}

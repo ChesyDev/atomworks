@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:dusts/copper",
+    "#atomworks:ingots/copper",
+    "#atomworks:nuggets/copper",
+    "#atomworks:storage_blocks/copper",
+    "#atomworks:plates/copper"
+  ]
+}

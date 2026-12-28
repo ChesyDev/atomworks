@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:beryllium_block",
+    {
+      "id": "#forge:storage_blocks/beryllium",
+      "required": false
+    },
+    {
+      "id": "#c:beryllium_blocks",
+      "required": false
+    }
+  ]
+}

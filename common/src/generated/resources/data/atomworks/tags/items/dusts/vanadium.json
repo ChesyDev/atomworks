@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:vanadium_dust",
+    {
+      "id": "#forge:dusts/vanadium",
+      "required": false
+    },
+    {
+      "id": "#c:vanadium_dusts",
+      "required": false
+    }
+  ]
+}

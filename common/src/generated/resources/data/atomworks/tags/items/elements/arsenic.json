@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:arsenic",
+    "#atomworks:dusts/arsenic",
+    "#atomworks:storage_blocks/arsenic"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/tantalum",
+      "count": 4
+    },
+    {
+      "tag": "atomworks:ingots/sodium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:argon",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:tantalum_ingot",
+      "count": 4
+    }
+  ],
+  "duration": 400
+}

@@ -107,4 +107,4 @@ class Structure:
             if nbt:
                 block['nbt'] = nbt
             blocks.append(block)
-        return dump({'size': list(self.size), 'entities': [], 'blocks': blocks, 'palette': palette, 'DataVersion': 3955})
+        return dump({'size': list(self.size), 'entities': [], 'blocks': blocks, 'palette': palette, 'DataVersion': 3465})

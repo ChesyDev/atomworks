@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/berkelium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:berkelium_nugget",
+    "count": 9
+  }
+}

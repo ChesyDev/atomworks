@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:iridium_ingot",
+    {
+      "id": "#forge:ingots/iridium",
+      "required": false
+    },
+    {
+      "id": "#c:iridium_ingots",
+      "required": false
+    }
+  ]
+}

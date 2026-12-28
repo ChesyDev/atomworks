@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:technetium_block",
+    {
+      "id": "#forge:storage_blocks/technetium",
+      "required": false
+    },
+    {
+      "id": "#c:technetium_blocks",
+      "required": false
+    }
+  ]
+}

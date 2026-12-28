@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/cesium",
+    "#atomworks:nuggets/cesium",
+    "#atomworks:dusts/cesium",
+    "#atomworks:storage_blocks/cesium"
+  ]
+}

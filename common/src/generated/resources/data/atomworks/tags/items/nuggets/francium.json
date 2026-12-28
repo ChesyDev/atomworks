@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:francium_nugget",
+    {
+      "id": "#forge:nuggets/francium",
+      "required": false
+    },
+    {
+      "id": "#c:francium_nuggets",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/halite"
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 40500
+    }
+  ],
+  "results": [
+    {
+      "fluid": "atomworks:brine",
+      "amount": 40500
+    }
+  ]
+}

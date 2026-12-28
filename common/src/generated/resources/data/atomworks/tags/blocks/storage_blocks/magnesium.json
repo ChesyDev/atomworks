@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:magnesium_block",
+    {
+      "id": "#forge:storage_blocks/magnesium",
+      "required": false
+    },
+    {
+      "id": "#c:magnesium_blocks",
+      "required": false
+    }
+  ]
+}

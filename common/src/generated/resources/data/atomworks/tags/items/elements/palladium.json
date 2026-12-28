@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/palladium",
+    "#atomworks:nuggets/palladium",
+    "#atomworks:dusts/palladium",
+    "#atomworks:storage_blocks/palladium"
+  ]
+}

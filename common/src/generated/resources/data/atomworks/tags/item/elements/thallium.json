@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/thallium",
-    "#c:nuggets/thallium",
-    "#c:dusts/thallium",
-    "#c:storage_blocks/thallium"
-  ]
-}

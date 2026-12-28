@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:europium_dust",
+    {
+      "id": "#forge:dusts/europium",
+      "required": false
+    },
+    {
+      "id": "#c:europium_dusts",
+      "required": false
+    }
+  ]
+}

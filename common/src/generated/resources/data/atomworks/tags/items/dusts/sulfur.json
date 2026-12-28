@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:sulfur_dust",
+    {
+      "id": "#forge:dusts/sulfur",
+      "required": false
+    },
+    {
+      "id": "#c:sulfur_dusts",
+      "required": false
+    }
+  ]
+}

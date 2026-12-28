@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:molybdenum_nugget",
+    {
+      "id": "#forge:nuggets/molybdenum",
+      "required": false
+    },
+    {
+      "id": "#c:molybdenum_nuggets",
+      "required": false
+    }
+  ]
+}

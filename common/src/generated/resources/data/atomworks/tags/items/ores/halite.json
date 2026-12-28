@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:halite_ore",
+    {
+      "id": "#forge:ores/halite",
+      "required": false
+    },
+    {
+      "id": "#c:halite_ores",
+      "required": false
+    },
+    "atomworks:deepslate_halite_ore"
+  ]
+}

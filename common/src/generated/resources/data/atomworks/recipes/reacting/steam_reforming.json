@@ -1,0 +1,28 @@
+{
+  "type": "atomworks:reacting",
+  "catalyst": {
+    "tag": "atomworks:dusts/nickel"
+  },
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:methane",
+      "amount": 250
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:hydrogen",
+      "amount": 1000
+    },
+    {
+      "id": "atomworks:carbon_dioxide",
+      "amount": 250
+    }
+  ],
+  "duration": 200,
+  "heat": "heated"
+}

@@ -32,7 +32,7 @@ public abstract class HumanoidArmorLayerMixin<T extends LivingEntity, M extends 
     }
 
     /** Vanilla only looks for armour textures in its own namespace. */
-    @Inject(method = "getArmorLocation(Lnet/minecraft/world/item/ArmorItem;ZLjava/lang/String;)Lnet/minecraft/resources/ResourceLocation;", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "getArmorLocation(Lnet/minecraft/world/item/ArmorItem;ZLjava/lang/String;)Lnet/minecraft/resources/ResourceLocation;", at = @At("HEAD"), cancellable = true)
     private void atomworks$ownTexture(ArmorItem item, boolean inner, @Nullable String type, CallbackInfoReturnable<ResourceLocation> info) {
         if (item.getMaterial() instanceof SuitMaterial material) {
             info.setReturnValue(material.texture(inner));

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:nickel_block",
+    {
+      "id": "#forge:storage_blocks/nickel",
+      "required": false
+    },
+    {
+      "id": "#c:nickel_blocks",
+      "required": false
+    }
+  ]
+}

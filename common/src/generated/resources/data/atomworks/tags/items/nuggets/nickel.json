@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:nickel_nugget",
+    {
+      "id": "#forge:nuggets/nickel",
+      "required": false
+    },
+    {
+      "id": "#c:nickel_nuggets",
+      "required": false
+    }
+  ]
+}

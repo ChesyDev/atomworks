@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:barium_block",
+    {
+      "id": "#forge:storage_blocks/barium",
+      "required": false
+    },
+    {
+      "id": "#c:barium_blocks",
+      "required": false
+    }
+  ]
+}

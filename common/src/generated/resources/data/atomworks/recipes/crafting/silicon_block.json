@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "atomworks:silicon"
+    }
+  },
+  "result": {
+    "item": "atomworks:silicon_block",
+    "count": 1
+  }
+}

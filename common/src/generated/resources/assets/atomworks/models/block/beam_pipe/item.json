@@ -2593,7 +2593,7 @@
           ],
           "texture": "#0",
           "rotation": 180,
-          "neoforge_data": {
+          "forge_data": {
             "block_light": 15,
             "sky_light": 15
           }
@@ -2606,7 +2606,7 @@
             5.134
           ],
           "texture": "#0",
-          "neoforge_data": {
+          "forge_data": {
             "block_light": 15,
             "sky_light": 15
           }
@@ -2634,7 +2634,7 @@
           ],
           "texture": "#0",
           "rotation": 270,
-          "neoforge_data": {
+          "forge_data": {
             "block_light": 15,
             "sky_light": 15
           }
@@ -2648,7 +2648,7 @@
           ],
           "texture": "#0",
           "rotation": 90,
-          "neoforge_data": {
+          "forge_data": {
             "block_light": 15,
             "sky_light": 15
           }

@@ -1,0 +1,1184 @@
+{
+  "criteria": {
+    "hydrogen": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Fluid:{Id:\"atomworks:hydrogen\"}}"
+          }
+        ]
+      }
+    },
+    "helium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Fluid:{Id:\"atomworks:helium\"}}"
+          }
+        ]
+      }
+    },
+    "lithium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/lithium"
+          }
+        ]
+      }
+    },
+    "beryllium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/beryllium"
+          }
+        ]
+      }
+    },
+    "boron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/boron"
+          }
+        ]
+      }
+    },
+    "carbon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/carbon"
+          }
+        ]
+      }
+    },
+    "nitrogen": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Fluid:{Id:\"atomworks:nitrogen\"}}"
+          }
+        ]
+      }
+    },
+    "oxygen": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Fluid:{Id:\"atomworks:oxygen\"}}"
+          }
+        ]
+      }
+    },
+    "fluorine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Fluid:{Id:\"atomworks:fluorine\"}}"
+          }
+        ]
+      }
+    },
+    "neon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Fluid:{Id:\"atomworks:neon\"}}"
+          }
+        ]
+      }
+    },
+    "sodium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/sodium"
+          }
+        ]
+      }
+    },
+    "magnesium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/magnesium"
+          }
+        ]
+      }
+    },
+    "aluminum": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/aluminum"
+          }
+        ]
+      }
+    },
+    "silicon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/silicon"
+          }
+        ]
+      }
+    },
+    "phosphorus": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/phosphorus"
+          }
+        ]
+      }
+    },
+    "sulfur": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/sulfur"
+          }
+        ]
+      }
+    },
+    "chlorine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Fluid:{Id:\"atomworks:chlorine\"}}"
+          }
+        ]
+      }
+    },
+    "argon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Fluid:{Id:\"atomworks:argon\"}}"
+          }
+        ]
+      }
+    },
+    "potassium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/potassium"
+          }
+        ]
+      }
+    },
+    "calcium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/calcium"
+          }
+        ]
+      }
+    },
+    "scandium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/scandium"
+          }
+        ]
+      }
+    },
+    "titanium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/titanium"
+          }
+        ]
+      }
+    },
+    "vanadium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/vanadium"
+          }
+        ]
+      }
+    },
+    "chromium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/chromium"
+          }
+        ]
+      }
+    },
+    "manganese": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/manganese"
+          }
+        ]
+      }
+    },
+    "iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/iron"
+          }
+        ]
+      }
+    },
+    "cobalt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/cobalt"
+          }
+        ]
+      }
+    },
+    "nickel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/nickel"
+          }
+        ]
+      }
+    },
+    "copper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/copper"
+          }
+        ]
+      }
+    },
+    "zinc": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/zinc"
+          }
+        ]
+      }
+    },
+    "gallium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/gallium"
+          }
+        ]
+      }
+    },
+    "germanium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/germanium"
+          }
+        ]
+      }
+    },
+    "arsenic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/arsenic"
+          }
+        ]
+      }
+    },
+    "selenium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/selenium"
+          }
+        ]
+      }
+    },
+    "bromine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Fluid:{Id:\"atomworks:bromine\"}}"
+          }
+        ]
+      }
+    },
+    "krypton": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Fluid:{Id:\"atomworks:krypton\"}}"
+          }
+        ]
+      }
+    },
+    "rubidium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/rubidium"
+          }
+        ]
+      }
+    },
+    "strontium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/strontium"
+          }
+        ]
+      }
+    },
+    "yttrium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/yttrium"
+          }
+        ]
+      }
+    },
+    "zirconium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/zirconium"
+          }
+        ]
+      }
+    },
+    "niobium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/niobium"
+          }
+        ]
+      }
+    },
+    "molybdenum": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/molybdenum"
+          }
+        ]
+      }
+    },
+    "technetium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/technetium"
+          }
+        ]
+      }
+    },
+    "ruthenium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/ruthenium"
+          }
+        ]
+      }
+    },
+    "rhodium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/rhodium"
+          }
+        ]
+      }
+    },
+    "palladium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/palladium"
+          }
+        ]
+      }
+    },
+    "silver": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/silver"
+          }
+        ]
+      }
+    },
+    "cadmium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/cadmium"
+          }
+        ]
+      }
+    },
+    "indium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/indium"
+          }
+        ]
+      }
+    },
+    "tin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/tin"
+          }
+        ]
+      }
+    },
+    "antimony": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/antimony"
+          }
+        ]
+      }
+    },
+    "tellurium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/tellurium"
+          }
+        ]
+      }
+    },
+    "iodine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/iodine"
+          }
+        ]
+      }
+    },
+    "xenon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Fluid:{Id:\"atomworks:xenon\"}}"
+          }
+        ]
+      }
+    },
+    "cesium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/cesium"
+          }
+        ]
+      }
+    },
+    "barium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/barium"
+          }
+        ]
+      }
+    },
+    "lanthanum": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/lanthanum"
+          }
+        ]
+      }
+    },
+    "cerium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/cerium"
+          }
+        ]
+      }
+    },
+    "praseodymium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/praseodymium"
+          }
+        ]
+      }
+    },
+    "neodymium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/neodymium"
+          }
+        ]
+      }
+    },
+    "promethium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/promethium"
+          }
+        ]
+      }
+    },
+    "samarium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/samarium"
+          }
+        ]
+      }
+    },
+    "europium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/europium"
+          }
+        ]
+      }
+    },
+    "gadolinium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/gadolinium"
+          }
+        ]
+      }
+    },
+    "terbium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/terbium"
+          }
+        ]
+      }
+    },
+    "dysprosium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/dysprosium"
+          }
+        ]
+      }
+    },
+    "holmium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/holmium"
+          }
+        ]
+      }
+    },
+    "erbium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/erbium"
+          }
+        ]
+      }
+    },
+    "thulium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/thulium"
+          }
+        ]
+      }
+    },
+    "ytterbium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/ytterbium"
+          }
+        ]
+      }
+    },
+    "lutetium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/lutetium"
+          }
+        ]
+      }
+    },
+    "hafnium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/hafnium"
+          }
+        ]
+      }
+    },
+    "tantalum": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/tantalum"
+          }
+        ]
+      }
+    },
+    "tungsten": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/tungsten"
+          }
+        ]
+      }
+    },
+    "rhenium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/rhenium"
+          }
+        ]
+      }
+    },
+    "osmium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/osmium"
+          }
+        ]
+      }
+    },
+    "iridium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/iridium"
+          }
+        ]
+      }
+    },
+    "platinum": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/platinum"
+          }
+        ]
+      }
+    },
+    "gold": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/gold"
+          }
+        ]
+      }
+    },
+    "mercury": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Fluid:{Id:\"atomworks:mercury\"}}"
+          }
+        ]
+      }
+    },
+    "thallium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/thallium"
+          }
+        ]
+      }
+    },
+    "lead": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/lead"
+          }
+        ]
+      }
+    },
+    "bismuth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/bismuth"
+          }
+        ]
+      }
+    },
+    "polonium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/polonium"
+          }
+        ]
+      }
+    },
+    "astatine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/astatine"
+          }
+        ]
+      }
+    },
+    "radon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Fluid:{Id:\"atomworks:radon\"}}"
+          }
+        ]
+      }
+    },
+    "francium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/francium"
+          }
+        ]
+      }
+    },
+    "radium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/radium"
+          }
+        ]
+      }
+    },
+    "actinium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/actinium"
+          }
+        ]
+      }
+    },
+    "thorium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/thorium"
+          }
+        ]
+      }
+    },
+    "protactinium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/protactinium"
+          }
+        ]
+      }
+    },
+    "uranium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/uranium"
+          }
+        ]
+      }
+    },
+    "neptunium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/neptunium"
+          }
+        ]
+      }
+    },
+    "plutonium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/plutonium"
+          }
+        ]
+      }
+    },
+    "americium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/americium"
+          }
+        ]
+      }
+    },
+    "curium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/curium"
+          }
+        ]
+      }
+    },
+    "berkelium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/berkelium"
+          }
+        ]
+      }
+    },
+    "californium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/californium"
+          }
+        ]
+      }
+    },
+    "einsteinium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/einsteinium"
+          }
+        ]
+      }
+    },
+    "fermium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/fermium"
+          }
+        ]
+      }
+    },
+    "mendelevium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/mendelevium"
+          }
+        ]
+      }
+    },
+    "nobelium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/nobelium"
+          }
+        ]
+      }
+    },
+    "lawrencium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/lawrencium"
+          }
+        ]
+      }
+    },
+    "rutherfordium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/rutherfordium"
+          }
+        ]
+      }
+    },
+    "dubnium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/dubnium"
+          }
+        ]
+      }
+    },
+    "seaborgium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/seaborgium"
+          }
+        ]
+      }
+    },
+    "bohrium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/bohrium"
+          }
+        ]
+      }
+    },
+    "hassium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/hassium"
+          }
+        ]
+      }
+    },
+    "meitnerium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/meitnerium"
+          }
+        ]
+      }
+    },
+    "darmstadtium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/darmstadtium"
+          }
+        ]
+      }
+    },
+    "roentgenium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/roentgenium"
+          }
+        ]
+      }
+    },
+    "copernicium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/copernicium"
+          }
+        ]
+      }
+    },
+    "nihonium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/nihonium"
+          }
+        ]
+      }
+    },
+    "flerovium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/flerovium"
+          }
+        ]
+      }
+    },
+    "moscovium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/moscovium"
+          }
+        ]
+      }
+    },
+    "livermorium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/livermorium"
+          }
+        ]
+      }
+    },
+    "tennessine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/tennessine"
+          }
+        ]
+      }
+    },
+    "oganesson": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:elements/oganesson"
+          }
+        ]
+      }
+    }
+  }
+}

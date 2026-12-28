@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:ingots/cobalt"
+    }
+  },
+  "result": {
+    "item": "atomworks:cobalt_block",
+    "count": 1
+  }
+}

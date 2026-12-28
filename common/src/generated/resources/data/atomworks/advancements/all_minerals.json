@@ -1,0 +1,260 @@
+{
+  "parent": "atomworks:minerals",
+  "display": {
+    "icon": {
+      "item": "atomworks:monazite"
+    },
+    "title": {
+      "translate": "advancement.atomworks.all_minerals"
+    },
+    "description": {
+      "translate": "advancement.atomworks.all_minerals.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "bauxite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/bauxite"
+          }
+        ]
+      }
+    },
+    "cassiterite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/cassiterite"
+          }
+        ]
+      }
+    },
+    "galena": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/galena"
+          }
+        ]
+      }
+    },
+    "ilmenite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/ilmenite"
+          }
+        ]
+      }
+    },
+    "chromite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/chromite"
+          }
+        ]
+      }
+    },
+    "pentlandite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/pentlandite"
+          }
+        ]
+      }
+    },
+    "wolframite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/wolframite"
+          }
+        ]
+      }
+    },
+    "molybdenite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/molybdenite"
+          }
+        ]
+      }
+    },
+    "monazite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/monazite"
+          }
+        ]
+      }
+    },
+    "pitchblende": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/pitchblende"
+          }
+        ]
+      }
+    },
+    "coltan": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/coltan"
+          }
+        ]
+      }
+    },
+    "zircon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/zircon"
+          }
+        ]
+      }
+    },
+    "lepidolite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/lepidolite"
+          }
+        ]
+      }
+    },
+    "barite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/barite"
+          }
+        ]
+      }
+    },
+    "halite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/halite"
+          }
+        ]
+      }
+    },
+    "sylvite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/sylvite"
+          }
+        ]
+      }
+    },
+    "fluorite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/fluorite"
+          }
+        ]
+      }
+    },
+    "borax": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/borax"
+          }
+        ]
+      }
+    },
+    "apatite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/apatite"
+          }
+        ]
+      }
+    },
+    "stibnite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/stibnite"
+          }
+        ]
+      }
+    },
+    "cinnabar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/cinnabar"
+          }
+        ]
+      }
+    },
+    "native_sulfur": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/native_sulfur"
+          }
+        ]
+      }
+    },
+    "iridosmine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/iridosmine"
+          }
+        ]
+      }
+    },
+    "manganese_nodule": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals/manganese_nodule"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LFL",
+    "LCL",
+    "LBL"
+  ],
+  "key": {
+    "L": {
+      "item": "atomworks:lithium_cell"
+    },
+    "F": {
+      "item": "create:flywheel"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "B": {
+      "item": "atomworks:basic_circuit"
+    }
+  },
+  "result": {
+    "item": "atomworks:accumulator",
+    "count": 2
+  }
+}

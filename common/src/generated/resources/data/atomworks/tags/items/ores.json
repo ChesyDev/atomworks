@@ -1,0 +1,36 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ores/bauxite",
+    {
+      "id": "#forge:ores",
+      "required": false
+    },
+    {
+      "id": "#c:ores",
+      "required": false
+    },
+    "#atomworks:ores/cassiterite",
+    "#atomworks:ores/galena",
+    "#atomworks:ores/ilmenite",
+    "#atomworks:ores/chromite",
+    "#atomworks:ores/pentlandite",
+    "#atomworks:ores/wolframite",
+    "#atomworks:ores/molybdenite",
+    "#atomworks:ores/monazite",
+    "#atomworks:ores/pitchblende",
+    "#atomworks:ores/coltan",
+    "#atomworks:ores/zircon",
+    "#atomworks:ores/lepidolite",
+    "#atomworks:ores/barite",
+    "#atomworks:ores/halite",
+    "#atomworks:ores/sylvite",
+    "#atomworks:ores/fluorite",
+    "#atomworks:ores/borax",
+    "#atomworks:ores/apatite",
+    "#atomworks:ores/stibnite",
+    "#atomworks:ores/cinnabar",
+    "#atomworks:ores/native_sulfur",
+    "#atomworks:ores/iridosmine"
+  ]
+}

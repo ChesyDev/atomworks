@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:collision",
+  "ingredients": [
+    {
+      "tag": "atomworks:nuggets/bismuth"
+    },
+    {
+      "tag": "atomworks:dusts/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:nihonium_ion_trap",
+      "chance": 0.35
+    }
+  ],
+  "duration": 400,
+  "energy": 158,
+  "container": {
+    "item": "atomworks:empty_ion_trap"
+  }
+}

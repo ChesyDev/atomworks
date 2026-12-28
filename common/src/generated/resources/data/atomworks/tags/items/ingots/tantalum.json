@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:tantalum_ingot",
+    {
+      "id": "#forge:ingots/tantalum",
+      "required": false
+    },
+    {
+      "id": "#c:tantalum_ingots",
+      "required": false
+    }
+  ]
+}

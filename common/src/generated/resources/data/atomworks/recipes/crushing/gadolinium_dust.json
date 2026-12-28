@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/gadolinium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:gadolinium_dust"
+    }
+  ],
+  "processingTime": 200
+}

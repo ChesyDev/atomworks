@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/cerium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:cerium_dust"
+    }
+  ],
+  "processingTime": 200
+}

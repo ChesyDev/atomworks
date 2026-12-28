@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/tungsten",
+    "#atomworks:nuggets/tungsten",
+    "#atomworks:dusts/tungsten",
+    "#atomworks:plates/tungsten",
+    "#atomworks:storage_blocks/tungsten"
+  ]
+}

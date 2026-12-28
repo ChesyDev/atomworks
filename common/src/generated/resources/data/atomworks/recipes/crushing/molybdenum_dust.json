@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/molybdenum"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:molybdenum_dust"
+    }
+  ],
+  "processingTime": 200
+}

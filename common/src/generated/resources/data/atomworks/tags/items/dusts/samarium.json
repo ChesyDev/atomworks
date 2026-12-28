@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:samarium_dust",
+    {
+      "id": "#forge:dusts/samarium",
+      "required": false
+    },
+    {
+      "id": "#c:samarium_dusts",
+      "required": false
+    }
+  ]
+}

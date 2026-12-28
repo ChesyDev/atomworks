@@ -1,0 +1,38 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/pitchblende"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:uranium_dust"
+    },
+    {
+      "item": "atomworks:lead_dust",
+      "chance": 0.3
+    },
+    {
+      "item": "atomworks:thorium_dust",
+      "chance": 0.1
+    },
+    {
+      "item": "atomworks:radium_dust",
+      "chance": 0.01
+    },
+    {
+      "item": "atomworks:protactinium_dust",
+      "chance": 0.005
+    },
+    {
+      "item": "atomworks:actinium_dust",
+      "chance": 0.005
+    },
+    {
+      "item": "atomworks:polonium_dust",
+      "chance": 0.005
+    }
+  ],
+  "processingTime": 300
+}

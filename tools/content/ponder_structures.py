@@ -6,7 +6,7 @@ Every kinetic block gets its speed from a small copy of Create's rotation rules,
 import json
 import re
 
-from gen.generator import NS, ROOT, rl
+from gen.generator import DROPLETS, NS, ROOT, rl
 from gen.nbt import Byte, Float, Structure
 
 SCENES = ROOT / 'common/src/main/java/com/chesy/atomworks/ponder'
@@ -27,9 +27,12 @@ def block_pos(pos):
     return {'X': pos[0], 'Y': pos[1], 'Z': pos[2]}
 
 
+fluid_scale = 1
+
+
 def fluid_tag(fluid, amount):
-    """Create on Fabric turns integer amounts from mB into droplets when it loads them, so one file fits both loaders."""
-    return {'Fluid': {'id': rl(fluid), 'amount': amount}} if fluid else {}
+    """Amount is in mB on Forge and in droplets on Fabric, build() writes the scenes with fluids once for each."""
+    return {'FluidName': rl(fluid), 'Amount': amount * fluid_scale} if fluid else {}
 
 
 class Stage(Structure):
@@ -560,6 +563,13 @@ def texts(g):
 
 
 def build(g):
+    global fluid_scale
     for stage in STAGES:
-        g.binary('assets/%s/ponder/%s.nbt' % (NS, stage.__name__), stage().bytes())
+        files = {}
+        for loader, fluid_scale in (('fabric', DROPLETS), ('forge', 1)):
+            files[loader] = stage().bytes()
+        if files['fabric'] == files['forge']:
+            files = {'common': files['forge']}
+        for loader, payload in files.items():
+            g.binary('assets/%s/ponder/%s.nbt' % (NS, stage.__name__), payload, loader=loader)
     texts(g)

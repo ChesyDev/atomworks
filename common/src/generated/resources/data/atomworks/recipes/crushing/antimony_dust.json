@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/antimony"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:antimony_dust"
+    }
+  ],
+  "processingTime": 200
+}

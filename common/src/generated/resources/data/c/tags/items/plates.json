@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "#c:aluminum_plates",
+    "#c:titanium_plates",
+    "#c:nickel_plates",
+    "#c:zirconium_plates",
+    "#c:niobium_plates",
+    "#c:molybdenum_plates",
+    "#c:silver_plates",
+    "#c:tin_plates",
+    "#c:tantalum_plates",
+    "#c:tungsten_plates",
+    "#c:platinum_plates",
+    "#c:lead_plates",
+    "#c:steel_plates",
+    "#c:stainless_steel_plates",
+    "#c:superalloy_plates"
+  ]
+}

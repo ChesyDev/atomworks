@@ -85,12 +85,11 @@ def charged_icons(g):
 
 
 def loot(g):
-    g.data('loot_table/blocks/accumulator', {
+    g.data('loot_tables/blocks/accumulator', {
         'type': 'minecraft:block',
         'pools': [{
             'rolls': 1,
-            'entries': [{'type': 'minecraft:item', 'name': 'atomworks:accumulator', 'functions': [
-                {'function': 'minecraft:copy_components', 'source': 'block_entity', 'include': ['atomworks:stored_rotation']}]}],
+            'entries': [{'type': 'minecraft:item', 'name': 'atomworks:accumulator'}],
             'conditions': [{'condition': 'minecraft:survives_explosion'}],
         }],
         'random_sequence': 'atomworks:blocks/accumulator',

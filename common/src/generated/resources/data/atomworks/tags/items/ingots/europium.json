@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:europium_ingot",
+    {
+      "id": "#forge:ingots/europium",
+      "required": false
+    },
+    {
+      "id": "#c:europium_ingots",
+      "required": false
+    }
+  ]
+}

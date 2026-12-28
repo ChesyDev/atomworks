@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:gallium_dust",
+    {
+      "id": "#forge:dusts/gallium",
+      "required": false
+    },
+    {
+      "id": "#c:gallium_dusts",
+      "required": false
+    }
+  ]
+}

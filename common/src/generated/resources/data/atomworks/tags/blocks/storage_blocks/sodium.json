@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:sodium_block",
+    {
+      "id": "#forge:storage_blocks/sodium",
+      "required": false
+    },
+    {
+      "id": "#c:sodium_blocks",
+      "required": false
+    }
+  ]
+}

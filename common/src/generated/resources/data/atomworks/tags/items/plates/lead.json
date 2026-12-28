@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:lead_plate",
+    {
+      "id": "#forge:plates/lead",
+      "required": false
+    },
+    {
+      "id": "#c:lead_plates",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:thorium_nugget",
+    {
+      "id": "#forge:nuggets/thorium",
+      "required": false
+    },
+    {
+      "id": "#c:thorium_nuggets",
+      "required": false
+    }
+  ]
+}

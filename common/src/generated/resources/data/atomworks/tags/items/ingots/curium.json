@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:curium_ingot",
+    {
+      "id": "#forge:ingots/curium",
+      "required": false
+    },
+    {
+      "id": "#c:curium_ingots",
+      "required": false
+    }
+  ]
+}

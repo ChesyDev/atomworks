@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:scandium_nugget",
+    {
+      "id": "#forge:nuggets/scandium",
+      "required": false
+    },
+    {
+      "id": "#c:scandium_nuggets",
+      "required": false
+    }
+  ]
+}

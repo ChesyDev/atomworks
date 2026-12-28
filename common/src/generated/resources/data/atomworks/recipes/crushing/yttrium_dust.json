@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/yttrium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:yttrium_dust"
+    }
+  ],
+  "processingTime": 200
+}

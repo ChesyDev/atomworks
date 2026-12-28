@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/tungsten"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:tungsten_plate"
+    }
+  ]
+}

@@ -4,12 +4,12 @@ RODS = {'uranium': (24000, 4), 'mox': (24000, 6), 'thorium': (48000, 3)}
 
 # Target in the core, product, flux ticks.
 IRRADIATION = (
-    ('#c:ingots/bismuth', 'polonium_ingot', 12000), ('#c:ingots/thorium', 'protactinium_ingot', 9000), ('#c:ingots/uranium', 'neptunium_ingot', 9000),
-    ('depleted_uranium', 'plutonium_ingot', 12000), ('#c:ingots/neptunium', 'plutonium_ingot', 9000), ('#c:ingots/plutonium', 'americium_ingot', 15000),
-    ('#c:ingots/americium', 'curium_ingot', 15000), ('#c:ingots/curium', ('berkelium_nugget', 3), 18000), ('#c:ingots/berkelium', 'californium_ingot', 18000),
-    ('#c:ingots/californium', ('einsteinium_nugget', 3), 24000), ('#c:ingots/radium', 'actinium_ingot', 9000),
-    ('#c:ingots/molybdenum', ('technetium_nugget', 3), 12000), ('#c:ingots/technetium', 'ruthenium_ingot', 12000),
-    ('#c:ingots/tungsten', ('rhenium_nugget', 3), 12000), ('#atomworks:minerals/cinnabar', 'minecraft:gold_nugget', 24000),
+    ('#ingots/bismuth', 'polonium_ingot', 12000), ('#ingots/thorium', 'protactinium_ingot', 9000), ('#ingots/uranium', 'neptunium_ingot', 9000),
+    ('depleted_uranium', 'plutonium_ingot', 12000), ('#ingots/neptunium', 'plutonium_ingot', 9000), ('#ingots/plutonium', 'americium_ingot', 15000),
+    ('#ingots/americium', 'curium_ingot', 15000), ('#ingots/curium', ('berkelium_nugget', 3), 18000), ('#ingots/berkelium', 'californium_ingot', 18000),
+    ('#ingots/californium', ('einsteinium_nugget', 3), 24000), ('#ingots/radium', 'actinium_ingot', 9000),
+    ('#ingots/molybdenum', ('technetium_nugget', 3), 12000), ('#ingots/technetium', 'ruthenium_ingot', 12000),
+    ('#ingots/tungsten', ('rhenium_nugget', 3), 12000), ('#atomworks:minerals/cinnabar', 'minecraft:gold_nugget', 24000),
 )
 
 # Isotope, daughter, stress units, ticks, RPM.
@@ -46,7 +46,7 @@ SUPERHEAVY = (
 
 def enrichment(g):
     """Four yellowcake make one enriched uranium, most of the acid comes back."""
-    g.machine_recipe('yellowcake', 'reacting', items=[('#c:dusts/uranium', 2)], fluids=[('sulfuric_acid', 100), ('ammonia', 100)], out=[('yellowcake', 2)])
+    g.machine_recipe('yellowcake', 'reacting', items=[('#dusts/uranium', 2)], fluids=[('sulfuric_acid', 100), ('ammonia', 100)], out=[('yellowcake', 2)])
     g.machine_recipe('uranium_dust', 'reacting', items=['yellowcake'], fluids=[('hydrogen', 250)], out=['uranium_dust'], heat='heated')
     g.machine_recipe('uranium_hexafluoride', 'reacting', items=[('yellowcake', 2)], fluids=[('hydrofluoric_acid', 500), ('fluorine', 125)],
                      fluids_out=[('uranium_hexafluoride', 500), ('minecraft:water', 250)], heat='heated', duration=300)
@@ -58,8 +58,8 @@ def enrichment(g):
 
 def fuel(g):
     g.shapeless('uranium_fuel_rod', ['empty_fuel_rod', *['enriched_uranium'] * 3], 'uranium_fuel_rod')
-    g.shapeless('mox_fuel_rod', ['empty_fuel_rod', '#c:dusts/plutonium', *['depleted_uranium'] * 3], 'mox_fuel_rod')
-    g.shapeless('thorium_fuel_rod', ['empty_fuel_rod', 'enriched_uranium', *['#c:dusts/thorium'] * 3], 'thorium_fuel_rod')
+    g.shapeless('mox_fuel_rod', ['empty_fuel_rod', '#dusts/plutonium', *['depleted_uranium'] * 3], 'mox_fuel_rod')
+    g.shapeless('thorium_fuel_rod', ['empty_fuel_rod', 'enriched_uranium', *['#dusts/thorium'] * 3], 'thorium_fuel_rod')
     for id, (duration, heat) in RODS.items():
         g.machine_recipe(id + '_fuel_rod', 'fission', items=[id + '_fuel_rod'], out=['spent_fuel_rod'], duration=duration, energy=heat)
 
@@ -75,7 +75,7 @@ def reprocessing(g):
           ('curium_dust', 1, 0.06), gas=('xenon', 50))
     split('light_metals', 'caustic_soda', ('cesium_dust', 1, 0.4), ('strontium_dust', 1, 0.4), ('technetium_dust', 1, 0.35), ('promethium_dust', 1, 0.2),
           ('barium_dust', 1, 0.2), ('neodymium_dust', 1, 0.2), gas=('tritium', 10))
-    split('noble_metals', '#c:dusts/sulfur', ('ruthenium_dust', 1, 0.4), ('molybdenum_dust', 1, 0.4), ('palladium_dust', 1, 0.35), ('rhodium_dust', 1, 0.25),
+    split('noble_metals', '#dusts/sulfur', ('ruthenium_dust', 1, 0.4), ('molybdenum_dust', 1, 0.4), ('palladium_dust', 1, 0.35), ('rhodium_dust', 1, 0.25),
           ('tellurium_dust', 1, 0.15), ('silver_dust', 1, 0.1), gas=('xenon', 50))
 
 
@@ -84,12 +84,12 @@ def isotopes(g):
         id = (product[0] if isinstance(product, tuple) else product).split(':')[-1]
         g.machine_recipe('%s_from_%s' % (id, target.rsplit('/', 1)[-1]), 'irradiation', items=[target], out=[product], duration=ticks)
     for isotope, daughter, energy, ticks, speed in DECAY:
-        g.machine_recipe(isotope, 'decay', items=['#c:ingots/' + isotope], out=[daughter], energy=energy, duration=ticks, speed=speed)
+        g.machine_recipe(isotope, 'decay', items=['#ingots/' + isotope], out=[daughter], energy=energy, duration=ticks, speed=speed)
     g.machine_recipe('astatine', 'decay', items=['astatine'], out=['bismuth_ingot'], energy=4096, duration=6000, speed=32)
-    g.machine_recipe('tritium_with_americium', 'reacting', items=['#c:dusts/lithium', '#c:nuggets/beryllium'], fluids_out=[('tritium', 50), ('helium', 50)],
-                     catalyst='#c:ingots/americium', duration=600)
-    g.machine_recipe('tritium_with_californium', 'reacting', items=['#c:dusts/lithium'], fluids_out=[('tritium', 100), ('helium', 100)],
-                     catalyst='#c:ingots/californium', duration=300)
+    g.machine_recipe('tritium_with_americium', 'reacting', items=['#dusts/lithium', '#nuggets/beryllium'], fluids_out=[('tritium', 50), ('helium', 50)],
+                     catalyst='#ingots/americium', duration=600)
+    g.machine_recipe('tritium_with_californium', 'reacting', items=['#dusts/lithium'], fluids_out=[('tritium', 100), ('helium', 100)],
+                     catalyst='#ingots/californium', duration=300)
 
 
 def accelerator(g):
@@ -98,11 +98,11 @@ def accelerator(g):
         gas = isinstance(projectile, tuple)
         g.machine_recipe(id, 'collision', items=[target] if gas else [target, projectile], fluids=[projectile] if gas else (), out=[(out, 1, chance)],
                          energy=energy, duration=400, **extra)
-    collide('astatine', '#c:ingots/bismuth', ('helium', 500), 'astatine_dust', 8, 0.9)
-    collide('francium', '#c:ingots/gold', ('oxygen', 500), 'francium_ingot', 14, 0.85)
+    collide('astatine', '#ingots/bismuth', ('helium', 500), 'astatine_dust', 8, 0.9)
+    collide('francium', '#ingots/gold', ('oxygen', 500), 'francium_ingot', 14, 0.85)
     for i, (product, target, projectile, energy, daughter, stress, ticks) in enumerate(SUPERHEAVY):
         trap = product + '_ion_trap'
-        collide(product, '#c:nuggets/' + target, projectile if isinstance(projectile, tuple) else '#c:dusts/' + projectile, trap, energy,
+        collide(product, '#nuggets/' + target, projectile if isinstance(projectile, tuple) else '#dusts/' + projectile, trap, energy,
                 round(0.75 - 0.55 * i / (len(SUPERHEAVY) - 1), 2), container={'item': 'atomworks:empty_ion_trap'})
         g.machine_recipe(product, 'decay', items=[trap], out=[daughter + '_ion_trap' if daughter else 'empty_ion_trap'], energy=stress, duration=ticks, speed=128)
 

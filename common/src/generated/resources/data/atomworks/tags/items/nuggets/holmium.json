@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:holmium_nugget",
+    {
+      "id": "#forge:nuggets/holmium",
+      "required": false
+    },
+    {
+      "id": "#c:holmium_nuggets",
+      "required": false
+    }
+  ]
+}

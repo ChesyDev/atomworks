@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/chromium",
+    "#atomworks:nuggets/chromium",
+    "#atomworks:dusts/chromium",
+    "#atomworks:storage_blocks/chromium"
+  ]
+}

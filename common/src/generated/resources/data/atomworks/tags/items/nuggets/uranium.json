@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:uranium_nugget",
+    {
+      "id": "#forge:nuggets/uranium",
+      "required": false
+    },
+    {
+      "id": "#c:uranium_nuggets",
+      "required": false
+    }
+  ]
+}

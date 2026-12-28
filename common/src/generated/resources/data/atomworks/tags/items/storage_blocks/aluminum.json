@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:aluminum_block",
+    {
+      "id": "#forge:storage_blocks/aluminum",
+      "required": false
+    },
+    {
+      "id": "#c:aluminum_blocks",
+      "required": false
+    }
+  ]
+}

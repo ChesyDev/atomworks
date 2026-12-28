@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/titanium",
+    "#atomworks:nuggets/titanium",
+    "#atomworks:dusts/titanium",
+    "#atomworks:plates/titanium",
+    "#atomworks:storage_blocks/titanium"
+  ]
+}

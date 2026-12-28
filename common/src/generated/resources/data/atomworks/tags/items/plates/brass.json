@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "create:brass_sheet",
+    {
+      "id": "#forge:plates/brass",
+      "required": false
+    },
+    {
+      "id": "#c:brass_plates",
+      "required": false
+    }
+  ]
+}

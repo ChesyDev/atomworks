@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:lutetium_ingot",
+    {
+      "id": "#forge:ingots/lutetium",
+      "required": false
+    },
+    {
+      "id": "#c:lutetium_ingots",
+      "required": false
+    }
+  ]
+}

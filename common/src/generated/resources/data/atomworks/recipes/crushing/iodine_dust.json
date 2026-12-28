@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:iodine"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:iodine_dust"
+    }
+  ],
+  "processingTime": 150
+}

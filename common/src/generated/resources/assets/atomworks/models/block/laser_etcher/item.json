@@ -90,7 +90,7 @@
         10.5
       ],
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -149,7 +149,7 @@
         9.0355
       ],
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -215,7 +215,7 @@
         ]
       },
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -283,7 +283,7 @@
         ]
       },
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -340,7 +340,7 @@
         10.5
       ],
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -399,7 +399,7 @@
         9.0355
       ],
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -465,7 +465,7 @@
         ]
       },
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -533,7 +533,7 @@
         ]
       },
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -590,7 +590,7 @@
         10.15
       ],
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -645,7 +645,7 @@
         8.8906
       ],
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -711,7 +711,7 @@
         ]
       },
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -775,7 +775,7 @@
         ]
       },
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },

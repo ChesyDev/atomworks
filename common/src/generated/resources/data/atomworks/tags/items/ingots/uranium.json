@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:uranium_ingot",
+    {
+      "id": "#forge:ingots/uranium",
+      "required": false
+    },
+    {
+      "id": "#c:uranium_ingots",
+      "required": false
+    }
+  ]
+}

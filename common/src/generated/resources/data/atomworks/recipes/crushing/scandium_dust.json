@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/scandium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:scandium_dust"
+    }
+  ],
+  "processingTime": 200
+}

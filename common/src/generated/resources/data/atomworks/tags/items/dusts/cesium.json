@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:cesium_dust",
+    {
+      "id": "#forge:dusts/cesium",
+      "required": false
+    },
+    {
+      "id": "#c:cesium_dusts",
+      "required": false
+    }
+  ]
+}

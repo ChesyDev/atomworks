@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/strontium",
+    "#atomworks:nuggets/strontium",
+    "#atomworks:dusts/strontium",
+    "#atomworks:storage_blocks/strontium"
+  ]
+}

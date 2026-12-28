@@ -1,8 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "atomworks:selenium",
-    "#c:dusts/selenium",
-    "#c:storage_blocks/selenium"
-  ]
-}

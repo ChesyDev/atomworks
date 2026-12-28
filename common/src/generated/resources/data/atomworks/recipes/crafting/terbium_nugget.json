@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/terbium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:terbium_nugget",
+    "count": 9
+  }
+}

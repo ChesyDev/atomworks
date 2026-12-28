@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:niobium_plate",
+    {
+      "id": "#forge:plates/niobium",
+      "required": false
+    },
+    {
+      "id": "#c:niobium_plates",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/copper"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:copper_dust"
+    }
+  ],
+  "processingTime": 200
+}

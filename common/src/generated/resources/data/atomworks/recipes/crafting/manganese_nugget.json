@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/manganese"
+    }
+  ],
+  "result": {
+    "item": "atomworks:manganese_nugget",
+    "count": 9
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:zirconium_plate",
+    {
+      "id": "#forge:plates/zirconium",
+      "required": false
+    },
+    {
+      "id": "#c:zirconium_plates",
+      "required": false
+    }
+  ]
+}

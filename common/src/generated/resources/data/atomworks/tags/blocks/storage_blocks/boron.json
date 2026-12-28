@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:boron_block",
+    {
+      "id": "#forge:storage_blocks/boron",
+      "required": false
+    },
+    {
+      "id": "#c:boron_blocks",
+      "required": false
+    }
+  ]
+}

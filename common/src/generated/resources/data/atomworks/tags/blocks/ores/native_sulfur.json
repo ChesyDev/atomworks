@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:nether_sulfur_ore",
+    {
+      "id": "#forge:ores/native_sulfur",
+      "required": false
+    },
+    {
+      "id": "#c:native_sulfur_ores",
+      "required": false
+    }
+  ]
+}

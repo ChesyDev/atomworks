@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:potassium_ingot",
+    {
+      "id": "#forge:ingots/potassium",
+      "required": false
+    },
+    {
+      "id": "#c:potassium_ingots",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:tellurium",
+    "#atomworks:dusts/tellurium",
+    "#atomworks:storage_blocks/tellurium"
+  ]
+}

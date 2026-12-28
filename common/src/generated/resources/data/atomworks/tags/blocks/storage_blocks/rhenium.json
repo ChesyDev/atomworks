@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:rhenium_block",
+    {
+      "id": "#forge:storage_blocks/rhenium",
+      "required": false
+    },
+    {
+      "id": "#c:rhenium_blocks",
+      "required": false
+    }
+  ]
+}

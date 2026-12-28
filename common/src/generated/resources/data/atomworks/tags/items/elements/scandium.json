@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/scandium",
+    "#atomworks:nuggets/scandium",
+    "#atomworks:dusts/scandium",
+    "#atomworks:storage_blocks/scandium"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:titanium_nugget",
+    {
+      "id": "#forge:nuggets/titanium",
+      "required": false
+    },
+    {
+      "id": "#c:titanium_nuggets",
+      "required": false
+    }
+  ]
+}

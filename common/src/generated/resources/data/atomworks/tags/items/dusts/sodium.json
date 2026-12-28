@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:sodium_dust",
+    {
+      "id": "#forge:dusts/sodium",
+      "required": false
+    },
+    {
+      "id": "#c:sodium_dusts",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/curium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:curium_dust"
+    }
+  ],
+  "processingTime": 200
+}

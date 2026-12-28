@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:selenium_block",
+    {
+      "id": "#forge:storage_blocks/selenium",
+      "required": false
+    },
+    {
+      "id": "#c:selenium_blocks",
+      "required": false
+    }
+  ]
+}

@@ -24,10 +24,10 @@ from gen.generator import ALLOYS, ELEMENTS, FLUIDS, ROOT, rl
 GRADLE = Path.home() / '.gradle/caches'
 JARS = {
     'minecraft': 'fabric-loom/{minecraft_version}/minecraft-merged.jar',
-    'neoforge': 'modules-2/files-2.1/net.neoforged/neoforge/{neoforge_version}/*/*-universal.jar',
-    'fabric': 'modules-2/files-2.1/net.fabricmc.fabric-api/fabric-convention-tags-v2/*/*/*.jar',
-    'create_neoforge': 'modules-2/files-2.1/com.simibubi.create/create-{minecraft_version}/{create_neoforge_version}/*/*.jar',
-    'create_fabric': 'modules-2/files-2.1/com.simibubi.create/create-fucked-up-{minecraft_version}/{create_fabric_version}/*/*.jar',
+    'forge': 'modules-2/files-2.1/net.minecraftforge/forge/{minecraft_version}-{forge_version}/*/*-universal.jar',
+    'fabric': 'modules-2/files-2.1/net.fabricmc.fabric-api/fabric-convention-tags-v1/*/*/*.jar',
+    'create_forge': 'modules-2/files-2.1/com.simibubi.create/create-{minecraft_version}/{create_forge_version}/*/*-slim.jar',
+    'create_fabric': 'modules-2/files-2.1/com.simibubi.create/create-fabric/{create_fabric_version}/*/*.jar',
 }
 FABRIC_WORLDGEN = ROOT / 'fabric/src/main/java/com/chesy/atomworks/worldgen/FabricWorldgen.java'
 DROPLETS = 81
@@ -60,8 +60,8 @@ UNOBTAINABLE = re.compile(
     r'knowledge_book|end_portal_frame|petrified_oak_slab|budding_amethyst|reinforced_deepslate|chorus_plant|frogspawn|bundle|player_head)|create:(creative_.*|incomplete_.*|'
     r'unprocessed_.*|crushed_raw_(?!iron|gold|copper|zinc).*|chromatic_compound|refined_radiance.*|shadow_steel.*|handheld_worldshaper|wand_of_symmetry)')
 # Things that grow back or never run out, only used to find real gain loops.
-RENEWABLE = ('#minecraft:logs', '#minecraft:planks', '#minecraft:coals', '#minecraft:sand', '#c:gravels', '#c:dyes', '#atomworks:carbonates', '#c:glass_panes/colorless',
-             '#c:glass_blocks/colorless', 'minecraft:coal_block', 'minecraft:sugar', 'minecraft:smooth_stone', 'minecraft:cobblestone', 'minecraft:clay_ball', 'minecraft:book')
+RENEWABLE = ('#minecraft:logs', '#minecraft:planks', '#minecraft:coals', '#minecraft:sand', '#atomworks:gravels', 'minecraft:white_dye', 'minecraft:black_dye', '#atomworks:carbonates', '#atomworks:glass_panes/colorless',
+             '#atomworks:glass_blocks/colorless', 'minecraft:coal_block', 'minecraft:sugar', 'minecraft:smooth_stone', 'minecraft:cobblestone', 'minecraft:clay_ball', 'minecraft:book')
 
 
 @dataclass(frozen=True)
@@ -73,6 +73,10 @@ class Recipe:
     tools: tuple
     out: dict
     own: bool
+
+
+def folder(registry):
+    return registry if '/' in registry else registry + 's'
 
 
 def find_jar(name):
@@ -92,7 +96,7 @@ class Data:
         self.own = defaultdict(dict)
         self.tags = defaultdict(lambda: defaultdict(list))
         self.known = {'item': set(), 'block': set(), 'fluid': {'minecraft:water', 'minecraft:lava'}, 'worldgen/biome': set()}
-        self.modifiers = {p.stem: json.loads(p.read_text()) for p in (ROOT / 'neoforge/src/generated/resources/data/atomworks/neoforge/biome_modifier').glob('*.json')}
+        self.modifiers = {p.stem: json.loads(p.read_text()) for p in (ROOT / 'forge/src/generated/resources/data/atomworks/forge/biome_modifier').glob('*.json')}
         self.problems = []
         self.resolved = {}
         for name in ('minecraft', loader, 'create_' + loader):
@@ -110,7 +114,7 @@ class Data:
         with zipfile.ZipFile(path) as jar:
             names = set(jar.namelist())
             for name in names:
-                if re.fullmatch(r'data/[a-z_]+/(recipe|tags/(item|block|fluid|worldgen/biome)|worldgen/biome)/.+\.json', name):
+                if re.fullmatch(r'data/[a-z_]+/(recipes|tags/(items|blocks|fluids|worldgen/biome)|worldgen/biome)/.+\.json', name):
                     self.add(name, jar.read(name), False)
                 elif match := re.fullmatch(r'assets/(minecraft|create)/lang/en_us\.json', name):
                     for key in json.loads(jar.read(name)):
@@ -122,10 +126,10 @@ class Data:
 
     def add(self, name, payload, own):
         _, namespace, rest = name[:-len('.json')].split('/', 2)
-        kind = re.match(r'tags/worldgen/[a-z_]+|tags/[a-z_]+|worldgen/[a-z_]+|loot_table/blocks|neoforge/[a-z_]+|[a-z_]+', rest)[0]
+        kind = re.match(r'tags/worldgen/[a-z_]+|tags/[a-z_]+|worldgen/[a-z_]+|loot_tables/blocks|forge/[a-z_]+|[a-z_]+', rest)[0]
         id, content = '%s:%s' % (namespace, rest[len(kind) + 1:]), json.loads(payload)
         if kind.startswith('tags/'):
-            self.tags[kind[5:]][id] += content['values']
+            self.tags[kind[5:].rstrip('s')][id] += content['values']
         elif kind == 'worldgen/biome':
             self.known[kind].add(id)
         else:
@@ -149,11 +153,11 @@ class Data:
                 if value.startswith('#'):
                     if value[1:] in self.tags[registry]:
                         found |= self.members(registry, value[1:])
-                    elif required and tag in self.own['tags/' + registry]:
+                    elif required and tag in self.own['tags/' + folder(registry)]:
                         self.problem('tag %s %s needs missing tag %s' % (registry, tag, value))
                 elif value in self.known[registry]:
                     found.add(value)
-                elif (required or value.startswith('atomworks:')) and tag in self.own['tags/' + registry]:
+                elif (required or value.startswith('atomworks:')) and tag in self.own['tags/' + folder(registry)]:
                     self.problem('tag %s %s has unknown entry %s' % (registry, tag, value))
             self.resolved[key] = frozenset(found)
         return self.resolved[key]
@@ -165,7 +169,7 @@ class Data:
         return self.members('item', entry['tag']) if 'tag' in entry else frozenset([entry['item']]) if 'item' in entry else frozenset()
 
     def fluid_need(self, entry, scale=1):
-        tag = entry.get('fluid_tag') or entry.get('tag')
+        tag = entry.get('fluid_tag') or entry.get('fluidTag')
         fluids = self.members('fluid', tag) if tag else [entry['fluid']] if 'fluid' in entry else []
         return frozenset('~' + f for f in fluids), entry['amount'] / scale
 
@@ -178,10 +182,11 @@ class Data:
             needs.append(self.fluid_need(entry, scale) if 'amount' in entry else (self.options(entry), count))
 
         def give(result):
+            result = {'item': result} if isinstance(result, str) else result
             if 'amount' in result:
-                out['~' + result['id']] += result['amount'] / scale
+                out['~' + (result.get('id') or result['fluid'])] += result['amount'] / scale
             else:
-                out[result['id']] += result.get('count', 1) * result.get('chance', 1)
+                out[result.get('id') or result['item']] += result.get('count', 1) * result.get('chance', 1)
 
         if kind in ('crafting_shaped', 'mechanical_crafting'):
             text = ''.join(r['pattern'])
@@ -200,7 +205,7 @@ class Data:
             need(r['ingredient'])
             for step in r['sequence']:
                 for entry in step['ingredients'][1:]:
-                    if step.get('keep_held_item'):
+                    if step.get('keepHeldItem'):
                         tools.append(self.options(entry))
                     elif 'amount' in entry:
                         options, amount = self.fluid_need(entry, scale)
@@ -212,7 +217,7 @@ class Data:
                 give({**result, 'chance': result.get('chance', 1) / total})
         elif namespace in ('create', 'atomworks'):
             for i, entry in enumerate(r.get('ingredients', [])):
-                if i == 1 and r.get('keep_held_item'):
+                if i == 1 and r.get('keepHeldItem'):
                     tools.append(self.options(entry))
                 else:
                     need(entry, entry.get('count', 1) if isinstance(entry, dict) else 1)
@@ -230,10 +235,10 @@ class Data:
         return Recipe(id, r['type'], tuple(needs), tuple(tools), dict(out), own)
 
     def recipes(self):
-        conditions = ('neoforge:conditions', 'fabric:load_conditions', 'porting_lib:conditions')
-        for id, r in self.files['recipe'].items():
+        conditions = ('conditions', 'fabric:load_conditions')
+        for id, r in self.files['recipes'].items():
             if not any(c in r for c in conditions):
-                recipe = self.parse(id, r, id in self.own['recipe'])
+                recipe = self.parse(id, r, id in self.own['recipes'])
                 if recipe:
                     yield recipe
 
@@ -248,25 +253,25 @@ def walk(node):
 
 def check_ids(data):
     """Every id in our recipes, tags and loot tables has to exist, and every tag used by a recipe needs content."""
-    for id, recipe in data.own['recipe'].items():
+    for id, recipe in data.own['recipes'].items():
         for node in walk(recipe):
             for key, registry in (('item', 'item'), ('fluid', 'fluid'), ('id', 'fluid' if 'amount' in node else 'item')):
                 if isinstance(node.get(key), str) and node[key] not in data.known[registry]:
                     data.problem('recipe %s uses unknown %s %s' % (id, registry, node[key]))
-            for key, registry in (('tag', 'item'), ('fluid_tag', 'fluid')):
+            for key, registry in (('tag', 'item'), ('fluid_tag', 'fluid'), ('fluidTag', 'fluid')):
                 if key in node and 'type' not in node and not data.members(registry, node[key]):
                     data.problem('recipe %s uses empty tag %s' % (id, node[key]))
     for registry in ('item', 'block', 'fluid', 'worldgen/biome'):
-        for tag in data.own['tags/' + registry]:
+        for tag in data.own['tags/' + folder(registry)]:
             data.members(registry, tag)
-    for block, table in data.own['loot_table/blocks'].items():
+    for block, table in data.own['loot_tables/blocks'].items():
         for node in walk(table):
             if node.get('type') == 'minecraft:item' and node['name'] not in data.known['item']:
                 data.problem('loot table %s drops unknown item %s' % (block, node['name']))
 
 
 def check_limits(data):
-    for id, r in data.own['recipe'].items():
+    for id, r in data.own['recipes'].items():
         steps = r['sequence'] if r['type'].endswith('sequenced_assembly') else [r]
         for step in steps:
             if step['type'] not in LIMITS:
@@ -278,15 +283,15 @@ def check_limits(data):
             if any(have > limit for have, limit in zip(counts, LIMITS[step['type']])):
                 data.problem('recipe %s is over the limit of %s: %s > %s' % (id, step['type'], counts, LIMITS[step['type']]))
             namespace, kind = step['type'].split(':')
-            if namespace == 'create' and ('processing_time' in step and kind not in TIMED or 'heat_requirement' in step and kind not in HEATED):
+            if namespace == 'create' and ('processingTime' in step and kind not in TIMED or 'heatRequirement' in step and kind not in HEATED):
                 data.problem('recipe %s has a time or heat that %s does not allow' % (id, step['type']))
             if namespace == 'atomworks' and kind in NEEDS_ENERGY and not step.get('energy'):
                 data.problem('recipe %s has no energy' % id)
             if any(not 0 < e.get('count', 1) <= 64 or not 0 < e.get('chance', 1) <= 1 for e in [*entries, *results]) and step is r:
                 data.problem('recipe %s has a bad count or chance' % id)
-    if data.loader == 'neoforge':
-        folders = [{p.relative_to(ROOT / loader).as_posix() for p in (ROOT / loader / 'src/generated/resources/data/atomworks/recipe').rglob('*.json')}
-                   for loader in ('fabric', 'neoforge')]
+    if data.loader == 'forge':
+        folders = [{p.relative_to(ROOT / loader).as_posix() for p in (ROOT / loader / 'src/generated/resources/data/atomworks/recipes').rglob('*.json')}
+                   for loader in ('fabric', 'forge')]
         for path in sorted(folders[0] ^ folders[1]):
             data.problem('%s exists for one loader only' % path)
 
@@ -308,10 +313,10 @@ def check_conflicts(data, recipes):
 def check_packing(data):
     """A press over a basin packs nine or four equal items first, so compacting recipes must not use items with such a recipe."""
     packed = set()
-    for r in data.files['recipe'].values():
+    for r in data.files['recipes'].values():
         if r['type'] == 'minecraft:crafting_shaped' and len(r['key']) == 1 and ''.join(r['pattern']) in [next(iter(r['key'])) * n for n in (4, 9)]:
             packed |= data.options(next(iter(r['key'].values())))
-    for id, r in data.own['recipe'].items():
+    for id, r in data.own['recipes'].items():
         if r['type'] == 'create:compacting':
             for item in sorted(packed & set().union(*(data.options(e) for e in r['ingredients'] if 'amount' not in e))):
                 data.problem('compacting recipe %s uses %s, the press would pack it instead' % (id, item))
@@ -323,7 +328,7 @@ def world_drops(data):
     in_java = {('#atomworks:' + tag, step.lower(), *map(rl, re.findall(r'"([a-z_]+)"', names)))
                for tag, step, names in re.findall(r'add\("([^"]+)", Decoration\.(\w+),([^;]+)\);', FABRIC_WORLDGEN.read_text())}
     for biomes, step, *_ in added ^ in_java:
-        data.problem('FabricWorldgen.java and the NeoForge biome modifiers differ for %s in %s' % (biomes, step))
+        data.problem('FabricWorldgen.java and the Forge biome modifiers differ for %s in %s' % (biomes, step))
     placed = {feature for _, _, *features in added for feature in features}
     for id in sorted(placed ^ set(data.own['worldgen/placed_feature'])):
         data.problem('placed feature %s is missing or not added to any biome' % id)
@@ -335,8 +340,8 @@ def world_drops(data):
     for block in sorted(blocks):
         if block not in data.known['block']:
             data.problem('worldgen places unknown block ' + block)
-        elif block in data.own['loot_table/blocks']:
-            drops |= {node['name'] for node in walk(data.own['loot_table/blocks'][block]) if node.get('type') == 'minecraft:item'}
+        elif block in data.own['loot_tables/blocks']:
+            drops |= {node['name'] for node in walk(data.own['loot_tables/blocks'][block]) if node.get('type') == 'minecraft:item'}
         elif block not in VENTS:
             unfinished.append(block)
             drops |= {block, *data.members('item', 'atomworks:minerals/' + ores.get(block, 'manganese_nodule'))}
@@ -521,8 +526,8 @@ def check(loader, target=None):
 
 def main():
     problems = {}
-    for loader in ('neoforge', 'fabric'):
-        for problem in check(loader, sys.argv[1] if len(sys.argv) > 1 and loader == 'neoforge' else None):
+    for loader in ('forge', 'fabric'):
+        for problem in check(loader, sys.argv[1] if len(sys.argv) > 1 and loader == 'forge' else None):
             problems.setdefault(problem, []).append(loader)
     for problem, loaders in problems.items():
         print('PROBLEM %s%s' % (problem, '' if len(loaders) == 2 else ' (%s only)' % loaders[0]))

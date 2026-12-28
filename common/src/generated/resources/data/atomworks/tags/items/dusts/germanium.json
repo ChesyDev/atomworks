@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:germanium_dust",
+    {
+      "id": "#forge:dusts/germanium",
+      "required": false
+    },
+    {
+      "id": "#c:germanium_dusts",
+      "required": false
+    }
+  ]
+}

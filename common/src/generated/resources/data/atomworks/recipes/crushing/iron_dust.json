@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/iron"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:iron_dust"
+    }
+  ],
+  "processingTime": 200
+}

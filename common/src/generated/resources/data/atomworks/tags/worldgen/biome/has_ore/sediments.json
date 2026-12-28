@@ -5,7 +5,27 @@
     "#minecraft:is_taiga",
     "#minecraft:is_hill",
     "#minecraft:is_river",
-    "#c:is_plains",
-    "#c:is_swamp"
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:snowy_plains",
+    "minecraft:meadow",
+    {
+      "id": "#forge:is_plains",
+      "required": false
+    },
+    {
+      "id": "#c:plains",
+      "required": false
+    },
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    {
+      "id": "#forge:is_swamp",
+      "required": false
+    },
+    {
+      "id": "#c:swamp",
+      "required": false
+    }
   ]
 }

@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {
-      "id": "atomworks:plasma_cutter",
-      "required": false
-    }
-  ]
-}

@@ -1,0 +1,31 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:nether_sulfur_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:sulfur",
+      "count": 6
+    },
+    {
+      "item": "atomworks:sulfur",
+      "chance": 0.75
+    },
+    {
+      "item": "atomworks:selenium_dust",
+      "chance": 0.08
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:netherrack",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/calcium",
+    "#atomworks:nuggets/calcium",
+    "#atomworks:dusts/calcium",
+    "#atomworks:storage_blocks/calcium"
+  ]
+}

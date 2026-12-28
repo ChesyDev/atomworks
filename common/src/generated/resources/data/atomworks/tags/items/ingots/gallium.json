@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:gallium_ingot",
+    {
+      "id": "#forge:ingots/gallium",
+      "required": false
+    },
+    {
+      "id": "#c:gallium_ingots",
+      "required": false
+    }
+  ]
+}

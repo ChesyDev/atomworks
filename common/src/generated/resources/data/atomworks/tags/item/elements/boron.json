@@ -1,8 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "atomworks:boron",
-    "#c:dusts/boron",
-    "#c:storage_blocks/boron"
-  ]
-}

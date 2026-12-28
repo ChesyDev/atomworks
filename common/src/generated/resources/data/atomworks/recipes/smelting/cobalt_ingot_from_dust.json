@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "atomworks:dusts/cobalt"
+  },
+  "result": "atomworks:cobalt_ingot",
+  "experience": 0,
+  "cookingtime": 200
+}

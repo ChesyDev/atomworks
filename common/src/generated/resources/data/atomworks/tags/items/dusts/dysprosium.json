@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:dysprosium_dust",
+    {
+      "id": "#forge:dusts/dysprosium",
+      "required": false
+    },
+    {
+      "id": "#c:dysprosium_dusts",
+      "required": false
+    }
+  ]
+}

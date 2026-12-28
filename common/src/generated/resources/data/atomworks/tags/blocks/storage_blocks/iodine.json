@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:iodine_block",
+    {
+      "id": "#forge:storage_blocks/iodine",
+      "required": false
+    },
+    {
+      "id": "#c:iodine_blocks",
+      "required": false
+    }
+  ]
+}

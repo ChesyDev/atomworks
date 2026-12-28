@@ -1,0 +1,30 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/yttrium"
+    },
+    {
+      "tag": "atomworks:dusts/barium",
+      "count": 2
+    },
+    {
+      "tag": "atomworks:dusts/copper",
+      "count": 3
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:oxygen",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:superconducting_wire",
+      "count": 4
+    }
+  ],
+  "duration": 400,
+  "heat": "superheated"
+}

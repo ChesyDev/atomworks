@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:titanium_ingot",
+    {
+      "id": "#forge:ingots/titanium",
+      "required": false
+    },
+    {
+      "id": "#c:titanium_ingots",
+      "required": false
+    }
+  ]
+}

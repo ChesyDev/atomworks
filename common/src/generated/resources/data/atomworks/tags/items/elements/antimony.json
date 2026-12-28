@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/antimony",
+    "#atomworks:nuggets/antimony",
+    "#atomworks:dusts/antimony",
+    "#atomworks:storage_blocks/antimony"
+  ]
+}

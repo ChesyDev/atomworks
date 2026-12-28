@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:francium_ingot",
+    {
+      "id": "#forge:ingots/francium",
+      "required": false
+    },
+    {
+      "id": "#c:francium_ingots",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:strontium_block",
+    {
+      "id": "#forge:storage_blocks/strontium",
+      "required": false
+    },
+    {
+      "id": "#c:strontium_blocks",
+      "required": false
+    }
+  ]
+}

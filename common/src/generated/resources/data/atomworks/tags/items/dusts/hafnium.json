@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:hafnium_dust",
+    {
+      "id": "#forge:dusts/hafnium",
+      "required": false
+    },
+    {
+      "id": "#c:hafnium_dusts",
+      "required": false
+    }
+  ]
+}

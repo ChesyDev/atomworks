@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:ingots/barium"
+    }
+  },
+  "result": {
+    "item": "atomworks:barium_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/samarium"
+    },
+    {
+      "tag": "atomworks:ingots/cobalt",
+      "count": 5
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:argon",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:samarium_magnet",
+      "count": 3
+    }
+  ],
+  "duration": 400
+}

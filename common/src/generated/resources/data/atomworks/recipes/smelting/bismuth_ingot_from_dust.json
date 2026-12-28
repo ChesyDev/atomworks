@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "atomworks:dusts/bismuth"
+  },
+  "result": "atomworks:bismuth_ingot",
+  "experience": 0,
+  "cookingtime": 200
+}

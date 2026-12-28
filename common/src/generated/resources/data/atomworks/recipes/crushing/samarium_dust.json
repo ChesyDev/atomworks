@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/samarium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:samarium_dust"
+    }
+  ],
+  "processingTime": 200
+}

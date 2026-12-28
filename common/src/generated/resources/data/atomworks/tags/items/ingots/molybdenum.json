@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:molybdenum_ingot",
+    {
+      "id": "#forge:ingots/molybdenum",
+      "required": false
+    },
+    {
+      "id": "#c:molybdenum_ingots",
+      "required": false
+    }
+  ]
+}

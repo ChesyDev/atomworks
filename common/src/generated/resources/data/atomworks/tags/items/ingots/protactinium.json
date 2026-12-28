@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:protactinium_ingot",
+    {
+      "id": "#forge:ingots/protactinium",
+      "required": false
+    },
+    {
+      "id": "#c:protactinium_ingots",
+      "required": false
+    }
+  ]
+}

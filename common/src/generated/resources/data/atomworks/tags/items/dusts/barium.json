@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:barium_dust",
+    {
+      "id": "#forge:dusts/barium",
+      "required": false
+    },
+    {
+      "id": "#c:barium_dusts",
+      "required": false
+    }
+  ]
+}

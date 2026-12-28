@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:rhodium_dust",
+    {
+      "id": "#forge:dusts/rhodium",
+      "required": false
+    },
+    {
+      "id": "#c:rhodium_dusts",
+      "required": false
+    }
+  ]
+}

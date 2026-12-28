@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:collision",
+  "ingredients": [
+    {
+      "tag": "atomworks:nuggets/bismuth"
+    },
+    {
+      "tag": "atomworks:dusts/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:meitnerium_ion_trap",
+      "chance": 0.47
+    }
+  ],
+  "duration": 400,
+  "energy": 108,
+  "container": {
+    "item": "atomworks:empty_ion_trap"
+  }
+}

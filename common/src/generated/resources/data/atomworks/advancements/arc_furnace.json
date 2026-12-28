@@ -1,0 +1,28 @@
+{
+  "parent": "atomworks:distillation",
+  "display": {
+    "icon": {
+      "item": "atomworks:arc_furnace"
+    },
+    "title": {
+      "translate": "advancement.atomworks.arc_furnace"
+    },
+    "description": {
+      "translate": "advancement.atomworks.arc_furnace.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:arc_furnace"
+          }
+        ]
+      }
+    }
+  }
+}

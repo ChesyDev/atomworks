@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/cerium",
+    "#atomworks:nuggets/cerium",
+    "#atomworks:dusts/cerium",
+    "#atomworks:storage_blocks/cerium"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:rhenium_dust",
+    {
+      "id": "#forge:dusts/rhenium",
+      "required": false
+    },
+    {
+      "id": "#c:rhenium_dusts",
+      "required": false
+    }
+  ]
+}

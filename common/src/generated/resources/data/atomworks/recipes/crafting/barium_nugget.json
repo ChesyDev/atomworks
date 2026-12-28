@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/barium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:barium_nugget",
+    "count": 9
+  }
+}

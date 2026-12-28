@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:osmium_block",
+    {
+      "id": "#forge:storage_blocks/osmium",
+      "required": false
+    },
+    {
+      "id": "#c:osmium_blocks",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:thorium_dust",
+    {
+      "id": "#forge:dusts/thorium",
+      "required": false
+    },
+    {
+      "id": "#c:thorium_dusts",
+      "required": false
+    }
+  ]
+}

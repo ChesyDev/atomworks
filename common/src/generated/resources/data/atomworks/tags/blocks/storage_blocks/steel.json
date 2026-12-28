@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:steel_block",
+    {
+      "id": "#forge:storage_blocks/steel",
+      "required": false
+    },
+    {
+      "id": "#c:steel_blocks",
+      "required": false
+    }
+  ]
+}

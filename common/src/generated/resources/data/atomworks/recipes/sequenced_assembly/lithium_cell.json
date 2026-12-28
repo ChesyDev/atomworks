@@ -1,0 +1,95 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "atomworks:plates/aluminum"
+  },
+  "transitionalItem": {
+    "item": "atomworks:aluminum_plate"
+  },
+  "loops": 1,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "atomworks:aluminum_plate"
+        },
+        {
+          "tag": "atomworks:dusts/lithium"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:aluminum_plate"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "atomworks:aluminum_plate"
+        },
+        {
+          "tag": "atomworks:dusts/cobalt"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:aluminum_plate"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "atomworks:aluminum_plate"
+        },
+        {
+          "item": "atomworks:polymer_sheet"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:aluminum_plate"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "atomworks:aluminum_plate"
+        },
+        {
+          "tag": "atomworks:dusts/graphite"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:aluminum_plate"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "atomworks:aluminum_plate"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:aluminum_plate"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:lithium_cell",
+      "count": 2
+    }
+  ]
+}

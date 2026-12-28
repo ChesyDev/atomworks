@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:niobium_dust",
+    {
+      "id": "#forge:dusts/niobium",
+      "required": false
+    },
+    {
+      "id": "#c:niobium_dusts",
+      "required": false
+    }
+  ]
+}

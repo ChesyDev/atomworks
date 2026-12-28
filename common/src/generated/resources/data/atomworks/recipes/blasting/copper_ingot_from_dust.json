@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "atomworks:dusts/copper"
+  },
+  "result": "minecraft:copper_ingot",
+  "experience": 0,
+  "cookingtime": 100
+}

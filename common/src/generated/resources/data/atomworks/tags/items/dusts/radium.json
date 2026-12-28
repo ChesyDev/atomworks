@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:radium_dust",
+    {
+      "id": "#forge:dusts/radium",
+      "required": false
+    },
+    {
+      "id": "#c:radium_dusts",
+      "required": false
+    }
+  ]
+}

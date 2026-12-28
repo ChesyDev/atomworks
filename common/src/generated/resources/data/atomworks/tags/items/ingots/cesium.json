@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:cesium_ingot",
+    {
+      "id": "#forge:ingots/cesium",
+      "required": false
+    },
+    {
+      "id": "#c:cesium_ingots",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "create:copper_nugget",
+    {
+      "id": "#forge:nuggets/copper",
+      "required": false
+    },
+    {
+      "id": "#c:copper_nuggets",
+      "required": false
+    }
+  ]
+}

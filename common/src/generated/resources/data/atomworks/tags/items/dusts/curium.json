@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:curium_dust",
+    {
+      "id": "#forge:dusts/curium",
+      "required": false
+    },
+    {
+      "id": "#c:curium_dusts",
+      "required": false
+    }
+  ]
+}

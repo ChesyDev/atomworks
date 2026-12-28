@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:berkelium_ingot",
+    {
+      "id": "#forge:ingots/berkelium",
+      "required": false
+    },
+    {
+      "id": "#c:berkelium_ingots",
+      "required": false
+    }
+  ]
+}

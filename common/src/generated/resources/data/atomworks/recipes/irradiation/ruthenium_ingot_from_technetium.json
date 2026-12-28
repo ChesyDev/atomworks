@@ -1,0 +1,14 @@
+{
+  "type": "atomworks:irradiation",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/technetium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:ruthenium_ingot"
+    }
+  ],
+  "duration": 12000
+}

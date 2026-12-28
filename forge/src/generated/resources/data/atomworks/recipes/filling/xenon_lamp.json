@@ -1,0 +1,17 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "atomworks:empty_lamp"
+    },
+    {
+      "fluid": "atomworks:xenon",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:xenon_lamp"
+    }
+  ]
+}

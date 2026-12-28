@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:lithium_dust",
+    {
+      "id": "#forge:dusts/lithium",
+      "required": false
+    },
+    {
+      "id": "#c:lithium_dusts",
+      "required": false
+    }
+  ]
+}

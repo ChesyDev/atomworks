@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:storage_blocks/neodymium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:neodymium_ingot",
+    "count": 9
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "atomworks:electrolyzer",
+  "display": {
+    "icon": {
+      "item": "atomworks:aluminum_ingot"
+    },
+    "title": {
+      "translate": "advancement.atomworks.aluminum"
+    },
+    "description": {
+      "translate": "advancement.atomworks.aluminum.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atomworks:aluminum_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

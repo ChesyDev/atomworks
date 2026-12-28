@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:boron"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:boron_dust"
+    }
+  ],
+  "processingTime": 150
+}

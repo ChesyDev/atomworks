@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:storage_blocks/gadolinium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:gadolinium_ingot",
+    "count": 9
+  }
+}

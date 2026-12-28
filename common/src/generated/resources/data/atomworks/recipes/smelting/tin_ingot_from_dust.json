@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "atomworks:dusts/tin"
+  },
+  "result": "atomworks:tin_ingot",
+  "experience": 0,
+  "cookingtime": 200
+}

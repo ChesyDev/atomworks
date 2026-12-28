@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:nuggets/potassium"
+    }
+  },
+  "result": {
+    "item": "atomworks:potassium_ingot",
+    "count": 1
+  }
+}

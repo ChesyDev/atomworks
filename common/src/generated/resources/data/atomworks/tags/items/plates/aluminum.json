@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:aluminum_plate",
+    {
+      "id": "#forge:plates/aluminum",
+      "required": false
+    },
+    {
+      "id": "#c:aluminum_plates",
+      "required": false
+    }
+  ]
+}

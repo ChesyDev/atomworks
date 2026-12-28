@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:bauxite_ore",
+    {
+      "id": "#forge:ores/bauxite",
+      "required": false
+    },
+    {
+      "id": "#c:bauxite_ores",
+      "required": false
+    },
+    "atomworks:deepslate_bauxite_ore"
+  ]
+}

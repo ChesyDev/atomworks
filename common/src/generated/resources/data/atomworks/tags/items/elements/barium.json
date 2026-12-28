@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/barium",
+    "#atomworks:nuggets/barium",
+    "#atomworks:dusts/barium",
+    "#atomworks:storage_blocks/barium"
+  ]
+}

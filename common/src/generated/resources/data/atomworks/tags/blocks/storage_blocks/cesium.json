@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:cesium_block",
+    {
+      "id": "#forge:storage_blocks/cesium",
+      "required": false
+    },
+    {
+      "id": "#c:cesium_blocks",
+      "required": false
+    }
+  ]
+}

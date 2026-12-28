@@ -1,0 +1,28 @@
+{
+  "type": "atomworks:crystal_growing",
+  "ingredients": [
+    {
+      "item": "atomworks:alumina",
+      "count": 5
+    },
+    {
+      "tag": "atomworks:dusts/yttrium",
+      "count": 3
+    },
+    {
+      "tag": "atomworks:dusts/neodymium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:argon",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:garnet_boule"
+    }
+  ],
+  "duration": 1600
+}

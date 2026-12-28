@@ -3,14 +3,14 @@ from gen.ids import ores
 
 BIOMES = {
     'has_ore/everywhere': ('#minecraft:is_overworld',),
-    'has_ore/salts': ('#c:is_desert', '#minecraft:is_badlands', '#minecraft:is_ocean', '#minecraft:is_beach'),
+    'has_ore/salts': ('minecraft:desert', '?#forge:is_desert', '?#c:desert', '#minecraft:is_badlands', '#minecraft:is_ocean', '#minecraft:is_beach'),
     'has_ore/laterite': ('#minecraft:is_savanna', '#minecraft:is_jungle', 'minecraft:mangrove_swamp'),
     'has_ore/pegmatite': ('#minecraft:is_mountain', '#minecraft:is_hill', '#minecraft:is_taiga'),
-    'has_ore/sediments': ('#minecraft:is_forest', '#minecraft:is_taiga', '#minecraft:is_hill', '#minecraft:is_river', '#c:is_plains', '#c:is_swamp'),
+    'has_ore/sediments': ('#minecraft:is_forest', '#minecraft:is_taiga', '#minecraft:is_hill', '#minecraft:is_river', 'minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:snowy_plains', 'minecraft:meadow', '?#forge:is_plains', '?#c:plains', 'minecraft:swamp', 'minecraft:mangrove_swamp', '?#forge:is_swamp', '?#c:swamp'),
     'has_ore/nether': ('#minecraft:is_nether',),
-    'has_ore/end': ('#c:is_outer_end_island',),
+    'has_ore/end': ('minecraft:end_highlands', 'minecraft:end_midlands', 'minecraft:end_barrens',),
     'has_ore/manganese_nodule': ('#minecraft:is_deep_ocean',),
-    'has_vent/natural_gas': ('#c:is_desert', '#minecraft:is_badlands', '#c:is_plains'),
+    'has_vent/natural_gas': ('minecraft:desert', '?#forge:is_desert', '?#c:desert', '#minecraft:is_badlands', 'minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:snowy_plains', 'minecraft:meadow', '?#forge:is_plains', '?#c:plains'),
     'has_vent/brimstone': ('minecraft:nether_wastes', 'minecraft:basalt_deltas', 'minecraft:soul_sand_valley'),
 }
 
@@ -70,8 +70,8 @@ def feature(g, id, configured, placement):
 
 
 def add_to_biomes(g, biomes, step, features):
-    g.data('neoforge/biome_modifier/' + biomes.replace('/', '_'), {
-        'type': 'neoforge:add_features', 'biomes': '#atomworks:' + biomes, 'features': ['atomworks:' + f for f in features], 'step': step}, loader='neoforge')
+    g.data('forge/biome_modifier/' + biomes.replace('/', '_'), {
+        'type': 'forge:add_features', 'biomes': '#atomworks:' + biomes, 'features': ['atomworks:' + f for f in features], 'step': step}, loader='forge')
 
 
 def veins(g):

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:thulium_nugget",
+    {
+      "id": "#forge:nuggets/thulium",
+      "required": false
+    },
+    {
+      "id": "#c:thulium_nuggets",
+      "required": false
+    }
+  ]
+}

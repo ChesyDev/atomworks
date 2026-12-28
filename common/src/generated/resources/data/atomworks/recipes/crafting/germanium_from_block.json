@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:storage_blocks/germanium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:germanium",
+    "count": 9
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "atomworks:arc_furnace",
+  "display": {
+    "icon": {
+      "item": "atomworks:neodymium_magnet"
+    },
+    "title": {
+      "translate": "advancement.atomworks.magnet"
+    },
+    "description": {
+      "translate": "advancement.atomworks.magnet.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atomworks:neodymium_magnet"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

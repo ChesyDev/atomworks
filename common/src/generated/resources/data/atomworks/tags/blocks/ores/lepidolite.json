@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:lepidolite_ore",
+    {
+      "id": "#forge:ores/lepidolite",
+      "required": false
+    },
+    {
+      "id": "#c:lepidolite_ores",
+      "required": false
+    },
+    "atomworks:deepslate_lepidolite_ore"
+  ]
+}

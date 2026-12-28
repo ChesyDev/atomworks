@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:samarium_ingot",
+    {
+      "id": "#forge:ingots/samarium",
+      "required": false
+    },
+    {
+      "id": "#c:samarium_ingots",
+      "required": false
+    }
+  ]
+}

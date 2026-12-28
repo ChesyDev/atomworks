@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:phosphorus",
+    "#atomworks:dusts/phosphorus",
+    "#atomworks:storage_blocks/phosphorus"
+  ]
+}

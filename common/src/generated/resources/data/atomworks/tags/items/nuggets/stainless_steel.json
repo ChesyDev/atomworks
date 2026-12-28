@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:stainless_steel_nugget",
+    {
+      "id": "#forge:nuggets/stainless_steel",
+      "required": false
+    },
+    {
+      "id": "#c:stainless_steel_nuggets",
+      "required": false
+    }
+  ]
+}

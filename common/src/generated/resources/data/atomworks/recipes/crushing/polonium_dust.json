@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/polonium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:polonium_dust"
+    }
+  ],
+  "processingTime": 200
+}

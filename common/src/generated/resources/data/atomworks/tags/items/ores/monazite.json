@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:monazite_ore",
+    {
+      "id": "#forge:ores/monazite",
+      "required": false
+    },
+    {
+      "id": "#c:monazite_ores",
+      "required": false
+    },
+    "atomworks:deepslate_monazite_ore"
+  ]
+}

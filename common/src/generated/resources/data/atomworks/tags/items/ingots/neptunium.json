@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:neptunium_ingot",
+    {
+      "id": "#forge:ingots/neptunium",
+      "required": false
+    },
+    {
+      "id": "#c:neptunium_ingots",
+      "required": false
+    }
+  ]
+}

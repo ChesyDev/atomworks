@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/promethium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:samarium_ingot"
+    }
+  ],
+  "duration": 72000,
+  "energy": 512,
+  "speed": 16
+}

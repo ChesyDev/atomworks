@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:cesium_nugget",
+    {
+      "id": "#forge:nuggets/cesium",
+      "required": false
+    },
+    {
+      "id": "#c:cesium_nuggets",
+      "required": false
+    }
+  ]
+}

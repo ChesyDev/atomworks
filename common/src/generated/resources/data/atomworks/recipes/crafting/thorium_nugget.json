@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/thorium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:thorium_nugget",
+    "count": 9
+  }
+}

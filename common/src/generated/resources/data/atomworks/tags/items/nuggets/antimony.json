@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:antimony_nugget",
+    {
+      "id": "#forge:nuggets/antimony",
+      "required": false
+    },
+    {
+      "id": "#c:antimony_nuggets",
+      "required": false
+    }
+  ]
+}

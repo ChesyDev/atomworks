@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:storage_blocks/tantalum"
+    }
+  ],
+  "result": {
+    "item": "atomworks:tantalum_ingot",
+    "count": 9
+  }
+}

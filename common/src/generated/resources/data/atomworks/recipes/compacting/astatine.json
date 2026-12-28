@@ -1,0 +1,13 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/astatine"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:astatine"
+    }
+  ]
+}

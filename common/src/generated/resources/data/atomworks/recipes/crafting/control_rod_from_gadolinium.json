@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "SAS",
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "tag": "atomworks:plates/stainless_steel"
+    },
+    "G": {
+      "tag": "atomworks:ingots/gadolinium"
+    },
+    "A": {
+      "item": "atomworks:alumina"
+    }
+  },
+  "result": {
+    "item": "atomworks:control_rod",
+    "count": 3
+  }
+}

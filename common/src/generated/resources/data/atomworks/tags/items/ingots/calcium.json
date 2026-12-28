@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:calcium_ingot",
+    {
+      "id": "#forge:ingots/calcium",
+      "required": false
+    },
+    {
+      "id": "#c:calcium_ingots",
+      "required": false
+    }
+  ]
+}

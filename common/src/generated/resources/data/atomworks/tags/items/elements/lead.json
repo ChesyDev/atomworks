@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/lead",
+    "#atomworks:nuggets/lead",
+    "#atomworks:dusts/lead",
+    "#atomworks:plates/lead",
+    "#atomworks:storage_blocks/lead"
+  ]
+}

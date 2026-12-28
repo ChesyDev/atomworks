@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "FWF",
+    " P "
+  ],
+  "key": {
+    "G": {
+      "tag": "atomworks:glass_panes/colorless"
+    },
+    "F": {
+      "item": "atomworks:red_phosphor"
+    },
+    "W": {
+      "item": "atomworks:gallium_arsenide_wafer"
+    },
+    "P": {
+      "item": "atomworks:polymer_sheet"
+    }
+  },
+  "result": {
+    "item": "atomworks:red_led_panel",
+    "count": 8
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:palladium_nugget",
+    {
+      "id": "#forge:nuggets/palladium",
+      "required": false
+    },
+    {
+      "id": "#c:palladium_nuggets",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:nuggets/gallium"
+    }
+  },
+  "result": {
+    "item": "atomworks:gallium_ingot",
+    "count": 1
+  }
+}

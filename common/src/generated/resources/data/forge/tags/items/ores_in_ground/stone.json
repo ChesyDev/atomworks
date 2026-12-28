@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:bauxite_ore",
+    "atomworks:cassiterite_ore",
+    "atomworks:galena_ore",
+    "atomworks:ilmenite_ore",
+    "atomworks:chromite_ore",
+    "atomworks:pentlandite_ore",
+    "atomworks:wolframite_ore",
+    "atomworks:molybdenite_ore",
+    "atomworks:monazite_ore",
+    "atomworks:pitchblende_ore",
+    "atomworks:coltan_ore",
+    "atomworks:zircon_ore",
+    "atomworks:lepidolite_ore",
+    "atomworks:barite_ore",
+    "atomworks:halite_ore",
+    "atomworks:sylvite_ore",
+    "atomworks:fluorite_ore",
+    "atomworks:borax_ore",
+    "atomworks:apatite_ore",
+    "atomworks:stibnite_ore"
+  ]
+}

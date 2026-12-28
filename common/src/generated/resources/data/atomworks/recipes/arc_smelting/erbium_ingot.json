@@ -1,0 +1,24 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/erbium"
+    },
+    {
+      "tag": "atomworks:nuggets/calcium",
+      "count": 3
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:argon",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:erbium_ingot"
+    }
+  ],
+  "duration": 200
+}

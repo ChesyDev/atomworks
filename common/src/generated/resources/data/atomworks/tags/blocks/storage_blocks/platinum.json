@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:platinum_block",
+    {
+      "id": "#forge:storage_blocks/platinum",
+      "required": false
+    },
+    {
+      "id": "#c:platinum_blocks",
+      "required": false
+    }
+  ]
+}

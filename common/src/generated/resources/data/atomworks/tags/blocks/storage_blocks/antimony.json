@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:antimony_block",
+    {
+      "id": "#forge:storage_blocks/antimony",
+      "required": false
+    },
+    {
+      "id": "#c:antimony_blocks",
+      "required": false
+    }
+  ]
+}

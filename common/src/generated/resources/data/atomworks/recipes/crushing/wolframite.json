@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/wolframite"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:tungsten_dust"
+    },
+    {
+      "item": "atomworks:manganese_dust",
+      "chance": 0.4
+    },
+    {
+      "item": "atomworks:iron_dust",
+      "chance": 0.2
+    }
+  ],
+  "processingTime": 300
+}

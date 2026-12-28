@@ -275,7 +275,7 @@
         5
       ],
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -303,7 +303,7 @@
         11
       ],
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -331,7 +331,7 @@
         11
       ],
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -359,7 +359,7 @@
         11
       ],
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -387,7 +387,7 @@
         6
       ],
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -415,7 +415,7 @@
         10
       ],
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -443,7 +443,7 @@
         10
       ],
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -471,7 +471,7 @@
         10
       ],
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -499,7 +499,7 @@
         9
       ],
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },
@@ -554,7 +554,7 @@
         11
       ],
       "shade": false,
-      "neoforge_data": {
+      "forge_data": {
         "block_light": 15,
         "sky_light": 15
       },

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:silver_nugget",
+    {
+      "id": "#forge:nuggets/silver",
+      "required": false
+    },
+    {
+      "id": "#c:silver_nuggets",
+      "required": false
+    }
+  ]
+}

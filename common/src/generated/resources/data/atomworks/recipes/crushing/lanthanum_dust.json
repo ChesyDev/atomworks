@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/lanthanum"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:lanthanum_dust"
+    }
+  ],
+  "processingTime": 200
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:storage_blocks/selenium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:selenium",
+    "count": 9
+  }
+}

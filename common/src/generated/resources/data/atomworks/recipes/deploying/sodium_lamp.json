@@ -1,0 +1,16 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "atomworks:empty_lamp"
+    },
+    {
+      "tag": "atomworks:dusts/sodium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:sodium_lamp"
+    }
+  ]
+}

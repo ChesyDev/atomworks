@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:tantalum_nugget",
+    {
+      "id": "#forge:nuggets/tantalum",
+      "required": false
+    },
+    {
+      "id": "#c:tantalum_nuggets",
+      "required": false
+    }
+  ]
+}

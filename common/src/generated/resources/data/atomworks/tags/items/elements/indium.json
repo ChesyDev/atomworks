@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/indium",
+    "#atomworks:nuggets/indium",
+    "#atomworks:dusts/indium",
+    "#atomworks:storage_blocks/indium"
+  ]
+}

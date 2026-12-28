@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:end_iridosmine_ore",
+    {
+      "id": "#forge:ores/iridosmine",
+      "required": false
+    },
+    {
+      "id": "#c:iridosmine_ores",
+      "required": false
+    }
+  ]
+}

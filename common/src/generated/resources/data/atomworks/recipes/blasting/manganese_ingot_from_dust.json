@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "atomworks:dusts/manganese"
+  },
+  "result": "atomworks:manganese_ingot",
+  "experience": 0,
+  "cookingtime": 100
+}

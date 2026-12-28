@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/erbium",
+    "#atomworks:nuggets/erbium",
+    "#atomworks:dusts/erbium",
+    "#atomworks:storage_blocks/erbium"
+  ]
+}

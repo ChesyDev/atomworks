@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:graphite_dust",
+    {
+      "id": "#forge:dusts/graphite",
+      "required": false
+    },
+    {
+      "id": "#c:graphite_dusts",
+      "required": false
+    }
+  ]
+}

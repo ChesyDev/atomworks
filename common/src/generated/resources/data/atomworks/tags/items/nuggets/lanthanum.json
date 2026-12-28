@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:lanthanum_nugget",
+    {
+      "id": "#forge:nuggets/lanthanum",
+      "required": false
+    },
+    {
+      "id": "#c:lanthanum_nuggets",
+      "required": false
+    }
+  ]
+}

@@ -1,8 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "atomworks:sulfur",
-    "#c:dusts/sulfur",
-    "#c:storage_blocks/sulfur"
-  ]
-}

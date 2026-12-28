@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/einsteinium",
+    "#atomworks:nuggets/einsteinium",
+    "#atomworks:dusts/einsteinium"
+  ]
+}

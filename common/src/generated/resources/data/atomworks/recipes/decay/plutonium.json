@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:decay",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/plutonium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:uranium_ingot"
+    }
+  ],
+  "duration": 144000,
+  "energy": 1024,
+  "speed": 16
+}

@@ -1,0 +1,24 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/berkelium"
+    },
+    {
+      "tag": "atomworks:nuggets/lithium",
+      "count": 3
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:argon",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:berkelium_ingot"
+    }
+  ],
+  "duration": 200
+}

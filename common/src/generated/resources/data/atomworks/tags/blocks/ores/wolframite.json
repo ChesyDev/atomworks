@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:wolframite_ore",
+    {
+      "id": "#forge:ores/wolframite",
+      "required": false
+    },
+    {
+      "id": "#c:wolframite_ores",
+      "required": false
+    },
+    "atomworks:deepslate_wolframite_ore"
+  ]
+}

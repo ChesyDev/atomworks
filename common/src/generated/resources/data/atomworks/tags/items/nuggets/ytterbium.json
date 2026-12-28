@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:ytterbium_nugget",
+    {
+      "id": "#forge:nuggets/ytterbium",
+      "required": false
+    },
+    {
+      "id": "#c:ytterbium_nuggets",
+      "required": false
+    }
+  ]
+}

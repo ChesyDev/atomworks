@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/cadmium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:cadmium_dust"
+    }
+  ],
+  "processingTime": 200
+}

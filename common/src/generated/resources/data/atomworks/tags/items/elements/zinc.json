@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:dusts/zinc",
+    "#atomworks:ingots/zinc",
+    "#atomworks:nuggets/zinc",
+    "#atomworks:storage_blocks/zinc"
+  ]
+}

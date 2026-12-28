@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/aluminum"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:aluminum_dust"
+    }
+  ],
+  "processingTime": 200
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:titanium_plate",
+    {
+      "id": "#forge:plates/titanium",
+      "required": false
+    },
+    {
+      "id": "#c:titanium_plates",
+      "required": false
+    }
+  ]
+}

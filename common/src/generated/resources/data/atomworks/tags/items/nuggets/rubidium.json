@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:rubidium_nugget",
+    {
+      "id": "#forge:nuggets/rubidium",
+      "required": false
+    },
+    {
+      "id": "#c:rubidium_nuggets",
+      "required": false
+    }
+  ]
+}

@@ -48,8 +48,8 @@ final class RadiationSources {
     private static final Map<String, Float> COMPOUNDS = Map.of(
         "pitchblende", 0.005f, "yellowcake", 0.01f, "enriched_uranium", 0.03f, "depleted_uranium", 0.005f,
         "uranium_fuel_rod", 0.05f, "mox_fuel_rod", 0.4f, "thorium_fuel_rod", 0.04f, "spent_fuel_rod", 2f);
-    private static final TagKey<Item> NUGGETS = TagKey.create(Registries.ITEM, new ResourceLocation("c", "nuggets"));
-    private static final TagKey<Item> STORAGE_BLOCKS = TagKey.create(Registries.ITEM, new ResourceLocation("c", "storage_blocks"));
+    private static final TagKey<Item> NUGGETS = TagKey.create(Registries.ITEM, Constants.id("nuggets"));
+    private static final TagKey<Item> STORAGE_BLOCKS = TagKey.create(Registries.ITEM, Constants.id("storage_blocks"));
 
     private static final Map<Item, Float> ITEMS = new ConcurrentHashMap<>();
     private static final Map<Block, Float> BLOCKS = new ConcurrentHashMap<>();

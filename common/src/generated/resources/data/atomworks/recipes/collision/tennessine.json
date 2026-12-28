@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:collision",
+  "ingredients": [
+    {
+      "tag": "atomworks:nuggets/berkelium"
+    },
+    {
+      "tag": "atomworks:dusts/calcium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:tennessine_ion_trap",
+      "chance": 0.23
+    }
+  ],
+  "duration": 400,
+  "energy": 227,
+  "container": {
+    "item": "atomworks:empty_ion_trap"
+  }
+}

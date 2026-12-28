@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:storage_blocks/erbium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:erbium_ingot",
+    "count": 9
+  }
+}

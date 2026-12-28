@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:collision",
+  "ingredients": [
+    {
+      "tag": "atomworks:nuggets/curium"
+    },
+    {
+      "tag": "atomworks:dusts/calcium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:livermorium_ion_trap",
+      "chance": 0.26
+    }
+  ],
+  "duration": 400,
+  "energy": 206,
+  "container": {
+    "item": "atomworks:empty_ion_trap"
+  }
+}

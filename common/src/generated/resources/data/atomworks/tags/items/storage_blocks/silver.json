@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:silver_block",
+    {
+      "id": "#forge:storage_blocks/silver",
+      "required": false
+    },
+    {
+      "id": "#c:silver_blocks",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:cerium_block",
+    {
+      "id": "#forge:storage_blocks/cerium",
+      "required": false
+    },
+    {
+      "id": "#c:cerium_blocks",
+      "required": false
+    }
+  ]
+}

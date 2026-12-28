@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/europium",
+    "#atomworks:nuggets/europium",
+    "#atomworks:dusts/europium",
+    "#atomworks:storage_blocks/europium"
+  ]
+}

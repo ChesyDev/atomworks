@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/barium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:barium_dust"
+    }
+  ],
+  "processingTime": 200
+}

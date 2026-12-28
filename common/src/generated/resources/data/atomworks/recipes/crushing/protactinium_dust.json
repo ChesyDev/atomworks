@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/protactinium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:protactinium_dust"
+    }
+  ],
+  "processingTime": 200
+}

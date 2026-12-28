@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/antimony",
-    "#c:nuggets/antimony",
-    "#c:dusts/antimony",
-    "#c:storage_blocks/antimony"
-  ]
-}

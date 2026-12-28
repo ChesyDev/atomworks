@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:scandium_block",
+    {
+      "id": "#forge:storage_blocks/scandium",
+      "required": false
+    },
+    {
+      "id": "#c:scandium_blocks",
+      "required": false
+    }
+  ]
+}

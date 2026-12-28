@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:chromium_ingot",
+    {
+      "id": "#forge:ingots/chromium",
+      "required": false
+    },
+    {
+      "id": "#c:chromium_ingots",
+      "required": false
+    }
+  ]
+}

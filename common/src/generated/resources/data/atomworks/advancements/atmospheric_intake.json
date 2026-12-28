@@ -1,0 +1,28 @@
+{
+  "parent": "atomworks:stainless_steel",
+  "display": {
+    "icon": {
+      "item": "atomworks:atmospheric_intake"
+    },
+    "title": {
+      "translate": "advancement.atomworks.atmospheric_intake"
+    },
+    "description": {
+      "translate": "advancement.atomworks.atmospheric_intake.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:atmospheric_intake"
+          }
+        ]
+      }
+    }
+  }
+}

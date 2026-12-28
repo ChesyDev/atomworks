@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:zinc_dust",
+    {
+      "id": "#forge:dusts/zinc",
+      "required": false
+    },
+    {
+      "id": "#c:zinc_dusts",
+      "required": false
+    }
+  ]
+}

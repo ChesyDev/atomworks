@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:arsenic_dust",
+    {
+      "id": "#forge:dusts/arsenic",
+      "required": false
+    },
+    {
+      "id": "#c:arsenic_dusts",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/platinum"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:platinum_ingot"
+    }
+  ],
+  "duration": 200
+}

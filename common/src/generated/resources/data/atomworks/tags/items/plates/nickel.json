@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:nickel_plate",
+    {
+      "id": "#forge:plates/nickel",
+      "required": false
+    },
+    {
+      "id": "#c:nickel_plates",
+      "required": false
+    }
+  ]
+}

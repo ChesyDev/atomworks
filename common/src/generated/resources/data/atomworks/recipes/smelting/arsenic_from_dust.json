@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "atomworks:dusts/arsenic"
+  },
+  "result": "atomworks:arsenic",
+  "experience": 0,
+  "cookingtime": 200
+}

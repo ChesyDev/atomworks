@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "SDS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:smooth_stone"
+    },
+    "D": {
+      "tag": "atomworks:dyes/white"
+    }
+  },
+  "result": {
+    "item": "atomworks:lab_tiles",
+    "count": 8
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:titanium_dust",
+    {
+      "id": "#forge:dusts/titanium",
+      "required": false
+    },
+    {
+      "id": "#c:titanium_dusts",
+      "required": false
+    }
+  ]
+}

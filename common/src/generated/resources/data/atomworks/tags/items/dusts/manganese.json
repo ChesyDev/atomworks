@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:manganese_dust",
+    {
+      "id": "#forge:dusts/manganese",
+      "required": false
+    },
+    {
+      "id": "#c:manganese_dusts",
+      "required": false
+    }
+  ]
+}

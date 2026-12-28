@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:thorium_block",
+    {
+      "id": "#forge:storage_blocks/thorium",
+      "required": false
+    },
+    {
+      "id": "#c:thorium_blocks",
+      "required": false
+    }
+  ]
+}

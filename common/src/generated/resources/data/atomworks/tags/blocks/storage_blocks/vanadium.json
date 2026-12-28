@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:vanadium_block",
+    {
+      "id": "#forge:storage_blocks/vanadium",
+      "required": false
+    },
+    {
+      "id": "#c:vanadium_blocks",
+      "required": false
+    }
+  ]
+}

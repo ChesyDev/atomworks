@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/molybdenum"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:molybdenum_plate"
+    }
+  ]
+}

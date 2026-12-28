@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:sylvite_ore",
+    {
+      "id": "#forge:ores/sylvite",
+      "required": false
+    },
+    {
+      "id": "#c:sylvite_ores",
+      "required": false
+    },
+    "atomworks:deepslate_sylvite_ore"
+  ]
+}

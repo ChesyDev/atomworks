@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TOT",
+    "MCM",
+    "SPL"
+  ],
+  "key": {
+    "T": {
+      "tag": "atomworks:plates/titanium"
+    },
+    "O": {
+      "tag": "atomworks:ingots/osmium"
+    },
+    "M": {
+      "item": "atomworks:neodymium_magnet"
+    },
+    "C": {
+      "item": "atomworks:titanium_casing"
+    },
+    "S": {
+      "tag": "atomworks:ingots/cesium"
+    },
+    "P": {
+      "item": "atomworks:processor"
+    },
+    "L": {
+      "tag": "atomworks:ingots/lanthanum"
+    }
+  },
+  "result": {
+    "item": "atomworks:ion_injector",
+    "count": 1
+  }
+}

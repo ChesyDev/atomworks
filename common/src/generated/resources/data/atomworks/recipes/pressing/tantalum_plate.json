@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/tantalum"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:tantalum_plate"
+    }
+  ]
+}

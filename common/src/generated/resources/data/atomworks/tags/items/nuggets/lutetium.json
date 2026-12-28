@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:lutetium_nugget",
+    {
+      "id": "#forge:nuggets/lutetium",
+      "required": false
+    },
+    {
+      "id": "#c:lutetium_nuggets",
+      "required": false
+    }
+  ]
+}

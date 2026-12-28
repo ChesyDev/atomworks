@@ -1,0 +1,105 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "atomworks:plates/superalloy"
+  },
+  "transitionalItem": {
+    "item": "atomworks:superalloy_plate"
+  },
+  "loops": 1,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "atomworks:superalloy_plate"
+        },
+        {
+          "tag": "atomworks:nuggets/rhenium"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:superalloy_plate"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "atomworks:superalloy_plate"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:superalloy_plate"
+        }
+      ]
+    },
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "atomworks:superalloy_plate"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:superalloy_plate"
+        }
+      ],
+      "processingTime": 100
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "atomworks:superalloy_plate"
+        },
+        {
+          "tag": "atomworks:nuggets/hafnium"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:superalloy_plate"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "atomworks:superalloy_plate"
+        },
+        {
+          "tag": "atomworks:nuggets/yttrium"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:superalloy_plate"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "atomworks:superalloy_plate"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:superalloy_plate"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:turbine_blade"
+    }
+  ]
+}

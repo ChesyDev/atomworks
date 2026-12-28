@@ -44,7 +44,7 @@ public final class ChemistryClient {
         ClientServices.CLIENT.setRenderLayer(ChemistryContent.CENTRIFUGE, RenderType::translucent);
         ClientEvents.SETUP.add(() -> {
             SimpleBlockEntityVisualizer.builder(ChemistryContent.ELECTROLYZER_ENTITY.get())
-                .factory(OrientedRotatingVisual.backHorizontal(ELECTROLYZER_ROTOR))
+                .factory((context, entity, partialTick) -> OrientedRotatingVisual.<ElectrolyzerBlockEntity>backHorizontal(ELECTROLYZER_ROTOR).create(context, entity, partialTick))
                 .skipVanillaRender(entity -> false)
                 .apply();
             MachineShafts.half(ChemistryContent.CHEMICAL_REACTOR_ENTITY);

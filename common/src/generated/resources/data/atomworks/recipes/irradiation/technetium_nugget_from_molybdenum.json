@@ -1,0 +1,15 @@
+{
+  "type": "atomworks:irradiation",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/molybdenum"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:technetium_nugget",
+      "count": 3
+    }
+  ],
+  "duration": 12000
+}

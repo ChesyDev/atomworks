@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/gallium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:gallium_dust"
+    }
+  ],
+  "processingTime": 200
+}

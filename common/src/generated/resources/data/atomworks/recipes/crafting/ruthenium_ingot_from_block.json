@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:storage_blocks/ruthenium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:ruthenium_ingot",
+    "count": 9
+  }
+}

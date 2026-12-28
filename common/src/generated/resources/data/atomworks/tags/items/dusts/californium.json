@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:californium_dust",
+    {
+      "id": "#forge:dusts/californium",
+      "required": false
+    },
+    {
+      "id": "#c:californium_dusts",
+      "required": false
+    }
+  ]
+}

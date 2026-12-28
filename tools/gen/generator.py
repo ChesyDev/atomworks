@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import tempfile
 from pathlib import Path
 
@@ -22,6 +23,22 @@ ELEMENT = {e['id']: e for e in ELEMENTS}
 FLUID = {f['id']: f for f in FLUIDS}
 MINERAL = {m['id']: m for m in MINERALS}
 ALLOY = {a['id']: a for a in ALLOYS}
+
+
+# Names of Forge that do not follow the usual folder/material form.
+FORGE_NAMES = {'glass_blocks': 'glass', 'glass_blocks/colorless': 'glass/colorless', 'gravels': 'gravel', 'stripped_woods': 'stripped_wood'}
+FABRIC_NAMES = {
+    'gems/diamond': 'diamonds', 'gems/emerald': 'emeralds', 'gems/quartz': 'quartz', 'glass_blocks/colorless': 'colorless_glass', 'glass_panes/colorless': 'colorless_glass_panes',
+    'rods/wooden': 'wood_sticks', 'gravels': 'gravel', 'stripped_woods': 'stripped_wood'}
+FABRIC_SUFFIX = {'storage_blocks': 'blocks'}
+
+
+def fabric_name(id):
+    """ingots/tin is tin_ingots on Fabric."""
+    if id in FABRIC_NAMES or '/' not in id:
+        return FABRIC_NAMES.get(id, id)
+    folder, material = id.split('/')
+    return '%s_%s' % (material, FABRIC_SUFFIX.get(folder, folder))
 
 
 def rl(name, ns=NS):
@@ -107,7 +124,7 @@ class Gen:
 
     def drop_tall(self, id):
         """Two blocks tall machines only drop from the lower half."""
-        self.data('loot_table/blocks/' + id, {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{
+        self.data('loot_tables/blocks/' + id, {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{
             'type': 'minecraft:item', 'name': rl(id),
             'conditions': [{'condition': 'minecraft:block_state_property', 'block': rl(id), 'properties': {'half': 'lower'}}]}],
             'conditions': [{'condition': 'minecraft:survives_explosion'}]}], 'random_sequence': rl('blocks/' + id)})
@@ -127,16 +144,22 @@ class Gen:
             if silk:
                 entry = {'type': 'minecraft:alternatives', 'children': [{
                     'type': 'minecraft:item', 'name': rl(silk),
-                    'conditions': [{'condition': 'minecraft:match_tool', 'predicate': {'predicates': {
-                        'minecraft:enchantments': [{'enchantments': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}}]}, entry]}
+                    'conditions': [{'condition': 'minecraft:match_tool', 'predicate': {'enchantments': [{'enchantment': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}]}, entry]}
             pool = {'rolls': 1, 'entries': [entry]}
             if not functions and not silk:
                 pool['conditions'] = [{'condition': 'minecraft:survives_explosion'}]
             pools.append(pool)
-        self.data('loot_table/blocks/' + block, {'type': 'minecraft:block', 'pools': pools, 'random_sequence': rl('blocks/' + block)})
+        self.data('loot_tables/blocks/' + block, {'type': 'minecraft:block', 'pools': pools, 'random_sequence': rl('blocks/' + block)})
+
+    def material_tag(self, registry, id, *values):
+        """Forge and Fabric name material tags differently. Recipes use the tag in our own namespace, it holds our entries and both others."""
+        forge, fabric = 'forge:' + FORGE_NAMES.get(id, id), 'c:' + fabric_name(id)
+        self.tag(registry, id, *values, '?#' + forge, '?#' + fabric)
+        self.tag(registry, forge, *(re.sub('^#', '#forge:', v) for v in values))
+        self.tag(registry, fabric, *('#c:' + fabric_name(v[1:]) if v.startswith('#') else v for v in values))
 
     def tag(self, registry, id, *values, loader='common', ns=NS):
-        """Registry is item, block, fluid, entity_type or worldgen/biome. Prefix a value with ? to make it optional."""
+        """Registry is items, blocks, fluids, damage_type or worldgen/biome. Prefix a value with ? to make it optional."""
         if ':' in id:
             ns, id = id.split(':', 1)
         bucket = self.tags.setdefault(loader, {}).setdefault('data/%s/tags/%s/%s' % (ns, registry, id), [])
@@ -173,7 +196,7 @@ class Gen:
         if energy:
             recipe['energy'] = energy
         recipe.update(extra)
-        self.data('recipe/%s/%s' % (type.split(':')[-1], id), recipe)
+        self.data('recipes/%s/%s' % (type.split(':')[-1], id), recipe)
 
     def create_recipe(self, id, type, items=(), fluids=(), out=(), fluids_out=(), time=None, heat=None, **extra):
         """Create processing recipe such as crushing, mixing or filling. Fluid amounts are converted to droplets on Fabric."""
@@ -186,37 +209,37 @@ class Gen:
                 recipe['ingredients'] += [entry] * count
             for name, amount in fluids:
                 if name.startswith('#'):
-                    kind, key = ('fluid_tag', 'fluid_tag') if fabric else ('neoforge:tag', 'tag')
+                    key = 'fluidTag'
                 else:
-                    kind, key = ('fluid_stack', 'fluid') if fabric else ('neoforge:single', 'fluid')
-                recipe['ingredients'].append({'type': kind, key: rl(name.lstrip('#')), 'amount': amount * scale})
-            recipe['results'] = [_result(o) for o in out] + [{'id': rl(n), 'amount': a * scale} for n, a in fluids_out]
+                    key = 'fluid'
+                recipe['ingredients'].append({key: rl(name.lstrip('#')), 'amount': amount * scale})
+            recipe['results'] = [_stack(o) for o in out] + [{'fluid': rl(n), 'amount': a * scale} for n, a in fluids_out]
             if time:
-                recipe['processing_time'] = time
+                recipe['processingTime'] = time
             if heat:
-                recipe['heat_requirement'] = heat
+                recipe['heatRequirement'] = heat
             recipe.update(extra)
             return recipe
-        path = 'recipe/%s/%s' % (type, id)
+        path = 'recipes/%s/%s' % (type, id)
         if fluids or fluids_out:
             self.data(path, build(True), loader='fabric')
-            self.data(path, build(False), loader='neoforge')
+            self.data(path, build(False), loader='forge')
         else:
             self.data(path, build(False))
 
     def shaped(self, id, pattern, key, result, count=1, category='misc'):
-        self.data('recipe/crafting/' + id, {'type': 'minecraft:crafting_shaped', 'category': category, 'pattern': pattern,
-                                             'key': {k: _ingredient(v) for k, v in key.items()}, 'result': {'id': rl(result), 'count': count}})
+        self.data('recipes/crafting/' + id, {'type': 'minecraft:crafting_shaped', 'category': category, 'pattern': pattern,
+                                             'key': {k: _ingredient(v) for k, v in key.items()}, 'result': {'item': rl(result), 'count': count}})
 
     def shapeless(self, id, items, result, count=1, category='misc'):
-        self.data('recipe/crafting/' + id, {'type': 'minecraft:crafting_shapeless', 'category': category,
-                                             'ingredients': [_ingredient(i) for i in items], 'result': {'id': rl(result), 'count': count}})
+        self.data('recipes/crafting/' + id, {'type': 'minecraft:crafting_shapeless', 'category': category,
+                                             'ingredients': [_ingredient(i) for i in items], 'result': {'item': rl(result), 'count': count}})
 
     def smelting(self, id, item, result, xp=0.5, blasting=True):
-        base = {'category': 'misc', 'ingredient': _ingredient(item), 'result': {'id': rl(result)}, 'experience': xp}
-        self.data('recipe/smelting/' + id, {'type': 'minecraft:smelting', **base, 'cookingtime': 200})
+        base = {'category': 'misc', 'ingredient': _ingredient(item), 'result': rl(result), 'experience': xp}
+        self.data('recipes/smelting/' + id, {'type': 'minecraft:smelting', **base, 'cookingtime': 200})
         if blasting:
-            self.data('recipe/blasting/' + id, {'type': 'minecraft:blasting', **base, 'cookingtime': 100})
+            self.data('recipes/blasting/' + id, {'type': 'minecraft:blasting', **base, 'cookingtime': 100})
 
 
 def _ingredient(value):
@@ -243,6 +266,12 @@ def _result(value):
     if len(value) > 2 and value[2] != 1:
         entry['chance'] = value[2]
     return entry
+
+
+def _stack(value):
+    """Create writes the item of a result under another key than our own recipes."""
+    entry = _result(value)
+    return {'item': entry.pop('id'), **entry}
 
 
 def _png(canvas):

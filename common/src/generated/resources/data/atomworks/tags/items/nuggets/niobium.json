@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:niobium_nugget",
+    {
+      "id": "#forge:nuggets/niobium",
+      "required": false
+    },
+    {
+      "id": "#c:niobium_nuggets",
+      "required": false
+    }
+  ]
+}

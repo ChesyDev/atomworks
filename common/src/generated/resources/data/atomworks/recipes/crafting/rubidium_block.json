@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:ingots/rubidium"
+    }
+  },
+  "result": {
+    "item": "atomworks:rubidium_block",
+    "count": 1
+  }
+}

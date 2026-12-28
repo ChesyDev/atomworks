@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/einsteinium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:einsteinium_dust"
+    }
+  ],
+  "processingTime": 200
+}

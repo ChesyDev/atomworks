@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/rhenium",
-    "#c:nuggets/rhenium",
-    "#c:dusts/rhenium",
-    "#c:storage_blocks/rhenium"
-  ]
-}

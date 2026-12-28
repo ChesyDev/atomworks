@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:rubidium_ingot",
+    {
+      "id": "#forge:ingots/rubidium",
+      "required": false
+    },
+    {
+      "id": "#c:rubidium_ingots",
+      "required": false
+    }
+  ]
+}

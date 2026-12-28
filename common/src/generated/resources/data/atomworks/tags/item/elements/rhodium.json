@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/rhodium",
-    "#c:nuggets/rhodium",
-    "#c:dusts/rhodium",
-    "#c:storage_blocks/rhodium"
-  ]
-}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/yttrium",
+    "#atomworks:nuggets/yttrium",
+    "#atomworks:dusts/yttrium",
+    "#atomworks:storage_blocks/yttrium"
+  ]
+}

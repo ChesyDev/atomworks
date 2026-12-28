@@ -1,0 +1,19 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "atomworks:silicon_boule"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:silicon_wafer",
+      "count": 8
+    },
+    {
+      "item": "atomworks:silicon_dust",
+      "chance": 0.5
+    }
+  ],
+  "processingTime": 400
+}

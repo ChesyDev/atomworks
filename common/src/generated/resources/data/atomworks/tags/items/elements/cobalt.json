@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/cobalt",
+    "#atomworks:nuggets/cobalt",
+    "#atomworks:dusts/cobalt",
+    "#atomworks:storage_blocks/cobalt"
+  ]
+}

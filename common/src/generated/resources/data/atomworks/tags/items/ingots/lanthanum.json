@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:lanthanum_ingot",
+    {
+      "id": "#forge:ingots/lanthanum",
+      "required": false
+    },
+    {
+      "id": "#c:lanthanum_ingots",
+      "required": false
+    }
+  ]
+}

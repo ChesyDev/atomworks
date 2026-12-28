@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:arsenic_block",
+    {
+      "id": "#forge:storage_blocks/arsenic",
+      "required": false
+    },
+    {
+      "id": "#c:arsenic_blocks",
+      "required": false
+    }
+  ]
+}

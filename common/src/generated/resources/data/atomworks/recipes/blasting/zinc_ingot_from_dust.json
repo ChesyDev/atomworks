@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "atomworks:dusts/zinc"
+  },
+  "result": "create:zinc_ingot",
+  "experience": 0,
+  "cookingtime": 100
+}

@@ -5,6 +5,8 @@
     "package": "com.chesy.atomworks.mixin",
     "compatibilityLevel": "JAVA_17",
     "mixins": [
+        "equipment.EnchantmentMixin",
+        "equipment.ItemStackMixin",
         "equipment.LivingEntityMixin",
         "equipment.ServerGamePacketListenerAccessor"
     ],

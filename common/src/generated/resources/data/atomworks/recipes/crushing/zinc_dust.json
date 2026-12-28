@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/zinc"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:zinc_dust"
+    }
+  ],
+  "processingTime": 200
+}

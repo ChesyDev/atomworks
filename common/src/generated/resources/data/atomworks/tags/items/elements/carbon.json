@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:graphite",
+    "#atomworks:dusts/graphite",
+    "#atomworks:storage_blocks/graphite",
+    "#minecraft:coals",
+    "#atomworks:storage_blocks/coal",
+    "#atomworks:gems/diamond",
+    "#atomworks:storage_blocks/diamond"
+  ]
+}

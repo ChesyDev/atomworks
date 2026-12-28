@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:nickel_dust",
+    {
+      "id": "#forge:dusts/nickel",
+      "required": false
+    },
+    {
+      "id": "#c:nickel_dusts",
+      "required": false
+    }
+  ]
+}

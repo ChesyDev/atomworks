@@ -1,0 +1,14 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/iridium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:iridium_ingot"
+    }
+  ],
+  "duration": 200
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:selenium_dust",
+    {
+      "id": "#forge:dusts/selenium",
+      "required": false
+    },
+    {
+      "id": "#c:selenium_dusts",
+      "required": false
+    }
+  ]
+}

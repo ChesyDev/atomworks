@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:americium_nugget",
+    {
+      "id": "#forge:nuggets/americium",
+      "required": false
+    },
+    {
+      "id": "#c:americium_nuggets",
+      "required": false
+    }
+  ]
+}

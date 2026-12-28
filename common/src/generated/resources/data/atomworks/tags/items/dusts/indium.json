@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:indium_dust",
+    {
+      "id": "#forge:dusts/indium",
+      "required": false
+    },
+    {
+      "id": "#c:indium_dusts",
+      "required": false
+    }
+  ]
+}

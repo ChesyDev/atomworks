@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:sodium_ingot",
+    {
+      "id": "#forge:ingots/sodium",
+      "required": false
+    },
+    {
+      "id": "#c:sodium_ingots",
+      "required": false
+    }
+  ]
+}

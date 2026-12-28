@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:neodymium_ingot",
+    {
+      "id": "#forge:ingots/neodymium",
+      "required": false
+    },
+    {
+      "id": "#c:neodymium_ingots",
+      "required": false
+    }
+  ]
+}

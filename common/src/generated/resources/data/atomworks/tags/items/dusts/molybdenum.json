@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:molybdenum_dust",
+    {
+      "id": "#forge:dusts/molybdenum",
+      "required": false
+    },
+    {
+      "id": "#c:molybdenum_dusts",
+      "required": false
+    }
+  ]
+}

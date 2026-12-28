@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:neptunium_block",
+    {
+      "id": "#forge:storage_blocks/neptunium",
+      "required": false
+    },
+    {
+      "id": "#c:neptunium_blocks",
+      "required": false
+    }
+  ]
+}

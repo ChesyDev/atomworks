@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/platinum"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:platinum_plate"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:iodine",
+    "#atomworks:dusts/iodine",
+    "#atomworks:storage_blocks/iodine"
+  ]
+}

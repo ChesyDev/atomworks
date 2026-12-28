@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/hafnium",
+    "#atomworks:nuggets/hafnium",
+    "#atomworks:dusts/hafnium",
+    "#atomworks:storage_blocks/hafnium"
+  ]
+}

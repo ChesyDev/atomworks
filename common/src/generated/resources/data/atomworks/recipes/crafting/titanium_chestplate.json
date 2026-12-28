@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "I I",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "tag": "atomworks:ingots/titanium"
+    }
+  },
+  "result": {
+    "item": "atomworks:titanium_chestplate",
+    "count": 1
+  }
+}

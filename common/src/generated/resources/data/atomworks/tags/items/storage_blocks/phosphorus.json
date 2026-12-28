@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:phosphorus_block",
+    {
+      "id": "#forge:storage_blocks/phosphorus",
+      "required": false
+    },
+    {
+      "id": "#c:phosphorus_blocks",
+      "required": false
+    }
+  ]
+}

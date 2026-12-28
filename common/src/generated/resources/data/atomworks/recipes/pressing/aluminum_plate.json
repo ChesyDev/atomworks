@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/aluminum"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:aluminum_plate"
+    }
+  ]
+}

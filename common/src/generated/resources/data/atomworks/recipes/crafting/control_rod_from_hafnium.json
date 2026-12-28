@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "H",
+    "H"
+  ],
+  "key": {
+    "H": {
+      "tag": "atomworks:ingots/hafnium"
+    }
+  },
+  "result": {
+    "item": "atomworks:control_rod",
+    "count": 2
+  }
+}

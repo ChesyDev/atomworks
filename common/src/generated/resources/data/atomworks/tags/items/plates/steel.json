@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:steel_plate",
+    {
+      "id": "#forge:plates/steel",
+      "required": false
+    },
+    {
+      "id": "#c:steel_plates",
+      "required": false
+    }
+  ]
+}

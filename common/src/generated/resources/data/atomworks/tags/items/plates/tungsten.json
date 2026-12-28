@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:tungsten_plate",
+    {
+      "id": "#forge:plates/tungsten",
+      "required": false
+    },
+    {
+      "id": "#c:tungsten_plates",
+      "required": false
+    }
+  ]
+}

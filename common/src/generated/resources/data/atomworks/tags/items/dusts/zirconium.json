@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:zirconium_dust",
+    {
+      "id": "#forge:dusts/zirconium",
+      "required": false
+    },
+    {
+      "id": "#c:zirconium_dusts",
+      "required": false
+    }
+  ]
+}

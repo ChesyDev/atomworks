@@ -1,0 +1,16 @@
+{
+  "type": "create:item_application",
+  "ingredients": [
+    {
+      "item": "atomworks:stainless_steel_casing"
+    },
+    {
+      "tag": "atomworks:plates/lead"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:lead_lined_casing"
+    }
+  ]
+}

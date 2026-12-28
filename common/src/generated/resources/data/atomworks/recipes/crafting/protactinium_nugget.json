@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/protactinium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:protactinium_nugget",
+    "count": 9
+  }
+}

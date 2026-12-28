@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:chromium_block",
+    {
+      "id": "#forge:storage_blocks/chromium",
+      "required": false
+    },
+    {
+      "id": "#c:chromium_blocks",
+      "required": false
+    }
+  ]
+}

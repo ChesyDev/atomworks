@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/bismuth"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:bismuth_dust"
+    }
+  ],
+  "processingTime": 200
+}

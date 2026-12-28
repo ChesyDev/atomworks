@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/americium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:americium_dust"
+    }
+  ],
+  "processingTime": 200
+}

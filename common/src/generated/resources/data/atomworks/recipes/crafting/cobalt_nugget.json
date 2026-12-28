@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/cobalt"
+    }
+  ],
+  "result": {
+    "item": "atomworks:cobalt_nugget",
+    "count": 9
+  }
+}

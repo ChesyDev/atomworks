@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:einsteinium_ingot",
+    {
+      "id": "#forge:ingots/einsteinium",
+      "required": false
+    },
+    {
+      "id": "#c:einsteinium_ingots",
+      "required": false
+    }
+  ]
+}

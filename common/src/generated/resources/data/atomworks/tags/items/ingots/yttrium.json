@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:yttrium_ingot",
+    {
+      "id": "#forge:ingots/yttrium",
+      "required": false
+    },
+    {
+      "id": "#c:yttrium_ingots",
+      "required": false
+    }
+  ]
+}

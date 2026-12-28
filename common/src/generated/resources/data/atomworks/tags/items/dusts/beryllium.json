@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:beryllium_dust",
+    {
+      "id": "#forge:dusts/beryllium",
+      "required": false
+    },
+    {
+      "id": "#c:beryllium_dusts",
+      "required": false
+    }
+  ]
+}

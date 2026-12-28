@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/magnesium",
-    "#c:nuggets/magnesium",
-    "#c:dusts/magnesium",
-    "#c:storage_blocks/magnesium"
-  ]
-}

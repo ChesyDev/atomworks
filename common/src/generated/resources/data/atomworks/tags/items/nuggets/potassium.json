@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:potassium_nugget",
+    {
+      "id": "#forge:nuggets/potassium",
+      "required": false
+    },
+    {
+      "id": "#c:potassium_nuggets",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "atomworks:root",
+  "display": {
+    "icon": {
+      "item": "atomworks:cassiterite"
+    },
+    "title": {
+      "translate": "advancement.atomworks.minerals"
+    },
+    "description": {
+      "translate": "advancement.atomworks.minerals.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals"
+          }
+        ]
+      }
+    }
+  }
+}

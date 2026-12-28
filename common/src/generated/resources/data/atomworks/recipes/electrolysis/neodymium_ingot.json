@@ -1,0 +1,20 @@
+{
+  "type": "atomworks:electrolysis",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/neodymium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:molten_salt",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:neodymium_ingot"
+    }
+  ],
+  "duration": 200
+}

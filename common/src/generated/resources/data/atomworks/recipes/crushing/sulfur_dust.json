@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:sulfur"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:sulfur_dust"
+    }
+  ],
+  "processingTime": 150
+}

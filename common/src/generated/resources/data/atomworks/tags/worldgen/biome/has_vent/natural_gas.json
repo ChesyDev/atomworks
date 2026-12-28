@@ -1,8 +1,27 @@
 {
   "replace": false,
   "values": [
-    "#c:is_desert",
+    "minecraft:desert",
+    {
+      "id": "#forge:is_desert",
+      "required": false
+    },
+    {
+      "id": "#c:desert",
+      "required": false
+    },
     "#minecraft:is_badlands",
-    "#c:is_plains"
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:snowy_plains",
+    "minecraft:meadow",
+    {
+      "id": "#forge:is_plains",
+      "required": false
+    },
+    {
+      "id": "#c:plains",
+      "required": false
+    }
   ]
 }

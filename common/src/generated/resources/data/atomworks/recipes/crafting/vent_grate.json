@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " B ",
+    "BPB",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "P": {
+      "tag": "atomworks:plates/steel"
+    }
+  },
+  "result": {
+    "item": "atomworks:vent_grate",
+    "count": 4
+  }
+}

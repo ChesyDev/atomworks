@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/zirconium",
+    "#atomworks:nuggets/zirconium",
+    "#atomworks:dusts/zirconium",
+    "#atomworks:plates/zirconium",
+    "#atomworks:storage_blocks/zirconium"
+  ]
+}

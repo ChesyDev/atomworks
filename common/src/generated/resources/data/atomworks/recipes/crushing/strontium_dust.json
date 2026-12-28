@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/strontium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:strontium_dust"
+    }
+  ],
+  "processingTime": 200
+}

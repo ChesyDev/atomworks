@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:scandium_ingot",
+    {
+      "id": "#forge:ingots/scandium",
+      "required": false
+    },
+    {
+      "id": "#c:scandium_ingots",
+      "required": false
+    }
+  ]
+}

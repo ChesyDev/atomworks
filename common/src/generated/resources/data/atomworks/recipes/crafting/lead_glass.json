@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "GPG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "tag": "atomworks:glass_blocks/colorless"
+    },
+    "P": {
+      "tag": "atomworks:plates/lead"
+    }
+  },
+  "result": {
+    "item": "atomworks:lead_glass",
+    "count": 4
+  }
+}

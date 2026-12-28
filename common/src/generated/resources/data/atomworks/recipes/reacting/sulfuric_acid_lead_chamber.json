@@ -1,0 +1,27 @@
+{
+  "type": "atomworks:reacting",
+  "catalyst": {
+    "tag": "atomworks:plates/lead"
+  },
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:sulfur_dioxide",
+      "amount": 500
+    },
+    {
+      "fluid": "atomworks:air",
+      "amount": 1000
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "duration": 600
+}

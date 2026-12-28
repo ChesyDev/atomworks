@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:nether_cinnabar_ore",
+    {
+      "id": "#forge:ores/cinnabar",
+      "required": false
+    },
+    {
+      "id": "#c:cinnabar_ores",
+      "required": false
+    }
+  ]
+}

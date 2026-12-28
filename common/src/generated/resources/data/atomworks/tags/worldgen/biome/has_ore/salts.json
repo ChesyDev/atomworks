@@ -1,7 +1,15 @@
 {
   "replace": false,
   "values": [
-    "#c:is_desert",
+    "minecraft:desert",
+    {
+      "id": "#forge:is_desert",
+      "required": false
+    },
+    {
+      "id": "#c:desert",
+      "required": false
+    },
     "#minecraft:is_badlands",
     "#minecraft:is_ocean",
     "#minecraft:is_beach"

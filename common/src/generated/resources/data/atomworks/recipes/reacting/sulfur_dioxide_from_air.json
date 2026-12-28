@@ -1,0 +1,25 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/sulfur"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:air",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:sulfur_dioxide",
+      "amount": 500
+    },
+    {
+      "id": "atomworks:nitrogen",
+      "amount": 750
+    }
+  ],
+  "duration": 200
+}

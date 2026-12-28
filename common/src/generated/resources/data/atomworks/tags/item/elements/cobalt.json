@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/cobalt",
-    "#c:nuggets/cobalt",
-    "#c:dusts/cobalt",
-    "#c:storage_blocks/cobalt"
-  ]
-}

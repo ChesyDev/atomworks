@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:ingots/neodymium"
+    }
+  },
+  "result": {
+    "item": "atomworks:neodymium_block",
+    "count": 1
+  }
+}

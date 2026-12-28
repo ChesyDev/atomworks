@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:phosphorus_dust",
+    {
+      "id": "#forge:dusts/phosphorus",
+      "required": false
+    },
+    {
+      "id": "#c:phosphorus_dusts",
+      "required": false
+    }
+  ]
+}

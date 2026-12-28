@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:technetium_dust",
+    {
+      "id": "#forge:dusts/technetium",
+      "required": false
+    },
+    {
+      "id": "#c:technetium_dusts",
+      "required": false
+    }
+  ]
+}

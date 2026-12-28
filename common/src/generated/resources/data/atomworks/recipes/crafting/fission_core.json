@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ZSZ",
+    "RCB",
+    "ZSZ"
+  ],
+  "key": {
+    "Z": {
+      "tag": "atomworks:plates/zirconium"
+    },
+    "S": {
+      "tag": "atomworks:plates/superalloy"
+    },
+    "R": {
+      "tag": "atomworks:nuggets/radium"
+    },
+    "C": {
+      "item": "atomworks:lead_lined_casing"
+    },
+    "B": {
+      "tag": "atomworks:nuggets/beryllium"
+    }
+  },
+  "result": {
+    "item": "atomworks:fission_core",
+    "count": 1
+  }
+}

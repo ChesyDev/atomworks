@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/cinnabar"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:sulfur_dust",
+      "chance": 0.4
+    },
+    {
+      "fluid": "atomworks:mercury",
+      "amount": 8100
+    }
+  ],
+  "heatRequirement": "heated"
+}

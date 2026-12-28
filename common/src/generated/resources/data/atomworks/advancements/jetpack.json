@@ -1,0 +1,29 @@
+{
+  "parent": "atomworks:distillation",
+  "display": {
+    "icon": {
+      "item": "atomworks:hydrogen_jetpack"
+    },
+    "title": {
+      "translate": "advancement.atomworks.jetpack"
+    },
+    "description": {
+      "translate": "advancement.atomworks.jetpack.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atomworks:hydrogen_jetpack"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

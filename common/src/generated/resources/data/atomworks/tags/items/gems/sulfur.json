@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:sulfur",
+    {
+      "id": "#forge:gems/sulfur",
+      "required": false
+    },
+    {
+      "id": "#c:sulfur_gems",
+      "required": false
+    }
+  ]
+}

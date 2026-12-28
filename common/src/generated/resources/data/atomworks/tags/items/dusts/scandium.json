@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:scandium_dust",
+    {
+      "id": "#forge:dusts/scandium",
+      "required": false
+    },
+    {
+      "id": "#c:scandium_dusts",
+      "required": false
+    }
+  ]
+}

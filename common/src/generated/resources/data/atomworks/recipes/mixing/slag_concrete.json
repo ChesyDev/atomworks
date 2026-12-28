@@ -1,0 +1,38 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "atomworks:slag"
+    },
+    {
+      "tag": "minecraft:sand"
+    },
+    {
+      "tag": "minecraft:sand"
+    },
+    {
+      "tag": "minecraft:sand"
+    },
+    {
+      "tag": "minecraft:sand"
+    },
+    {
+      "tag": "atomworks:gravels"
+    },
+    {
+      "tag": "atomworks:gravels"
+    },
+    {
+      "tag": "atomworks:gravels"
+    },
+    {
+      "tag": "atomworks:gravels"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:light_gray_concrete_powder",
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:tungsten_carbide_ingot",
+    {
+      "id": "#forge:ingots/tungsten_carbide",
+      "required": false
+    },
+    {
+      "id": "#c:tungsten_carbide_ingots",
+      "required": false
+    }
+  ]
+}

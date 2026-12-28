@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TIT",
+    "NCN",
+    "PHP"
+  ],
+  "key": {
+    "T": {
+      "item": "atomworks:tellurium"
+    },
+    "I": {
+      "tag": "atomworks:ingots/iridium"
+    },
+    "N": {
+      "item": "atomworks:neodymium_magnet"
+    },
+    "C": {
+      "item": "atomworks:lead_lined_casing"
+    },
+    "P": {
+      "tag": "atomworks:plates/copper"
+    },
+    "H": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "atomworks:radioisotope_generator",
+    "count": 1
+  }
+}

@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/praseodymium",
-    "#c:nuggets/praseodymium",
-    "#c:dusts/praseodymium",
-    "#c:storage_blocks/praseodymium"
-  ]
-}

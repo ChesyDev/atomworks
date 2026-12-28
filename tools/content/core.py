@@ -32,4 +32,4 @@ def build(g):
     g.lang('goggles.atomworks.missing_catalyst', 'Missing catalyst: %s')
     g.lang('goggles.atomworks.catalyst', 'Catalyst: %s')
     room = Structure(9, 7, 9).fill(0, 0, 0, 8, 0, 8, 'minecraft:smooth_stone').fill(0, 1, 0, 8, 6, 8, 'minecraft:air')
-    g.binary('data/atomworks/structure/room.nbt', room.bytes())
+    g.binary('data/atomworks/structures/room.nbt', room.bytes())

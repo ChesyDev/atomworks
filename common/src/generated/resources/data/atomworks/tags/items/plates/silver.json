@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:silver_plate",
+    {
+      "id": "#forge:plates/silver",
+      "required": false
+    },
+    {
+      "id": "#c:silver_plates",
+      "required": false
+    }
+  ]
+}

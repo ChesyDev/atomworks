@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/europium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:europium_nugget",
+    "count": 9
+  }
+}

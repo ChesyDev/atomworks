@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:chromium_dust",
+    {
+      "id": "#forge:dusts/chromium",
+      "required": false
+    },
+    {
+      "id": "#c:chromium_dusts",
+      "required": false
+    }
+  ]
+}

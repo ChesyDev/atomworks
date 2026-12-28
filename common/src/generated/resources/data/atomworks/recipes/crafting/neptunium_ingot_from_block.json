@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:storage_blocks/neptunium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:neptunium_ingot",
+    "count": 9
+  }
+}

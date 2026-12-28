@@ -1,0 +1,30 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/strontium",
+      "count": 2
+    },
+    {
+      "item": "atomworks:alumina",
+      "count": 2
+    },
+    {
+      "tag": "atomworks:dusts/dysprosium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:oxygen",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:green_phosphor",
+      "count": 8
+    }
+  ],
+  "duration": 300,
+  "heat": "heated"
+}

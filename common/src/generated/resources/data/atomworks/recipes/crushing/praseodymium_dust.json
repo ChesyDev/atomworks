@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/praseodymium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:praseodymium_dust"
+    }
+  ],
+  "processingTime": 200
+}

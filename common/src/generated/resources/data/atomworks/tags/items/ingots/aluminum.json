@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:aluminum_ingot",
+    {
+      "id": "#forge:ingots/aluminum",
+      "required": false
+    },
+    {
+      "id": "#c:aluminum_ingots",
+      "required": false
+    }
+  ]
+}

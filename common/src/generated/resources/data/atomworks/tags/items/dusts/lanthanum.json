@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:lanthanum_dust",
+    {
+      "id": "#forge:dusts/lanthanum",
+      "required": false
+    },
+    {
+      "id": "#c:lanthanum_dusts",
+      "required": false
+    }
+  ]
+}

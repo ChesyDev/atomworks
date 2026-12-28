@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/promethium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:promethium_nugget",
+    "count": 9
+  }
+}

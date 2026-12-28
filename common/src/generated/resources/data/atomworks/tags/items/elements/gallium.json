@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/gallium",
+    "#atomworks:nuggets/gallium",
+    "#atomworks:dusts/gallium",
+    "#atomworks:storage_blocks/gallium"
+  ]
+}

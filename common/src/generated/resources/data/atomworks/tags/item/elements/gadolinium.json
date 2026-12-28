@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/gadolinium",
-    "#c:nuggets/gadolinium",
-    "#c:dusts/gadolinium",
-    "#c:storage_blocks/gadolinium"
-  ]
-}

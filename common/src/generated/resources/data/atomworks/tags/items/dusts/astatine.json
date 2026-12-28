@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:astatine_dust",
+    {
+      "id": "#forge:dusts/astatine",
+      "required": false
+    },
+    {
+      "id": "#c:astatine_dusts",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "create:item_application",
+  "ingredients": [
+    {
+      "tag": "atomworks:stripped_logs"
+    },
+    {
+      "tag": "atomworks:ingots/stainless_steel"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:stainless_steel_casing"
+    }
+  ]
+}

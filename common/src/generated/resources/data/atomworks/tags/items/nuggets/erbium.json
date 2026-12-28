@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:erbium_nugget",
+    {
+      "id": "#forge:nuggets/erbium",
+      "required": false
+    },
+    {
+      "id": "#c:erbium_nuggets",
+      "required": false
+    }
+  ]
+}

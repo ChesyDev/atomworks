@@ -1,0 +1,29 @@
+{
+  "parent": "atomworks:centrifuge",
+  "display": {
+    "icon": {
+      "item": "atomworks:titanium_ingot"
+    },
+    "title": {
+      "translate": "advancement.atomworks.titanium"
+    },
+    "description": {
+      "translate": "advancement.atomworks.titanium.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atomworks:titanium_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

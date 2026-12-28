@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:actinium_dust",
+    {
+      "id": "#forge:dusts/actinium",
+      "required": false
+    },
+    {
+      "id": "#c:actinium_dusts",
+      "required": false
+    }
+  ]
+}

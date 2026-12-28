@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:palladium_dust",
+    {
+      "id": "#forge:dusts/palladium",
+      "required": false
+    },
+    {
+      "id": "#c:palladium_dusts",
+      "required": false
+    }
+  ]
+}

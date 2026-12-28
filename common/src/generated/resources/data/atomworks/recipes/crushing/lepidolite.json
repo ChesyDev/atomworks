@@ -1,0 +1,30 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/lepidolite"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:lithium_dust"
+    },
+    {
+      "item": "atomworks:alumina",
+      "chance": 0.5
+    },
+    {
+      "item": "atomworks:potassium_dust",
+      "chance": 0.2
+    },
+    {
+      "item": "atomworks:rubidium_dust",
+      "chance": 0.06
+    },
+    {
+      "item": "atomworks:cesium_dust",
+      "chance": 0.03
+    }
+  ],
+  "processingTime": 300
+}

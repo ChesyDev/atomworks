@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:gadolinium_ingot",
+    {
+      "id": "#forge:ingots/gadolinium",
+      "required": false
+    },
+    {
+      "id": "#c:gadolinium_ingots",
+      "required": false
+    }
+  ]
+}

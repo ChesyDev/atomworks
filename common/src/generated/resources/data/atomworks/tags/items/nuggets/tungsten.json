@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:tungsten_nugget",
+    {
+      "id": "#forge:nuggets/tungsten",
+      "required": false
+    },
+    {
+      "id": "#c:tungsten_nuggets",
+      "required": false
+    }
+  ]
+}

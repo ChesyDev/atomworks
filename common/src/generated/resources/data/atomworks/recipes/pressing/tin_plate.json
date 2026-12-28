@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/tin"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:tin_plate"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:calcium_dust",
+    {
+      "id": "#forge:dusts/calcium",
+      "required": false
+    },
+    {
+      "id": "#c:calcium_dusts",
+      "required": false
+    }
+  ]
+}

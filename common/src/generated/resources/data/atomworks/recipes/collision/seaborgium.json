@@ -1,0 +1,25 @@
+{
+  "type": "atomworks:collision",
+  "ingredients": [
+    {
+      "tag": "atomworks:nuggets/californium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:oxygen",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:seaborgium_ion_trap",
+      "chance": 0.57
+    }
+  ],
+  "duration": 400,
+  "energy": 74,
+  "container": {
+    "item": "atomworks:empty_ion_trap"
+  }
+}

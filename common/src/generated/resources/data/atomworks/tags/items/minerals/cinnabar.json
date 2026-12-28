@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:cinnabar",
+    {
+      "id": "#atomworks:gems/cinnabar",
+      "required": false
+    }
+  ]
+}

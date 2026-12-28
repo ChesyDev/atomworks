@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:americium_ingot",
+    {
+      "id": "#forge:ingots/americium",
+      "required": false
+    },
+    {
+      "id": "#c:americium_ingots",
+      "required": false
+    }
+  ]
+}

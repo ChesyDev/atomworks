@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:samarium_block",
+    {
+      "id": "#forge:storage_blocks/samarium",
+      "required": false
+    },
+    {
+      "id": "#c:samarium_blocks",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/neptunium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:neptunium_dust"
+    }
+  ],
+  "processingTime": 200
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:apatite_ore",
+    {
+      "id": "#forge:ores/apatite",
+      "required": false
+    },
+    {
+      "id": "#c:apatite_ores",
+      "required": false
+    },
+    "atomworks:deepslate_apatite_ore"
+  ]
+}

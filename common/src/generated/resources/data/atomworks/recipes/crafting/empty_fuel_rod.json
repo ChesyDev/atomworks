@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ZTZ",
+    "Z Z",
+    "ZTZ"
+  ],
+  "key": {
+    "Z": {
+      "tag": "atomworks:plates/zirconium"
+    },
+    "T": {
+      "tag": "atomworks:nuggets/tin"
+    }
+  },
+  "result": {
+    "item": "atomworks:empty_fuel_rod",
+    "count": 4
+  }
+}

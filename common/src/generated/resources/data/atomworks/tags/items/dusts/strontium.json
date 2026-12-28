@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:strontium_dust",
+    {
+      "id": "#forge:dusts/strontium",
+      "required": false
+    },
+    {
+      "id": "#c:strontium_dusts",
+      "required": false
+    }
+  ]
+}

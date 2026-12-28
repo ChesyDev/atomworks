@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/platinum"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:platinum_dust"
+    }
+  ],
+  "processingTime": 200
+}

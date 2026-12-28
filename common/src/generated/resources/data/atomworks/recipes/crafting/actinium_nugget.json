@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/actinium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:actinium_nugget",
+    "count": 9
+  }
+}

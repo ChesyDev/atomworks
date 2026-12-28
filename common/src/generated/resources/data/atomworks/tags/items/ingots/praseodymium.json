@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:praseodymium_ingot",
+    {
+      "id": "#forge:ingots/praseodymium",
+      "required": false
+    },
+    {
+      "id": "#c:praseodymium_ingots",
+      "required": false
+    }
+  ]
+}

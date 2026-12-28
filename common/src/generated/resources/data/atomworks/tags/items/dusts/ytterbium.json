@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:ytterbium_dust",
+    {
+      "id": "#forge:dusts/ytterbium",
+      "required": false
+    },
+    {
+      "id": "#c:ytterbium_dusts",
+      "required": false
+    }
+  ]
+}

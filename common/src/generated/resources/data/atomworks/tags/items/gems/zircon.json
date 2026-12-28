@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:zircon",
+    {
+      "id": "#forge:gems/zircon",
+      "required": false
+    },
+    {
+      "id": "#c:zircon_gems",
+      "required": false
+    }
+  ]
+}

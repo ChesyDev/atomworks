@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/beryllium",
+    "#atomworks:nuggets/beryllium",
+    "#atomworks:dusts/beryllium",
+    "#atomworks:storage_blocks/beryllium"
+  ]
+}

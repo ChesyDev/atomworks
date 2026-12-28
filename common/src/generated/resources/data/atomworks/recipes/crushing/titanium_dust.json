@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/titanium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:titanium_dust"
+    }
+  ],
+  "processingTime": 200
+}

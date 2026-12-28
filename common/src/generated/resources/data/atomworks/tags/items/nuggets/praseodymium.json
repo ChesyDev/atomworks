@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:praseodymium_nugget",
+    {
+      "id": "#forge:nuggets/praseodymium",
+      "required": false
+    },
+    {
+      "id": "#c:praseodymium_nuggets",
+      "required": false
+    }
+  ]
+}

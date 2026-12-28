@@ -1,0 +1,25 @@
+{
+  "type": "atomworks:collision",
+  "ingredients": [
+    {
+      "tag": "atomworks:nuggets/californium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:nitrogen",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:dubnium_ion_trap",
+      "chance": 0.6
+    }
+  ],
+  "duration": 400,
+  "energy": 64,
+  "container": {
+    "item": "atomworks:empty_ion_trap"
+  }
+}

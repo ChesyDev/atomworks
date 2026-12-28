@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:nuggets/lutetium"
+    }
+  },
+  "result": {
+    "item": "atomworks:lutetium_ingot",
+    "count": 1
+  }
+}

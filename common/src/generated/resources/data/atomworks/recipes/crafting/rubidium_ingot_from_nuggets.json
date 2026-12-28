@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:nuggets/rubidium"
+    }
+  },
+  "result": {
+    "item": "atomworks:rubidium_ingot",
+    "count": 1
+  }
+}

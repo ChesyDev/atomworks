@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:uranium_dust",
+    {
+      "id": "#forge:dusts/uranium",
+      "required": false
+    },
+    {
+      "id": "#c:uranium_dusts",
+      "required": false
+    }
+  ]
+}

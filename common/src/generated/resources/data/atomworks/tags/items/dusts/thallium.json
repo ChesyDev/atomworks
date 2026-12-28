@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:thallium_dust",
+    {
+      "id": "#forge:dusts/thallium",
+      "required": false
+    },
+    {
+      "id": "#c:thallium_dusts",
+      "required": false
+    }
+  ]
+}

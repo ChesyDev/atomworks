@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:calcium_nugget",
+    {
+      "id": "#forge:nuggets/calcium",
+      "required": false
+    },
+    {
+      "id": "#c:calcium_nuggets",
+      "required": false
+    }
+  ]
+}

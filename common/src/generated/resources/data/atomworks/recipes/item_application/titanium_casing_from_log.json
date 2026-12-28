@@ -1,0 +1,16 @@
+{
+  "type": "create:item_application",
+  "ingredients": [
+    {
+      "tag": "atomworks:stripped_logs"
+    },
+    {
+      "tag": "atomworks:ingots/titanium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:titanium_casing"
+    }
+  ]
+}

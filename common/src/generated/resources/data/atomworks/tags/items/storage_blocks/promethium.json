@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:promethium_block",
+    {
+      "id": "#forge:storage_blocks/promethium",
+      "required": false
+    },
+    {
+      "id": "#c:promethium_blocks",
+      "required": false
+    }
+  ]
+}

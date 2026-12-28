@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:dysprosium_block",
+    {
+      "id": "#forge:storage_blocks/dysprosium",
+      "required": false
+    },
+    {
+      "id": "#c:dysprosium_blocks",
+      "required": false
+    }
+  ]
+}

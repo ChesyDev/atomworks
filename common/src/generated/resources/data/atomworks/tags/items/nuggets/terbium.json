@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:terbium_nugget",
+    {
+      "id": "#forge:nuggets/terbium",
+      "required": false
+    },
+    {
+      "id": "#c:terbium_nuggets",
+      "required": false
+    }
+  ]
+}

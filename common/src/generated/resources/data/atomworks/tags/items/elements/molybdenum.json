@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/molybdenum",
+    "#atomworks:nuggets/molybdenum",
+    "#atomworks:dusts/molybdenum",
+    "#atomworks:plates/molybdenum",
+    "#atomworks:storage_blocks/molybdenum"
+  ]
+}

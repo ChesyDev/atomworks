@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:silicon"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:silicon_dust"
+    }
+  ],
+  "processingTime": 150
+}

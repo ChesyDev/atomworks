@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:galena_ore",
+    {
+      "id": "#forge:ores/galena",
+      "required": false
+    },
+    {
+      "id": "#c:galena_ores",
+      "required": false
+    },
+    "atomworks:deepslate_galena_ore"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:nuggets/beryllium"
+    }
+  },
+  "result": {
+    "item": "atomworks:beryllium_ingot",
+    "count": 1
+  }
+}

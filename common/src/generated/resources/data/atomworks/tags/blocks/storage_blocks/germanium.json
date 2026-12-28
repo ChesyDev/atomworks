@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:germanium_block",
+    {
+      "id": "#forge:storage_blocks/germanium",
+      "required": false
+    },
+    {
+      "id": "#c:germanium_blocks",
+      "required": false
+    }
+  ]
+}

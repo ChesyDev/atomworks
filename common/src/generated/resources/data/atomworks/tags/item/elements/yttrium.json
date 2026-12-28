@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/yttrium",
-    "#c:nuggets/yttrium",
-    "#c:dusts/yttrium",
-    "#c:storage_blocks/yttrium"
-  ]
-}

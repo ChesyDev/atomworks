@@ -1,0 +1,30 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:glass_panes/colorless"
+    },
+    {
+      "tag": "atomworks:dusts/copper"
+    },
+    {
+      "tag": "atomworks:dusts/indium"
+    },
+    {
+      "tag": "atomworks:dusts/gallium"
+    },
+    {
+      "tag": "atomworks:dusts/selenium"
+    },
+    {
+      "tag": "atomworks:dusts/selenium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:solar_cell",
+      "count": 4
+    }
+  ],
+  "heatRequirement": "heated"
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:holmium_block",
+    {
+      "id": "#forge:storage_blocks/holmium",
+      "required": false
+    },
+    {
+      "id": "#c:holmium_blocks",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:californium_ingot",
+    {
+      "id": "#forge:ingots/californium",
+      "required": false
+    },
+    {
+      "id": "#c:californium_ingots",
+      "required": false
+    }
+  ]
+}

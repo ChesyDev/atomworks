@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:palladium_ingot",
+    {
+      "id": "#forge:ingots/palladium",
+      "required": false
+    },
+    {
+      "id": "#c:palladium_ingots",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:ingots/gadolinium"
+    }
+  },
+  "result": {
+    "item": "atomworks:gadolinium_block",
+    "count": 1
+  }
+}

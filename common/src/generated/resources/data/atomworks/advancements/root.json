@@ -1,0 +1,60 @@
+{
+  "display": {
+    "icon": {
+      "item": "atomworks:periodic_handbook"
+    },
+    "title": {
+      "translate": "advancement.atomworks.root"
+    },
+    "description": {
+      "translate": "advancement.atomworks.root.text"
+    },
+    "frame": "task",
+    "background": "atomworks:textures/gui/advancements/backgrounds/atomworks.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "handbook": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atomworks:periodic_handbook"
+            ]
+          }
+        ]
+      }
+    },
+    "mineral": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "atomworks:minerals"
+          }
+        ]
+      }
+    },
+    "alloy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create:andesite_alloy"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "handbook",
+      "mineral",
+      "alloy"
+    ]
+  ]
+}

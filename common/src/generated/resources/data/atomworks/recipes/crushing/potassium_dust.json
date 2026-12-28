@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/potassium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:potassium_dust"
+    }
+  ],
+  "processingTime": 200
+}

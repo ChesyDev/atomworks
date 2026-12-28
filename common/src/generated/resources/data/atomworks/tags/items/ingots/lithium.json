@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:lithium_ingot",
+    {
+      "id": "#forge:ingots/lithium",
+      "required": false
+    },
+    {
+      "id": "#c:lithium_ingots",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:germanium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:germanium_dust"
+    }
+  ],
+  "processingTime": 150
+}

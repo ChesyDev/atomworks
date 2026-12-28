@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:rhodium_ingot",
+    {
+      "id": "#forge:ingots/rhodium",
+      "required": false
+    },
+    {
+      "id": "#c:rhodium_ingots",
+      "required": false
+    }
+  ]
+}

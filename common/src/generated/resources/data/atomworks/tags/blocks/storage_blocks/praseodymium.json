@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:praseodymium_block",
+    {
+      "id": "#forge:storage_blocks/praseodymium",
+      "required": false
+    },
+    {
+      "id": "#c:praseodymium_blocks",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/manganese"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:manganese_dust"
+    }
+  ],
+  "processingTime": 200
+}

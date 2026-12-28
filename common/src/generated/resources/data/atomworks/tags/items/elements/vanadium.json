@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/vanadium",
+    "#atomworks:nuggets/vanadium",
+    "#atomworks:dusts/vanadium",
+    "#atomworks:storage_blocks/vanadium"
+  ]
+}

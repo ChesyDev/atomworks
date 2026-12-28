@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HTT",
+    "TCP",
+    " LT"
+  ],
+  "key": {
+    "H": {
+      "tag": "atomworks:ingots/hafnium"
+    },
+    "T": {
+      "tag": "atomworks:plates/titanium"
+    },
+    "C": {
+      "item": "atomworks:canister"
+    },
+    "P": {
+      "item": "atomworks:processor"
+    },
+    "L": {
+      "item": "atomworks:lithium_cell"
+    }
+  },
+  "result": {
+    "item": "atomworks:plasma_cutter",
+    "count": 1
+  }
+}

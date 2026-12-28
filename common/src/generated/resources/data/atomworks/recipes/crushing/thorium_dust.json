@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/thorium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:thorium_dust"
+    }
+  ],
+  "processingTime": 200
+}

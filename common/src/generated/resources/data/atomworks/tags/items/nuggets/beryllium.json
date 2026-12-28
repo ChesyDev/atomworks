@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:beryllium_nugget",
+    {
+      "id": "#forge:nuggets/beryllium",
+      "required": false
+    },
+    {
+      "id": "#c:beryllium_nuggets",
+      "required": false
+    }
+  ]
+}

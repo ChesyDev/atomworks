@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:niobium_block",
+    {
+      "id": "#forge:storage_blocks/niobium",
+      "required": false
+    },
+    {
+      "id": "#c:niobium_blocks",
+      "required": false
+    }
+  ]
+}

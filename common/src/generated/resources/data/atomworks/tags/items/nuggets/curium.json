@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:curium_nugget",
+    {
+      "id": "#forge:nuggets/curium",
+      "required": false
+    },
+    {
+      "id": "#c:curium_nuggets",
+      "required": false
+    }
+  ]
+}

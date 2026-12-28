@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:lutetium_block",
+    {
+      "id": "#forge:storage_blocks/lutetium",
+      "required": false
+    },
+    {
+      "id": "#c:lutetium_blocks",
+      "required": false
+    }
+  ]
+}

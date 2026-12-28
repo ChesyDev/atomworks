@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:sulfur_block",
+    {
+      "id": "#forge:storage_blocks/sulfur",
+      "required": false
+    },
+    {
+      "id": "#c:sulfur_blocks",
+      "required": false
+    }
+  ]
+}

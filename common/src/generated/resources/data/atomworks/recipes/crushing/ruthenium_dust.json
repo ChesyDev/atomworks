@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/ruthenium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:ruthenium_dust"
+    }
+  ],
+  "processingTime": 200
+}

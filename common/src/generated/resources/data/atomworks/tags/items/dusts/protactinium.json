@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:protactinium_dust",
+    {
+      "id": "#forge:dusts/protactinium",
+      "required": false
+    },
+    {
+      "id": "#c:protactinium_dusts",
+      "required": false
+    }
+  ]
+}

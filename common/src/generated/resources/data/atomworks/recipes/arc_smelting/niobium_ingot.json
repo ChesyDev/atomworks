@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/niobium",
+      "count": 4
+    },
+    {
+      "tag": "atomworks:ingots/aluminum"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:niobium_ingot",
+      "count": 4
+    },
+    {
+      "id": "atomworks:alumina"
+    }
+  ],
+  "duration": 400
+}

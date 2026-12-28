@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:palladium_block",
+    {
+      "id": "#forge:storage_blocks/palladium",
+      "required": false
+    },
+    {
+      "id": "#c:palladium_blocks",
+      "required": false
+    }
+  ]
+}

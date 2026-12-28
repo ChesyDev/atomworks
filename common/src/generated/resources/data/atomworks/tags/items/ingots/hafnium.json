@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:hafnium_ingot",
+    {
+      "id": "#forge:ingots/hafnium",
+      "required": false
+    },
+    {
+      "id": "#c:hafnium_ingots",
+      "required": false
+    }
+  ]
+}

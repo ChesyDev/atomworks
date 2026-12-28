@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "P P",
+    "L L"
+  ],
+  "key": {
+    "P": {
+      "item": "atomworks:polymer_sheet"
+    },
+    "L": {
+      "tag": "atomworks:plates/lead"
+    }
+  },
+  "result": {
+    "item": "atomworks:hazmat_boots",
+    "count": 1
+  }
+}

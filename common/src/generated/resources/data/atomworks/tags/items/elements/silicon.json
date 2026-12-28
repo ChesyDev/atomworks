@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:silicon",
+    "#atomworks:dusts/silicon",
+    "#atomworks:storage_blocks/silicon"
+  ]
+}

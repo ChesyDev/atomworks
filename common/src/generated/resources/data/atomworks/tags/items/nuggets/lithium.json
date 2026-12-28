@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:lithium_nugget",
+    {
+      "id": "#forge:nuggets/lithium",
+      "required": false
+    },
+    {
+      "id": "#c:lithium_nuggets",
+      "required": false
+    }
+  ]
+}

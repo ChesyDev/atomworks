@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:indium_block",
+    {
+      "id": "#forge:storage_blocks/indium",
+      "required": false
+    },
+    {
+      "id": "#c:indium_blocks",
+      "required": false
+    }
+  ]
+}

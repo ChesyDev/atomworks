@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:holmium_dust",
+    {
+      "id": "#forge:dusts/holmium",
+      "required": false
+    },
+    {
+      "id": "#c:holmium_dusts",
+      "required": false
+    }
+  ]
+}

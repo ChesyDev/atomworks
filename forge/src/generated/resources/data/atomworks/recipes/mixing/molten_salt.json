@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/halite"
+    },
+    {
+      "tag": "atomworks:minerals/halite"
+    },
+    {
+      "tag": "atomworks:minerals/sylvite"
+    },
+    {
+      "tag": "atomworks:minerals/fluorite"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "atomworks:molten_salt",
+      "amount": 500
+    }
+  ],
+  "heatRequirement": "heated"
+}

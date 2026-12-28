@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:potassium_dust",
+    {
+      "id": "#forge:dusts/potassium",
+      "required": false
+    },
+    {
+      "id": "#c:potassium_dusts",
+      "required": false
+    }
+  ]
+}

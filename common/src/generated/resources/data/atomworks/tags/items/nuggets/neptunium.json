@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:neptunium_nugget",
+    {
+      "id": "#forge:nuggets/neptunium",
+      "required": false
+    },
+    {
+      "id": "#c:neptunium_nuggets",
+      "required": false
+    }
+  ]
+}

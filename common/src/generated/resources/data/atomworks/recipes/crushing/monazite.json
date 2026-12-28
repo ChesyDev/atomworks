@@ -1,0 +1,38 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/monazite"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:cerium_dust"
+    },
+    {
+      "item": "atomworks:lanthanum_dust",
+      "chance": 0.35
+    },
+    {
+      "item": "atomworks:neodymium_dust",
+      "chance": 0.25
+    },
+    {
+      "item": "atomworks:thorium_dust",
+      "chance": 0.2
+    },
+    {
+      "item": "atomworks:praseodymium_dust",
+      "chance": 0.06
+    },
+    {
+      "item": "atomworks:samarium_dust",
+      "chance": 0.04
+    },
+    {
+      "item": "atomworks:yttrium_dust",
+      "chance": 0.04
+    }
+  ],
+  "processingTime": 300
+}

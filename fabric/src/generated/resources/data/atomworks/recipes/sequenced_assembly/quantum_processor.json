@@ -1,0 +1,98 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "atomworks:gallium_arsenide_wafer"
+  },
+  "transitionalItem": {
+    "item": "atomworks:gallium_arsenide_wafer"
+  },
+  "loops": 2,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "atomworks:gallium_arsenide_wafer"
+        },
+        {
+          "item": "atomworks:processor"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:gallium_arsenide_wafer"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "atomworks:gallium_arsenide_wafer"
+        },
+        {
+          "item": "atomworks:superconducting_wire"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:gallium_arsenide_wafer"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "atomworks:gallium_arsenide_wafer"
+        },
+        {
+          "tag": "atomworks:nuggets/ytterbium"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:gallium_arsenide_wafer"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "atomworks:gallium_arsenide_wafer"
+        },
+        {
+          "tag": "atomworks:nuggets/rubidium"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:gallium_arsenide_wafer"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "atomworks:gallium_arsenide_wafer"
+        },
+        {
+          "fluid": "atomworks:liquid_helium",
+          "amount": 8100
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:gallium_arsenide_wafer"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:quantum_processor"
+    }
+  ]
+}

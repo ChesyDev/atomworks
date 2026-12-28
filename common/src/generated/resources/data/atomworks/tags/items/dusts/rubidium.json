@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:rubidium_dust",
+    {
+      "id": "#forge:dusts/rubidium",
+      "required": false
+    },
+    {
+      "id": "#c:rubidium_dusts",
+      "required": false
+    }
+  ]
+}

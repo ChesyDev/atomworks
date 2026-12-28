@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:bismuth_ingot",
+    {
+      "id": "#forge:ingots/bismuth",
+      "required": false
+    },
+    {
+      "id": "#c:bismuth_ingots",
+      "required": false
+    }
+  ]
+}

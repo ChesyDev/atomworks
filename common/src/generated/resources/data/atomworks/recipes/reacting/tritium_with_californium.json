@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/lithium"
+    }
+  ],
+  "catalyst": {
+    "tag": "atomworks:ingots/californium"
+  },
+  "fluid_results": [
+    {
+      "id": "atomworks:tritium",
+      "amount": 100
+    },
+    {
+      "id": "atomworks:helium",
+      "amount": 100
+    }
+  ],
+  "duration": 300
+}

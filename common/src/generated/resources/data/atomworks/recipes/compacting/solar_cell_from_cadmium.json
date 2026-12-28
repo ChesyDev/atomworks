@@ -1,0 +1,21 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "atomworks:glass_panes/colorless"
+    },
+    {
+      "tag": "atomworks:dusts/cadmium"
+    },
+    {
+      "tag": "atomworks:dusts/tellurium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:solar_cell",
+      "count": 2
+    }
+  ],
+  "heatRequirement": "heated"
+}

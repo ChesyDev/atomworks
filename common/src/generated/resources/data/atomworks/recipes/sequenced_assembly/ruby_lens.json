@@ -1,0 +1,61 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "atomworks:ruby_boule"
+  },
+  "transitionalItem": {
+    "item": "atomworks:ruby_boule"
+  },
+  "loops": 1,
+  "sequence": [
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "atomworks:ruby_boule"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:ruby_boule"
+        }
+      ],
+      "processingTime": 200
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "atomworks:ruby_boule"
+        },
+        {
+          "tag": "atomworks:dusts/cerium"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:ruby_boule"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "atomworks:ruby_boule"
+        }
+      ],
+      "results": [
+        {
+          "item": "atomworks:ruby_boule"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:ruby_lens",
+      "count": 2
+    }
+  ]
+}

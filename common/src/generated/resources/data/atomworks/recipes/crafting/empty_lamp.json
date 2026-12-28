@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "GWG",
+    " N "
+  ],
+  "key": {
+    "G": {
+      "tag": "atomworks:glass_panes/colorless"
+    },
+    "W": {
+      "tag": "atomworks:nuggets/tungsten"
+    },
+    "N": {
+      "tag": "atomworks:plates/nickel"
+    }
+  },
+  "result": {
+    "item": "atomworks:empty_lamp",
+    "count": 2
+  }
+}

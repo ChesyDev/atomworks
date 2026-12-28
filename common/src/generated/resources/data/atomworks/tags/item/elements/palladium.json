@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/palladium",
-    "#c:nuggets/palladium",
-    "#c:dusts/palladium",
-    "#c:storage_blocks/palladium"
-  ]
-}

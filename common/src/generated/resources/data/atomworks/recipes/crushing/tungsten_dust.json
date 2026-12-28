@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/tungsten"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:tungsten_dust"
+    }
+  ],
+  "processingTime": 200
+}

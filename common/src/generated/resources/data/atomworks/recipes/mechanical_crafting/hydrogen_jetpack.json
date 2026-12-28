@@ -1,0 +1,39 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "atomworks:carbon_fiber"
+    },
+    "P": {
+      "item": "atomworks:processor"
+    },
+    "T": {
+      "tag": "atomworks:plates/titanium"
+    },
+    "C": {
+      "item": "atomworks:canister"
+    },
+    "L": {
+      "tag": "atomworks:ingots/lanthanum"
+    },
+    "S": {
+      "tag": "atomworks:ingots/scandium"
+    },
+    "B": {
+      "item": "atomworks:turbine_blade"
+    }
+  },
+  "pattern": [
+    " FPF ",
+    "TCLCT",
+    "TCSCT",
+    " B B "
+  ],
+  "result": {
+    "count": 1,
+    "item": "atomworks:hydrogen_jetpack"
+  },
+  "show_notification": false
+}

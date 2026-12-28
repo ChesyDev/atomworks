@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/berkelium",
+    "#atomworks:nuggets/berkelium",
+    "#atomworks:dusts/berkelium"
+  ]
+}

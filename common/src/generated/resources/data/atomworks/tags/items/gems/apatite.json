@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:apatite",
+    {
+      "id": "#forge:gems/apatite",
+      "required": false
+    },
+    {
+      "id": "#c:apatite_gems",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:collision",
+  "ingredients": [
+    {
+      "tag": "atomworks:nuggets/bismuth"
+    },
+    {
+      "tag": "atomworks:dusts/chromium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:bohrium_ion_trap",
+      "chance": 0.54
+    }
+  ],
+  "duration": 400,
+  "energy": 85,
+  "container": {
+    "item": "atomworks:empty_ion_trap"
+  }
+}

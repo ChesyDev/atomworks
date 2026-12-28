@@ -1,0 +1,28 @@
+{
+  "parent": "atomworks:chemical_reactor",
+  "display": {
+    "icon": {
+      "item": "atomworks:canister",
+      "nbt": "{Fluid:{Id:\"atomworks:sulfuric_acid\",Amount:2000}}"
+    },
+    "title": {
+      "translate": "advancement.atomworks.acid"
+    },
+    "description": {
+      "translate": "advancement.atomworks.acid.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Fluid:{Id:\"atomworks:sulfuric_acid\"}}"
+          }
+        ]
+      }
+    }
+  }
+}

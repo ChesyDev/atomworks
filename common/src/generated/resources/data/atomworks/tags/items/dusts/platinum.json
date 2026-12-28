@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:platinum_dust",
+    {
+      "id": "#forge:dusts/platinum",
+      "required": false
+    },
+    {
+      "id": "#c:platinum_dusts",
+      "required": false
+    }
+  ]
+}

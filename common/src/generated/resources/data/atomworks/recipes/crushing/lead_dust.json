@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/lead"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:lead_dust"
+    }
+  ],
+  "processingTime": 200
+}

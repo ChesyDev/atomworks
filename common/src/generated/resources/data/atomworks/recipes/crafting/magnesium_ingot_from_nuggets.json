@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "atomworks:nuggets/magnesium"
+    }
+  },
+  "result": {
+    "item": "atomworks:magnesium_ingot",
+    "count": 1
+  }
+}

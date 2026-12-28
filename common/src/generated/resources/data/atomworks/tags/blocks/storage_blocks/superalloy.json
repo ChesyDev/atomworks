@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:superalloy_block",
+    {
+      "id": "#forge:storage_blocks/superalloy",
+      "required": false
+    },
+    {
+      "id": "#c:superalloy_blocks",
+      "required": false
+    }
+  ]
+}

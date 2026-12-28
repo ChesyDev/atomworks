@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:borax_ore",
+    {
+      "id": "#forge:ores/borax",
+      "required": false
+    },
+    {
+      "id": "#c:borax_ores",
+      "required": false
+    },
+    "atomworks:deepslate_borax_ore"
+  ]
+}

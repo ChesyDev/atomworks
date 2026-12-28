@@ -1,0 +1,25 @@
+{
+  "type": "atomworks:arc_smelting",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/uranium",
+      "count": 4
+    },
+    {
+      "tag": "atomworks:ingots/magnesium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:argon",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:uranium_ingot",
+      "count": 4
+    }
+  ],
+  "duration": 400
+}

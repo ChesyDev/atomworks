@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/lutetium",
-    "#c:nuggets/lutetium",
-    "#c:dusts/lutetium",
-    "#c:storage_blocks/lutetium"
-  ]
-}

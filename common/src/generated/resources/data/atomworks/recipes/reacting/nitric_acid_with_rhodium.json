@@ -1,0 +1,28 @@
+{
+  "type": "atomworks:reacting",
+  "catalyst": {
+    "tag": "atomworks:dusts/rhodium"
+  },
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:ammonia",
+      "amount": 250
+    },
+    {
+      "fluid": "atomworks:oxygen",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:nitric_acid",
+      "amount": 250
+    },
+    {
+      "id": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "duration": 100,
+  "heat": "heated"
+}

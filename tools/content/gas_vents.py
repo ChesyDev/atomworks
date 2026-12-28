@@ -185,8 +185,8 @@ def vent(g, id, name, rock, seed, hot):
     m.save()
     g.animated('block/%s_pool' % id, molten_frames() if hot else mud_frames(), frametime=3 if hot else 4, interpolate=hot)
     g.name('block', id, name)
-    g.data('loot_table/blocks/' + id, {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'atomworks:' + id}],
-        'conditions': [{'condition': 'minecraft:match_tool', 'predicate': {'predicates': {'minecraft:enchantments': [{'enchantments': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}}]}],
+    g.data('loot_tables/blocks/' + id, {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'atomworks:' + id}],
+        'conditions': [{'condition': 'minecraft:match_tool', 'predicate': {'enchantments': [{'enchantment': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}]}],
         'random_sequence': 'atomworks:blocks/' + id})
 
 

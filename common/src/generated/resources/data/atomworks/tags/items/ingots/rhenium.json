@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:rhenium_ingot",
+    {
+      "id": "#forge:ingots/rhenium",
+      "required": false
+    },
+    {
+      "id": "#c:rhenium_ingots",
+      "required": false
+    }
+  ]
+}

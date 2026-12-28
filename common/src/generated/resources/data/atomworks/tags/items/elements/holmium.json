@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/holmium",
+    "#atomworks:nuggets/holmium",
+    "#atomworks:dusts/holmium",
+    "#atomworks:storage_blocks/holmium"
+  ]
+}

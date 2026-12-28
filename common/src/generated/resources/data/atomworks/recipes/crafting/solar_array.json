@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "ACA",
+    " H "
+  ],
+  "key": {
+    "S": {
+      "item": "atomworks:solar_cell"
+    },
+    "A": {
+      "tag": "atomworks:plates/aluminum"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "H": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "atomworks:solar_array",
+    "count": 4
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:ytterbium_block",
+    {
+      "id": "#forge:storage_blocks/ytterbium",
+      "required": false
+    },
+    {
+      "id": "#c:ytterbium_blocks",
+      "required": false
+    }
+  ]
+}

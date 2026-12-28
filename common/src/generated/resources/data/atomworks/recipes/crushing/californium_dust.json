@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/californium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:californium_dust"
+    }
+  ],
+  "processingTime": 200
+}

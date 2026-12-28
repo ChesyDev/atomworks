@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:chromite_ore",
+    {
+      "id": "#forge:ores/chromite",
+      "required": false
+    },
+    {
+      "id": "#c:chromite_ores",
+      "required": false
+    },
+    "atomworks:deepslate_chromite_ore"
+  ]
+}

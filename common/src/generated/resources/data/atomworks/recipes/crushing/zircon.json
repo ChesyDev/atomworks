@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/zircon"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:zirconium_dust"
+    },
+    {
+      "item": "atomworks:silicon_dust",
+      "chance": 0.4
+    },
+    {
+      "item": "atomworks:hafnium_dust",
+      "chance": 0.04
+    }
+  ],
+  "processingTime": 300
+}

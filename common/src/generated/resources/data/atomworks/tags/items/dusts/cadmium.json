@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:cadmium_dust",
+    {
+      "id": "#forge:dusts/cadmium",
+      "required": false
+    },
+    {
+      "id": "#c:cadmium_dusts",
+      "required": false
+    }
+  ]
+}

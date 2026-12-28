@@ -1,0 +1,15 @@
+{
+  "type": "atomworks:irradiation",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/curium"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:berkelium_nugget",
+      "count": 3
+    }
+  ],
+  "duration": 18000
+}

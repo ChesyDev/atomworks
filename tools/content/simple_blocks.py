@@ -58,7 +58,7 @@ def templates(g):
         box((0, 0, 0), (16, 16, 16), {f: face('#overlay', whole, f) for f in ALL_FACES}),
     ])
     model(g, 'template/glowing_cube', 'minecraft:block/block', particle='#all', elements=[
-        box((0, 0, 0), (16, 16, 16), {f: face('#all', whole, f) for f in ALL_FACES}, shade=False, neoforge_data=LIGHT)])
+        box((0, 0, 0), (16, 16, 16), {f: face('#all', whole, f) for f in ALL_FACES}, shade=False, forge_data=LIGHT)])
     inner = [box((0, 0, 15.98), (16, 16, 15.98), {'north': face('#all', whole)}), box((0, 0, 0.02), (16, 16, 0.02), {'south': face('#all', whole)}),
              box((15.98, 0, 0), (15.98, 16, 16), {'west': face('#all', whole)}), box((0.02, 0, 0), (0.02, 16, 16), {'east': face('#all', whole)}),
              box((0, 0.02, 0), (16, 0.02, 16), {'up': face('#all', whole)}), box((0, 15.98, 0), (16, 15.98, 16), {'down': face('#all', whole)})]
@@ -81,7 +81,7 @@ def lamp_templates(g):
     pins = [box((7, a, 7), (9, b, 9), {**around('#cap', (0, 8, 2, 11)), end: face('#cap', (0, 8, 2, 10))}) for a, b, end in ((3, 6, 'up'), (10, 13, 'down'))]
     glass = box((5, 3, 5), (11, 13, 11), around('#tube', (0, 0, 6, 10)))
     model(g, 'template/lamp', 'minecraft:block/block', 'translucent', ao=False, particle='#tube', cap='block/lamp_cap', elements=fittings + pins + [glass])
-    bright = {'shade': False, 'neoforge_data': LIGHT}
+    bright = {'shade': False, 'forge_data': LIGHT}
     def behind(a, b, uv):
         return [box((a, 3, a), (b, 13, a), {'south': face('#tube', uv)}, **bright), box((a, 3, b), (b, 13, b), {'north': face('#tube', uv)}, **bright),
                 box((a, 3, a), (a, 13, b), {'east': face('#tube', uv)}, **bright), box((b, 3, a), (b, 13, b), {'west': face('#tube', uv)}, **bright)]

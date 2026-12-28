@@ -836,7 +836,7 @@ class Machine:
                 if not box.shade:
                     e['shade'] = False
                 if box.glow:
-                    e['neoforge_data'] = dict(GLOW_DATA)
+                    e['forge_data'] = dict(GLOW_DATA)
                 e['faces'] = {}
                 index[id(box)] = e
                 elements.append(e)
@@ -856,7 +856,7 @@ class Machine:
             if f.cull and not any(offset):
                 face['cullface'] = f.cull
             if isinstance(f.paint, Paint) and f.paint.glow and not box.glow:
-                face['neoforge_data'] = dict(GLOW_DATA)
+                face['forge_data'] = dict(GLOW_DATA)
             e['faces'][f.name] = face
         return elements
 

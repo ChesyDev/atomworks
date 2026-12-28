@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:neodymium_nugget",
+    {
+      "id": "#forge:nuggets/neodymium",
+      "required": false
+    },
+    {
+      "id": "#c:neodymium_nuggets",
+      "required": false
+    }
+  ]
+}

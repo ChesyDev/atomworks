@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/magnesium",
+    "#atomworks:nuggets/magnesium",
+    "#atomworks:dusts/magnesium",
+    "#atomworks:storage_blocks/magnesium"
+  ]
+}

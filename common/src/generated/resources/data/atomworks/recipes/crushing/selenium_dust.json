@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atomworks:selenium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:selenium_dust"
+    }
+  ],
+  "processingTime": 150
+}

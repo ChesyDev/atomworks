@@ -92,9 +92,8 @@ def build(g):
     g.lang('death.attack.atomworks.radiation.player', '%1$s took in too much radiation while fighting %2$s')
     g.lang('death.attack.atomworks.meltdown', '%1$s stood too close to a meltdown')
     g.lang('death.attack.atomworks.meltdown.player', '%1$s stood too close to a meltdown while fighting %2$s')
-    for tag in ('bypasses_armor', 'no_knockback'):
-        g.tag('damage_type', 'minecraft:' + tag, 'radiation')
+    g.tag('damage_type', 'minecraft:bypasses_armor', 'radiation')
     g.tag('damage_type', 'minecraft:is_explosion', 'meltdown')
 
-    g.tag('block', 'radiation_shielding', 'lead_lined_casing', 'lead_glass', 'lead_block')
-    g.tag('block', 'moderators', 'graphite_moderator')
+    g.tag('blocks', 'radiation_shielding', 'lead_lined_casing', 'lead_glass', 'lead_block')
+    g.tag('blocks', 'moderators', 'graphite_moderator')

@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/halite"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:sodium_dust"
+    }
+  ],
+  "processingTime": 300
+}

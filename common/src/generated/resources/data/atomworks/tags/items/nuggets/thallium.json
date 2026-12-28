@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:thallium_nugget",
+    {
+      "id": "#forge:nuggets/thallium",
+      "required": false
+    },
+    {
+      "id": "#c:thallium_nuggets",
+      "required": false
+    }
+  ]
+}

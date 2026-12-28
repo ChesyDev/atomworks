@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "III",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "tag": "atomworks:ingots/titanium"
+    }
+  },
+  "result": {
+    "item": "atomworks:titanium_helmet",
+    "count": 1
+  }
+}

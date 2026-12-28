@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:tin_plate",
+    {
+      "id": "#forge:plates/tin",
+      "required": false
+    },
+    {
+      "id": "#c:tin_plates",
+      "required": false
+    }
+  ]
+}

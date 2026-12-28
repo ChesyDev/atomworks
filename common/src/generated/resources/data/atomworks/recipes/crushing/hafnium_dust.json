@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/hafnium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:hafnium_dust"
+    }
+  ],
+  "processingTime": 200
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:cassiterite_ore",
+    {
+      "id": "#forge:ores/cassiterite",
+      "required": false
+    },
+    {
+      "id": "#c:cassiterite_ores",
+      "required": false
+    },
+    "atomworks:deepslate_cassiterite_ore"
+  ]
+}

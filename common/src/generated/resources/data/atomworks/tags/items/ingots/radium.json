@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:radium_ingot",
+    {
+      "id": "#forge:ingots/radium",
+      "required": false
+    },
+    {
+      "id": "#c:radium_ingots",
+      "required": false
+    }
+  ]
+}

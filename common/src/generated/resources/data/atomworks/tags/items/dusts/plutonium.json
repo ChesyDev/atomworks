@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:plutonium_dust",
+    {
+      "id": "#forge:dusts/plutonium",
+      "required": false
+    },
+    {
+      "id": "#c:plutonium_dusts",
+      "required": false
+    }
+  ]
+}

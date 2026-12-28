@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/osmium",
+    "#atomworks:nuggets/osmium",
+    "#atomworks:dusts/osmium",
+    "#atomworks:storage_blocks/osmium"
+  ]
+}

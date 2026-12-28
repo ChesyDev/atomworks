@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:antimony_ingot",
+    {
+      "id": "#forge:ingots/antimony",
+      "required": false
+    },
+    {
+      "id": "#c:antimony_ingots",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:coltan_ore",
+    {
+      "id": "#forge:ores/coltan",
+      "required": false
+    },
+    {
+      "id": "#c:coltan_ores",
+      "required": false
+    },
+    "atomworks:deepslate_coltan_ore"
+  ]
+}

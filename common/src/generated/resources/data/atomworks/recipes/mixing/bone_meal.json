@@ -1,0 +1,17 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/calcium"
+    },
+    {
+      "tag": "atomworks:dusts/phosphorus"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:bone_meal",
+      "count": 6
+    }
+  ]
+}

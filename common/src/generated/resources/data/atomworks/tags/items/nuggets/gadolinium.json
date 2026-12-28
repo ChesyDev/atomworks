@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:gadolinium_nugget",
+    {
+      "id": "#forge:nuggets/gadolinium",
+      "required": false
+    },
+    {
+      "id": "#c:gadolinium_nuggets",
+      "required": false
+    }
+  ]
+}

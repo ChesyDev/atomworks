@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:tantalum_plate",
+    {
+      "id": "#forge:plates/tantalum",
+      "required": false
+    },
+    {
+      "id": "#c:tantalum_plates",
+      "required": false
+    }
+  ]
+}

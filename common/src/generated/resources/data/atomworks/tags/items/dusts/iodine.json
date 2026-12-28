@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:iodine_dust",
+    {
+      "id": "#forge:dusts/iodine",
+      "required": false
+    },
+    {
+      "id": "#c:iodine_dusts",
+      "required": false
+    }
+  ]
+}

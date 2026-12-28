@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/promethium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:promethium_dust"
+    }
+  ],
+  "processingTime": 200
+}

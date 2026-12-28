@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/terbium"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:terbium_dust"
+    }
+  ],
+  "processingTime": 200
+}

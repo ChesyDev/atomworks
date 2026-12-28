@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:plutonium_ingot",
+    {
+      "id": "#forge:ingots/plutonium",
+      "required": false
+    },
+    {
+      "id": "#c:plutonium_ingots",
+      "required": false
+    }
+  ]
+}

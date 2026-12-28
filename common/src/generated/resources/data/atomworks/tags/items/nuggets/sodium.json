@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:sodium_nugget",
+    {
+      "id": "#forge:nuggets/sodium",
+      "required": false
+    },
+    {
+      "id": "#c:sodium_nuggets",
+      "required": false
+    }
+  ]
+}

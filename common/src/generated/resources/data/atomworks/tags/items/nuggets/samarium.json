@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:samarium_nugget",
+    {
+      "id": "#forge:nuggets/samarium",
+      "required": false
+    },
+    {
+      "id": "#c:samarium_nuggets",
+      "required": false
+    }
+  ]
+}

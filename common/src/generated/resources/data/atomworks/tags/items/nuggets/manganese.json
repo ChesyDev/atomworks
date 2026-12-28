@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:manganese_nugget",
+    {
+      "id": "#forge:nuggets/manganese",
+      "required": false
+    },
+    {
+      "id": "#c:manganese_nuggets",
+      "required": false
+    }
+  ]
+}

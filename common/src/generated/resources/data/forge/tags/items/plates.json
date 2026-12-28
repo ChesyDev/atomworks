@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:plates/aluminum",
+    "#forge:plates/titanium",
+    "#forge:plates/nickel",
+    "#forge:plates/zirconium",
+    "#forge:plates/niobium",
+    "#forge:plates/molybdenum",
+    "#forge:plates/silver",
+    "#forge:plates/tin",
+    "#forge:plates/tantalum",
+    "#forge:plates/tungsten",
+    "#forge:plates/platinum",
+    "#forge:plates/lead",
+    "#forge:plates/steel",
+    "#forge:plates/stainless_steel",
+    "#forge:plates/superalloy"
+  ]
+}

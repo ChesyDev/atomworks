@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "atomworks:ingots/ytterbium"
+    }
+  ],
+  "result": {
+    "item": "atomworks:ytterbium_nugget",
+    "count": 9
+  }
+}

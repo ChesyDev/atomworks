@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:terbium_block",
+    {
+      "id": "#forge:storage_blocks/terbium",
+      "required": false
+    },
+    {
+      "id": "#c:terbium_blocks",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:rubidium_block",
+    {
+      "id": "#forge:storage_blocks/rubidium",
+      "required": false
+    },
+    {
+      "id": "#c:rubidium_blocks",
+      "required": false
+    }
+  ]
+}

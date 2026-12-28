@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:vanadium_ingot",
+    {
+      "id": "#forge:ingots/vanadium",
+      "required": false
+    },
+    {
+      "id": "#c:vanadium_ingots",
+      "required": false
+    }
+  ]
+}

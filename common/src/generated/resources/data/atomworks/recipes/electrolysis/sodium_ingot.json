@@ -1,0 +1,20 @@
+{
+  "type": "atomworks:electrolysis",
+  "ingredients": [
+    {
+      "tag": "atomworks:dusts/sodium"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:molten_salt",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:sodium_ingot"
+    }
+  ],
+  "duration": 200
+}

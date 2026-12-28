@@ -1,0 +1,26 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "atomworks:minerals/chromite"
+    }
+  ],
+  "results": [
+    {
+      "item": "atomworks:chromium_dust"
+    },
+    {
+      "item": "atomworks:chromium_dust",
+      "chance": 0.2
+    },
+    {
+      "item": "atomworks:iron_dust",
+      "chance": 0.4
+    },
+    {
+      "item": "atomworks:magnesium_dust",
+      "chance": 0.15
+    }
+  ],
+  "processingTime": 300
+}

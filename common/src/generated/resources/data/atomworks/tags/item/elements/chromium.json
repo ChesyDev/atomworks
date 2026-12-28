@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#c:ingots/chromium",
-    "#c:nuggets/chromium",
-    "#c:dusts/chromium",
-    "#c:storage_blocks/chromium"
-  ]
-}

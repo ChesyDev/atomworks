@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#atomworks:ingots/lithium",
+    "#atomworks:nuggets/lithium",
+    "#atomworks:dusts/lithium",
+    "#atomworks:storage_blocks/lithium"
+  ]
+}
