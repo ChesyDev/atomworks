@@ -30,22 +30,43 @@ public final class EquipmentContent {
         Item create(Tier tier, float damage, float speed, Item.Properties properties);
     }
 
-    /** Some constructors are protected in Minecraft, so these are small subclasses. */
-    private static final ToolFactory SWORD = (tier, damage, speed, properties) -> new SwordItem(tier, (int) damage, speed, properties);
-    private static final ToolFactory PICKAXE = (tier, damage, speed, properties) -> new PickaxeItem(tier, (int) damage, speed, properties) {
-    };
-    private static final ToolFactory AXE = (tier, damage, speed, properties) -> new AxeItem(tier, damage, speed, properties) {
-    };
-    private static final ToolFactory SHOVEL = (tier, damage, speed, properties) -> new ShovelItem(tier, damage, speed, properties);
-    private static final ToolFactory HOE = (tier, damage, speed, properties) -> new HoeItem(tier, (int) damage, speed, properties) {
-    };
+    /** The constructors of these are protected in Minecraft. Inline classes do not compile on GitHub, where Minecraft has no parameter names. */
+    private static class ToolPickaxe extends PickaxeItem {
+        ToolPickaxe(Tier tier, float damage, float speed, Properties properties) {
+            super(tier, (int) damage, speed, properties);
+        }
+    }
 
-    public static final RegistryHandler<ParticleType<GasParticleOptions>> GAS_PARTICLE = Services.REGISTRY.register(Registries.PARTICLE_TYPE, "gas", () -> new ParticleType<>(false, GasParticleOptions.DESERIALIZER) {
+    private static class ToolAxe extends AxeItem {
+        ToolAxe(Tier tier, float damage, float speed, Properties properties) {
+            super(tier, damage, speed, properties);
+        }
+    }
+
+    private static class ToolHoe extends HoeItem {
+        ToolHoe(Tier tier, float damage, float speed, Properties properties) {
+            super(tier, (int) damage, speed, properties);
+        }
+    }
+
+    private static class GasParticleType extends ParticleType<GasParticleOptions> {
+        GasParticleType() {
+            super(false, GasParticleOptions.DESERIALIZER);
+        }
+
         @Override
         public Codec<GasParticleOptions> codec() {
             return GasParticleOptions.CODEC;
         }
-    });
+    }
+
+    private static final ToolFactory SWORD = (tier, damage, speed, properties) -> new SwordItem(tier, (int) damage, speed, properties);
+    private static final ToolFactory PICKAXE = ToolPickaxe::new;
+    private static final ToolFactory AXE = ToolAxe::new;
+    private static final ToolFactory SHOVEL = ShovelItem::new;
+    private static final ToolFactory HOE = ToolHoe::new;
+
+    public static final RegistryHandler<ParticleType<GasParticleOptions>> GAS_PARTICLE = Services.REGISTRY.register(Registries.PARTICLE_TYPE, "gas", GasParticleType::new);
 
     public static final RegistryHandler<CanisterItem> CANISTER = ModItems.register("canister", () -> new CanisterItem(new Item.Properties().stacksTo(16)), Tab.FLUIDS);
     public static final RegistryHandler<Item> HANDBOOK = item("periodic_handbook", () -> new HandbookItem(single()));

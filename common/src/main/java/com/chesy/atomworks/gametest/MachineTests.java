@@ -20,6 +20,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.entity.EntityType;
@@ -86,17 +87,7 @@ public final class MachineTests {
     /** A survival player with a dead connection, enough for effects, items and breaking blocks. It never joins the server. */
     public static ServerPlayer player(GameTestHelper helper) {
         GameProfile profile = new GameProfile(UUID.randomUUID(), "test-player");
-        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), profile) {
-            @Override
-            public boolean isCreative() {
-                return false;
-            }
-
-            @Override
-            public boolean isSpectator() {
-                return false;
-            }
-        };
+        ServerPlayer player = new SurvivalPlayer(helper.getLevel(), profile);
         new ServerGamePacketListenerImpl(helper.getLevel().getServer(), new Connection(PacketFlow.SERVERBOUND), player);
         player.setPos(helper.absoluteVec(new Vec3(4.5, 2, 4.5)));
         return player;
@@ -110,21 +101,43 @@ public final class MachineTests {
 
     /** A player without a connection. */
     public static Player mockPlayer(GameTestHelper helper, GameType mode) {
-        return new Player(helper.getLevel(), BlockPos.ZERO, 0, new GameProfile(UUID.randomUUID(), "test-mock-player")) {
-            {
-                mode.updatePlayerAbilities(getAbilities());
-            }
+        return new MockPlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "test-mock-player"), mode);
+    }
 
-            @Override
-            public boolean isSpectator() {
-                return mode == GameType.SPECTATOR;
-            }
+    private static class SurvivalPlayer extends ServerPlayer {
+        SurvivalPlayer(ServerLevel level, GameProfile profile) {
+            super(level.getServer(), level, profile);
+        }
 
-            @Override
-            public boolean isCreative() {
-                return mode.isCreative();
-            }
-        };
+        @Override
+        public boolean isCreative() {
+            return false;
+        }
+
+        @Override
+        public boolean isSpectator() {
+            return false;
+        }
+    }
+
+    private static class MockPlayer extends Player {
+        private final GameType mode;
+
+        MockPlayer(ServerLevel level, GameProfile profile, GameType mode) {
+            super(level, BlockPos.ZERO, 0, profile);
+            this.mode = mode;
+            mode.updatePlayerAbilities(getAbilities());
+        }
+
+        @Override
+        public boolean isSpectator() {
+            return mode == GameType.SPECTATOR;
+        }
+
+        @Override
+        public boolean isCreative() {
+            return mode != null && mode.isCreative();
+        }
     }
 
     /** Dropped items of a kind inside the room. */
