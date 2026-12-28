@@ -29,7 +29,7 @@ import net.minecraft.world.level.material.Fluid;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Only loaded by EMI, through the annotation on NeoForge and the entrypoint on Fabric. */
+/** Only loaded by EMI, through the annotation on Forge and the entrypoint on Fabric. */
 @EmiEntrypoint
 public class AtomworksEmiPlugin implements EmiPlugin {
     private static class Category extends EmiRecipeCategory {

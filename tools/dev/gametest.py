@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Runs game tests on a headless server from the staging copy, see stage.py.
 
-gametest.py <name prefixes, comma separated> [neoforge|fabric] [your package, for example content/gas]
+gametest.py <name prefixes, comma separated> [forge|fabric] [your package, for example content/gas]
 
 Broken packages of other people do not stop you. Only one server runs at a time, and it answers everyone who waits for it.
 """
@@ -32,7 +32,7 @@ def run(loader, tests, log):
     folder = stage.STAGE / loader / 'runs/gametest'
     folder.mkdir(parents=True, exist_ok=True)
     (folder / 'eula.txt').write_text('eula=true\n')
-    task = ':neoforge:runGameTestServer' if loader == 'neoforge' else ':fabric:runGametest'
+    task = ':forge:runGameTestServer' if loader == 'forge' else ':fabric:runGametest'
     with open(log, 'w') as out:
         subprocess.run(['timeout', str(LIMIT), './gradlew', '--console=plain', '-Datomworks.tests=' + tests, task], cwd=stage.STAGE, stdout=out, stderr=subprocess.STDOUT)
     text = Path(log).read_text(errors='replace')
@@ -88,7 +88,7 @@ def batch(own, folder, loader):
 
 def main():
     tests, loader, unit = (sys.argv[1:] + ['', '', ''])[:3]
-    loader = loader or 'neoforge'
+    loader = loader or 'forge'
     folder = Path(str(stage.STAGE) + '-queue') / loader
     folder.mkdir(parents=True, exist_ok=True)
     own = folder / ('%d-%d.json' % (time.time_ns(), os.getpid()))

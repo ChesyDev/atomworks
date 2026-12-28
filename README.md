@@ -4,7 +4,7 @@
 
 A tech addon for [Create](https://modrinth.com/mod/create). It brings all 118 elements of the periodic table and a chain of modern machines that run on rotation: air separation, electrolysis, chemistry, semiconductors, reactors, a particle accelerator and a fusion reactor.
 
-Minecraft 1.21.1, NeoForge and Fabric.
+Minecraft 1.20.1, Forge and Fabric. The version for 1.21.1 is on the branch `main`.
 
 ![Burning fusion reactor](docs/images/fusion.jpg)
 
@@ -55,10 +55,10 @@ Minecraft 1.21.1, NeoForge and Fabric.
 
 | Loader | Needs |
 |---|---|
-| NeoForge 21.1 | [Create](https://modrinth.com/mod/create) 6.0.6 or newer |
-| Fabric | Fabric API and the unofficial Fabric port of Create 6.0.6 ([source](https://github.com/Bomb-Shelter/Create), [jar](https://mvn.devos.one/snapshots/com/simibubi/create/create-fucked-up-1.21.1/)). There is no official Create for Fabric on 1.21.1 |
+| Forge 47 | [Create](https://modrinth.com/mod/create) 6.0.8 or newer |
+| Fabric | Fabric API and [Create Fabric](https://modrinth.com/mod/create-fabric) 6.0.8 or newer |
 
-Optional: JEI, EMI or REI for recipes, Jade for tooltips. NEI has no version for 1.21.1.
+Optional: JEI, EMI or REI for recipes, Jade for tooltips. NEI has no version for 1.20.1.
 
 ## How to start
 
@@ -73,13 +73,13 @@ Hold Shift on a machine for a short description, press W on it for its Ponder sc
 ## New release
 
 1. Raise `version` in `gradle.properties` and add a section with the same number to `CHANGELOG.md`.
-2. Merge it into `main`. GitHub builds both jars, uploads them to CurseForge and sets the tag.
+2. Merge it into the branch `1.20.1`. GitHub builds both jars, uploads them to CurseForge and sets the tag.
 
 Needs the repository secret `CURSEFORGE_TOKEN` and the repository variable `CURSEFORGE_PROJECT_ID`. Files are marked as beta, set the variable `CURSEFORGE_RELEASE_TYPE` to `stable` to change that. The workflow "Upload to CurseForge" can also be started by hand.
 
 ## Development
 
-Needs Java 21, Python 3 with numpy and Pillow, and Node 22 for the test scripts.
+Gradle runs on Java 21 and downloads Java 17 for the game by itself. The scripts need Python 3 with numpy and Pillow, and Node 22 for the test scripts.
 
 Textures, models, sounds, recipes, tags and language files are written by Python:
 
@@ -96,13 +96,17 @@ Build the jars:
 Run headless game tests:
 
 ```bash
-tools/dev/gametest.sh centrifuge,electrolyzer neoforge
+tools/dev/gametest.sh centrifuge,electrolyzer forge
 ```
 
-Start a client with the [MCTest](https://mctest.coolerpromc.com/) control API, with another recipe viewer if you like:
+Start a client on a virtual display, with another recipe viewer if you like, and take pictures of the test scenes through its control port:
 
 ```bash
-./gradlew :neoforge:runClient -Pmctest -Pviewer=emi
+VIEWER=emi tools/dev/client.sh forge :99 25599
+```
+
+```bash
+node tools/dev/scenes.mjs 25599 screenshots
 ```
 
 More: [design](docs/DESIGN.md), [Java guide](docs/JAVA.md), [machine art guide](tools/art/STYLE.md), [texture rules](.claude/skills/minecraft-textures/SKILL.md).

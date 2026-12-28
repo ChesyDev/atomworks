@@ -58,10 +58,10 @@ scenes.gear = async game => {
     const rows = [['minecraft:iron_', kinds], ['atomworks:titanium_', kinds], ['atomworks:tungsten_carbide_', kinds.slice(0, 4)]];
     for (const [row, [prefix, list]] of rows.entries())
         for (const [i, kind] of list.entries())
-            await game.command(`summon minecraft:item_frame ${x + 4 - i} ${FLOOR + 3 - row} ${z} {Facing:2b,Invisible:1b,Item:{id:"${prefix}${kind}",count:1}}`);
+            await game.command(`summon minecraft:item_frame ${x + 4 - i} ${FLOOR + 3 - row} ${z} {Facing:2b,Invisible:1b,Item:{id:"${prefix}${kind}",Count:1b}}`);
     const stand = (at, turn, set, hand) => game.command(`summon minecraft:armor_stand ${x + at} ${FLOOR} ${z + 0.1} {ShowArms:1b,NoBasePlate:1b,Rotation:[${turn}f,0f],`
-        + 'Pose:{RightArm:[-20f,0f,8f],LeftArm:[-5f,0f,-6f]},HandItems:[{id:"' + hand + '",count:1},{}],'
-        + 'ArmorItems:[' + ['boots', 'leggings', 'chestplate', 'helmet'].map(piece => `{id:"${set}_${piece}",count:1}`).join(',') + ']}');
+        + 'Pose:{RightArm:[-20f,0f,8f],LeftArm:[-5f,0f,-6f]},HandItems:[{id:"' + hand + '",Count:1b},{}],'
+        + 'ArmorItems:[' + ['boots', 'leggings', 'chestplate', 'helmet'].map(piece => `{id:"${set}_${piece}",Count:1b}`).join(',') + ']}');
     await stand(8.9, 160, 'atomworks:titanium', 'atomworks:titanium_sword');
     await stand(7.4, 160, 'atomworks:hazmat', 'atomworks:tungsten_carbide_pickaxe');
     await stand(5.9, 20, 'atomworks:titanium', 'atomworks:titanium_axe');
@@ -90,7 +90,7 @@ async function front(game, x, z, id, options = {}) {
 }
 
 const tank = (fluid, amount = 3000) => `{Fluid:"${fluid}",Amount:${amount}}`;
-const item = (slot, id, count = 16) => `{Slot:${slot}b,id:"${id}",count:${count}}`;
+const item = (slot, id, count = 16) => `{Slot:${slot}b,id:"${id}",Count:${count}b}`;
 const contents = (items, tanks) => `{Inventory:{Items:[${items.join(',')}]},Tanks:[${tanks.join(',')}]}`;
 const burner = 'create:blaze_burner[blaze=seething,facing=north]{isCreative:1b,fuelLevel:2,burnTimeRemaining:10000}';
 
@@ -161,7 +161,7 @@ scenes.heat_etcher = async game => {
     await game.set(123, FLOOR + 2, 27, 'atomworks:laser_etcher[facing=north]');
     await game.command(`data merge block 123 ${FLOOR + 2} 27 ${contents([item(0, 'atomworks:ruby_lens', 1)], [])}`);
     await game.motor(123, FLOOR + 2, 28, 'north', 256);
-    await game.command(`data merge block 123 ${FLOOR} 27 {HeldItem:{Item:{id:"atomworks:silicon_wafer",count:16}}}`);
+    await game.command(`data merge block 123 ${FLOOR} 27 {HeldItem:{Item:{id:"atomworks:silicon_wafer",Count:16b}}}`);
     await game.view([124.6, FLOOR + 0.1, 24.6], [123.5, FLOOR + 1, 27.5]);
     await game.ticks(40);
     await game.shot('laser_etcher');

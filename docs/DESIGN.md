@@ -2,9 +2,9 @@
 
 Everyone who works on the mod follows this file. Ids listed here are final.
 
-- Mod id `atomworks`, package `com.chesy.atomworks`, Minecraft 1.21.1, Java 21.
-- NeoForge with the official Create 6.0.10. Fabric with the unofficial port of Create 6.0.6, there is no official one for 1.21.1.
-- Gameplay code lives in `common`. It is compiled twice, against NeoForge and against Fabric. Only use Create API that exists in both.
+- Mod id `atomworks`, package `com.chesy.atomworks`, Minecraft 1.20.1, Java 17.
+- Forge with Create 6.0.8, Fabric with Create Fabric 6.0.8.
+- Gameplay code lives in `common`. It is compiled twice, against Forge and against Fabric. Only use Create API that exists in both.
 - Everything is powered by Create rotation. No FE or other energy system. "Electric" machines have a built in dynamo.
 - Machines work like Create machines: no GUI, contents are visible, items and fluids go in by hand, funnel, belt or pipe, goggles show details.
 - Gases are fluids, so Create pipes, pumps, tanks, spouts and drains work with them.
@@ -91,10 +91,11 @@ fission 1,0,1,0 with `energy` = heat. irradiation 1,0,1,0 with `duration` = need
 
 ## Tags
 
-Both loaders use the common `c:` namespace on 1.21.1. Our items are added to `c:ingots/<id>`, `c:nuggets/<id>`, `c:dusts/<id>`, `c:plates/<id>`,
-`c:storage_blocks/<id>`, `c:ores/<mineral>` and the parent tags (`c:ingots`, ...). Recipes always use these tags as inputs so other mods fit in.
+Forge and Fabric name material tags differently on 1.20.1: `forge:ingots/<id>` and `c:<id>_ingots`. Recipes use our own tag `atomworks:ingots/<id>`, which holds
+our item and both of those, so other mods fit in. The same goes for nuggets, dusts, plates, storage_blocks, ores and the parent tags. `material_tag` in
+`tools/gen/generator.py` writes all three.
 Own tags: `atomworks:minerals/<id>`, and `atomworks:elements/<element id>` which holds every item that counts as a sample of the element.
-Tag folders are singular on 1.21.1: `tags/item`, `tags/block`, `tags/fluid`. The same goes for `recipe`, `loot_table`, `advancement`, `structure`.
+Folders are plural on 1.20.1: `tags/items`, `tags/blocks`, `tags/fluids`, `recipes`, `loot_tables`, `advancements`, `structures`.
 
 ## Progression
 

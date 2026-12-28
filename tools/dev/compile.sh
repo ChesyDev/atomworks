@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Compiles common code against both loaders and prints only errors. Optional argument: path fragment to filter for.
 cd "$(dirname "$0")/../.."
-out=$(tools/dev/gradle.sh :common:compileJava :fabric:compileJava :neoforge:compileJava --continue 2>&1)
+out=$(tools/dev/gradle.sh :common:compileJava :fabric:compileJava :forge:compileJava --continue 2>&1)
 errors=$(echo "$out" | grep -E -A3 '\.java:[0-9]+: error' | grep -vE '^--$')
 if [ -z "$errors" ]; then
     if echo "$out" | grep -q 'FAILED\|went wrong'; then echo "$out" | grep -v 'duplicate input' | tail -40; exit 1; fi
-    echo "Compiles on common, Fabric and NeoForge"
+    echo "Compiles on common, Fabric and Forge"
     exit 0
 fi
 if [ -n "${1:-}" ]; then

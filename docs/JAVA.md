@@ -1,13 +1,12 @@
 # Java guide
 
-Gameplay code goes into `common/src/main/java/com/chesy/atomworks`. It is compiled against Create 6.0.10 on NeoForge and against the
-unofficial Create 6.0.6 port on Fabric, so only use Create API that exists in both. Loader code goes through `platform/Services`.
+Gameplay code goes into `common/src/main/java/com/chesy/atomworks`. It is compiled against Create 6.0.8 on Forge and against
+Create Fabric 6.0.8, so only use Create API that exists in both. Loader code goes through `platform/Services`.
 
 Sources to look things up:
 
-- Minecraft with NeoForge: `neoforge/build/moddev/artifacts/neoforge-21.1.219-sources.jar` (unzip into your scratch folder)
-- Create on NeoForge: `/tmp/claude-0/s/341763019466/scratchpad/ref/create-neo`
-- Create port on Fabric: `/tmp/claude-0/s/341763019466/scratchpad/ref/create-fab-src`
+- Minecraft with Forge: `forge/build/moddev/artifacts/forge-1.20.1-47.4.0-sources.jar` (unzip into your scratch folder)
+- Create: the sources jars in the Gradle cache
 
 ## Layout
 
@@ -52,7 +51,7 @@ and call them only from the client init, from packets to the client, or behind `
 
 - `tools/dev/compile.sh [path fragment]` compiles both loaders behind a lock and prints errors, only yours when you pass a fragment such as `content/gas`.
   Other agents work in the same tree, so errors in files that are not yours can appear for a moment. Do not fix them, wait and try again.
-- `tools/dev/gametest.sh <name prefixes> [neoforge|fabric] [your package]`, for example `gametest.sh cryocooler,column neoforge content/gas`, runs game tests on a headless server.
+- `tools/dev/gametest.sh <name prefixes> [forge|fabric] [your package]`, for example `gametest.sh cryocooler,column forge content/gas`, runs game tests on a headless server.
   It builds from a staging copy in `/tmp/atomworks-stage`. Packages of other agents that do not compile right now are replaced by their last good version, so you can always test.
   With your package as third argument your own compile errors are printed instead. About a minute per run, one run at a time, so run it when your code compiles and not after every edit.
 - Do not start game clients, the lead does that with all machines together and sends you screenshots or problems.

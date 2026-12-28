@@ -50,7 +50,7 @@ BLOCK_DISPLAY = {'gui': {'rotation': [30, 225, 0], 'translation': [0, 0, 0], 'sc
 @lru_cache(None)
 def _sources():
     folders = [Path(p) for p in os.environ.get('ATOMWORKS_ASSETS', '').split(os.pathsep) if p]
-    for loader in ('common', 'neoforge', 'fabric'):
+    for loader in ('common', 'forge', 'fabric'):
         for kind in ('generated', 'main'):
             folders.append(ROOT / loader / 'src' / kind / 'resources')
     cache = Path(os.environ.get('GRADLE_USER_HOME', Path.home() / '.gradle')) / 'caches'

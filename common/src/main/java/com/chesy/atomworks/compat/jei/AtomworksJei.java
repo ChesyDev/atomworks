@@ -25,7 +25,7 @@ import net.minecraft.world.level.material.Fluid;
 import java.util.EnumMap;
 import java.util.Map;
 
-/** NeoForge finds this class by its annotation, Fabric through the jei_mod_plugin entrypoint. */
+/** Forge finds this class by its annotation, Fabric through the jei_mod_plugin entrypoint. */
 @JeiPlugin
 public class AtomworksJei implements IModPlugin {
     private static final Map<MachineRecipeType, RecipeType<MachineRecipe>> TYPES = new EnumMap<>(MachineRecipeType.class);

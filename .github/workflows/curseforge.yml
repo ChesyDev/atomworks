@@ -1,9 +1,9 @@
 name: Upload to CurseForge
 
-# Runs when a new version number in gradle.properties reaches main, or by hand from the Actions tab.
+# Runs when a new version number in gradle.properties reaches the branch 1.20.1, or by hand from the Actions tab.
 on:
   push:
-    branches: [main]
+    branches: ["1.20.1"]
     paths: [gradle.properties]
   workflow_dispatch:
 
@@ -25,8 +25,9 @@ jobs:
         id: version
         run: |
           version=$(sed -n 's/^version=//p' gradle.properties | tr -d '\r')
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          if git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
+          tag="v$version-$(sed -n 's/^minecraft_version=//p' gradle.properties | tr -d '\r')"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/$tag" > /dev/null; then
             echo "::notice::Version $version is already on CurseForge. Raise it in gradle.properties to upload again."
             echo "new=false" >> "$GITHUB_OUTPUT"
           else
@@ -48,7 +49,9 @@ jobs:
         if: steps.version.outputs.new == 'true'
         with:
           distribution: temurin
-          java-version: 21
+          java-version: |
+            17
+            21
           cache: gradle
 
       - name: Build
@@ -66,5 +69,5 @@ jobs:
       - name: Remember the version
         if: steps.version.outputs.new == 'true'
         run: |
-          git tag "v${{ steps.version.outputs.version }}"
-          git push origin "v${{ steps.version.outputs.version }}"
+          git tag "${{ steps.version.outputs.tag }}"
+          git push origin "${{ steps.version.outputs.tag }}"

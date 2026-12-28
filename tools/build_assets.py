@@ -53,6 +53,10 @@ def merge(names):
             for path, values in entries.items():
                 bucket = tags.setdefault((loader, path), [])
                 bucket += [v for v in values if v not in bucket]
+    # JEI for 1.20.1 keeps the slash of a tag in the key, the others write a dot.
+    for key in [key for key in lang if key.startswith('tag.') and key.count('.') > 3]:
+        start, path = key.rsplit('.', key.count('.') - 2)[0], key.split('.', 3)[3]
+        lang[start + '.' + path.replace('.', '/')] = lang[key]
     write_atomic(ROOT / 'common/src/generated/resources/assets/atomworks/lang/en_us.json',
                  (json.dumps(dict(sorted(lang.items())), indent=2, ensure_ascii=False) + '\n').encode())
     for (loader, path), values in tags.items():

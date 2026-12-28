@@ -33,7 +33,7 @@ public interface IStorageHelper {
     /** The same for items that only take some fluids. */
     void registerFluidContainer(Supplier<? extends Item> item, int capacity, Predicate<Fluid> filter);
 
-    /** Makes pipes and funnels ask again what the sides of a block offer. NeoForge lets them keep the old answer after the block was turned. */
+    /** Makes pipes and funnels ask again what the sides of a block offer. Forge lets them keep the old answer after the block was turned. */
     default void sidesChanged(BlockEntity entity) {
     }
 

@@ -27,7 +27,7 @@ import net.minecraft.world.level.material.Fluid;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Only loaded by REI, through its entrypoint on Fabric and an annotated subclass on NeoForge. */
+/** Only loaded by REI, through its entrypoint on Fabric and an annotated subclass on Forge. */
 public class AtomworksReiPlugin implements REIClientPlugin {
     private static class Lookup implements RecipeViewer.Lookup {
         @Override

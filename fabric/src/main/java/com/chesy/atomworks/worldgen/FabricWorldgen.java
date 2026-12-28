@@ -9,7 +9,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.GenerationStep.Decoration;
 
-/** Adds the generated features to the biomes in our biome tags. NeoForge does the same with the biome modifiers from tools/content/worldgen.py. */
+/** Adds the generated features to the biomes in our biome tags. Forge does the same with the biome modifiers from tools/content/worldgen.py. */
 public final class FabricWorldgen {
     private FabricWorldgen() {
     }

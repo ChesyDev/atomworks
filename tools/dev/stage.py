@@ -19,7 +19,7 @@ GOOD = STAGE.parent / (STAGE.name + '-good')
 JAVA = 'common/src/main/java/com/chesy/atomworks/'
 UNIT = re.compile(r'com/chesy/atomworks/((?:content|mixin|compat)/[^/]+|ponder|[^/]+)(?:/|\.java)')
 LOADER = os.environ.get('ATOMWORKS_LOADER')
-TASKS = [':%s:compileJava' % LOADER] if LOADER else [':common:compileJava', ':neoforge:compileJava', ':fabric:compileJava']
+TASKS = [':%s:compileJava' % LOADER] if LOADER else [':common:compileJava', ':forge:compileJava', ':fabric:compileJava']
 
 
 SKIP = {'.git', 'build', '.gradle', 'runs', '__pycache__', '.cache'}

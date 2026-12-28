@@ -1,41 +1,42 @@
-// Builds test scenes in a running client through MCTest and takes screenshots.
+// Builds test scenes in a running client through tools/dev/remote and takes screenshots.
 // Usage: node tools/dev/scenes.mjs <port> <output folder> [scene ...]
-import { copyFileSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync } from 'node:fs';
+import { connect } from 'node:net';
+import { join, resolve as absolute } from 'node:path';
+import { createInterface } from 'node:readline';
 import scenes from './scene_list.mjs';
 
 const [port, out, ...wanted] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 
-const ws = new WebSocket(`ws://127.0.0.1:${port}/`);
+const socket = connect(Number(port), '127.0.0.1');
 await new Promise((resolve, reject) => {
-    ws.onopen = resolve;
-    ws.onerror = () => reject(new Error('No client on port ' + port));
+    socket.once('connect', resolve);
+    socket.once('error', () => reject(new Error('No client on port ' + port)));
 });
 let next = 1;
 const pending = new Map();
-ws.onmessage = event => {
-    const message = JSON.parse(event.data);
+createInterface({ input: socket }).on('line', line => {
+    const message = JSON.parse(line);
     const entry = pending.get(message.id);
     pending.delete(message.id);
-    if (!entry) return;
-    message.error ? entry.reject(new Error(entry.method + ': ' + message.error.message)) : entry.resolve(message.result);
-};
+    message.error ? entry.reject(new Error(entry.method + ': ' + message.error)) : entry.resolve(message.result);
+});
 const call = (method, params = {}) => new Promise((resolve, reject) => {
     const id = next++;
     pending.set(id, { resolve, reject, method });
-    ws.send(JSON.stringify({ id, method, params }));
+    socket.write(JSON.stringify({ id, method, params }) + '\n');
 });
 
 export const game = {
     call,
     async command(command) {
-        const result = await call('command', { command, ticks: 1 });
+        const result = await call('command', { command });
         const text = JSON.stringify(result);
-        if (/Unknown|Incorrect|Could not|Invalid|Expected|not loaded|No block/i.test(text)) console.log('  ! ' + command + ' => ' + text.slice(0, 300));
+        if (/Unknown|Incorrect|Could not|Invalid|Expected|not loaded|No block was|No block with/i.test(text)) console.log('  ! ' + command + ' => ' + text.slice(0, 300));
         return result;
     },
-    ticks: count => call('waitFor', { condition: 'ticks:' + count, timeoutTicks: count + 200 }),
+    ticks: count => call('ticks', { count }),
     async set(x, y, z, block) {
         return game.command(`setblock ${x} ${y} ${z} ${block}`);
     },
@@ -50,18 +51,21 @@ export const game = {
     async shot(name, hud = false) {
         if (!hud) await call('key', { key: 'f1' });
         await game.ticks(4);
-        const result = await call('screenshot', { name });
-        if (!hud) await call('key', { key: 'f1' });
         const target = join(out, name + '.png');
-        copyFileSync(result.path, target);
+        await call('screenshot', { path: absolute(target) });
+        if (!hud) await call('key', { key: 'f1' });
         console.log('  ' + target);
     },
 };
 
 await call('window.resize', { width: 1600, height: 900 });
-const status = await call('status');
+let status = await call('status');
+while (status.state === 'loading') {
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    status = await call('status');
+}
 if (status.state === 'title') {
-    await call('world.create', { name: 'scenes', flat: true, gamemode: 'creative', cheats: true });
+    await call('world.create', { name: 'scenes' });
 }
 await game.command('gamerule doDaylightCycle false');
 await game.command('gamerule doWeatherCycle false');
@@ -81,4 +85,4 @@ for (const [name, scene] of Object.entries(scenes)) {
         console.log('  FAILED ' + error.message);
     }
 }
-ws.close();
+socket.end();

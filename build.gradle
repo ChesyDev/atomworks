@@ -22,7 +22,7 @@ publishMods {
         clientRequired = true
         serverRequired = true
     }
-    curseforge('curseforgeNeoforge') {
+    curseforge('curseforgeForge') {
         from common
         file = project(':forge').layout.buildDirectory.file("libs/${mod_id}-forge-${minecraft_version}-${modVersion}.jar")
         displayName = "${mod_name} ${modVersion} (Forge)"

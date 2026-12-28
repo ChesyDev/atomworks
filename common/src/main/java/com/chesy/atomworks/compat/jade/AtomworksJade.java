@@ -13,7 +13,7 @@ import snownee.jade.api.IWailaCommonRegistration;
 import snownee.jade.api.IWailaPlugin;
 import snownee.jade.api.WailaPlugin;
 
-/** Only loaded by Jade, through the annotation on NeoForge and the entrypoint on Fabric. */
+/** Only loaded by Jade, through the annotation on Forge and the entrypoint on Fabric. */
 @WailaPlugin
 public class AtomworksJade implements IWailaPlugin {
     @Override

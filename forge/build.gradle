@@ -21,6 +21,9 @@ legacyForge {
         client {
             client()
             gameDirectory = this.mkdir(this.file('runs/client'))
+            if (project.hasProperty('remote')) {
+                jvmArguments.add("-javaagent:${rootProject.file('build/remote/agent.jar')}=${project.property('remote')}")
+            }
         }
         server {
             server()
@@ -83,10 +86,6 @@ dependencies {
         modRuntimeOnly("maven.modrinth:rei:${rei_version}+forge")
         modRuntimeOnly("maven.modrinth:architectury-api:${architectury_version}+forge")
         modRuntimeOnly("maven.modrinth:cloth-config:${cloth_config_version}+forge")
-    }
-
-    if (project.hasProperty('mctest')) {
-        modRuntimeOnly("com.coolerpromc.mctest:mctest-forge-${minecraft_version}:${mctest_version}") { transitive = false }
     }
 }
 

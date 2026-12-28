@@ -23,6 +23,8 @@ OTHER_BASICS = {
     'plates/gold': 'create:golden_sheet', 'dusts/redstone': 'minecraft:redstone', 'dyes/black': 'minecraft:black_dye', 'dyes/white': 'minecraft:white_dye',
     'gems/diamond': 'minecraft:diamond', 'gems/emerald': 'minecraft:emerald', 'gems/quartz': 'minecraft:quartz', 'glass_blocks/colorless': 'minecraft:glass',
     'glass_panes/colorless': 'minecraft:glass_pane', 'gravels': 'minecraft:gravel', 'rods/wooden': 'minecraft:stick'}
+BASIC_NAMES = {'glass_blocks/colorless': 'Colorless Glass', 'glass_panes/colorless': 'Colorless Glass Panes', 'gravels': 'Gravel', 'rods/wooden': 'Wooden Rods', 'stripped_logs': 'Stripped Logs',
+               'stripped_woods': 'Stripped Wood', 'gems/quartz': 'Quartz', 'gems/diamond': 'Diamonds', 'gems/emerald': 'Emeralds'}
 ITEM_FORMS = {'ingots': 'ingot', 'nuggets': 'nugget', 'plates': 'sheet', 'storage_blocks': 'block'}
 WOODS = ('oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry')
 
@@ -94,8 +96,12 @@ def basic_tags(g):
             basics[tag] = item % (metal + '_' + ITEM_FORMS[folder])
     for tag, item in basics.items():
         g.tag('items', tag, item, '?#forge:' + FORGE_NAMES.get(tag, tag), '?#c:' + fabric_name(tag))
+        folder, _, metal = tag.partition('/')
+        name = 'Blocks of ' + metal.title() if folder == 'storage_blocks' else '%s %s' % (metal.title(), folder.title())
+        g.lang('tag.item.atomworks.' + tag.replace('/', '.'), BASIC_NAMES.get(tag, name))
     for tag, forms in (('stripped_logs', ('log', 'stem')), ('stripped_woods', ('wood', 'hyphae'))):
         blocks = ['minecraft:stripped_%s_%s' % (wood, forms[0]) for wood in WOODS] + ['minecraft:stripped_%s_%s' % (wood, forms[1]) for wood in ('crimson', 'warped')]
+        g.lang('tag.item.atomworks.' + tag, BASIC_NAMES[tag])
         g.tag('items', tag, *blocks, '?#forge:' + FORGE_NAMES.get(tag, tag), '?#c:' + fabric_name(tag))
 
 

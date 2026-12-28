@@ -19,12 +19,12 @@ public abstract class TankItem extends Item implements FluidContainerItem {
         return capacity;
     }
 
-    /** NeoForge hook. */
+    /** Forge hook. */
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return slotChanged || !newStack.is(oldStack.getItem());
     }
 
-    /** NeoForge hook. */
+    /** Forge hook. */
     public boolean shouldCauseBlockBreakReset(ItemStack oldStack, ItemStack newStack) {
         return !newStack.is(oldStack.getItem());
     }
