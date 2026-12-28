@@ -14,7 +14,6 @@ import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,9 +22,9 @@ import java.util.Optional;
 final class MachineDisplay extends BasicDisplay {
     private final MachineRecipe recipe;
 
-    MachineDisplay(RecipeHolder<MachineRecipe> holder) {
-        super(new ArrayList<>(), new ArrayList<>(), Optional.of(holder.id()));
-        recipe = holder.value();
+    MachineDisplay(MachineRecipe holder) {
+        super(new ArrayList<>(), new ArrayList<>(), Optional.of(holder.getId()));
+        recipe = holder;
         RecipeLayout.of(recipe).slots().forEach(slot -> (slot.isOutput() ? outputs : inputs).add(ingredient(slot)));
     }
 

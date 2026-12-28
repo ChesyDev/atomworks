@@ -1,7 +1,6 @@
 package com.chesy.atomworks.recipe;
 
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 
@@ -26,7 +25,7 @@ public final class RecipeInputs {
         Entry entry = entries.get(type);
         long now = level.getGameTime();
         if (entry == null || now - entry.time > LIFETIME || now < entry.time) {
-            entry = new Entry(now, type.all(level).stream().map(RecipeHolder::value).toList());
+            entry = new Entry(now, type.all(level));
             entries.put(type, entry);
         }
         return entry.recipes;

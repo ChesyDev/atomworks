@@ -35,7 +35,7 @@ public class IodineTabletsItem extends Item {
     }
 
     @Override
-    public int getUseDuration(ItemStack stack, LivingEntity entity) {
+    public int getUseDuration(ItemStack stack) {
         return EAT_TIME;
     }
 
@@ -49,7 +49,9 @@ public class IodineTabletsItem extends Item {
         if (entity instanceof Player player) {
             player.getCooldowns().addCooldown(this, COOLDOWN);
         }
-        stack.consume(1, entity);
+        if (!(entity instanceof Player player) || !player.getAbilities().instabuild) {
+            stack.shrink(1);
+        }
         return stack;
     }
 }

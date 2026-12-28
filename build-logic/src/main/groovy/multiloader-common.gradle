@@ -44,14 +44,15 @@ repositories {
         }
         filter {
             includeGroup('com.tterrag.registrate_fabric')
-            includeModuleByRegex('com\\.simibubi\\.create', 'create-(fabric|fucked).*')
+            includeGroup('io.github.tropheusj')
+            includeModule('com.simibubi.create', 'create-fabric')
         }
     }
     exclusiveContent {
         forRepository {
             maven {
                 name = 'Porting Lib'
-                url = 'https://mvn.devos.one/snapshots'
+                url = 'https://mvn.devos.one/releases'
             }
         }
         filter { includeGroupAndSubgroups('io.github.fabricators_of_create.Porting-Lib') }
@@ -60,10 +61,19 @@ repositories {
         forRepository {
             maven {
                 name = 'Registrate'
-                url = 'https://maven.ithundxr.dev/snapshots'
+                url = 'https://maven.tterrag.com/'
             }
         }
         filter { includeGroup('com.tterrag.registrate') }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Jamies White Shirt'
+                url = 'https://maven.jamieswhiteshirt.com/libs-release'
+            }
+        }
+        filter { includeGroup('com.jamieswhiteshirt') }
     }
     exclusiveContent {
         forRepository {
@@ -174,8 +184,8 @@ processResources {
             'mod_id': mod_id,
             'license': license,
             'description': project.description,
-            'neoforge_version': neoforge_version,
-            'neoforge_loader_version_range': neoforge_loader_version_range,
+            'forge_version': forge_version,
+            'forge_loader_version_range': forge_loader_version_range,
             'create_version_range': create_version_range,
             'credits': credits,
             'java_version': java_version
@@ -185,7 +195,7 @@ processResources {
         key, value -> [(key): value instanceof String ? value.replace('\n', '\\\\n') : value]
     }
 
-    filesMatching(['META-INF/neoforge.mods.toml']) {
+    filesMatching(['META-INF/mods.toml']) {
         expand expandProps
     }
 

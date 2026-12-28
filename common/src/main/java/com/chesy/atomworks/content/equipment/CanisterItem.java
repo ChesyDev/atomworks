@@ -1,8 +1,9 @@
 package com.chesy.atomworks.content.equipment;
 
+import org.jetbrains.annotations.Nullable;
 import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.platform.Services;
-import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.fluid.ItemFluid;
 import com.chesy.atomworks.registry.ModFluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -47,12 +48,12 @@ public class CanisterItem extends TankItem {
 
     @Override
     public Component getName(ItemStack stack) {
-        FluidAmount contents = ModComponents.fluid(stack);
+        FluidAmount contents = ItemFluid.get(stack);
         return contents.isEmpty() ? super.getName(stack) : Component.translatable(getDescriptionId() + ".filled", Services.FLUIDS.name(contents.fluid()));
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         FluidContainerItem.describe(stack, tooltip, false);
     }
 
@@ -74,7 +75,7 @@ public class CanisterItem extends TankItem {
     }
 
     private static InteractionResultHolder<ItemStack> vent(Level level, Player player, ItemStack stack) {
-        FluidAmount contents = ModComponents.fluid(stack);
+        FluidAmount contents = ItemFluid.get(stack);
         if (contents.isEmpty() || stack.getCount() != 1) {
             return InteractionResultHolder.pass(stack);
         }
@@ -95,22 +96,22 @@ public class CanisterItem extends TankItem {
         BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
         BlockPos pos = hit.getBlockPos();
         BlockState state = level.getBlockState(pos);
-        FluidAmount contents = ModComponents.fluid(stack);
+        FluidAmount contents = ItemFluid.get(stack);
         Fluid fluid = state.getFluidState().getType();
         if (hit.getType() != HitResult.Type.BLOCK || !(state.getBlock() instanceof BucketPickup pickup) || !state.getFluidState().isSource()
             || contents.amount() + BUCKET > CAPACITY || !contents.isEmpty() && contents.fluid() != fluid
             || !level.mayInteract(player, pos) || !player.mayUseItemAt(pos.relative(hit.getDirection()), hit.getDirection(), stack)
-            || pickup.pickupBlock(player, level, pos, state).isEmpty()) {
+            || pickup.pickupBlock(level, pos, state).isEmpty()) {
             return InteractionResultHolder.pass(stack);
         }
         pickup.getPickupSound().ifPresent(sound -> player.playSound(sound, 1, 1));
         FluidAmount more = new FluidAmount(fluid, contents.amount() + BUCKET);
         if (stack.getCount() == 1) {
-            ModComponents.setFluid(stack, more);
+            ItemFluid.set(stack, more);
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
         ItemStack filled = stack.copyWithCount(1);
-        ModComponents.setFluid(filled, more);
+        ItemFluid.set(filled, more);
         return InteractionResultHolder.sidedSuccess(ItemUtils.createFilledResult(stack, player, filled), level.isClientSide);
     }
 }

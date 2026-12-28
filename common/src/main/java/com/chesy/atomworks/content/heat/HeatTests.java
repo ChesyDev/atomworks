@@ -56,7 +56,7 @@ final class HeatTests {
     private static LaserEtcherBlockEntity etcher(GameTestHelper helper, String lens) {
         helper.setBlock(ETCHER, HeatContent.LASER_ETCHER.get());
         MachineTests.motor(helper, ETCHER.south(), Direction.NORTH, 256);
-        LaserEtcherBlockEntity etcher = helper.getBlockEntity(ETCHER);
+        LaserEtcherBlockEntity etcher = MachineTests.entity(helper, ETCHER);
         if (!lens.isEmpty()) {
             etcher.exchangeLens(ModItems.stack(lens));
         }
@@ -64,7 +64,7 @@ final class HeatTests {
     }
 
     private static MachineRecipe recipe(GameTestHelper helper, String lens) {
-        return MachineRecipeType.LASER_ETCHING.all(helper.getLevel()).stream().map(holder -> holder.value())
+        return MachineRecipeType.LASER_ETCHING.all(helper.getLevel()).stream().map(holder -> holder)
             .filter(recipe -> recipe.items().get(0).test(ModItems.stack(WAFER)) && recipe.catalyst().orElseThrow().test(ModItems.stack(lens)))
             .findFirst().orElseThrow(() -> new IllegalStateException("No etching recipe for " + lens));
     }
@@ -74,7 +74,7 @@ final class HeatTests {
         ItemStack result = recipe(helper, "ruby_lens").results().get(0).stack();
         helper.setBlock(DEPOT, AllBlocks.DEPOT.get());
         LaserEtcherBlockEntity etcher = etcher(helper, "ruby_lens");
-        DepotBlockEntity depot = helper.getBlockEntity(DEPOT);
+        DepotBlockEntity depot = MachineTests.entity(helper, DEPOT);
         depot.setHeldItem(ModItems.stack(WAFER).copyWithCount(3));
         helper.succeedWhen(() -> {
             DepotBehaviour behaviour = BlockEntityBehaviour.get(depot, DepotBehaviour.TYPE);
@@ -88,7 +88,7 @@ final class HeatTests {
     private static void ignoreOtherItems(GameTestHelper helper) {
         helper.setBlock(DEPOT, AllBlocks.DEPOT.get());
         LaserEtcherBlockEntity etcher = etcher(helper, "ruby_lens");
-        DepotBlockEntity depot = helper.getBlockEntity(DEPOT);
+        DepotBlockEntity depot = MachineTests.entity(helper, DEPOT);
         depot.setHeldItem(new ItemStack(Items.STICK));
         helper.runAfterDelay(60, () -> {
             helper.assertFalse(etcher.isRunning(), "Etcher works on a stick");
@@ -114,16 +114,16 @@ final class HeatTests {
         MachineTests.motor(helper, start.south(), Direction.NORTH, 32);
         etcher(helper, "garnet_lens");
         helper.runAfterDelay(20, () -> {
-            BeltBlockEntity belt = helper.getBlockEntity(start);
+            BeltBlockEntity belt = MachineTests.entity(helper, start);
             boolean east = belt.getMovementFacing() == Direction.EAST;
             BlockPos first = east ? start : end;
             put(helper, first, new ItemStack(Items.STICK));
             helper.runAfterDelay(30, () -> put(helper, first, ModItems.stack(WAFER)));
         });
         helper.succeedWhen(() -> {
-            helper.assertItemEntityPresent(Items.STICK);
-            helper.assertItemEntityPresent(result.getItem());
-            helper.assertItemEntityNotPresent(ModItems.get(WAFER));
+            helper.assertTrue(MachineTests.itemsOnGround(helper, Items.STICK) > 0, "No stick");
+            helper.assertTrue(MachineTests.itemsOnGround(helper, result.getItem()) > 0, "No result");
+            helper.assertTrue(MachineTests.itemsOnGround(helper, ModItems.get(WAFER)) == 0, "Wafer left");
         });
     }
 
@@ -141,7 +141,7 @@ final class HeatTests {
         item.setDeltaMovement(Vec3.ZERO);
         helper.getLevel().addFreshEntity(item);
         helper.succeedWhen(() -> {
-            int made = helper.getEntities(EntityType.ITEM).stream().map(ItemEntity::getItem).filter(stack -> stack.is(result.getItem())).mapToInt(ItemStack::getCount).sum();
+            int made = MachineTests.itemsOnGround(helper, result.getItem());
             helper.assertTrue(made == 2 * result.getCount(), "Made " + made);
             helper.assertTrue(item.isRemoved(), "Wafers left");
         });
@@ -149,7 +149,7 @@ final class HeatTests {
 
     private static void changeLens(GameTestHelper helper) {
         LaserEtcherBlockEntity etcher = etcher(helper, "");
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = MachineTests.mockPlayer(helper, GameType.SURVIVAL);
         use(helper, player, ModItems.stack("ruby_lens").copyWithCount(2));
         helper.assertTrue(etcher.lens().is(ModItems.get("ruby_lens")) && player.getMainHandItem().getCount() == 1, "Ruby lens not inserted");
         use(helper, player, ModItems.stack("garnet_lens"));
@@ -167,20 +167,20 @@ final class HeatTests {
     private static void use(GameTestHelper helper, Player player, ItemStack stack) {
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
         BlockPos pos = helper.absolutePos(ETCHER);
-        helper.getBlockState(ETCHER).useItemOn(stack, helper.getLevel(), player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.WEST, pos, false));
+        helper.getBlockState(ETCHER).use(helper.getLevel(), player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.WEST, pos, false));
     }
 
     private static ArcFurnaceBlockEntity furnace(GameTestHelper helper) {
         BlockState state = HeatContent.ARC_FURNACE.get().defaultBlockState().setValue(HorizontalMachineBlock.HORIZONTAL_FACING, Direction.NORTH);
         helper.setBlock(MachineTests.MACHINE, state);
         helper.setBlock(MachineTests.MACHINE.above(), state.setValue(TallMachineBlock.HALF, DoubleBlockHalf.UPPER));
-        return helper.getBlockEntity(MachineTests.MACHINE);
+        return MachineTests.entity(helper, MachineTests.MACHINE);
     }
 
     private static void lightWhileRunning(GameTestHelper helper) {
         ArcFurnaceBlockEntity furnace = furnace(helper);
         MachineTests.motor(helper, MachineTests.MACHINE.south(), Direction.NORTH, 256);
-        MachineTests.fill(furnace, MachineRecipeType.ARC_SMELTING.all(helper.getLevel()).get(0).value());
+        MachineTests.fill(furnace, MachineRecipeType.ARC_SMELTING.all(helper.getLevel()).get(0));
         helper.startSequence()
             .thenWaitUntil(() -> checkLight(helper, true))
             .thenWaitUntil(() -> helper.assertFalse(furnace.isRunning(), "Still running"))
@@ -197,7 +197,7 @@ final class HeatTests {
 
     private static void throwItemsIn(GameTestHelper helper) {
         ArcFurnaceBlockEntity furnace = furnace(helper);
-        ItemStack input = MachineRecipeType.ARC_SMELTING.all(helper.getLevel()).get(0).value().items().get(0).displayStacks().get(0).copyWithCount(5);
+        ItemStack input = MachineRecipeType.ARC_SMELTING.all(helper.getLevel()).get(0).items().get(0).displayStacks().get(0).copyWithCount(5);
         Vec3 spot = helper.absoluteVec(Vec3.atBottomCenterOf(MachineTests.MACHINE).add(0, 0.9, 0));
         ItemEntity item = new ItemEntity(helper.getLevel(), spot.x, spot.y, spot.z, input.copy());
         item.setDeltaMovement(Vec3.ZERO);
@@ -210,7 +210,7 @@ final class HeatTests {
 
     private static void pickUpWithWrench(GameTestHelper helper) {
         furnace(helper);
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = MachineTests.mockPlayer(helper, GameType.SURVIVAL);
         player.setItemInHand(InteractionHand.MAIN_HAND, AllItems.WRENCH.asStack());
         BlockPos upper = helper.absolutePos(MachineTests.MACHINE.above());
         UseOnContext context = new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(upper), Direction.WEST, upper, false));

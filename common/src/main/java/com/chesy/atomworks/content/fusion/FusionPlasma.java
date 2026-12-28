@@ -98,12 +98,12 @@ public final class FusionPlasma {
     }
 
     private void vertex(VertexConsumer out, float px, float py, float pz, float r, float g, float b, float u, float v) {
-        out.addVertex(pose, px, py, pz)
-            .setColor(Math.min(1, r), Math.min(1, g), Math.min(1, b), 1)
-            .setUv(u, v)
-            .setOverlay(OverlayTexture.NO_OVERLAY)
-            .setLight(LightTexture.FULL_BRIGHT)
-            .setNormal(0, 1, 0);
+        out.vertex(pose, px, py, pz)
+            .color(Math.min(1, r), Math.min(1, g), Math.min(1, b), 1)
+            .uv(u, v)
+            .overlayCoords(OverlayTexture.NO_OVERLAY)
+            .uv2(LightTexture.FULL_BRIGHT)
+            .normal(0, 1, 0).endVertex();
     }
 
     // plasma

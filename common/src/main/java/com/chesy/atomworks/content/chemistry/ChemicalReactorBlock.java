@@ -38,7 +38,7 @@ public class ChemicalReactorBlock extends TallMachineBlock<ChemicalReactorBlockE
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return (isUpper(state) ? UPPER_SHAPES : LOWER_SHAPES).get(state.getValue(HORIZONTAL_FACING));
     }
 }

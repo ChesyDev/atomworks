@@ -39,7 +39,7 @@ public class GlowingMachineBlock<T extends BlockEntity> extends TallMachineBlock
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return (isUpper(state) ? upper : lower).get(state.getValue(HORIZONTAL_FACING));
     }
 

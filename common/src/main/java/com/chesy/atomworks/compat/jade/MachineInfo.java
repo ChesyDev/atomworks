@@ -82,7 +82,7 @@ enum MachineInfo implements IBlockComponentProvider {
             tooltip.add(magnet.isCold() ? text("cold").withStyle(ChatFormatting.AQUA) : goggles("magnet_warm").withStyle(ChatFormatting.GOLD));
         } else if (entity instanceof ElementDisplayBlockEntity display && display.element() != null) {
             Element element = display.element();
-            tooltip.add(element.displayName().withColor(element.category.color));
+            tooltip.add(element.displayName().withStyle(style -> style.withColor(element.category.color)));
             tooltip.add(ElementItem.describe(element));
         } else if (entity instanceof AtmosphericIntakeBlockEntity || entity instanceof DistillationTrayBlockEntity || entity instanceof ControlRodDriveBlockEntity
             || entity instanceof SolarArrayBlockEntity || entity instanceof BunsenBurnerBlockEntity) {
@@ -172,7 +172,7 @@ enum MachineInfo implements IBlockComponentProvider {
     private static void bar(ITooltip tooltip, float fraction, int color, Component text) {
         IElementHelper helper = IElementHelper.get();
         Component label = text == null ? Component.literal(Math.round(fraction * 100) + "%") : text;
-        tooltip.add(helper.progress(fraction, label, helper.progressStyle().color(color), BoxStyle.getNestedBox(), true));
+        tooltip.add(helper.progress(fraction, label, helper.progressStyle().color(color), BoxStyle.DEFAULT, true));
     }
 
     private static MutableComponent text(String key, Object... args) {

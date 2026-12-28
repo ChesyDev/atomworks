@@ -3,7 +3,7 @@ package com.chesy.atomworks.content.decor;
 import com.chesy.atomworks.element.Element;
 import com.chesy.atomworks.fluid.ChemicalFluid;
 import com.chesy.atomworks.fluid.FluidDefinition;
-import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.fluid.ItemFluid;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
@@ -46,7 +46,7 @@ public final class FlameColors {
         if (element != null) {
             return element;
         }
-        FluidDefinition fluid = ChemicalFluid.definitionOf(ModComponents.fluid(stack).fluid());
+        FluidDefinition fluid = ChemicalFluid.definitionOf(ItemFluid.get(stack).fluid());
         return fluid == null ? null : fluid.element();
     }
 

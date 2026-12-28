@@ -3,7 +3,6 @@ package com.chesy.atomworks.content.knowledge;
 import com.chesy.atomworks.element.Element;
 import com.simibubi.create.foundation.blockEntity.SyncedBlockEntity;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -44,7 +43,7 @@ public class ElementDisplayBlockEntity extends SyncedBlockEntity {
         if (!sample.isEmpty() || Samples.elementOf(stack) == null) {
             return false;
         }
-        setSample(stack.consumeAndReturn(1, player));
+        setSample(player != null && player.getAbilities().instabuild ? stack.copyWithCount(1) : stack.split(1));
         level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1, 1);
         level.playSound(null, worldPosition, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.7F, pitch());
         return true;
@@ -118,10 +117,10 @@ public class ElementDisplayBlockEntity extends SyncedBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         if (!sample.isEmpty()) {
-            tag.put("Sample", sample.save(registries));
+            tag.put("Sample", sample.save(new CompoundTag()));
         }
         if (complete) {
             tag.putBoolean("Complete", true);
@@ -129,9 +128,9 @@ public class ElementDisplayBlockEntity extends SyncedBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        load(ItemStack.parseOptional(registries, tag.getCompound("Sample")));
+    public void load(CompoundTag tag) {
+        super.load(tag);
+        load(ItemStack.of(tag.getCompound("Sample")));
         complete = tag.getBoolean("Complete");
     }
 }

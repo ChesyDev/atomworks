@@ -1,5 +1,7 @@
 package com.chesy.atomworks.element;
 
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -22,12 +24,12 @@ public class ElementItem extends Item implements ElementHolder {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(describe(element));
     }
 
     public static Component describe(Element element) {
-        return Component.literal(element.symbol).withColor(element.category.color)
+        return Component.literal(element.symbol).withStyle(style -> style.withColor(element.category.color))
             .append(Component.literal(" " + element.number + " ").withStyle(ChatFormatting.GRAY))
             .append(element.category.displayName().withStyle(ChatFormatting.DARK_GRAY));
     }

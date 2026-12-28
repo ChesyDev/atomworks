@@ -12,7 +12,6 @@ import net.createmod.catnip.animation.LerpedFloat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -140,8 +139,8 @@ public class ElectrolyzerBlockEntity extends MachineBlockEntity {
     }
 
     @Override
-    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(tag, registries, clientPacket);
+    protected void write(CompoundTag tag, boolean clientPacket) {
+        super.write(tag, clientPacket);
         MachineRecipe recipe = clientPacket ? currentRecipe() : null;
         if (recipe != null) {
             for (int i = 0; i < recipe.fluidResults().size(); i++) {
@@ -151,8 +150,8 @@ public class ElectrolyzerBlockEntity extends MachineBlockEntity {
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(tag, registries, clientPacket);
+    protected void read(CompoundTag tag, boolean clientPacket) {
+        super.read(tag, clientPacket);
         if (clientPacket) {
             for (Port port : Port.values()) {
                 ResourceLocation id = ResourceLocation.tryParse(tag.getString(port.name()));

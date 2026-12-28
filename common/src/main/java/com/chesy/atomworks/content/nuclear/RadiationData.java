@@ -2,7 +2,6 @@ package com.chesy.atomworks.content.nuclear;
 
 import com.chesy.atomworks.Constants;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -24,7 +23,6 @@ import java.util.UUID;
 /** Contaminated spots of one level. The data of the overworld also keeps the dose of every player. */
 final class RadiationData extends SavedData {
     private static final String FILE = Constants.MOD_ID + "_radiation";
-    private static final Factory<RadiationData> FACTORY = new Factory<>(RadiationData::new, RadiationData::load, null);
     private static final int MAX_SPOTS = 256;
     private static final float MAX_STRENGTH = 15;
     private static final double MERGE_DISTANCE = 2.5;
@@ -45,7 +43,7 @@ final class RadiationData extends SavedData {
     private final Map<UUID, Float> doses = new HashMap<>();
 
     static RadiationData of(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(FACTORY, FILE);
+        return level.getDataStorage().computeIfAbsent(RadiationData::load, RadiationData::new, FILE);
     }
 
     static RadiationData ofPlayers(MinecraftServer server) {
@@ -110,7 +108,7 @@ final class RadiationData extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    public CompoundTag save(CompoundTag tag) {
         ListTag spotList = new ListTag();
         for (Spot spot : spots) {
             CompoundTag entry = new CompoundTag();
@@ -127,7 +125,7 @@ final class RadiationData extends SavedData {
         return tag;
     }
 
-    private static RadiationData load(CompoundTag tag, HolderLookup.Provider registries) {
+    private static RadiationData load(CompoundTag tag) {
         RadiationData data = new RadiationData();
         for (Tag entry : tag.getList("Spots", Tag.TAG_COMPOUND)) {
             CompoundTag spot = (CompoundTag) entry;

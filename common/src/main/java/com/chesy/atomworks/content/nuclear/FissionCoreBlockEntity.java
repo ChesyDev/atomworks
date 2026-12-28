@@ -23,7 +23,6 @@ import net.createmod.catnip.animation.LerpedFloat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -33,7 +32,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -78,11 +77,6 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
         @Override
         public int getMaxStackSize() {
             return RODS;
-        }
-
-        @Override
-        public int getMaxStackSize(ItemStack stack) {
-            return stack.getMaxStackSize();
         }
     }
 
@@ -212,7 +206,7 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
     private boolean hasRoom(int slot, MachineRecipe recipe) {
         ItemStack present = inventory.getItem(slot);
         for (ItemResult result : recipe.results()) {
-            if (!present.isEmpty() && (!ItemStack.isSameItemSameComponents(present, result.stack()) || present.getCount() + result.stack().getCount() > present.getMaxStackSize())) {
+            if (!present.isEmpty() && (!ItemStack.isSameItemSameTags(present, result.stack()) || present.getCount() + result.stack().getCount() > present.getMaxStackSize())) {
                 return false;
             }
         }
@@ -300,22 +294,22 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
         contentsChanged();
     }
 
-    ItemInteractionResult use(ItemStack held, Player player, InteractionHand hand, Direction side) {
+    InteractionResult use(ItemStack held, Player player, InteractionHand hand, Direction side) {
         if (held.isEmpty()) {
-            return hand == InteractionHand.MAIN_HAND && take(player) ? ItemInteractionResult.SUCCESS : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return hand == InteractionHand.MAIN_HAND && take(player) ? InteractionResult.SUCCESS : InteractionResult.PASS;
         }
         if (Services.STORAGE.useFluidContainer(level, worldPosition, player, hand, side)) {
-            return ItemInteractionResult.SUCCESS;
+            return InteractionResult.SUCCESS;
         }
         ItemStack rest = inventory.addInput(held, level.isClientSide);
         if (rest.getCount() == held.getCount()) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         }
         if (!level.isClientSide) {
-            player.setItemInHand(hand, player.hasInfiniteMaterials() ? held : rest);
+            player.setItemInHand(hand, player.getAbilities().instabuild ? held : rest);
             level.playSound(null, worldPosition, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.7f, 0.8f);
         }
-        return ItemInteractionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
     }
 
     /** Results first, then the sample, the fuel last. */
@@ -407,9 +401,9 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
     }
 
     @Override
-    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(tag, registries, clientPacket);
-        tag.put("Inventory", inventory.save(registries));
+    protected void write(CompoundTag tag, boolean clientPacket) {
+        super.write(tag, clientPacket);
+        tag.put("Inventory", inventory.save());
         tag.put("Coolant", coolant.save());
         tag.putFloat("Flux", flux);
         tag.putFloat("Temperature", temperature);
@@ -425,9 +419,9 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(tag, registries, clientPacket);
-        inventory.load(tag.getCompound("Inventory"), registries);
+    protected void read(CompoundTag tag, boolean clientPacket) {
+        super.read(tag, clientPacket);
+        inventory.load(tag.getCompound("Inventory"));
         coolant.load(tag.getCompound("Coolant"));
         flux = tag.getFloat("Flux");
         temperature = Math.max(ReactorRules.AMBIENT, tag.getFloat("Temperature"));

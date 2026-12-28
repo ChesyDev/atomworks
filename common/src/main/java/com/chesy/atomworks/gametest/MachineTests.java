@@ -20,13 +20,16 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
-import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 
@@ -53,16 +56,16 @@ public final class MachineTests {
         helper.setBlock(MACHINE, block.defaultBlockState().hasProperty(BlockStateProperties.HORIZONTAL_FACING) && shaftSide.getAxis().isHorizontal()
             ? block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, shaftSide.getOpposite()) : block.defaultBlockState());
         motor(helper, MACHINE.relative(shaftSide), shaftSide.getOpposite(), 256);
-        if (!(helper.getBlockEntity(MACHINE) instanceof MachineBlockEntity machine)) {
+        if (!(entity(helper, MACHINE) instanceof MachineBlockEntity machine)) {
             helper.fail("No machine block entity", MACHINE);
             return;
         }
-        List<RecipeHolder<MachineRecipe>> recipes = machine.recipeType().all(helper.getLevel());
+        List<MachineRecipe> recipes = machine.recipeType().all(helper.getLevel());
         if (recipes.isEmpty()) {
             helper.fail("No recipes of type " + machine.recipeType().id());
             return;
         }
-        MachineRecipe recipe = recipes.get(index * recipes.size() / 4 % recipes.size()).value();
+        MachineRecipe recipe = recipes.get(index * recipes.size() / 4 % recipes.size());
         if (recipe.heat() != HeatRequirement.NONE && shaftSide != Direction.DOWN) {
             burner(helper, MACHINE.below());
         }
@@ -77,13 +80,13 @@ public final class MachineTests {
         tag.putInt("fuelLevel", 2);
         tag.putInt("burnTimeRemaining", 10000);
         tag.putBoolean("isCreative", true);
-        helper.getBlockEntity(pos).loadCustomOnly(tag, helper.getLevel().registryAccess());
+        entity(helper, pos).load(tag);
     }
 
     /** A survival player with a dead connection, enough for effects, items and breaking blocks. It never joins the server. */
     public static ServerPlayer player(GameTestHelper helper) {
         GameProfile profile = new GameProfile(UUID.randomUUID(), "test-player");
-        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), profile, ClientInformation.createDefault()) {
+        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), profile) {
             @Override
             public boolean isCreative() {
                 return false;
@@ -94,9 +97,39 @@ public final class MachineTests {
                 return false;
             }
         };
-        new ServerGamePacketListenerImpl(helper.getLevel().getServer(), new Connection(PacketFlow.SERVERBOUND), player, CommonListenerCookie.createInitial(profile, false));
+        new ServerGamePacketListenerImpl(helper.getLevel().getServer(), new Connection(PacketFlow.SERVERBOUND), player);
         player.setPos(helper.absoluteVec(new Vec3(4.5, 2, 4.5)));
         return player;
+    }
+
+    /** The typed version of the method in the helper. */
+    @SuppressWarnings("unchecked")
+    public static <T extends BlockEntity> T entity(GameTestHelper helper, BlockPos pos) {
+        return (T) helper.getBlockEntity(pos);
+    }
+
+    /** A player without a connection. */
+    public static Player mockPlayer(GameTestHelper helper, GameType mode) {
+        return new Player(helper.getLevel(), BlockPos.ZERO, 0, new GameProfile(UUID.randomUUID(), "test-mock-player")) {
+            {
+                mode.updatePlayerAbilities(getAbilities());
+            }
+
+            @Override
+            public boolean isSpectator() {
+                return mode == GameType.SPECTATOR;
+            }
+
+            @Override
+            public boolean isCreative() {
+                return mode.isCreative();
+            }
+        };
+    }
+
+    /** Dropped items of a kind inside the room. */
+    public static int itemsOnGround(GameTestHelper helper, Item item) {
+        return helper.getEntities(EntityType.ITEM, MACHINE, 12).stream().map(ItemEntity::getItem).filter(stack -> stack.is(item)).mapToInt(ItemStack::getCount).sum();
     }
 
     public static void motor(GameTestHelper helper, BlockPos pos, Direction facing, int speed) {

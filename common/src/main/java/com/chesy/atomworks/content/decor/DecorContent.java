@@ -6,7 +6,7 @@ import com.chesy.atomworks.registry.Tab;
 import com.simibubi.create.content.decoration.encasing.CasingBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.block.AbstractGlassBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -31,10 +31,10 @@ public final class DecorContent {
     public static final RegistryHandler<Block> HAZARD_BLOCK = add("hazard_block", Block::new, metal(MapColor.COLOR_YELLOW, 8), Tab.MACHINES);
     public static final RegistryHandler<Block> LAB_TILES = add("lab_tiles", Block::new, tiles(MapColor.QUARTZ), Tab.MACHINES);
     public static final RegistryHandler<Block> DARK_LAB_TILES = add("dark_lab_tiles", Block::new, tiles(MapColor.COLOR_GRAY), Tab.MACHINES);
-    public static final RegistryHandler<TransparentBlock> REINFORCED_GLASS = add("reinforced_glass", ClearGlass::new, glass(20), Tab.MACHINES);
-    public static final RegistryHandler<TransparentBlock> LEAD_GLASS = add("lead_glass", ClearGlass::new, glass(12), Tab.MACHINES);
+    public static final RegistryHandler<ClearGlass> REINFORCED_GLASS = add("reinforced_glass", ClearGlass::new, glass(20), Tab.MACHINES);
+    public static final RegistryHandler<ClearGlass> LEAD_GLASS = add("lead_glass", ClearGlass::new, glass(12), Tab.MACHINES);
     public static final RegistryHandler<VentGrateBlock> VENT_GRATE = add("vent_grate", VentGrateBlock::new,
-        seeThrough(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3, 6).sound(SoundType.COPPER_GRATE).requiresCorrectToolForDrops()), Tab.MACHINES);
+        seeThrough(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3, 6).sound(SoundType.COPPER).requiresCorrectToolForDrops()), Tab.MACHINES);
     public static final RegistryHandler<ServerRackBlock> SERVER_RACK = add("server_rack", ServerRackBlock::new, metal(MapColor.COLOR_BLACK, 6).strength(3, 6).lightLevel(state -> 3), Tab.MACHINES);
 
     static {
@@ -103,7 +103,7 @@ public final class DecorContent {
     }
 
     /** Vanilla keeps the constructor protected. */
-    private static class ClearGlass extends TransparentBlock {
+    public static class ClearGlass extends AbstractGlassBlock {
         ClearGlass(Properties properties) {
             super(properties);
         }

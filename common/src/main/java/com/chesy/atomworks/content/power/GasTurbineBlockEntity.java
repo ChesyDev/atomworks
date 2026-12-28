@@ -9,7 +9,6 @@ import com.chesy.atomworks.storage.MachineTank;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -138,15 +137,15 @@ public class GasTurbineBlockEntity extends RecipeGeneratorBlockEntity {
     }
 
     @Override
-    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(tag, registries, clientPacket);
+    protected void write(CompoundTag tag, boolean clientPacket) {
+        super.write(tag, clientPacket);
         tag.putBoolean("Stopped", stopped);
         tag.putInt("RestartDelay", restartDelay);
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(tag, registries, clientPacket);
+    protected void read(CompoundTag tag, boolean clientPacket) {
+        super.read(tag, clientPacket);
         stopped = tag.getBoolean("Stopped");
         restartDelay = tag.getInt("RestartDelay");
     }
@@ -161,7 +160,7 @@ public class GasTurbineBlockEntity extends RecipeGeneratorBlockEntity {
         for (MachineRecipe recipe : RecipeInputs.recipes(level, recipeType())) {
             if (!fuel.isEmpty() && !recipe.fluids().isEmpty() && recipe.fluids().get(0).test(fuel.fluid())) {
                 int ticks = (int) ((long) fuel.amount() * recipe.duration() / recipe.fluids().get(0).amount());
-                GoggleText.line(tooltip, "fuel_for", ChatFormatting.GRAY, Component.literal(StringUtil.formatTickDuration(ticks, 20)).withStyle(ChatFormatting.AQUA));
+                GoggleText.line(tooltip, "fuel_for", ChatFormatting.GRAY, Component.literal(StringUtil.formatTickDuration(ticks)).withStyle(ChatFormatting.AQUA));
                 return;
             }
         }

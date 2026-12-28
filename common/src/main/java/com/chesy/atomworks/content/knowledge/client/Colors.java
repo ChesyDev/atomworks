@@ -1,6 +1,7 @@
 package com.chesy.atomworks.content.knowledge.client;
 
 import com.chesy.atomworks.element.Element;
+import net.minecraft.util.Mth;
 
 /** Text and line colours of the handbook, all as ARGB. */
 public final class Colors {
@@ -27,7 +28,7 @@ public final class Colors {
     }
 
     public static int alpha(int color, float alpha) {
-        return Math.round((color >>> 24) * Math.clamp(alpha, 0F, 1F)) << 24 | color & 0xFFFFFF;
+        return Math.round((color >>> 24) * Mth.clamp(alpha, 0F, 1F)) << 24 | color & 0xFFFFFF;
     }
 
     public static int of(Element.Category category) {

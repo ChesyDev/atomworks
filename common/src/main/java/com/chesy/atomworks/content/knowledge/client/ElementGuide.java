@@ -11,7 +11,7 @@ import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.recipe.CountedIngredient;
 import com.chesy.atomworks.recipe.ItemResult;
 import com.chesy.atomworks.recipe.MachineRecipe;
-import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.fluid.ItemFluid;
 import com.chesy.atomworks.registry.ModFluids;
 import com.chesy.atomworks.registry.ModItems;
 import com.google.gson.JsonElement;
@@ -21,7 +21,7 @@ import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -30,7 +30,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.Nullable;
@@ -50,7 +49,7 @@ import java.util.Set;
 /** Tells where an element comes from and what it is good for. It reads the recipes that the client knows, once per set of recipes. */
 public final class ElementGuide {
     /** One way to get an element. A mineral has no result. */
-    public record Source(Exhibit machine, String title, String note, List<Exhibit> inputs, @Nullable Exhibit result, @Nullable RecipeHolder<?> recipe) {
+    public record Source(Exhibit machine, String title, String note, List<Exhibit> inputs, @Nullable Exhibit result, @Nullable Recipe<?> recipe) {
         void open(int button) {
             if (recipe == null || !RecipeViewer.showRecipe(recipe)) {
                 (result == null ? machine : result).open(button == 1);
@@ -58,7 +57,7 @@ public final class ElementGuide {
         }
     }
 
-    public record Use(Exhibit result, String title, @Nullable RecipeHolder<?> recipe) {
+    public record Use(Exhibit result, String title, @Nullable Recipe<?> recipe) {
         void open(int button) {
             if (recipe == null || !RecipeViewer.showRecipe(recipe)) {
                 result.open(button == 1);
@@ -66,7 +65,7 @@ public final class ElementGuide {
         }
     }
 
-    private record Entry(ItemStack machine, int order, List<Exhibit> inputs, List<Exhibit> outputs, RecipeHolder<?> holder) {
+    private record Entry(ItemStack machine, int order, List<Exhibit> inputs, List<Exhibit> outputs, Recipe<?> holder) {
     }
 
     /** Ingredients that fit this many elements are too general to be a use. */
@@ -81,7 +80,7 @@ public final class ElementGuide {
     private static final Map<Element, List<Use>> USES = new HashMap<>();
     private static final Map<Item, Optional<Element>> ELEMENTS = new IdentityHashMap<>();
     @Nullable
-    private static Collection<RecipeHolder<?>> known;
+    private static Collection<Recipe<?>> known;
 
     private ElementGuide() {
     }
@@ -109,7 +108,7 @@ public final class ElementGuide {
                 forms.add(Exhibit.fluids(List.of(new FluidAmount(fluid, 0))));
                 ItemStack canister = ModItems.stack("canister");
                 if (!canister.isEmpty()) {
-                    ModComponents.setFluid(canister, new FluidAmount(fluid, 2000));
+                    ItemFluid.set(canister, new FluidAmount(fluid, 2000));
                     forms.add(Exhibit.of(canister));
                 }
             }
@@ -125,7 +124,7 @@ public final class ElementGuide {
         if (minecraft.level == null) {
             return;
         }
-        Collection<RecipeHolder<?>> recipes = minecraft.level.getRecipeManager().getRecipes();
+        Collection<Recipe<?>> recipes = minecraft.level.getRecipeManager().getRecipes();
         if (recipes == known) {
             return;
         }
@@ -134,13 +133,13 @@ public final class ElementGuide {
         USES.clear();
         ELEMENTS.clear();
         List<Entry> entries = new ArrayList<>();
-        for (RecipeHolder<?> holder : recipes) {
+        for (Recipe<?> holder : recipes) {
             Entry entry = read(holder, minecraft.level.registryAccess());
             if (entry != null && !entry.outputs.isEmpty()) {
                 entries.add(entry);
             }
         }
-        entries.sort(Comparator.comparingInt(Entry::order).thenComparing(entry -> entry.holder.id()));
+        entries.sort(Comparator.comparingInt(Entry::order).thenComparing(entry -> entry.holder.getId()));
         entries.forEach(ElementGuide::index);
         USES.replaceAll((element, uses) -> distinct(uses));
         SOURCES.values().forEach(list -> list.sort(Comparator.comparingInt(ElementGuide::rank)));
@@ -152,8 +151,8 @@ public final class ElementGuide {
     }
 
     @Nullable
-    private static Entry read(RecipeHolder<?> holder, HolderLookup.Provider registries) {
-        Recipe<?> recipe = holder.value();
+    private static Entry read(Recipe<?> holder, RegistryAccess registries) {
+        Recipe<?> recipe = holder;
         List<Exhibit> inputs = new ArrayList<>();
         List<Exhibit> outputs = new ArrayList<>();
         if (recipe instanceof MachineRecipe machine) {
@@ -167,7 +166,7 @@ public final class ElementGuide {
             machine.fluidResults().forEach(fluid -> outputs.add(Exhibit.fluids(List.of(fluid))));
             return new Entry(MachineCategories.machine(machine.kind()), machine.kind().ordinal(), inputs, outputs, holder);
         }
-        if (recipe instanceof ProcessingRecipe<?, ?> processing) {
+        if (recipe instanceof ProcessingRecipe<?> processing) {
             addIngredients(processing.getIngredients(), inputs);
             CreateFluids.INSTANCE.inputs(processing).forEach(options -> inputs.add(Exhibit.fluids(options)));
             for (ProcessingOutput output : processing.getRollableResults()) {
@@ -209,7 +208,7 @@ public final class ElementGuide {
     private static ItemStack createMachine(RecipeType<?> type) {
         ResourceLocation id = BuiltInRegistries.RECIPE_TYPE.getKey(type);
         String machine = id == null || !id.getNamespace().equals("create") ? null : CREATE_MACHINES.get(id.getPath());
-        return machine == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", machine)));
+        return machine == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation("create", machine)));
     }
 
     private static Set<Element> elements(Exhibit exhibit) {
@@ -217,7 +216,7 @@ public final class ElementGuide {
         for (ItemStack stack : exhibit.stacks()) {
             // Only the fluid inside of an item can differ between stacks of the same item.
             Optional<Element> element = ELEMENTS.computeIfAbsent(stack.getItem(), item -> Optional.ofNullable(Element.of(new ItemStack(item))));
-            element.or(() -> Optional.ofNullable(Samples.elementOf(ModComponents.fluid(stack).fluid()))).ifPresent(found::add);
+            element.or(() -> Optional.ofNullable(Samples.elementOf(ItemFluid.get(stack).fluid()))).ifPresent(found::add);
         }
         for (FluidAmount fluid : exhibit.fluids()) {
             Element element = Samples.elementOf(fluid.fluid());

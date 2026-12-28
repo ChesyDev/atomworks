@@ -3,7 +3,7 @@ package com.chesy.atomworks.content.knowledge.client;
 import com.chesy.atomworks.content.knowledge.Discoveries;
 import com.chesy.atomworks.element.Element;
 import com.chesy.atomworks.mixin.knowledge.ClientAdvancementsAccessor;
-import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientAdvancements;
@@ -46,7 +46,7 @@ public final class Discovery {
         if (advancements == null) {
             return;
         }
-        AdvancementHolder table = advancements.get(Discoveries.TABLE);
+        Advancement table = advancements.getAdvancements().get(Discoveries.TABLE);
         AdvancementProgress progress = table == null ? null : ((ClientAdvancementsAccessor) advancements).atomworks$progress().get(table);
         if (progress == null || progress == seen) {
             return;

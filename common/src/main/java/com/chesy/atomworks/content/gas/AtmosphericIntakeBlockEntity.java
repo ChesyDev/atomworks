@@ -16,7 +16,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -223,8 +222,8 @@ public class AtmosphericIntakeBlockEntity extends KineticBlockEntity implements 
     }
 
     @Override
-    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(tag, registries, clientPacket);
+    protected void write(CompoundTag tag, boolean clientPacket) {
+        super.write(tag, clientPacket);
         tag.put("Tank", tank.save());
         if (clientPacket) {
             tag.putString("Product", BuiltInRegistries.FLUID.getKey(product).toString());
@@ -233,11 +232,11 @@ public class AtmosphericIntakeBlockEntity extends KineticBlockEntity implements 
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(tag, registries, clientPacket);
+    protected void read(CompoundTag tag, boolean clientPacket) {
+        super.read(tag, clientPacket);
         tank.load(tag.getCompound("Tank"));
         if (clientPacket) {
-            product = BuiltInRegistries.FLUID.get(ResourceLocation.parse(tag.getString("Product")));
+            product = BuiltInRegistries.FLUID.get(new ResourceLocation(tag.getString("Product")));
             running = tag.getBoolean("Running");
         }
     }

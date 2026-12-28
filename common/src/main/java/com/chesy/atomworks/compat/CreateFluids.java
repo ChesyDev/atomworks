@@ -11,7 +11,7 @@ public interface CreateFluids {
     CreateFluids INSTANCE = Services.load(CreateFluids.class);
 
     /** All options of every fluid input. */
-    List<List<FluidAmount>> inputs(ProcessingRecipe<?, ?> recipe);
+    List<List<FluidAmount>> inputs(ProcessingRecipe<?> recipe);
 
-    List<FluidAmount> results(ProcessingRecipe<?, ?> recipe);
+    List<FluidAmount> results(ProcessingRecipe<?> recipe);
 }

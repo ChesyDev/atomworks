@@ -181,11 +181,11 @@ public class ChemicalReactorRenderer extends MachineRenderer<ChemicalReactorBloc
     }
 
     private static void vertex(VertexConsumer consumer, PoseStack pose, TextureAtlasSprite sprite, float x, float y, float z, float u, float v, Direction normal, int color, int light) {
-        consumer.addVertex(pose.last().pose(), x * PIXEL, y * PIXEL, z * PIXEL)
-            .setColor(color)
-            .setUv(sprite.getU(u * PIXEL), sprite.getV(v * PIXEL))
-            .setOverlay(OverlayTexture.NO_OVERLAY)
-            .setLight(light)
-            .setNormal(pose.last(), normal.getStepX(), normal.getStepY(), normal.getStepZ());
+        consumer.vertex(pose.last().pose(), x * PIXEL, y * PIXEL, z * PIXEL)
+            .color(color)
+            .uv(sprite.getU(u * PIXEL), sprite.getV(v * PIXEL))
+            .overlayCoords(OverlayTexture.NO_OVERLAY)
+            .uv2(light)
+            .normal(pose.last().normal(), normal.getStepX(), normal.getStepY(), normal.getStepZ()).endVertex();
     }
 }

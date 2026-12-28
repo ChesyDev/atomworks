@@ -63,12 +63,12 @@ public final class FluidBoxes {
         float[][] uvs = {{u0, v0}, {u0, v1}, {u1, v1}, {u1, v0}};
         Matrix4f matrix = pose.last().pose();
         for (int i = 0; i < 4; i++) {
-            consumer.addVertex(matrix, corners[i][0], corners[i][1], corners[i][2])
-                .setColor(color)
-                .setUv(uvs[i][0], uvs[i][1])
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(light)
-                .setNormal(pose.last(), side.getStepX(), side.getStepY(), side.getStepZ());
+            consumer.vertex(matrix, corners[i][0], corners[i][1], corners[i][2])
+                .color(color)
+                .uv(uvs[i][0], uvs[i][1])
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(light)
+                .normal(pose.last().normal(), side.getStepX(), side.getStepY(), side.getStepZ()).endVertex();
         }
     }
 }

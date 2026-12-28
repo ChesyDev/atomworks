@@ -303,14 +303,14 @@ final class MachineStage extends SchematicLevel {
     /** Talks to the block entity like a packet from the server. */
     private void change(@Nullable BlockEntity entity, Consumer<CompoundTag> change) {
         if (entity instanceof SmartBlockEntity smart) {
-            CompoundTag tag = smart.writeClient(new CompoundTag(), registryAccess());
+            CompoundTag tag = smart.writeClient(new CompoundTag());
             change.accept(tag);
-            smart.readClient(tag, registryAccess());
+            smart.readClient(tag);
         }
     }
 
     private static BlockState block(String id) {
-        return BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id)).defaultBlockState();
+        return BuiltInRegistries.BLOCK.get(new ResourceLocation(id)).defaultBlockState();
     }
 
     /** Sets a property if the block has it. */

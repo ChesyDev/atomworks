@@ -17,7 +17,6 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -28,7 +27,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -55,7 +53,7 @@ public abstract class MachineBlockEntity extends GeneratingKineticBlockEntity im
     protected int duration;
     protected boolean running;
     @Nullable
-    private RecipeHolder<MachineRecipe> recipe;
+    private MachineRecipe recipe;
     private boolean contentsDirty = true;
     private boolean restored;
     private boolean syncQueued;
@@ -203,7 +201,7 @@ public abstract class MachineBlockEntity extends GeneratingKineticBlockEntity im
             contentsDirty = false;
             updateRecipe();
         }
-        if (recipe == null || !canWork(recipe.value())) {
+        if (recipe == null || !canWork(recipe)) {
             return false;
         }
         progress += progressPerTick();
@@ -211,7 +209,7 @@ public abstract class MachineBlockEntity extends GeneratingKineticBlockEntity im
             return true;
         }
         progress -= duration;
-        finish(recipe.value());
+        finish(recipe);
         return true;
     }
 
@@ -237,22 +235,22 @@ public abstract class MachineBlockEntity extends GeneratingKineticBlockEntity im
         boolean keepProgress = restored;
         restored = false;
         MachineRecipe.Input input = recipeInput();
-        if (recipe != null && recipe.value().match(input) != null) {
+        if (recipe != null && recipe.match(input) != null) {
             return;
         }
-        List<RecipeHolder<MachineRecipe>> all = recipeType().all(level);
-        RecipeHolder<MachineRecipe> next = all.stream()
-            .filter(holder -> holder.value().match(input) != null)
-            .max(Comparator.comparingInt(holder -> holder.value().specificity()))
+        List<MachineRecipe> all = recipeType().all(level);
+        MachineRecipe next = all.stream()
+            .filter(holder -> holder.match(input) != null)
+            .max(Comparator.comparingInt(holder -> holder.specificity()))
             .orElse(null);
         missingCatalysts = next != null ? List.of() : all.stream()
-            .filter(holder -> holder.value().lacksCatalyst(input))
-            .map(holder -> holder.value().catalystName())
+            .filter(holder -> holder.lacksCatalyst(input))
+            .map(holder -> holder.catalystName())
             .limit(MAX_CATALYST_HINTS)
             .toList();
         if (next != recipe) {
             recipe = next;
-            duration = next == null ? 0 : next.value().duration();
+            duration = next == null ? 0 : next.duration();
             progress = keepProgress ? Math.min(progress, duration) : 0;
             syncQueued = true;
         }
@@ -261,7 +259,7 @@ public abstract class MachineBlockEntity extends GeneratingKineticBlockEntity im
     /** Current recipe, server side only. */
     @Nullable
     protected MachineRecipe currentRecipe() {
-        return recipe == null ? null : recipe.value();
+        return recipe;
     }
 
     protected void finish(MachineRecipe recipe) {
@@ -306,7 +304,7 @@ public abstract class MachineBlockEntity extends GeneratingKineticBlockEntity im
             boolean merged = false;
             for (int slot : inventory.slots(MachineInventory.Role.OUTPUT)) {
                 ItemStack present = inventory.getItem(slot);
-                merged |= ItemStack.isSameItemSameComponents(present, result.stack()) && present.getCount() + result.stack().getCount() <= present.getMaxStackSize();
+                merged |= ItemStack.isSameItemSameTags(present, result.stack()) && present.getCount() + result.stack().getCount() <= present.getMaxStackSize();
             }
             if (!merged && --freeSlots < 0) {
                 return false;
@@ -378,9 +376,9 @@ public abstract class MachineBlockEntity extends GeneratingKineticBlockEntity im
     }
 
     @Override
-    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(tag, registries, clientPacket);
-        tag.put("Inventory", inventory.save(registries));
+    protected void write(CompoundTag tag, boolean clientPacket) {
+        super.write(tag, clientPacket);
+        tag.put("Inventory", inventory.save());
         ListTag tankList = new ListTag();
         tanks.forEach(tank -> tankList.add(tank.save()));
         tag.put("Tanks", tankList);
@@ -389,15 +387,15 @@ public abstract class MachineBlockEntity extends GeneratingKineticBlockEntity im
             tag.putInt("Duration", duration);
             tag.putBoolean("Running", running);
             ListTag reasonList = new ListTag();
-            waitReasons.forEach(reason -> reasonList.add(StringTag.valueOf(Component.Serializer.toJson(reason, registries))));
+            waitReasons.forEach(reason -> reasonList.add(StringTag.valueOf(Component.Serializer.toJson(reason))));
             tag.put("WaitReasons", reasonList);
         }
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(tag, registries, clientPacket);
-        inventory.load(tag.getCompound("Inventory"), registries);
+    protected void read(CompoundTag tag, boolean clientPacket) {
+        super.read(tag, clientPacket);
+        inventory.load(tag.getCompound("Inventory"));
         ListTag tankList = tag.getList("Tanks", Tag.TAG_COMPOUND);
         for (int i = 0; i < tanks.size(); i++) {
             tanks.get(i).load(i < tankList.size() ? tankList.getCompound(i) : new CompoundTag());
@@ -409,7 +407,7 @@ public abstract class MachineBlockEntity extends GeneratingKineticBlockEntity im
             duration = tag.getInt("Duration");
             running = tag.getBoolean("Running");
             List<Component> reasons = new ArrayList<>();
-            tag.getList("WaitReasons", Tag.TAG_STRING).forEach(reason -> reasons.add(Component.Serializer.fromJson(reason.getAsString(), registries)));
+            tag.getList("WaitReasons", Tag.TAG_STRING).forEach(reason -> reasons.add(Component.Serializer.fromJson(reason.getAsString())));
             waitReasons = reasons;
         }
     }

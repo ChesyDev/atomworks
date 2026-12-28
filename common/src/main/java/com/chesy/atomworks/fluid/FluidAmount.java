@@ -3,10 +3,7 @@ package com.chesy.atomworks.fluid;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.chesy.atomworks.network.StreamCodec;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 
@@ -19,9 +16,9 @@ public record FluidAmount(Fluid fluid, int amount) {
         Codec.intRange(1, Integer.MAX_VALUE).fieldOf("amount").forGetter(FluidAmount::amount)
     ).apply(instance, FluidAmount::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, FluidAmount> STREAM_CODEC = StreamCodec.composite(
-        ByteBufCodecs.registry(Registries.FLUID), FluidAmount::fluid,
-        ByteBufCodecs.VAR_INT, FluidAmount::amount,
+    public static final StreamCodec<FluidAmount> STREAM_CODEC = StreamCodec.composite(
+        StreamCodec.registry(BuiltInRegistries.FLUID), FluidAmount::fluid,
+        StreamCodec.VAR_INT, FluidAmount::amount,
         FluidAmount::new);
 
     public boolean isEmpty() {

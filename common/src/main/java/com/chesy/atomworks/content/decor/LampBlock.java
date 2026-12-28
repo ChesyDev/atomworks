@@ -44,7 +44,7 @@ public class LampBlock extends RotatedPillarBlock implements SimpleWaterloggedBl
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         if (state.getValue(WATERLOGGED)) {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
@@ -52,12 +52,12 @@ public class LampBlock extends RotatedPillarBlock implements SimpleWaterloggedBl
     }
 
     @Override
-    protected FluidState getFluidState(BlockState state) {
+    public FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return switch (state.getValue(AXIS)) {
             case X -> SHAPE_X;
             case Y -> SHAPE_Y;
@@ -67,13 +67,13 @@ public class LampBlock extends RotatedPillarBlock implements SimpleWaterloggedBl
 
     /** Sockets of lamps in one line touch each other, their inner ends are never visible. */
     @Override
-    protected boolean skipRendering(BlockState state, BlockState neighbour, Direction side) {
+    public boolean skipRendering(BlockState state, BlockState neighbour, Direction side) {
         return neighbour.getBlock() instanceof LampBlock && side.getAxis() == state.getValue(AXIS) && neighbour.getValue(AXIS) == state.getValue(AXIS)
             || super.skipRendering(state, neighbour, side);
     }
 
     @Override
-    protected boolean isPathfindable(BlockState state, PathComputationType type) {
+    public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos pos, PathComputationType type) {
         return false;
     }
 }

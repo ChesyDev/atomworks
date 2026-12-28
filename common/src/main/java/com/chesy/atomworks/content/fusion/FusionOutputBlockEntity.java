@@ -3,7 +3,6 @@ package com.chesy.atomworks.content.fusion;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -29,11 +28,6 @@ public class FusionOutputBlockEntity extends GeneratingKineticBlockEntity {
 
     public FusionOutputBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
-    }
-
-    @Override
-    public boolean isValidBlockState(BlockState state) {
-        return super.isValidBlockState(state) && FusionCoilBlock.isOutput(state);
     }
 
     void drive(float stress) {
@@ -100,17 +94,17 @@ public class FusionOutputBlockEntity extends GeneratingKineticBlockEntity {
     }
 
     @Override
-    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+    protected void write(CompoundTag tag, boolean clientPacket) {
         tag.putFloat("Output", output);
         tag.putFloat("Direction", direction);
-        super.write(tag, registries, clientPacket);
+        super.write(tag, clientPacket);
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+    protected void read(CompoundTag tag, boolean clientPacket) {
         output = tag.getFloat("Output");
         direction = tag.contains("Direction") ? tag.getFloat("Direction") : 1;
-        super.read(tag, registries, clientPacket);
+        super.read(tag, clientPacket);
     }
 
     @Override

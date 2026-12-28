@@ -1,7 +1,7 @@
 package com.chesy.atomworks.content.equipment;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.dispenser.BlockSource;
+import net.minecraft.core.BlockSource;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
@@ -23,8 +23,8 @@ public class FertilizerItem extends Item {
     public static final DispenseItemBehavior DISPENSE = new OptionalDispenseItemBehavior() {
         @Override
         protected ItemStack execute(BlockSource source, ItemStack stack) {
-            BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
-            setSuccess(feedField(source.level(), pos));
+            BlockPos pos = source.getPos().relative(source.getBlockState().getValue(DispenserBlock.FACING));
+            setSuccess(feedField(source.getLevel(), pos));
             if (isSuccess()) {
                 stack.shrink(1);
             }
@@ -46,7 +46,9 @@ public class FertilizerItem extends Item {
             if (context.getPlayer() != null) {
                 context.getPlayer().gameEvent(GameEvent.ITEM_INTERACT_FINISH);
             }
-            context.getItemInHand().consume(1, context.getPlayer());
+            if (context.getPlayer() == null || !context.getPlayer().getAbilities().instabuild) {
+                context.getItemInHand().shrink(1);
+            }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -67,13 +69,13 @@ public class FertilizerItem extends Item {
 
     private static boolean feed(Level level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        if (!(state.getBlock() instanceof BonemealableBlock plant) || !plant.isValidBonemealTarget(level, pos, state)) {
+        if (!(state.getBlock() instanceof BonemealableBlock plant) || !plant.isValidBonemealTarget(level, pos, state, level.isClientSide)) {
             return false;
         }
         if (level instanceof ServerLevel server) {
             for (int i = 0; i < ROUNDS; i++) {
                 state = level.getBlockState(pos);
-                if (state.getBlock() instanceof BonemealableBlock target && target.isValidBonemealTarget(level, pos, state) && target.isBonemealSuccess(level, level.random, pos, state)) {
+                if (state.getBlock() instanceof BonemealableBlock target && target.isValidBonemealTarget(level, pos, state, level.isClientSide) && target.isBonemealSuccess(level, level.random, pos, state)) {
                     target.performBonemeal(server, level.random, pos, state);
                 }
             }

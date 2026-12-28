@@ -45,7 +45,7 @@ public class RadioisotopeGeneratorBlock extends VerticalMachineBlock<Radioisotop
     }
 
     @Override
-    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         burn(state, level, entity);
         super.entityInside(state, level, pos, entity);
     }

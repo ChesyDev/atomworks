@@ -1,6 +1,9 @@
 package com.chesy.atomworks.content.power;
 
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.BlockItem;
@@ -12,18 +15,30 @@ import java.util.List;
 
 /** Keeps the charge of a broken accumulator and shows it as a bar below the icon. */
 public class AccumulatorItem extends BlockItem {
+    private static final String CHARGE = "Charge";
+
     public AccumulatorItem(Block block, Properties properties) {
         super(block, properties);
     }
 
     public static float fill(ItemStack stack) {
-        return Mth.clamp(stack.getOrDefault(PowerContent.STORED_ROTATION.get(), 0) / (float) AccumulatorBlockEntity.CAPACITY, 0, 1);
+        return Mth.clamp(charge(stack) / (float) AccumulatorBlockEntity.CAPACITY, 0, 1);
     }
 
     public static ItemStack charged() {
         ItemStack stack = new ItemStack(PowerContent.ACCUMULATOR.get());
-        stack.set(PowerContent.STORED_ROTATION.get(), AccumulatorBlockEntity.CAPACITY);
+        setCharge(stack, AccumulatorBlockEntity.CAPACITY);
         return stack;
+    }
+
+    /** Charge in stress units times ticks. */
+    public static int charge(ItemStack stack) {
+        CompoundTag tag = stack.getTag();
+        return tag == null ? 0 : tag.getInt(CHARGE);
+    }
+
+    public static void setCharge(ItemStack stack, int charge) {
+        stack.getOrCreateTag().putInt(CHARGE, charge);
     }
 
     /** Red when almost empty, then amber, then green. */
@@ -47,8 +62,8 @@ public class AccumulatorItem extends BlockItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        super.appendHoverText(stack, context, tooltip, flag);
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, level, tooltip, flag);
         float fill = fill(stack);
         if (fill > 0) {
             tooltip.add(Component.translatable("item.atomworks.accumulator.charge", Component.literal(Mth.ceil(fill * 100) + "%").withStyle(ChatFormatting.GREEN)).withStyle(ChatFormatting.GRAY));

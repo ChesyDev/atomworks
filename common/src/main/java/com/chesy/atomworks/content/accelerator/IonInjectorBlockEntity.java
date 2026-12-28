@@ -9,7 +9,6 @@ import com.chesy.atomworks.storage.MachineTank;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -338,8 +337,8 @@ public class IonInjectorBlockEntity extends MachineBlockEntity {
     }
 
     @Override
-    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(tag, registries, clientPacket);
+    protected void write(CompoundTag tag, boolean clientPacket) {
+        super.write(tag, clientPacket);
         tag.putFloat("Energy", energy);
         if (clientPacket) {
             tag.put("Ring", ring.save());
@@ -350,8 +349,8 @@ public class IonInjectorBlockEntity extends MachineBlockEntity {
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(tag, registries, clientPacket);
+    protected void read(CompoundTag tag, boolean clientPacket) {
+        super.read(tag, clientPacket);
         energy = tag.getFloat("Energy");
         if (clientPacket) {
             BeamRing next = BeamRing.load(worldPosition, tag.getCompound("Ring"));

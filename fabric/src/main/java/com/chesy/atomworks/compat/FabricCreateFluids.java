@@ -11,13 +11,13 @@ public class FabricCreateFluids implements CreateFluids {
     private static final long DROPLETS = FluidConstants.BUCKET / 1000;
 
     @Override
-    public List<List<FluidAmount>> inputs(ProcessingRecipe<?, ?> recipe) {
+    public List<List<FluidAmount>> inputs(ProcessingRecipe<?> recipe) {
         return recipe.getFluidIngredients().stream().map(input -> input.getMatchingFluidStacks().stream()
             .map(stack -> new FluidAmount(stack.getFluid(), (int) (input.getRequiredAmount() / DROPLETS))).toList()).toList();
     }
 
     @Override
-    public List<FluidAmount> results(ProcessingRecipe<?, ?> recipe) {
+    public List<FluidAmount> results(ProcessingRecipe<?> recipe) {
         return recipe.getFluidResults().stream().map(FabricCreateFluids::convert).toList();
     }
 

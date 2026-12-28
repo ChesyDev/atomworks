@@ -83,12 +83,12 @@ final class Glow {
     }
 
     void vertex(float x, float y, float z, float u, float v, float red, float green, float blue) {
-        consumer.addVertex(matrix, x, y, z)
-            .setColor(Mth.clamp(red, 0, 1), Mth.clamp(green, 0, 1), Mth.clamp(blue, 0, 1), 1)
-            .setUv(u, v)
-            .setOverlay(OverlayTexture.NO_OVERLAY)
-            .setLight(LightTexture.FULL_BRIGHT)
-            .setNormal(0, 1, 0);
+        consumer.vertex(matrix, x, y, z)
+            .color(Mth.clamp(red, 0, 1), Mth.clamp(green, 0, 1), Mth.clamp(blue, 0, 1), 1)
+            .uv(u, v)
+            .overlayCoords(OverlayTexture.NO_OVERLAY)
+            .uv2(LightTexture.FULL_BRIGHT)
+            .normal(0, 1, 0).endVertex();
     }
 
     /** Same as vertex but with places inside of a sprite from 0 to 1. */

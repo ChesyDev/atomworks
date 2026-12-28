@@ -1,8 +1,9 @@
 package com.chesy.atomworks.content.equipment;
 
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 import com.chesy.atomworks.fluid.ChemicalFluid;
 import com.chesy.atomworks.fluid.FluidDefinition;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -18,7 +19,7 @@ import java.util.List;
 public class HydrogenJetpackItem extends ArmorItem implements FluidContainerItem {
     public static final int CAPACITY = 4000;
 
-    public HydrogenJetpackItem(Holder<ArmorMaterial> material, Properties properties) {
+    public HydrogenJetpackItem(ArmorMaterial material, Properties properties) {
         super(material, Type.CHESTPLATE, properties);
     }
 
@@ -59,7 +60,7 @@ public class HydrogenJetpackItem extends ArmorItem implements FluidContainerItem
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         FluidContainerItem.describe(stack, tooltip, true);
     }
 }

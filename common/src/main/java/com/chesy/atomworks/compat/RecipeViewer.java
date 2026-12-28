@@ -1,7 +1,7 @@
 package com.chesy.atomworks.compat;
 
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.Nullable;
 
@@ -14,7 +14,7 @@ public final class RecipeViewer {
         void showFluid(Fluid fluid, boolean uses);
 
         /** Shows one recipe. False if the viewer does not know it. */
-        boolean showRecipe(RecipeHolder<?> recipe);
+        boolean showRecipe(Recipe<?> recipe);
     }
 
     @Nullable
@@ -44,7 +44,7 @@ public final class RecipeViewer {
         }
     }
 
-    public static boolean showRecipe(RecipeHolder<?> recipe) {
+    public static boolean showRecipe(Recipe<?> recipe) {
         return lookup != null && lookup.showRecipe(recipe);
     }
 }

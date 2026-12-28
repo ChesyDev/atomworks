@@ -15,7 +15,6 @@ import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -23,7 +22,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -200,20 +199,20 @@ public class CollisionChamberBlockEntity extends SmartBlockEntity implements Mac
         return burstElement <= 0 || burstElement > Element.ALL.size() ? null : Element.of(burstElement);
     }
 
-    ItemInteractionResult use(ItemStack stack, Player player, InteractionHand hand) {
+    InteractionResult use(ItemStack stack, Player player, InteractionHand hand) {
         if (stack.isEmpty()) {
             return hand == InteractionHand.MAIN_HAND && (take(player, RESULT) || take(player, TARGET) | take(player, TRAP))
-                ? ItemInteractionResult.SUCCESS : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                ? InteractionResult.SUCCESS : InteractionResult.PASS;
         }
         ItemStack rest = inventory.addInput(stack, level.isClientSide);
         if (rest.getCount() == stack.getCount()) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         }
         if (!level.isClientSide) {
-            player.setItemInHand(hand, player.hasInfiniteMaterials() ? stack : rest);
+            player.setItemInHand(hand, player.getAbilities().instabuild ? stack : rest);
             level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.5f, 1.2f);
         }
-        return ItemInteractionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
     }
 
     private boolean take(Player player, int slot) {
@@ -250,18 +249,18 @@ public class CollisionChamberBlockEntity extends SmartBlockEntity implements Mac
     }
 
     @Override
-    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(tag, registries, clientPacket);
-        tag.put("Inventory", inventory.save(registries));
+    protected void write(CompoundTag tag, boolean clientPacket) {
+        super.write(tag, clientPacket);
+        tag.put("Inventory", inventory.save());
         if (clientPacket && injector != null) {
             tag.putLong("Injector", injector.asLong());
         }
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(tag, registries, clientPacket);
-        inventory.load(tag.getCompound("Inventory"), registries);
+    protected void read(CompoundTag tag, boolean clientPacket) {
+        super.read(tag, clientPacket);
+        inventory.load(tag.getCompound("Inventory"));
         revision++;
         if (clientPacket) {
             injector = tag.contains("Injector") ? BlockPos.of(tag.getLong("Injector")) : null;

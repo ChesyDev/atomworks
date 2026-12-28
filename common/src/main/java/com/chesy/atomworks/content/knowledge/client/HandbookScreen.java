@@ -2,6 +2,7 @@ package com.chesy.atomworks.content.knowledge.client;
 
 import com.chesy.atomworks.element.Element;
 import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.SharedConstants;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -10,7 +11,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.StringUtil;
 import org.jetbrains.annotations.Nullable;
 
 /** Window of the handbook. The drawing is done by {@link Handbook}, this class handles input, sounds and tooltips. */
@@ -39,7 +39,7 @@ public class HandbookScreen extends Screen {
         search.setBordered(false);
         search.setMaxLength(24);
         search.setTextColor(Colors.TEXT & 0xFFFFFF);
-        search.setHint(Component.translatable("handbook.atomworks.search").withColor(Colors.FAINT & 0xFFFFFF));
+        search.setHint(Component.translatable("handbook.atomworks.search").withStyle(style -> style.withColor(Colors.FAINT & 0xFFFFFF)));
         search.setValue(text);
         search.setResponder(book.table::search);
         addWidget(search);
@@ -68,6 +68,7 @@ public class HandbookScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         showSearch();
         GuiCanvas canvas = new GuiCanvas(graphics);
@@ -103,7 +104,7 @@ public class HandbookScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollY) {
         return scrollY != 0 && book.scroll(mouseX, mouseY, scrollY);
     }
 
@@ -188,7 +189,7 @@ public class HandbookScreen extends Screen {
     /** Typing on the table starts a search. */
     @Override
     public boolean charTyped(char typed, int modifiers) {
-        if (!book.onPage() && !search.isFocused() && StringUtil.isAllowedChatCharacter(typed) && typed != ' ') {
+        if (!book.onPage() && !search.isFocused() && SharedConstants.isAllowedChatCharacter(typed) && typed != ' ') {
             focus();
         }
         return super.charTyped(typed, modifiers);

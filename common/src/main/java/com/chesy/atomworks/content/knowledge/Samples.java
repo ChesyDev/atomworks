@@ -3,7 +3,7 @@ package com.chesy.atomworks.content.knowledge;
 import com.chesy.atomworks.element.Element;
 import com.chesy.atomworks.fluid.ChemicalFluid;
 import com.chesy.atomworks.fluid.FluidDefinition;
-import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.fluid.ItemFluid;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.Nullable;
@@ -16,7 +16,7 @@ public final class Samples {
     @Nullable
     public static Element elementOf(ItemStack stack) {
         Element element = Element.of(stack);
-        return element != null || stack.isEmpty() ? element : elementOf(ModComponents.fluid(stack).fluid());
+        return element != null || stack.isEmpty() ? element : elementOf(ItemFluid.get(stack).fluid());
     }
 
     @Nullable

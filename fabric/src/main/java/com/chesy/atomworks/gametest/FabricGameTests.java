@@ -14,7 +14,7 @@ public class FabricGameTests implements DedicatedServerModInitializer {
             return;
         }
         // Tests of other mods would fail, their structures are not in the jars.
-        GameTestRegistry.getAllTestFunctions().removeIf(test -> !test.testName().startsWith(Constants.MOD_ID + "."));
+        GameTestRegistry.getAllTestFunctions().removeIf(test -> !test.getTestName().startsWith(Constants.MOD_ID + "."));
         // A level without players stops ticking after 300 ticks.
         ServerTickEvents.START_WORLD_TICK.register(ServerLevel::resetEmptyTime);
     }

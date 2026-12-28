@@ -5,7 +5,7 @@ import com.chesy.atomworks.content.equipment.CanisterItem;
 import com.chesy.atomworks.content.equipment.GasParticleOptions;
 import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.machine.MachineBlockEntity;
-import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.fluid.ItemFluid;
 import com.chesy.atomworks.storage.MachineStorage;
 import com.chesy.atomworks.storage.MachineTank;
 import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
@@ -27,7 +27,6 @@ import net.createmod.ponder.foundation.PonderScene;
 import net.createmod.ponder.foundation.instruction.TickingInstruction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -68,12 +67,12 @@ public class MachineSceneBuilder extends CreateSceneBuilder {
 
     public static ItemStack canister(String fluid) {
         ItemStack stack = item("canister");
-        ModComponents.setFluid(stack, new FluidAmount(fluid(fluid), CanisterItem.CAPACITY));
+        ItemFluid.set(stack, new FluidAmount(fluid(fluid), CanisterItem.CAPACITY));
         return stack;
     }
 
     private static ResourceLocation location(String id) {
-        return id.contains(":") ? ResourceLocation.parse(id) : Constants.id(id);
+        return id.contains(":") ? new ResourceLocation(id) : Constants.id(id);
     }
 
     /** All our structures have one free row around the plate. */
@@ -169,10 +168,9 @@ public class MachineSceneBuilder extends CreateSceneBuilder {
     }
 
     private static void sync(SmartBlockEntity entity, Consumer<CompoundTag> change) {
-        HolderLookup.Provider registries = entity.getLevel().registryAccess();
-        CompoundTag tag = entity.writeClient(new CompoundTag(), registries);
+        CompoundTag tag = entity.writeClient(new CompoundTag());
         change.accept(tag);
-        entity.readClient(tag, registries);
+        entity.readClient(tag);
     }
 
     /** Content of one of the tanks of a machine. */

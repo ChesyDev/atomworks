@@ -3,9 +3,8 @@ package com.chesy.atomworks.recipe;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.FriendlyByteBuf;
+import com.chesy.atomworks.network.StreamCodec;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 
@@ -16,9 +15,9 @@ public record ItemResult(ItemStack stack, float chance) {
         Codec.floatRange(0, 1).optionalFieldOf("chance", 1f).forGetter(ItemResult::chance)
     ).apply(instance, (item, count, chance) -> new ItemResult(new ItemStack(item, count), chance)));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, ItemResult> STREAM_CODEC = StreamCodec.composite(
-        ItemStack.STREAM_CODEC, ItemResult::stack,
-        ByteBufCodecs.FLOAT, ItemResult::chance,
+    public static final StreamCodec<ItemResult> STREAM_CODEC = StreamCodec.composite(
+        StreamCodec.of(FriendlyByteBuf::writeItem, FriendlyByteBuf::readItem), ItemResult::stack,
+        StreamCodec.FLOAT, ItemResult::chance,
         ItemResult::new);
 
     /** Each item of the stack is rolled on its own, like Create does. */

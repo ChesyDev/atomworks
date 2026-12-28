@@ -9,7 +9,6 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FastColor;
@@ -65,7 +64,7 @@ public class BunsenBurnerBlockEntity extends SmartBlockEntity implements IHaveGo
         long since = before == null ? now : before.since;
         contacts.put(entity.getId(), new Contact(since, now));
         if (now - since >= PATIENCE) {
-            entity.igniteForSeconds(3);
+            entity.setSecondsOnFire(3);
         }
     }
 
@@ -83,7 +82,7 @@ public class BunsenBurnerBlockEntity extends SmartBlockEntity implements IHaveGo
 
     /** Colour as ARGB, it fades from the old sample to the new one. */
     public int flameColor(float partialTicks) {
-        return FastColor.ARGB32.opaque(FastColor.ARGB32.lerp(blend(partialTicks), oldColor, FlameColors.of(sample)));
+        return 0xFF000000 | FastColor.ARGB32.lerp(blend(partialTicks), oldColor, FlameColors.of(sample));
     }
 
     /** 0 for the clean flame, 1 with a sample. */
@@ -98,16 +97,16 @@ public class BunsenBurnerBlockEntity extends SmartBlockEntity implements IHaveGo
     }
 
     @Override
-    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(tag, registries, clientPacket);
+    protected void write(CompoundTag tag, boolean clientPacket) {
+        super.write(tag, clientPacket);
         if (sample != null) {
             tag.putString("Sample", sample.id);
         }
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(tag, registries, clientPacket);
+    protected void read(CompoundTag tag, boolean clientPacket) {
+        super.read(tag, clientPacket);
         Element next = Element.find(tag.getString("Sample"));
         if (clientPacket && next != sample) {
             oldColor = flameColor(0);
@@ -125,7 +124,7 @@ public class BunsenBurnerBlockEntity extends SmartBlockEntity implements IHaveGo
         } else if (sample == null) {
             GoggleText.line(tooltip, "flame_clean", ChatFormatting.AQUA);
         } else {
-            GoggleText.line(tooltip, sample.displayName().withColor(FlameColors.of(sample))
+            GoggleText.line(tooltip, sample.displayName().withStyle(style -> style.withColor(FlameColors.of(sample)))
                 .append(Component.literal(" " + sample.symbol + " " + sample.number).withStyle(ChatFormatting.GRAY)));
         }
         return true;

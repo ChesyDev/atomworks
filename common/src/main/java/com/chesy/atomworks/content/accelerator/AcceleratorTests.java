@@ -20,7 +20,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.ItemLike;
@@ -80,7 +80,7 @@ final class AcceleratorTests {
 
     /** Builds the ring block by block like a player would, so the pipes have to find their shape. */
     private static void buildRing(GameTestHelper helper, Set<BlockPos> leaveOut) {
-        Player player = helper.makeMockPlayer(GameType.CREATIVE);
+        Player player = MachineTests.mockPlayer(helper, GameType.CREATIVE);
         for (BlockPos pos : path()) {
             if (leaveOut.contains(pos)) {
                 continue;
@@ -93,15 +93,15 @@ final class AcceleratorTests {
     }
 
     private static IonInjectorBlockEntity injector(GameTestHelper helper) {
-        return helper.getBlockEntity(INJECTOR);
+        return MachineTests.entity(helper, INJECTOR);
     }
 
     private static CollisionChamberBlockEntity chamber(GameTestHelper helper) {
-        return helper.getBlockEntity(CHAMBER);
+        return MachineTests.entity(helper, CHAMBER);
     }
 
     private static void pipesConnect(GameTestHelper helper) {
-        Player player = helper.makeMockPlayer(GameType.CREATIVE);
+        Player player = MachineTests.mockPlayer(helper, GameType.CREATIVE);
         for (BlockPos pos : path()) {
             place(helper, player, AcceleratorContent.BEAM_PIPE.get(), pos);
         }
@@ -132,7 +132,7 @@ final class AcceleratorTests {
             helper.assertTrue(ring.status() == BeamRing.Status.OPEN, "Open ring is " + ring.status());
             helper.assertTrue(helper.absolutePos(GAP).equals(ring.problem()), "Gap reported at " + ring.problem());
             helper.assertTrue(ring.length() == 15, "Counted " + ring.length() + " blocks");
-            place(helper, helper.makeMockPlayer(GameType.CREATIVE), AcceleratorContent.BEAM_PIPE.get(), GAP);
+            place(helper, MachineTests.mockPlayer(helper, GameType.CREATIVE), AcceleratorContent.BEAM_PIPE.get(), GAP);
         });
         helper.runAfterDelay(10, () -> {
             helper.assertTrue(injector(helper).ring().isClosed(), "Ring did not close");
@@ -148,13 +148,13 @@ final class AcceleratorTests {
         buildRing(helper, Set.of());
         helper.runAfterDelay(5, () -> {
             helper.destroyBlock(CHAMBER);
-            place(helper, helper.makeMockPlayer(GameType.CREATIVE), AcceleratorContent.BEAM_PIPE.get(), CHAMBER);
+            place(helper, MachineTests.mockPlayer(helper, GameType.CREATIVE), AcceleratorContent.BEAM_PIPE.get(), CHAMBER);
         });
         helper.runAfterDelay(10, () -> {
             helper.assertTrue(injector(helper).ring().status() == BeamRing.Status.NO_CHAMBER, "Ring without chamber is " + injector(helper).ring().status());
             for (BlockPos pos : new BlockPos[]{CHAMBER, GAP}) {
                 helper.destroyBlock(pos);
-                place(helper, helper.makeMockPlayer(GameType.CREATIVE), AcceleratorContent.COLLISION_CHAMBER.get(), pos);
+                place(helper, MachineTests.mockPlayer(helper, GameType.CREATIVE), AcceleratorContent.COLLISION_CHAMBER.get(), pos);
             }
         });
         helper.runAfterDelay(15, () -> {
@@ -165,8 +165,8 @@ final class AcceleratorTests {
 
     private static void magnetsShareHelium(GameTestHelper helper) {
         buildRing(helper, Set.of());
-        SuperconductingMagnetBlockEntity first = helper.getBlockEntity(MAGNETS.get(0));
-        SuperconductingMagnetBlockEntity second = helper.getBlockEntity(MAGNETS.get(1));
+        SuperconductingMagnetBlockEntity first = MachineTests.entity(helper, MAGNETS.get(0));
+        SuperconductingMagnetBlockEntity second = MachineTests.entity(helper, MAGNETS.get(1));
         helper.assertTrue(first.helium().insert(ModFluids.get("liquid_nitrogen"), 100, false) == 0, "Magnet takes nitrogen");
         first.helium().insert(ModFluids.get("liquid_helium"), 400, false);
         helper.succeedWhen(() -> {
@@ -186,9 +186,9 @@ final class AcceleratorTests {
         if (manager.byKey(RECIPE).isPresent()) {
             return;
         }
-        List<RecipeHolder<?>> recipes = new ArrayList<>(manager.getRecipes());
-        recipes.add(new RecipeHolder<>(RECIPE, new MachineRecipe(MachineRecipeType.COLLISION, List.of(item(Items.DIAMOND), item(Items.EMERALD)), Optional.empty(),
-            Optional.of(item(Items.GLASS_BOTTLE)), List.of(), List.of(new ItemResult(new ItemStack(Items.AMETHYST_SHARD), 1)), List.of(), 80, HeatRequirement.NONE, 0, 30, 0)));
+        List<Recipe<?>> recipes = new ArrayList<>(manager.getRecipes());
+        recipes.add(new MachineRecipe(RECIPE, MachineRecipeType.COLLISION, List.of(item(Items.DIAMOND), item(Items.EMERALD)), Optional.empty(),
+            Optional.of(item(Items.GLASS_BOTTLE)), List.of(), List.of(new ItemResult(new ItemStack(Items.AMETHYST_SHARD), 1)), List.of(), 80, HeatRequirement.NONE, 0, 30, 0));
         manager.replaceRecipes(recipes);
     }
 
@@ -203,7 +203,7 @@ final class AcceleratorTests {
 
     private static void collision(GameTestHelper helper) {
         load(helper);
-        SuperconductingMagnetBlockEntity magnet = helper.getBlockEntity(MAGNETS.get(0));
+        SuperconductingMagnetBlockEntity magnet = MachineTests.entity(helper, MAGNETS.get(0));
         magnet.helium().insert(ModFluids.get("liquid_helium"), 1000, false);
         helper.succeedWhen(() -> {
             ItemStack result = chamber(helper).inventory().getItem(CollisionChamberBlockEntity.RESULT);

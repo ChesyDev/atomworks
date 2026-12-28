@@ -1,7 +1,7 @@
 package com.chesy.atomworks.platform.storage;
 
 import com.chesy.atomworks.fluid.FluidAmount;
-import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.fluid.ItemFluid;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
@@ -12,22 +12,22 @@ import net.minecraft.world.level.material.Fluid;
 
 import java.util.function.Predicate;
 
-/** Item that keeps its fluid in the fluid_contents component. */
+/** Item that keeps its fluid in its tag. */
 public record ContainerStorage(ContainerItemContext context, int capacity, Predicate<Fluid> filter) implements SingleSlotStorage<FluidVariant> {
     private FluidAmount contents() {
-        return context.getItemVariant().isBlank() ? FluidAmount.EMPTY : ModComponents.fluid(context.getItemVariant().toStack());
+        return context.getItemVariant().isBlank() ? FluidAmount.EMPTY : ItemFluid.get(context.getItemVariant().toStack());
     }
 
     private boolean replace(FluidAmount contents, TransactionContext transaction) {
         ItemStack stack = context.getItemVariant().toStack();
-        ModComponents.setFluid(stack, contents);
+        ItemFluid.set(stack, contents);
         return context.exchange(ItemVariant.of(stack), 1, transaction) == 1;
     }
 
     @Override
     public long insert(FluidVariant resource, long maxAmount, TransactionContext transaction) {
         FluidAmount contents = contents();
-        if (context.getAmount() < 1 || !resource.getComponents().isEmpty() || !filter.test(resource.getFluid()) || !contents.isEmpty() && contents.fluid() != resource.getFluid()) {
+        if (context.getAmount() < 1 || resource.hasNbt() || !filter.test(resource.getFluid()) || !contents.isEmpty() && contents.fluid() != resource.getFluid()) {
             return 0;
         }
         int filled = (int) Math.min(capacity - contents.amount(), maxAmount / TankStorage.DROPLETS);

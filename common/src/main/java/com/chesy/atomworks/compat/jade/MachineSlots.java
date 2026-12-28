@@ -5,6 +5,8 @@ import com.chesy.atomworks.machine.MachineBlockEntity;
 import com.chesy.atomworks.storage.MachineInventory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import snownee.jade.api.Accessor;
@@ -16,20 +18,16 @@ import snownee.jade.api.view.ViewGroup;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 /** Shows ingredients and results of a machine in two boxes instead of one mixed list. Runs on the server, the client only adds the titles. */
-enum MachineSlots implements IServerExtensionProvider<ItemStack>, IClientExtensionProvider<ItemStack, ItemView> {
+enum MachineSlots implements IServerExtensionProvider<MachineBlockEntity, ItemStack>, IClientExtensionProvider<ItemStack, ItemView> {
     INSTANCE;
 
     private static final ResourceLocation ID = Constants.id("machine_slots");
 
     @Override
     @Nullable
-    public List<ViewGroup<ItemStack>> getGroups(Accessor<?> accessor) {
-        if (!(accessor.getTarget() instanceof MachineBlockEntity machine)) {
-            return null;
-        }
+    public List<ViewGroup<ItemStack>> getGroups(ServerPlayer player, ServerLevel level, MachineBlockEntity machine, boolean showDetails) {
         List<ItemStack> inputs = new ArrayList<>();
         List<ItemStack> outputs = new ArrayList<>();
         MachineInventory slots = machine.inventory();
@@ -41,12 +39,18 @@ enum MachineSlots implements IServerExtensionProvider<ItemStack>, IClientExtensi
         }
         List<ViewGroup<ItemStack>> groups = new ArrayList<>();
         if (!inputs.isEmpty()) {
-            groups.add(new ViewGroup<>(inputs, Optional.of("input"), Optional.empty()));
+            groups.add(group(inputs, "input"));
         }
         if (!outputs.isEmpty()) {
-            groups.add(new ViewGroup<>(outputs, Optional.of("output"), Optional.empty()));
+            groups.add(group(outputs, "output"));
         }
         return groups;
+    }
+
+    private static ViewGroup<ItemStack> group(List<ItemStack> stacks, String id) {
+        ViewGroup<ItemStack> group = new ViewGroup<>(stacks);
+        group.id = id;
+        return group;
     }
 
     @Override

@@ -3,14 +3,14 @@ package com.chesy.atomworks.content.equipment;
 import com.chesy.atomworks.fluid.ChemicalFluid;
 import com.chesy.atomworks.fluid.FluidDefinition;
 import com.chesy.atomworks.fluid.FluidKind;
+import com.mojang.brigadier.StringReader;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
@@ -19,17 +19,29 @@ import net.minecraft.world.level.material.Fluids;
 public record GasParticleOptions(int color, float size, float lift) implements ParticleOptions {
     private static final float AIR = 29;
 
-    public static final MapCodec<GasParticleOptions> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+    public static final Codec<GasParticleOptions> CODEC = RecordCodecBuilder.create(instance -> instance.group(
         Codec.INT.fieldOf("color").forGetter(GasParticleOptions::color),
         Codec.FLOAT.optionalFieldOf("size", 1F).forGetter(GasParticleOptions::size),
         Codec.FLOAT.optionalFieldOf("lift", 0F).forGetter(GasParticleOptions::lift)
     ).apply(instance, GasParticleOptions::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, GasParticleOptions> STREAM_CODEC = StreamCodec.composite(
-        ByteBufCodecs.INT, GasParticleOptions::color,
-        ByteBufCodecs.FLOAT, GasParticleOptions::size,
-        ByteBufCodecs.FLOAT, GasParticleOptions::lift,
-        GasParticleOptions::new);
+    @SuppressWarnings("deprecation")
+    public static final Deserializer<GasParticleOptions> DESERIALIZER = new Deserializer<>() {
+        @Override
+        public GasParticleOptions fromCommand(ParticleType<GasParticleOptions> type, StringReader reader) throws CommandSyntaxException {
+            reader.expect(' ');
+            int color = reader.readInt();
+            reader.expect(' ');
+            float size = reader.readFloat();
+            reader.expect(' ');
+            return new GasParticleOptions(color, size, reader.readFloat());
+        }
+
+        @Override
+        public GasParticleOptions fromNetwork(ParticleType<GasParticleOptions> type, FriendlyByteBuf buffer) {
+            return new GasParticleOptions(buffer.readInt(), buffer.readFloat(), buffer.readFloat());
+        }
+    };
 
     public static GasParticleOptions of(Fluid fluid) {
         FluidDefinition definition = ChemicalFluid.definitionOf(fluid);
@@ -49,5 +61,17 @@ public record GasParticleOptions(int color, float size, float lift) implements P
     @Override
     public ParticleType<?> getType() {
         return EquipmentContent.GAS_PARTICLE.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buffer) {
+        buffer.writeInt(color);
+        buffer.writeFloat(size);
+        buffer.writeFloat(lift);
+    }
+
+    @Override
+    public String writeToString() {
+        return BuiltInRegistries.PARTICLE_TYPE.getKey(getType()) + " " + color + " " + size + " " + lift;
     }
 }

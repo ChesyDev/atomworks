@@ -9,7 +9,6 @@ public final class ModRegistries {
     /** Blocks have to come before the items that place them. */
     public static void init() {
         ModSounds.init();
-        ModComponents.init();
         ModFluids.init();
         MachineRecipeType.init();
         ModItems.init();

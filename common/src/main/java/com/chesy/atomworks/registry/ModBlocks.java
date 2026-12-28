@@ -71,8 +71,8 @@ public final class ModBlocks {
     }
 
     private static void ore(String id, Block like) {
-        ORES.add(register(id, () -> new DropExperienceBlock(id.contains("sulfur") ? UniformInt.of(1, 3) : ConstantInt.of(0),
-            BlockBehaviour.Properties.ofFullCopy(like).requiresCorrectToolForDrops().strength(3, 3)), Tab.MATERIALS));
+        ORES.add(register(id, () -> new DropExperienceBlock(BlockBehaviour.Properties.copy(like).requiresCorrectToolForDrops().strength(3, 3),
+            id.contains("sulfur") ? UniformInt.of(1, 3) : ConstantInt.of(0)), Tab.MATERIALS));
     }
 
     public static BlockBehaviour.Properties metal() {

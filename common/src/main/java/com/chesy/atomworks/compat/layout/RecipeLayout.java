@@ -257,7 +257,7 @@ public final class RecipeLayout {
         int width = entries.size() * SLOT;
         int x = left ? 44 - width : WIDTH - 44;
         String key = left ? "cathode" : "anode";
-        labels.add(new Label(ViewerText.of(key).withColor(left ? CATHODE : ANODE), x + width / 2, middle - SLOT / 2 - 10));
+        labels.add(new Label(ViewerText.of(key).withStyle(style -> style.withColor(left ? CATHODE : ANODE)), x + width / 2, middle - SLOT / 2 - 10));
         arrows.add(new Arrow(left ? 47 : WIDTH - 47 - 12, middle - 4, true, left, 0, 1));
         for (LayoutSlot entry : entries) {
             put(note(entry, ViewerText.of(key + "_port").withStyle(ChatFormatting.GRAY)), x + 1, middle - SLOT / 2 + 1);

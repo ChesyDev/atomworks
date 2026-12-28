@@ -5,8 +5,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.MeshData;
-import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -47,6 +45,8 @@ public final class GuiCanvas {
         }
     }
 
+    private static final BufferBuilder BUFFER = new BufferBuilder(4096);
+
     private final GuiGraphics graphics;
     private final Font font;
     @Nullable
@@ -66,7 +66,7 @@ public final class GuiCanvas {
     /** Sends everything that is still waiting. Call it before anybody else draws. */
     public void flush() {
         if (sprites != null) {
-            MeshData mesh = sprites.build();
+            BufferBuilder.RenderedBuffer mesh = sprites.endOrDiscardIfEmpty();
             sprites = null;
             if (mesh != null) {
                 RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
@@ -90,14 +90,15 @@ public final class GuiCanvas {
             flush();
         }
         if (sprites == null) {
-            sprites = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+            sprites = BUFFER;
+            sprites.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
         }
         float s = 1F / HandbookSprites.SHEET;
         Matrix4f matrix = graphics.pose().last().pose();
-        sprites.addVertex(matrix, x0, y0, 0).setUv(u0 * s, v0 * s).setColor(color);
-        sprites.addVertex(matrix, x0, y1, 0).setUv(u0 * s, v1 * s).setColor(color);
-        sprites.addVertex(matrix, x1, y1, 0).setUv(u1 * s, v1 * s).setColor(color);
-        sprites.addVertex(matrix, x1, y0, 0).setUv(u1 * s, v0 * s).setColor(color);
+        sprites.vertex(matrix, x0, y0, 0).uv(u0 * s, v0 * s).color(color).endVertex();
+        sprites.vertex(matrix, x0, y1, 0).uv(u0 * s, v1 * s).color(color).endVertex();
+        sprites.vertex(matrix, x1, y1, 0).uv(u1 * s, v1 * s).color(color).endVertex();
+        sprites.vertex(matrix, x1, y0, 0).uv(u1 * s, v0 * s).color(color).endVertex();
     }
 
     public void sprite(Sprite sprite, float x, float y) {

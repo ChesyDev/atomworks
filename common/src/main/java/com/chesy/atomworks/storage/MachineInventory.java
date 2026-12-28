@@ -1,7 +1,6 @@
 package com.chesy.atomworks.storage;
 
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.ContainerHelper;
@@ -19,6 +18,7 @@ public class MachineInventory extends SimpleContainer implements WorldlyContaine
     private final Role[] roles;
     private final int[] slots;
     private final Runnable onChange;
+    private boolean loading;
     private BiPredicate<Role, ItemStack> validator = (role, stack) -> true;
 
     public MachineInventory(int inputs, int catalysts, int outputs, Runnable onChange) {
@@ -72,7 +72,7 @@ public class MachineInventory extends SimpleContainer implements WorldlyContaine
 
     private ItemStack put(int slot, ItemStack stack, boolean merge, boolean simulate) {
         ItemStack present = getItem(slot);
-        if (present.isEmpty() == merge || !present.isEmpty() && !ItemStack.isSameItemSameComponents(present, stack)) {
+        if (present.isEmpty() == merge || !present.isEmpty() && !ItemStack.isSameItemSameTags(present, stack)) {
             return stack;
         }
         int limit = roles[slot] == Role.CATALYST ? 1 : Math.min(getMaxStackSize(), stack.getMaxStackSize());
@@ -96,7 +96,7 @@ public class MachineInventory extends SimpleContainer implements WorldlyContaine
         }
         // The same item may only take one input slot, otherwise a full belt would block the other ingredients.
         for (int other : slots) {
-            if (other != slot && roles[other] == Role.INPUT && ItemStack.isSameItemSameComponents(getItem(other), stack)) {
+            if (other != slot && roles[other] == Role.INPUT && ItemStack.isSameItemSameTags(getItem(other), stack)) {
                 return false;
             }
         }
@@ -121,18 +121,26 @@ public class MachineInventory extends SimpleContainer implements WorldlyContaine
     @Override
     public void setChanged() {
         super.setChanged();
-        onChange.run();
-    }
-
-    public CompoundTag save(HolderLookup.Provider registries) {
-        return ContainerHelper.saveAllItems(new CompoundTag(), getItems(), registries);
-    }
-
-    public void load(CompoundTag tag, HolderLookup.Provider registries) {
-        NonNullList<ItemStack> items = getItems();
-        for (int i = 0; i < items.size(); i++) {
-            items.set(i, ItemStack.EMPTY);
+        if (!loading) {
+            onChange.run();
         }
-        ContainerHelper.loadAllItems(tag, items, registries);
+    }
+
+    public CompoundTag save() {
+        NonNullList<ItemStack> items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
+        for (int i = 0; i < items.size(); i++) {
+            items.set(i, getItem(i));
+        }
+        return ContainerHelper.saveAllItems(new CompoundTag(), items);
+    }
+
+    public void load(CompoundTag tag) {
+        NonNullList<ItemStack> items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
+        ContainerHelper.loadAllItems(tag, items);
+        loading = true;
+        for (int i = 0; i < items.size(); i++) {
+            setItem(i, items.get(i));
+        }
+        loading = false;
     }
 }

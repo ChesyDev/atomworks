@@ -1,7 +1,6 @@
 package com.chesy.atomworks.content.decor;
 
 import com.chesy.atomworks.element.Element;
-import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
@@ -14,7 +13,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -46,18 +45,12 @@ import org.jetbrains.annotations.Nullable;
 public class BunsenBurnerBlock extends HorizontalDirectionalBlock implements IBE<BunsenBurnerBlockEntity>, SimpleWaterloggedBlock, IWrenchable {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-    private static final MapCodec<BunsenBurnerBlock> CODEC = simpleCodec(BunsenBurnerBlock::new);
     private static final VoxelShape SHAPE = Shapes.or(box(4, 0, 4, 12, 2, 12), box(6, 2, 6, 10, 10, 10));
     private static final AABB FLAME = new AABB(0.4, 0.6, 0.4, 0.6, 1, 0.6);
 
     public BunsenBurnerBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(LIT, true).setValue(WATERLOGGED, false));
-    }
-
-    @Override
-    protected MapCodec<BunsenBurnerBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -80,7 +73,7 @@ public class BunsenBurnerBlock extends HorizontalDirectionalBlock implements IBE
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean moving) {
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean moving) {
         boolean lit = canBurn(state, level, pos);
         if (!level.isClientSide && lit != state.getValue(LIT)) {
             level.setBlock(pos, state.setValue(LIT, lit), UPDATE_ALL);
@@ -89,7 +82,7 @@ public class BunsenBurnerBlock extends HorizontalDirectionalBlock implements IBE
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         if (state.getValue(WATERLOGGED)) {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
@@ -97,7 +90,7 @@ public class BunsenBurnerBlock extends HorizontalDirectionalBlock implements IBE
     }
 
     @Override
-    protected FluidState getFluidState(BlockState state) {
+    public FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
@@ -117,8 +110,8 @@ public class BunsenBurnerBlock extends HorizontalDirectionalBlock implements IBE
     }
 
     @Override
-    public ItemStack pickupBlock(@Nullable Player player, LevelAccessor level, BlockPos pos, BlockState state) {
-        ItemStack bucket = SimpleWaterloggedBlock.super.pickupBlock(player, level, pos, state);
+    public ItemStack pickupBlock(LevelAccessor level, BlockPos pos, BlockState state) {
+        ItemStack bucket = SimpleWaterloggedBlock.super.pickupBlock(level, pos, state);
         BlockState dry = level.getBlockState(pos);
         if (!bucket.isEmpty() && dry.is(this)) {
             level.setBlock(pos, dry.setValue(LIT, canBurn(dry, level, pos)), UPDATE_ALL);
@@ -127,15 +120,20 @@ public class BunsenBurnerBlock extends HorizontalDirectionalBlock implements IBE
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        InteractionResult result = useItem(player.getItemInHand(hand), state, level, pos, player, hand, hit);
+        return result.consumesAction() || hand == InteractionHand.OFF_HAND ? result : useEmpty(state, level, pos, player, hit);
+    }
+
+    private InteractionResult useItem(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         Element element = FlameColors.sample(stack);
         if (element == null) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         }
         if (level instanceof ServerLevel server) {
             testFlame(state, server, pos, player, element);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     private void testFlame(BlockState state, ServerLevel level, BlockPos pos, Player player, Element element) {
@@ -145,14 +143,13 @@ public class BunsenBurnerBlock extends HorizontalDirectionalBlock implements IBE
         }
         int color = FlameColors.of(element);
         withBlockEntityDo(level, pos, burner -> burner.setSample(element));
-        player.displayClientMessage(Component.translatable("message.atomworks.flame_test", element.displayName().withColor(color)), true);
+        player.displayClientMessage(Component.translatable("message.atomworks.flame_test", element.displayName().withStyle(style -> style.withColor(color))), true);
         level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.25f, 1.7f);
         level.sendParticles(new DustParticleOptions(Vec3.fromRGB24(color).toVector3f(), 0.6f), pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 10, 0.08, 0.15, 0.08, 0.02);
     }
 
     /** An empty hand cleans the wire, the flame turns back to blue. */
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+    private InteractionResult useEmpty(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         BunsenBurnerBlockEntity burner = getBlockEntity(level, pos);
         if (burner == null || burner.sample() == null || !player.getMainHandItem().isEmpty()) {
             return InteractionResult.PASS;
@@ -165,7 +162,7 @@ public class BunsenBurnerBlock extends HorizontalDirectionalBlock implements IBE
     }
 
     @Override
-    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (!level.isClientSide && state.getValue(LIT) && entity instanceof LivingEntity living && entity.getBoundingBox().intersects(FLAME.move(pos))) {
             withBlockEntityDo(level, pos, burner -> burner.touch(living));
         }
@@ -189,12 +186,12 @@ public class BunsenBurnerBlock extends HorizontalDirectionalBlock implements IBE
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
 
     @Override
-    protected boolean isPathfindable(BlockState state, PathComputationType type) {
+    public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos pos, PathComputationType type) {
         return false;
     }
 

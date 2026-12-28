@@ -18,11 +18,6 @@ public class FusionVesselBlockEntity extends BlockEntity implements MachineStora
     }
 
     @Override
-    public boolean isValidBlockState(BlockState state) {
-        return super.isValidBlockState(state) && FusionPart.isFormed(state);
-    }
-
-    @Override
     public List<MachineTank> getTanks(@Nullable Direction side) {
         FusionControllerBlockEntity controller = level == null ? null : FusionPart.controller(level, worldPosition, getBlockState());
         return controller == null ? List.of() : controller.getTanks(side);

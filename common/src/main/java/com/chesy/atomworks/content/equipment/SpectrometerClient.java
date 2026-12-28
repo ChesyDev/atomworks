@@ -2,7 +2,6 @@ package com.chesy.atomworks.content.equipment;
 
 import com.chesy.atomworks.element.Element;
 import com.chesy.atomworks.event.ClientEvents;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -65,12 +64,12 @@ public final class SpectrometerClient {
         }
     }
 
-    private static void renderHud(GuiGraphics graphics, DeltaTracker delta) {
+    private static void renderHud(GuiGraphics graphics, float delta) {
         Minecraft minecraft = Minecraft.getInstance();
         if (result == null || minecraft.options.hideGui) {
             return;
         }
-        float time = age + delta.getGameTimeDeltaPartialTick(false);
+        float time = age + delta;
         float fade = Mth.clamp(Math.min(time / 4, (SHOW_TICKS - time) / FADE_TICKS), 0.02F, 1);
         float grow = 1 - (float) Math.pow(1 - Mth.clamp(time / GROW_TICKS, 0, 1), 3);
         Font font = minecraft.font;

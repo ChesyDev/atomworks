@@ -45,7 +45,7 @@ final class NuclearTests {
 
     private static FissionCoreBlockEntity core(GameTestHelper helper, BlockPos pos, String fuel) {
         helper.setBlock(pos, NuclearContent.FISSION_CORE.get());
-        FissionCoreBlockEntity core = helper.getBlockEntity(pos);
+        FissionCoreBlockEntity core = MachineTests.entity(helper, pos);
         if (fuel != null) {
             core.inventory().setItem(FissionCoreBlockEntity.FUEL, ModItems.stack(fuel).copyWithCount(2));
         }
@@ -81,7 +81,7 @@ final class NuclearTests {
     private static void controlRodStopsCore(GameTestHelper helper) {
         FissionCoreBlockEntity core = core(helper, CORE, "mox_fuel_rod");
         helper.setBlock(CORE.east(), NuclearContent.CONTROL_ROD_DRIVE.get());
-        ControlRodDriveBlockEntity drive = helper.getBlockEntity(CORE.east());
+        ControlRodDriveBlockEntity drive = MachineTests.entity(helper, CORE.east());
         float[] hottest = {0};
         helper.runAfterDelay(200, () -> {
             helper.assertTrue(core.flux() > 0.3f && heat(helper, CORE) >= 2, "The core did not start, flux " + core.flux());
@@ -116,7 +116,7 @@ final class NuclearTests {
         BlockState engine = AllBlocks.STEAM_ENGINE.get().defaultBlockState().setValue(SteamEngineBlock.FACE, AttachFace.WALL).setValue(SteamEngineBlock.FACING, Direction.EAST);
         helper.setBlock(base.above(2).east(), engine);
         helper.succeedWhen(() -> {
-            FluidTankBlockEntity tank = helper.getBlockEntity(base.above());
+            FluidTankBlockEntity tank = MachineTests.entity(helper, base.above());
             helper.assertTrue(tank.getControllerBE().boiler.isActive(), "The boiler has no engine");
             helper.assertTrue(tank.getControllerBE().boiler.activeHeat == Math.round(core.boilerHeat()) && core.boilerHeat() > 0,
                 "Boiler heat " + tank.getControllerBE().boiler.activeHeat + ", core heat " + core.boilerHeat());

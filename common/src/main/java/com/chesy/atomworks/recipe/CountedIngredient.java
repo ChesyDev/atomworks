@@ -6,9 +6,7 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.chesy.atomworks.network.StreamCodec;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -28,9 +26,9 @@ public record CountedIngredient(Ingredient ingredient, int count, Optional<Eithe
         Codec.intRange(1, 64).optionalFieldOf("count", 1).forGetter(Raw::count)
     ).apply(instance, Raw::new)).flatXmap(CountedIngredient::fromRaw, CountedIngredient::toRaw);
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, CountedIngredient> STREAM_CODEC = StreamCodec.composite(
-        Ingredient.CONTENTS_STREAM_CODEC, CountedIngredient::ingredient,
-        ByteBufCodecs.VAR_INT, CountedIngredient::count,
+    public static final StreamCodec<CountedIngredient> STREAM_CODEC = StreamCodec.composite(
+        StreamCodec.of((buffer, ingredient) -> ingredient.toNetwork(buffer), Ingredient::fromNetwork), CountedIngredient::ingredient,
+        StreamCodec.VAR_INT, CountedIngredient::count,
         (ingredient, count) -> new CountedIngredient(ingredient, count, Optional.empty()));
 
     private static DataResult<CountedIngredient> fromRaw(Raw raw) {

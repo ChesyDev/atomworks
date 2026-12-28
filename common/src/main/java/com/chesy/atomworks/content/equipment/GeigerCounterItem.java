@@ -1,5 +1,6 @@
 package com.chesy.atomworks.content.equipment;
 
+import org.jetbrains.annotations.Nullable;
 import com.chesy.atomworks.content.nuclear.Radiation;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -40,7 +41,7 @@ public class GeigerCounterItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         float dose = localDose.get();
         if (dose >= 0) {
             tooltip.add(reading(dose));
@@ -51,7 +52,7 @@ public class GeigerCounterItem extends Item {
         String danger = dose < 0.05F ? "clean" : dose < 1 ? "low" : dose < 4 ? "high" : "deadly";
         int color = dose < 0.05F ? 0x8FE388 : dose < 1 ? 0xE8E05C : dose < 4 ? 0xFF9A3C : 0xFF4B4B;
         return Component.translatable("message.atomworks.dose", format(dose)).withStyle(ChatFormatting.GRAY)
-            .append(Component.translatable("message.atomworks.dose_" + danger).withColor(color));
+            .append(Component.translatable("message.atomworks.dose_" + danger).withStyle(style -> style.withColor(color)));
     }
 
     private static String format(float dose) {

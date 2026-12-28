@@ -121,7 +121,7 @@ public class BeamPipeBlock extends Block implements RingSegment, IWrenchable {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         if (direction == Direction.DOWN) {
             return state.setValue(LEGS, hasGround(level, pos));
         }
@@ -153,14 +153,14 @@ public class BeamPipeBlock extends Block implements RingSegment, IWrenchable {
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
         if (!old.is(this) || old.getValue(SHAPE) != state.getValue(SHAPE)) {
             RingChanges.mark(level);
         }
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
         if (!next.is(this)) {
             RingChanges.mark(level);
         }
@@ -168,23 +168,23 @@ public class BeamPipeBlock extends Block implements RingSegment, IWrenchable {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(SHAPE, state.getValue(SHAPE).rotate(rotation));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         return state.setValue(SHAPE, state.getValue(SHAPE).mirror(mirror));
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         VoxelShape tube = TUBES.get(state.getValue(SHAPE));
         return state.getValue(LEGS) ? Shapes.or(tube, FEET) : tube;
     }
 
     @Override
-    protected boolean isPathfindable(BlockState state, PathComputationType type) {
+    public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos pos, PathComputationType type) {
         return false;
     }
 }

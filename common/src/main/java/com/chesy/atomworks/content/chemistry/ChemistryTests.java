@@ -8,7 +8,7 @@ import com.chesy.atomworks.gametest.ModGameTests;
 import com.chesy.atomworks.machine.MachineBlockEntity;
 import com.chesy.atomworks.machine.TallMachineBlock;
 import com.chesy.atomworks.recipe.MachineRecipe;
-import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.fluid.ItemFluid;
 import com.chesy.atomworks.registry.ModFluids;
 import com.chesy.atomworks.registry.ModItems;
 import com.chesy.atomworks.storage.MachineInventory;
@@ -25,7 +25,7 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -61,7 +61,7 @@ final class ChemistryTests {
     private static void ports(GameTestHelper helper) {
         for (Direction front : Direction.Plane.HORIZONTAL) {
             helper.setBlock(POS, ChemistryContent.ELECTROLYZER.get().defaultBlockState().setValue(ElectrolyzerBlock.HORIZONTAL_FACING, front));
-            ElectrolyzerBlockEntity machine = helper.getBlockEntity(POS);
+            ElectrolyzerBlockEntity machine = MachineTests.entity(helper, POS);
             machine.tanks().get(0).set(ModFluids.get("brine"), 1000);
             machine.tanks().get(1).set(ModFluids.get("hydrogen"), 1000);
             machine.tanks().get(2).set(ModFluids.get("chlorine"), 1000);
@@ -85,20 +85,20 @@ final class ChemistryTests {
     }
 
     private static Fluid drain(GameTestHelper helper, Direction side) {
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = MachineTests.mockPlayer(helper, GameType.SURVIVAL);
         player.setItemInHand(InteractionHand.MAIN_HAND, ModItems.stack("canister"));
         click(helper, POS, player, side);
         FluidAmount contents = FluidAmount.EMPTY;
         for (ItemStack stack : player.getInventory().items) {
-            contents = ModComponents.fluid(stack).isEmpty() ? contents : ModComponents.fluid(stack);
+            contents = ItemFluid.get(stack).isEmpty() ? contents : ItemFluid.get(stack);
         }
         return contents.fluid();
     }
 
     private static void pour(GameTestHelper helper, Direction side, String fluid) {
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = MachineTests.mockPlayer(helper, GameType.SURVIVAL);
         ItemStack canister = ModItems.stack("canister");
-        ModComponents.setFluid(canister, new FluidAmount(ModFluids.get(fluid), 1000));
+        ItemFluid.set(canister, new FluidAmount(ModFluids.get(fluid), 1000));
         player.setItemInHand(InteractionHand.MAIN_HAND, canister);
         click(helper, POS, player, side);
     }
@@ -136,7 +136,7 @@ final class ChemistryTests {
     private static ElectrolyzerBlockEntity electrolyzer(GameTestHelper helper) {
         helper.setBlock(POS, ChemistryContent.ELECTROLYZER.get().defaultBlockState().setValue(ElectrolyzerBlock.HORIZONTAL_FACING, Direction.NORTH));
         MachineTests.motor(helper, POS.south(), Direction.NORTH, 256);
-        return helper.getBlockEntity(POS);
+        return MachineTests.entity(helper, POS);
     }
 
     /** The light goes on with the work and off after it, without cutting the machine from its shaft. */
@@ -160,8 +160,8 @@ final class ChemistryTests {
         helper.setBlock(pump, AllBlocks.MECHANICAL_PUMP.get().defaultBlockState().setValue(PumpBlock.FACING, Direction.EAST));
         helper.setBlock(pump.above(), AllBlocks.COGWHEEL.get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
         MachineTests.motor(helper, POS.above(), Direction.EAST, 64);
-        ElectrolyzerBlockEntity machine = helper.getBlockEntity(POS);
-        var tank = ((FluidTankBlockEntity) helper.getBlockEntity(target)).getTankInventory();
+        ElectrolyzerBlockEntity machine = MachineTests.entity(helper, POS);
+        var tank = ((FluidTankBlockEntity) MachineTests.entity(helper, target)).getTankInventory();
         var nothing = tank.getFluid();
         Runnable fill = () -> {
             machine.tanks().get(1).set(ModFluids.get("hydrogen"), 1000);
@@ -187,7 +187,7 @@ final class ChemistryTests {
         helper.setBlock(POS, lower);
         helper.setBlock(POS.above(), lower.setValue(TallMachineBlock.HALF, DoubleBlockHalf.UPPER));
         MachineTests.motor(helper, POS.south(), Direction.NORTH, speed);
-        return helper.getBlockEntity(POS);
+        return MachineTests.entity(helper, POS);
     }
 
     /** The catalyst survives the reaction and only comes back while sneaking. */
@@ -200,7 +200,7 @@ final class ChemistryTests {
             .thenWaitUntil(() -> helper.assertTrue(machine.tanks().get(3).fluid() == Fluids.WATER, "No water yet"))
             .thenExecute(() -> {
                 helper.assertTrue(ItemStack.isSameItem(machine.inventory().getItem(slot), palladium), "The catalyst was used up");
-                Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+                Player player = MachineTests.mockPlayer(helper, GameType.SURVIVAL);
                 click(helper, POS, player, Direction.NORTH);
                 helper.assertTrue(!machine.inventory().getItem(slot).isEmpty(), "The catalyst came back without sneaking");
                 player.setShiftKeyDown(true);
@@ -212,12 +212,12 @@ final class ChemistryTests {
 
     private static void upperHalf(GameTestHelper helper) {
         ChemicalReactorBlockEntity machine = reactor(helper, 0);
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = MachineTests.mockPlayer(helper, GameType.SURVIVAL);
         player.setItemInHand(InteractionHand.MAIN_HAND, ModItems.stack("sulfur_dust").copyWithCount(5));
         click(helper, POS.above(), player, Direction.EAST);
         helper.assertTrue(machine.inventory().getItem(0).getCount() == 5, "The upper half did not take the item");
         ItemStack canister = ModItems.stack("canister");
-        ModComponents.setFluid(canister, new FluidAmount(ModFluids.get("oxygen"), 1000));
+        ItemFluid.set(canister, new FluidAmount(ModFluids.get("oxygen"), 1000));
         player.setItemInHand(InteractionHand.MAIN_HAND, canister);
         click(helper, POS.above(), player, Direction.EAST);
         helper.assertTrue(machine.tanks().get(0).fluid() == ModFluids.get("oxygen"), "The upper half did not take the gas");
@@ -248,7 +248,7 @@ final class ChemistryTests {
     private static void centrifugeWaits(GameTestHelper helper) {
         helper.setBlock(POS, ChemistryContent.CENTRIFUGE.get());
         MachineTests.motor(helper, POS.below(), Direction.UP, 32);
-        CentrifugeBlockEntity machine = helper.getBlockEntity(POS);
+        CentrifugeBlockEntity machine = MachineTests.entity(helper, POS);
         MachineTests.fill(machine, recipe(helper, "centrifuging/uranium_hexafluoride"));
         helper.succeedWhen(() -> waitsFor(helper, machine, "needs_speed"));
     }
@@ -259,8 +259,8 @@ final class ChemistryTests {
     }
 
     private static MachineRecipe recipe(GameTestHelper helper, String id) {
-        RecipeHolder<?> holder = helper.getLevel().getRecipeManager().byKey(Constants.id(id)).orElse(null);
-        if (holder == null || !(holder.value() instanceof MachineRecipe recipe)) {
+        Recipe<?> holder = helper.getLevel().getRecipeManager().byKey(Constants.id(id)).orElse(null);
+        if (holder == null || !(holder instanceof MachineRecipe recipe)) {
             throw new GameTestAssertException("No recipe " + id);
         }
         return recipe;

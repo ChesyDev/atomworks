@@ -1,8 +1,6 @@
 package com.chesy.atomworks.content.equipment;
 
-import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.chesy.atomworks.network.StreamCodec;
 import net.minecraft.util.ByIdMap;
 
 import java.util.function.IntFunction;
@@ -12,7 +10,7 @@ public enum JetpackMode {
     OFF(0), LIFT(4), HOVER(2);
 
     private static final IntFunction<JetpackMode> BY_ID = ByIdMap.continuous(JetpackMode::ordinal, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
-    public static final StreamCodec<ByteBuf, JetpackMode> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, JetpackMode::ordinal);
+    public static final StreamCodec<JetpackMode> STREAM_CODEC = StreamCodec.composite(StreamCodec.VAR_INT, JetpackMode::ordinal, BY_ID::apply);
 
     public final int use;
 

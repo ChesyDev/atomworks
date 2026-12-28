@@ -37,7 +37,7 @@ public class ElectrolyzerBlock extends HorizontalMachineBlock<ElectrolyzerBlockE
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES.get(state.getValue(HORIZONTAL_FACING));
     }
 }

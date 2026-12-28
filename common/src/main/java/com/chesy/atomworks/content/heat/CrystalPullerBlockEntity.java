@@ -7,7 +7,6 @@ import com.chesy.atomworks.registry.ModSounds;
 import com.chesy.atomworks.storage.MachineInventory;
 import com.chesy.atomworks.storage.MachineTank;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -118,8 +117,8 @@ public class CrystalPullerBlockEntity extends GlowingMachineBlockEntity {
     }
 
     @Override
-    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(tag, registries, clientPacket);
+    protected void write(CompoundTag tag, boolean clientPacket) {
+        super.write(tag, clientPacket);
         MachineRecipe recipe = currentRecipe();
         if (clientPacket && recipe != null && !recipe.results().isEmpty()) {
             tag.putString("Crystal", BuiltInRegistries.ITEM.getKey(recipe.results().get(0).stack().getItem()).toString());
@@ -127,8 +126,8 @@ public class CrystalPullerBlockEntity extends GlowingMachineBlockEntity {
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(tag, registries, clientPacket);
+    protected void read(CompoundTag tag, boolean clientPacket) {
+        super.read(tag, clientPacket);
         if (clientPacket && tag.contains("Crystal")) {
             ResourceLocation id = ResourceLocation.tryParse(tag.getString("Crystal"));
             crystal = id == null ? Items.AIR : BuiltInRegistries.ITEM.get(id);

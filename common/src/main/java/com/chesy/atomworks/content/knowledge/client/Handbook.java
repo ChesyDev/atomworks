@@ -3,6 +3,7 @@ package com.chesy.atomworks.content.knowledge.client;
 import com.chesy.atomworks.content.knowledge.PeriodicTable;
 import com.chesy.atomworks.element.Element;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
 /** The book without the screen around it: which page is open, how it looks and what a click does. */
@@ -69,7 +70,7 @@ final class Handbook {
     }
 
     int searchWidth() {
-        return Math.clamp(layout.width() * 24 / 100, 74, 130);
+        return Mth.clamp(layout.width() * 24 / 100, 74, 130);
     }
 
     private int closeX() {
@@ -77,7 +78,7 @@ final class Handbook {
     }
 
     private int tubeWidth() {
-        return Math.clamp(layout.width() * 26 / 100, 84, 150);
+        return Mth.clamp(layout.width() * 26 / 100, 84, 150);
     }
 
     private int tubeX() {

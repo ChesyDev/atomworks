@@ -8,7 +8,7 @@ import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.platform.Services;
 import com.chesy.atomworks.recipe.MachineRecipe;
 import com.chesy.atomworks.recipe.MachineRecipeType;
-import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.fluid.ItemFluid;
 import com.chesy.atomworks.registry.ModItems;
 import dev.emi.emi.api.EmiApi;
 import dev.emi.emi.api.EmiEntrypoint;
@@ -23,7 +23,7 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.material.Fluid;
 
 import java.util.ArrayList;
@@ -66,8 +66,8 @@ public class AtomworksEmiPlugin implements EmiPlugin {
         }
 
         @Override
-        public boolean showRecipe(RecipeHolder<?> holder) {
-            EmiRecipe recipe = EmiApi.getRecipeManager().getRecipe(holder.id());
+        public boolean showRecipe(Recipe<?> holder) {
+            EmiRecipe recipe = EmiApi.getRecipeManager().getRecipe(holder.getId());
             if (recipe != null) {
                 EmiApi.displayRecipe(recipe);
             }
@@ -81,8 +81,8 @@ public class AtomworksEmiPlugin implements EmiPlugin {
             EmiRecipeCategory category = new Category(type, EmiStack.of(MachineCategories.machine(type)));
             registry.addCategory(category);
             MachineCategories.workstations(type).forEach(stack -> registry.addWorkstation(category, EmiStack.of(stack)));
-            for (RecipeHolder<MachineRecipe> holder : registry.getRecipeManager().getAllRecipesFor(type.type())) {
-                registry.addRecipe(new MachineEmiRecipe(category, holder.id(), holder.value()));
+            for (MachineRecipe holder : registry.getRecipeManager().getAllRecipesFor(type.type())) {
+                registry.addRecipe(new MachineEmiRecipe(category, holder.getId(), holder));
             }
         }
         // With JEI installed EMI takes over the same pages from there.
@@ -94,7 +94,7 @@ public class AtomworksEmiPlugin implements EmiPlugin {
     }
 
     private static Fluid contents(EmiStack stack) {
-        return stack.getOrDefault(ModComponents.FLUID_CONTENTS.get(), FluidAmount.EMPTY).fluid();
+        return ItemFluid.get(stack.getItemStack()).fluid();
     }
 
     private static void addInfo(EmiRegistry registry, InfoPages.Page page) {

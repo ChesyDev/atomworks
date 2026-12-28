@@ -28,7 +28,7 @@ public enum HeatRequirement implements StringRepresentable {
     }
 
     public MutableComponent displayName() {
-        return Component.translatable("heat.atomworks." + getSerializedName()).withColor(color);
+        return Component.translatable("heat.atomworks." + getSerializedName()).withStyle(style -> style.withColor(color));
     }
 
     @Override

@@ -5,7 +5,7 @@ import com.chesy.atomworks.compat.layout.InfoPages;
 import com.chesy.atomworks.compat.layout.MachineCategories;
 import com.chesy.atomworks.recipe.MachineRecipe;
 import com.chesy.atomworks.recipe.MachineRecipeType;
-import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.fluid.ItemFluid;
 import com.chesy.atomworks.registry.ModItems;
 import me.shedaniel.rei.api.client.plugins.REIClientPlugin;
 import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
@@ -21,7 +21,7 @@ import me.shedaniel.rei.api.common.util.EntryStacks;
 import me.shedaniel.rei.plugin.client.BuiltinClientPlugin;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.material.Fluid;
 
 import java.util.ArrayList;
@@ -47,8 +47,8 @@ public class AtomworksReiPlugin implements REIClientPlugin {
 
         /** REI can not open a single recipe, so all recipes of this machine for the same product are shown. */
         @Override
-        public boolean showRecipe(RecipeHolder<?> holder) {
-            if (!(holder.value() instanceof MachineRecipe recipe)) {
+        public boolean showRecipe(Recipe<?> holder) {
+            if (!(holder instanceof MachineRecipe recipe)) {
                 return false;
             }
             EntryStack<?> product = recipe.results().isEmpty() ? recipe.fluidResults().isEmpty() ? null : EntryStacks.of(recipe.fluidResults().get(0).fluid()) : EntryStacks.of(recipe.results().get(0).stack());
@@ -97,6 +97,6 @@ public class AtomworksReiPlugin implements REIClientPlugin {
     /** Canisters with different fluids are different entries. */
     @Override
     public void registerItemComparators(ItemComparatorRegistry registry) {
-        registry.register((context, stack) -> BuiltInRegistries.FLUID.getKey(ModComponents.fluid(stack).fluid()).hashCode(), ModItems.get("canister"));
+        registry.register((context, stack) -> BuiltInRegistries.FLUID.getKey(ItemFluid.get(stack).fluid()).hashCode(), ModItems.get("canister"));
     }
 }

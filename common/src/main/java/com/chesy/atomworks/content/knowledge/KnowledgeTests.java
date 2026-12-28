@@ -2,11 +2,12 @@ package com.chesy.atomworks.content.knowledge;
 
 import com.chesy.atomworks.element.Element;
 import com.chesy.atomworks.fluid.FluidAmount;
+import com.chesy.atomworks.gametest.MachineTests;
 import com.chesy.atomworks.gametest.ModGameTests;
-import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.fluid.ItemFluid;
 import com.chesy.atomworks.registry.ModFluids;
 import com.chesy.atomworks.registry.ModItems;
-import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -38,13 +39,13 @@ final class KnowledgeTests {
 
     private static ElementDisplayBlockEntity place(GameTestHelper helper, BlockPos pos) {
         helper.setBlock(pos, KnowledgeContent.ELEMENT_DISPLAY.get());
-        return helper.getBlockEntity(pos);
+        return MachineTests.entity(helper, pos);
     }
 
     /** Takes one ingot, refuses a second sample and gives the first one back. */
     private static void sample(GameTestHelper helper) {
         ElementDisplayBlockEntity display = place(helper, TILE);
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = MachineTests.mockPlayer(helper, GameType.SURVIVAL);
         ItemStack ingots = new ItemStack(Items.IRON_INGOT, 5);
         player.setItemInHand(InteractionHand.MAIN_HAND, ingots);
         helper.useBlock(TILE, player);
@@ -66,9 +67,9 @@ final class KnowledgeTests {
         ElementDisplayBlockEntity display = place(helper, TILE);
         ItemStack canister = ModItems.stack("canister");
         helper.assertFalse(display.insert(canister, null), "An empty canister was accepted");
-        ModComponents.setFluid(canister, new FluidAmount(ModFluids.get("ammonia"), 500));
+        ItemFluid.set(canister, new FluidAmount(ModFluids.get("ammonia"), 500));
         helper.assertFalse(display.insert(canister, null), "Ammonia is no element");
-        ModComponents.setFluid(canister, new FluidAmount(ModFluids.get("neon"), 500));
+        ItemFluid.set(canister, new FluidAmount(ModFluids.get("neon"), 500));
         helper.assertTrue(display.insert(canister, null) && display.element() == Element.of("neon"), "Neon was refused");
         helper.assertTrue(canister.isEmpty(), "The canister was not used");
         helper.succeed();
@@ -108,7 +109,7 @@ final class KnowledgeTests {
             case TRAPPED -> ModItems.stack(element.id + "_ion_trap");
             case FLUID -> {
                 ItemStack canister = ModItems.stack("canister");
-                ModComponents.setFluid(canister, new FluidAmount(ModFluids.get(element.id), 1000));
+                ItemFluid.set(canister, new FluidAmount(ModFluids.get(element.id), 1000));
                 yield canister;
             }
         };
@@ -117,16 +118,16 @@ final class KnowledgeTests {
     /** Every element has its own place in the table and a criterion in the discovery advancement. */
     private static void table(GameTestHelper helper) {
         Set<PeriodicTable.Cell> cells = new HashSet<>();
-        AdvancementHolder table = helper.getLevel().getServer().getAdvancements().get(Discoveries.TABLE);
+        Advancement table = helper.getLevel().getServer().getAdvancements().getAdvancement(Discoveries.TABLE);
         helper.assertTrue(table != null, "The discovery advancement is missing");
         for (Element element : Element.ALL) {
             PeriodicTable.Cell cell = PeriodicTable.cell(element);
             helper.assertTrue(cells.add(cell) && PeriodicTable.at(cell.column(), cell.row()) == element, "Wrong place for " + element);
-            helper.assertTrue(table.value().criteria().containsKey(element.id), "No criterion for " + element);
+            helper.assertTrue(table.getCriteria().containsKey(element.id), "No criterion for " + element);
         }
-        helper.assertTrue(table.value().criteria().size() == Element.ALL.size(), "Too many criteria");
+        helper.assertTrue(table.getCriteria().size() == Element.ALL.size(), "Too many criteria");
         helper.assertTrue(PeriodicTable.group(Element.of("titanium")) == 4 && PeriodicTable.group(Element.of("oganesson")) == 18, "Wrong group");
-        helper.assertTrue(helper.getLevel().getServer().getAdvancements().get(Discoveries.MENDELEEV) != null, "The final advancement is missing");
+        helper.assertTrue(helper.getLevel().getServer().getAdvancements().getAdvancement(Discoveries.MENDELEEV) != null, "The final advancement is missing");
         helper.succeed();
     }
 

@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -71,7 +71,7 @@ public class TallMachineBlock<T extends BlockEntity> extends HorizontalMachineBl
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         Direction other = isUpper(state) ? Direction.DOWN : Direction.UP;
         if (direction == other && (!neighbour.is(this) || neighbour.getValue(HALF) == state.getValue(HALF))) {
             return Blocks.AIR.defaultBlockState();
@@ -113,14 +113,14 @@ public class TallMachineBlock<T extends BlockEntity> extends HorizontalMachineBl
     }
 
     @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (!level.isClientSide && isUpper(state)) {
             BlockPos below = pos.below();
             if (level.getBlockState(below).is(this)) {
                 level.destroyBlock(below, !player.isCreative(), player);
             }
         }
-        return super.playerWillDestroy(level, pos, state, player);
+        super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override
@@ -129,17 +129,17 @@ public class TallMachineBlock<T extends BlockEntity> extends HorizontalMachineBl
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        return super.useItemOn(stack, state, level, isUpper(state) ? pos.below() : pos, player, hand, hit);
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return super.use(state, level, isUpper(state) ? pos.below() : pos, player, hand, hit);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return isUpper(state) ? upperShape : super.getShape(state, level, pos, context);
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return isUpper(state) ? RenderShape.INVISIBLE : super.getRenderShape(state);
     }
 

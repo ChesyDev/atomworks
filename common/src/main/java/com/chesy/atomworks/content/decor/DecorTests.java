@@ -2,8 +2,9 @@ package com.chesy.atomworks.content.decor;
 
 import com.chesy.atomworks.element.Element;
 import com.chesy.atomworks.fluid.FluidAmount;
+import com.chesy.atomworks.gametest.MachineTests;
 import com.chesy.atomworks.gametest.ModGameTests;
-import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.fluid.ItemFluid;
 import com.chesy.atomworks.registry.ModFluids;
 import com.chesy.atomworks.registry.ModItems;
 import com.chesy.atomworks.registry.RegistryHandler;
@@ -96,7 +97,7 @@ final class DecorTests {
 
     private static BunsenBurnerBlockEntity burner(GameTestHelper helper) {
         helper.setBlock(POS, DecorContent.BUNSEN_BURNER.get());
-        return helper.getBlockEntity(POS);
+        return MachineTests.entity(helper, POS);
     }
 
     private static void click(GameTestHelper helper, Player player, ItemStack stack) {
@@ -113,13 +114,13 @@ final class DecorTests {
     /** Any item with the fluid component, so the test does not need the canister itself. */
     private static ItemStack container(String fluid) {
         ItemStack stack = new ItemStack(Items.GLASS_BOTTLE);
-        ModComponents.setFluid(stack, new FluidAmount(ModFluids.get(fluid), 1000));
+        ItemFluid.set(stack, new FluidAmount(ModFluids.get(fluid), 1000));
         return stack;
     }
 
     private static void burnerSample(GameTestHelper helper) {
         BunsenBurnerBlockEntity burner = burner(helper);
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = MachineTests.mockPlayer(helper, GameType.SURVIVAL);
         expect(helper, burner, null, FlameColors.GAS);
         click(helper, player, ModItems.stack("lithium_ingot"));
         expect(helper, burner, "lithium", 0xF0244E);
@@ -148,7 +149,7 @@ final class DecorTests {
 
     private static void burnerOff(GameTestHelper helper) {
         BunsenBurnerBlockEntity burner = burner(helper);
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = MachineTests.mockPlayer(helper, GameType.SURVIVAL);
         helper.assertBlockProperty(POS, BunsenBurnerBlock.LIT, true);
         helper.assertTrue(helper.getBlockState(POS).getLightEmission() == 12, "A burning flame gives light 12");
         helper.setBlock(POS.east(), Blocks.REDSTONE_BLOCK);
@@ -165,7 +166,7 @@ final class DecorTests {
             DecorContent.BUNSEN_BURNER.get().placeLiquid(helper.getLevel(), pos, helper.getBlockState(POS), Fluids.WATER.getSource(false));
             helper.assertBlockProperty(POS, BunsenBurnerBlock.LIT, false);
             helper.assertBlockProperty(POS, BunsenBurnerBlock.WATERLOGGED, true);
-            DecorContent.BUNSEN_BURNER.get().pickupBlock(null, helper.getLevel(), pos, helper.getBlockState(POS));
+            DecorContent.BUNSEN_BURNER.get().pickupBlock(helper.getLevel(), pos, helper.getBlockState(POS));
             helper.assertBlockProperty(POS, BunsenBurnerBlock.WATERLOGGED, false);
             helper.assertBlockProperty(POS, BunsenBurnerBlock.LIT, true);
             helper.succeed();

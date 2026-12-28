@@ -55,7 +55,7 @@ public class TankStorage extends SnapshotParticipant<TankStorage.State> implemen
     @Override
     public long insert(FluidVariant resource, long maxAmount, TransactionContext transaction) {
         Fluid fluid = resource.getFluid();
-        if (!tank.isInput() || !tank.accepts(fluid) || !resource.getComponents().isEmpty() || !tank.isEmpty() && tank.fluid() != fluid) {
+        if (!tank.isInput() || !tank.accepts(fluid) || resource.hasNbt() || !tank.isEmpty() && tank.fluid() != fluid) {
             return 0;
         }
         long inserted = Math.min(maxAmount, getCapacity() - getAmount());

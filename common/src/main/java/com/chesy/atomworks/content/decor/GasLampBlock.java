@@ -30,7 +30,7 @@ public class GasLampBlock extends LampBlock {
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean moving) {
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean moving) {
         if (!level.isClientSide && state.getValue(LIT) == level.hasNeighborSignal(pos)) {
             level.setBlock(pos, state.cycle(LIT), UPDATE_CLIENTS);
         }

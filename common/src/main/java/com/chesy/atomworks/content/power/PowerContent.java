@@ -1,15 +1,10 @@
 package com.chesy.atomworks.content.power;
 
 import com.chesy.atomworks.event.CommonEvents;
-import com.chesy.atomworks.platform.Services;
 import com.chesy.atomworks.registry.ModBlocks;
 import com.chesy.atomworks.registry.RegistryHandler;
 import com.chesy.atomworks.registry.Tab;
 import com.simibubi.create.api.stress.BlockStressValues;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -17,10 +12,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import java.util.List;
 
 public final class PowerContent {
-    /** Charge of an accumulator item in stress units times ticks. */
-    public static final RegistryHandler<DataComponentType<Integer>> STORED_ROTATION = Services.REGISTRY.register(Registries.DATA_COMPONENT_TYPE, "stored_rotation",
-        () -> DataComponentType.<Integer>builder().persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
-
     public static final RegistryHandler<GasTurbineBlock> GAS_TURBINE = ModBlocks.register("gas_turbine", () -> new GasTurbineBlock(ModBlocks.machine()), Tab.MACHINES);
     public static final RegistryHandler<BlockEntityType<GasTurbineBlockEntity>> GAS_TURBINE_ENTITY = ModBlocks.storageBlockEntity("gas_turbine", GasTurbineBlockEntity::new, GAS_TURBINE);
 

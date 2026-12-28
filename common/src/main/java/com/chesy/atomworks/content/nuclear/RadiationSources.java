@@ -5,12 +5,13 @@ import com.chesy.atomworks.element.Element;
 import com.chesy.atomworks.fluid.ChemicalFluid;
 import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.fluid.FluidDefinition;
-import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.fluid.ItemFluid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,8 +22,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.BundleContents;
-import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -49,8 +48,8 @@ final class RadiationSources {
     private static final Map<String, Float> COMPOUNDS = Map.of(
         "pitchblende", 0.005f, "yellowcake", 0.01f, "enriched_uranium", 0.03f, "depleted_uranium", 0.005f,
         "uranium_fuel_rod", 0.05f, "mox_fuel_rod", 0.4f, "thorium_fuel_rod", 0.04f, "spent_fuel_rod", 2f);
-    private static final TagKey<Item> NUGGETS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "nuggets"));
-    private static final TagKey<Item> STORAGE_BLOCKS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "storage_blocks"));
+    private static final TagKey<Item> NUGGETS = TagKey.create(Registries.ITEM, new ResourceLocation("c", "nuggets"));
+    private static final TagKey<Item> STORAGE_BLOCKS = TagKey.create(Registries.ITEM, new ResourceLocation("c", "storage_blocks"));
 
     private static final Map<Item, Float> ITEMS = new ConcurrentHashMap<>();
     private static final Map<Block, Float> BLOCKS = new ConcurrentHashMap<>();
@@ -81,15 +80,22 @@ final class RadiationSources {
         if (dose > 0 && stack.getCount() > 1) {
             dose *= (float) Math.pow(stack.getCount(), 0.75);
         }
-        FluidAmount fluid = ModComponents.fluid(stack);
+        FluidAmount fluid = ItemFluid.get(stack);
         if (!fluid.isEmpty()) {
             dose += ofFluid(fluid);
         }
-        for (ItemStack inner : stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyItems()) {
-            dose += ofStack(inner);
+        CompoundTag tag = stack.getTag();
+        if (tag != null) {
+            dose += ofList(tag.getCompound(BlockItem.BLOCK_ENTITY_TAG)) + ofList(tag);
         }
-        for (ItemStack inner : stack.getOrDefault(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY).items()) {
-            dose += ofStack(inner);
+        return dose;
+    }
+
+    /** Boxes keep their items inside the block entity tag, bundles at the top. */
+    private static float ofList(CompoundTag tag) {
+        float dose = 0;
+        for (Tag inner : tag.getList("Items", Tag.TAG_COMPOUND)) {
+            dose += ofStack(ItemStack.of((CompoundTag) inner));
         }
         return dose;
     }

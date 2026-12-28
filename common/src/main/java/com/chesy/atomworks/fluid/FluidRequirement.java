@@ -7,9 +7,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.chesy.atomworks.network.StreamCodec;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.material.Fluid;
 
@@ -27,11 +25,12 @@ public record FluidRequirement(Either<Fluid, TagKey<Fluid>> match, int amount) {
         Codec.intRange(1, Integer.MAX_VALUE).fieldOf("amount").forGetter(Raw::amount)
     ).apply(instance, Raw::new)).comapFlatMap(FluidRequirement::fromRaw, FluidRequirement::toRaw);
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, FluidRequirement> STREAM_CODEC = StreamCodec.composite(
-        ByteBufCodecs.either(ByteBufCodecs.registry(Registries.FLUID),
-            net.minecraft.resources.ResourceLocation.STREAM_CODEC.map(id -> TagKey.create(Registries.FLUID, id), TagKey::location)), FluidRequirement::match,
-        ByteBufCodecs.VAR_INT, FluidRequirement::amount,
-        FluidRequirement::new);
+    public static final StreamCodec<FluidRequirement> STREAM_CODEC = StreamCodec.of(
+        (buffer, value) -> {
+            buffer.writeEither(value.match, (to, fluid) -> to.writeId(BuiltInRegistries.FLUID, fluid), (to, tag) -> to.writeResourceLocation(tag.location()));
+            buffer.writeVarInt(value.amount);
+        },
+        buffer -> new FluidRequirement(buffer.readEither(from -> from.readById(BuiltInRegistries.FLUID), from -> TagKey.create(Registries.FLUID, from.readResourceLocation())), buffer.readVarInt()));
 
     private static DataResult<FluidRequirement> fromRaw(Raw raw) {
         if (raw.fluid.isPresent() == raw.tag.isPresent()) {

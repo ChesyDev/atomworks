@@ -20,7 +20,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.material.Fluid;
 
 import java.util.EnumMap;
@@ -29,15 +28,15 @@ import java.util.Map;
 /** NeoForge finds this class by its annotation, Fabric through the jei_mod_plugin entrypoint. */
 @JeiPlugin
 public class AtomworksJei implements IModPlugin {
-    private static final Map<MachineRecipeType, RecipeType<RecipeHolder<MachineRecipe>>> TYPES = new EnumMap<>(MachineRecipeType.class);
+    private static final Map<MachineRecipeType, RecipeType<MachineRecipe>> TYPES = new EnumMap<>(MachineRecipeType.class);
 
     static {
         for (MachineRecipeType kind : MachineRecipeType.values()) {
-            TYPES.put(kind, RecipeType.createRecipeHolderType(MachineCategories.id(kind)));
+            TYPES.put(kind, new RecipeType<>(MachineCategories.id(kind), MachineRecipe.class));
         }
     }
 
-    static RecipeType<RecipeHolder<MachineRecipe>> type(MachineRecipeType kind) {
+    static RecipeType<MachineRecipe> type(MachineRecipeType kind) {
         return TYPES.get(kind);
     }
 
@@ -79,9 +78,8 @@ public class AtomworksJei implements IModPlugin {
         registration.addIngredientInfo(fluidStack(helper, fluid), helper.getFluidIngredientType(), page.text());
     }
 
-    @SuppressWarnings("deprecation")
     static <T> T fluidStack(IPlatformFluidHelper<T> helper, Fluid fluid) {
-        return helper.create(fluid.builtInRegistryHolder(), helper.bucketVolume());
+        return helper.create(fluid, helper.bucketVolume());
     }
 
     @Override

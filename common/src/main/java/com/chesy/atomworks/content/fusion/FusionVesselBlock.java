@@ -1,11 +1,10 @@
 package com.chesy.atomworks.content.fusion;
 
 import com.chesy.atomworks.platform.Services;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -30,7 +29,6 @@ import java.util.Map;
 
 /** Heat shield of the ring. In the finished reactor every one of them takes fuel and coolant and gives the exhaust. */
 public class FusionVesselBlock extends BaseEntityBlock implements FusionPart {
-    public static final MapCodec<FusionVesselBlock> CODEC = simpleCodec(FusionVesselBlock::new);
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, FusionPattern.parts(FusionPattern.Kind.VESSEL));
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -40,11 +38,6 @@ public class FusionVesselBlock extends BaseEntityBlock implements FusionPart {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(PART, 0).setValue(FACING, Direction.NORTH));
         shapes = getShapeForEachState(state -> state.getValue(PART) == 0 ? Shapes.block() : FusionShapes.of(kind(), state.getValue(PART), state.getValue(FACING)));
-    }
-
-    @Override
-    protected MapCodec<FusionVesselBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -74,39 +67,40 @@ public class FusionVesselBlock extends BaseEntityBlock implements FusionPart {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        ItemStack stack = player.getItemInHand(hand);
         return state.getValue(PART) > 0 && !stack.isEmpty() && Services.STORAGE.useFluidContainer(level, pos, player, hand, hit.getDirection())
-            ? ItemInteractionResult.SUCCESS : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            ? InteractionResult.SUCCESS : InteractionResult.PASS;
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         removed(level, pos, state, newState);
         super.onRemove(state, level, pos, newState, moved);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return shapes.get(state);
     }
 
     @Override
-    protected VoxelShape getOcclusionShape(BlockState state, BlockGetter level, BlockPos pos) {
+    public VoxelShape getOcclusionShape(BlockState state, BlockGetter level, BlockPos pos) {
         return state.getValue(PART) == 0 ? Shapes.block() : Shapes.empty();
     }
 
     @Override
-    protected float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
+    public float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
         return state.getValue(PART) == 0 ? super.getShadeBrightness(state, level, pos) : 1;
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
     @Override
-    protected boolean isPathfindable(BlockState state, PathComputationType type) {
+    public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos pos, PathComputationType type) {
         return false;
     }
 }

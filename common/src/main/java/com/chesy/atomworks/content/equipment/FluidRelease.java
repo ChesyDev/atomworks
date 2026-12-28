@@ -8,7 +8,6 @@ import com.chesy.atomworks.fluid.FluidKind;
 import com.chesy.atomworks.registry.ModSounds;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -28,7 +27,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.AbstractCandleBlock;
 import net.minecraft.world.level.block.BaseFireBlock;
-import net.minecraft.world.level.block.BaseTorchBlock;
+import net.minecraft.world.level.block.TorchBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.RedstoneTorchBlock;
@@ -69,7 +68,7 @@ public final class FluidRelease {
         for (LivingEntity entity : entities) {
             breathe(entity, definition, power);
             if (burning || definition.temperature() > HOT || definition.hazards().contains("oxidizer") && entity.isOnFire()) {
-                entity.igniteForSeconds(2 + 4 * power);
+                entity.setSecondsOnFire(Math.round(2 + 4 * power));
             }
             if (LIGHT.contains(definition.id())) {
                 refresh(entity, MobEffects.SLOW_FALLING, 80 + (int) (120 * power));
@@ -124,7 +123,7 @@ public final class FluidRelease {
             entities.forEach(LivingEntity::clearFire);
             blocks(level, area, (pos, state) -> douse(level, pos, state));
         } else if (fluid.is(FluidTags.LAVA)) {
-            entities.forEach(entity -> entity.igniteForSeconds(5));
+            entities.forEach(entity -> entity.setSecondsOnFire(5));
         }
     }
 
@@ -156,7 +155,7 @@ public final class FluidRelease {
     }
 
     /** Waits until half of the time is over, constant restarts would keep poison from ticking. */
-    private static void refresh(LivingEntity entity, Holder<MobEffect> effect, int duration) {
+    private static void refresh(LivingEntity entity, MobEffect effect, int duration) {
         MobEffectInstance current = entity.getEffect(effect);
         if (current == null || current.getDuration() < duration / 2) {
             entity.addEffect(new MobEffectInstance(effect, duration));
@@ -169,7 +168,7 @@ public final class FluidRelease {
 
     private static boolean isFlame(BlockState state) {
         return state.is(BlockTags.FIRE) || state.getFluidState().is(FluidTags.LAVA)
-            || state.getBlock() instanceof BaseTorchBlock && !(state.getBlock() instanceof RedstoneTorchBlock)
+            || state.getBlock() instanceof TorchBlock && !(state.getBlock() instanceof RedstoneTorchBlock)
             || (state.getBlock() instanceof CampfireBlock || state.getBlock() instanceof AbstractCandleBlock) && state.getValue(BlockStateProperties.LIT)
             || state.hasProperty(BlazeBurnerBlock.HEAT_LEVEL) && state.getValue(BlazeBurnerBlock.HEAT_LEVEL).isAtLeast(BlazeBurnerBlock.HeatLevel.FADING);
     }

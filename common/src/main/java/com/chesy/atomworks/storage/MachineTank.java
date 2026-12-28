@@ -4,6 +4,7 @@ import com.chesy.atomworks.fluid.FluidAmount;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 
@@ -149,5 +150,10 @@ public class MachineTank {
         ResourceLocation id = tag.contains("Fluid") ? ResourceLocation.tryParse(tag.getString("Fluid")) : null;
         fluid = id == null ? Fluids.EMPTY : BuiltInRegistries.FLUID.get(id);
         amount = fluid == Fluids.EMPTY ? 0 : Math.min(tag.getInt("Amount"), capacity);
+    }
+
+    /** Comparator signal for a fill level from zero to one, only an empty tank gives none. */
+    public static int comparator(float fill) {
+        return Mth.floor(fill * 14) + (fill > 0 ? 1 : 0);
     }
 }

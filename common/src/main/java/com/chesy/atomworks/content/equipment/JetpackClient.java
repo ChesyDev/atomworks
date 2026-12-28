@@ -9,7 +9,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -196,7 +195,7 @@ public final class JetpackClient {
         if (state == JetpackMode.OFF) {
             return;
         }
-        float time = context.holder().tickCount + Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float time = context.holder().tickCount + Minecraft.getInstance().getFrameTime();
         float length = (state == JetpackMode.LIFT ? 1.15F : 0.6F) + 0.18F * Mth.sin(time * 2.9F) + 0.1F * Mth.sin(time * 5.3F);
         PoseStack pose = context.pose();
         float top = 1 / 16F;
@@ -206,7 +205,7 @@ public final class JetpackClient {
         context.draw(FLAME, true);
     }
 
-    private static void renderHud(GuiGraphics graphics, DeltaTracker delta) {
+    private static void renderHud(GuiGraphics graphics, float delta) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         if (player == null || minecraft.options.hideGui || player.isSpectator()) {

@@ -4,10 +4,8 @@ import com.chesy.atomworks.Constants;
 import com.chesy.atomworks.event.CommonEvents;
 import com.chesy.atomworks.mixin.equipment.ServerGamePacketListenerAccessor;
 import com.chesy.atomworks.platform.Services;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import com.chesy.atomworks.network.StreamCodec;
+import com.chesy.atomworks.network.Payload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
@@ -21,9 +19,8 @@ import java.util.UUID;
 /** Server side of the jetpack: it burns hydrogen, keeps the player from fall damage and tells everyone around who is flying. */
 public final class JetpackFlight {
     /** The player started or stopped to use the jetpack. */
-    public record Input(JetpackMode mode) implements CustomPacketPayload {
-        public static final Type<Input> TYPE = new Type<>(Constants.id("jetpack_input"));
-        public static final StreamCodec<RegistryFriendlyByteBuf, Input> STREAM_CODEC = StreamCodec.composite(JetpackMode.STREAM_CODEC, Input::mode, Input::new);
+    public record Input(JetpackMode mode) implements Payload {
+        public static final Type<Input> TYPE = new Type<>(Constants.id("jetpack_input"), StreamCodec.composite(JetpackMode.STREAM_CODEC, Input::mode, Input::new));
 
         @Override
         public Type<Input> type() {
@@ -32,10 +29,8 @@ public final class JetpackFlight {
     }
 
     /** Lets other clients draw the flames of a player. */
-    public record State(int entity, JetpackMode mode) implements CustomPacketPayload {
-        public static final Type<State> TYPE = new Type<>(Constants.id("jetpack_state"));
-        public static final StreamCodec<RegistryFriendlyByteBuf, State> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, State::entity,
-            JetpackMode.STREAM_CODEC, State::mode, State::new);
+    public record State(int entity, JetpackMode mode) implements Payload {
+        public static final Type<State> TYPE = new Type<>(Constants.id("jetpack_state"), StreamCodec.composite(StreamCodec.VAR_INT, State::entity, JetpackMode.STREAM_CODEC, State::mode, State::new));
 
         @Override
         public Type<State> type() {
@@ -47,6 +42,7 @@ public final class JetpackFlight {
         private JetpackMode mode = JetpackMode.OFF;
         private int debt;
         private int age;
+        private double height = Double.NaN;
     }
 
     /** The tank is only changed in portions, every change is sent to the client. */
@@ -60,8 +56,8 @@ public final class JetpackFlight {
     }
 
     static void init() {
-        Services.NETWORK.toServer(Input.TYPE, Input.STREAM_CODEC, (payload, player) -> set(player, payload.mode()));
-        Services.NETWORK.toClient(State.TYPE, State.STREAM_CODEC, payload -> JetpackClient.receive(payload));
+        Services.NETWORK.toServer(Input.TYPE, (payload, player) -> set(player, payload.mode()));
+        Services.NETWORK.toClient(State.TYPE, payload -> JetpackClient.receive(payload));
         CommonEvents.PLAYER_TICK.add(JetpackFlight::tick);
         CommonEvents.PLAYER_JOIN.add(player -> FLIGHTS.remove(player.getUUID()));
         CommonEvents.SERVER_STOPPED.add(server -> FLIGHTS.clear());
@@ -103,9 +99,10 @@ public final class JetpackFlight {
         if (flight.debt >= PORTION) {
             pay(player, flight);
         }
-        if (player.getKnownMovement().y > SAFE_FALL) {
+        if (player.getY() - flight.height > SAFE_FALL) {
             player.resetFallDistance();
         }
+        flight.height = player.getY();
         if (player.connection != null) {
             ((ServerGamePacketListenerAccessor) player.connection).atomworks$setAboveGroundTickCount(0);
         }

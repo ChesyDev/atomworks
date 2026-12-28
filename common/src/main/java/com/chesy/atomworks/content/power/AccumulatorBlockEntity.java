@@ -4,8 +4,6 @@ import com.chesy.atomworks.machine.GoggleText;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -199,41 +197,21 @@ public class AccumulatorBlockEntity extends GeneratingKineticBlockEntity {
     }
 
     @Override
-    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+    protected void write(CompoundTag tag, boolean clientPacket) {
         tag.putInt("Charge", charge);
         tag.putInt("Flow", flow);
         tag.putString("Mode", mode.name());
         tag.putFloat("Direction", direction);
-        super.write(tag, registries, clientPacket);
+        super.write(tag, clientPacket);
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+    protected void read(CompoundTag tag, boolean clientPacket) {
         charge = Mth.clamp(tag.getInt("Charge"), 0, CAPACITY);
         flow = tag.getInt("Flow");
         mode = Mode.byName(tag.getString("Mode"));
         direction = tag.getFloat("Direction") < 0 ? -1 : 1;
-        super.read(tag, registries, clientPacket);
-    }
-
-    @Override
-    protected void applyImplicitComponents(DataComponentInput input) {
-        super.applyImplicitComponents(input);
-        charge = Mth.clamp(input.getOrDefault(PowerContent.STORED_ROTATION.get(), 0), 0, CAPACITY);
-    }
-
-    @Override
-    protected void collectImplicitComponents(DataComponentMap.Builder components) {
-        super.collectImplicitComponents(components);
-        if (charge > 0) {
-            components.set(PowerContent.STORED_ROTATION.get(), charge);
-        }
-    }
-
-    @Override
-    public void removeComponentsFromTag(CompoundTag tag) {
-        super.removeComponentsFromTag(tag);
-        tag.remove("Charge");
+        super.read(tag, clientPacket);
     }
 
     @Override
@@ -245,7 +223,7 @@ public class AccumulatorBlockEntity extends GeneratingKineticBlockEntity {
         GoggleText.line(tooltip, state, color);
         if (flow != 0) {
             int ticks = flow > 0 ? (CAPACITY - charge) / flow : charge / -flow;
-            GoggleText.line(tooltip, flow > 0 ? "full_in" : "empty_in", ChatFormatting.GRAY, Component.literal(StringUtil.formatTickDuration(ticks, 20)).withStyle(ChatFormatting.AQUA));
+            GoggleText.line(tooltip, flow > 0 ? "full_in" : "empty_in", ChatFormatting.GRAY, Component.literal(StringUtil.formatTickDuration(ticks)).withStyle(ChatFormatting.AQUA));
         }
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         return true;

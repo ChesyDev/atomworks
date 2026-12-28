@@ -21,7 +21,6 @@ import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -67,7 +66,7 @@ final class PowerTests {
     }
 
     private static float speed(GameTestHelper helper, BlockPos pos) {
-        return helper.getBlockEntity(pos) instanceof KineticBlockEntity kinetic ? kinetic.getTheoreticalSpeed() : Float.NaN;
+        return MachineTests.entity(helper, pos) instanceof KineticBlockEntity kinetic ? kinetic.getTheoreticalSpeed() : Float.NaN;
     }
 
     private static void assertSpeed(GameTestHelper helper, BlockPos pos, float expected) {
@@ -79,25 +78,25 @@ final class PowerTests {
     }
 
     private static void assertCapacity(GameTestHelper helper, BlockPos pos, float expected) {
-        KineticBlockEntity kinetic = helper.getBlockEntity(pos);
+        KineticBlockEntity kinetic = MachineTests.entity(helper, pos);
         float capacity = kinetic.hasNetwork() ? kinetic.getOrCreateNetwork().calculateCapacity() : 0;
         helper.assertTrue(Math.abs(capacity - expected) < 0.5f, "Capacity is " + capacity + " and not " + expected);
     }
 
     private static void assertStress(GameTestHelper helper, BlockPos pos, float expected) {
-        KineticBlockEntity kinetic = helper.getBlockEntity(pos);
+        KineticBlockEntity kinetic = MachineTests.entity(helper, pos);
         float stress = kinetic.hasNetwork() ? kinetic.getOrCreateNetwork().calculateStress() : 0;
         helper.assertTrue(Math.abs(stress - expected) < 0.5f, "Stress is " + stress + " and not " + expected);
     }
 
     private static MachineRecipe recipe(GameTestHelper helper, MachineRecipeType type, Predicate<MachineRecipe> filter) {
-        return type.all(helper.getLevel()).stream().map(RecipeHolder::value).filter(filter).min(Comparator.comparingInt(MachineRecipe::duration))
+        return type.all(helper.getLevel()).stream().filter(filter).min(Comparator.comparingInt(MachineRecipe::duration))
             .orElseThrow(() -> new IllegalStateException("No recipe of type " + type.id()));
     }
 
     private static GasTurbineBlockEntity turbine(GameTestHelper helper, BlockPos pos, Direction facing) {
         helper.setBlock(pos, PowerContent.GAS_TURBINE.get().defaultBlockState().setValue(GasTurbineBlock.HORIZONTAL_FACING, facing));
-        return helper.getBlockEntity(pos);
+        return MachineTests.entity(helper, pos);
     }
 
     private static void fuel(GasTurbineBlockEntity turbine, MachineRecipe recipe, int portions) {
@@ -181,7 +180,7 @@ final class PowerTests {
 
     private static AccumulatorBlockEntity accumulator(GameTestHelper helper, BlockPos pos) {
         helper.setBlock(pos, PowerContent.ACCUMULATOR.get().defaultBlockState().setValue(AccumulatorBlock.AXIS, Axis.Z));
-        return helper.getBlockEntity(pos);
+        return MachineTests.entity(helper, pos);
     }
 
     private static void assertMode(GameTestHelper helper, AccumulatorBlockEntity accumulator, AccumulatorBlockEntity.Mode mode) {
@@ -308,11 +307,11 @@ final class PowerTests {
         helper.getLevel().destroyBlock(helper.absolutePos(line(1)), true);
         ItemStack drop = helper.getEntities(EntityType.ITEM, line(1), 3).stream().map(item -> item.getItem()).filter(stack -> stack.is(PowerContent.ACCUMULATOR.get().asItem()))
             .findFirst().orElse(ItemStack.EMPTY);
-        helper.assertTrue(drop.getOrDefault(PowerContent.STORED_ROTATION.get(), 0) == charge, "The dropped item has no charge: " + drop);
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        helper.assertTrue(AccumulatorItem.charge(drop) == charge, "The dropped item has no charge: " + drop);
+        Player player = MachineTests.mockPlayer(helper, GameType.SURVIVAL);
         player.setItemInHand(InteractionHand.MAIN_HAND, drop.copy());
         helper.placeAt(player, player.getMainHandItem(), line(1).below(), Direction.UP);
-        AccumulatorBlockEntity placed = helper.getBlockEntity(line(1));
+        AccumulatorBlockEntity placed = MachineTests.entity(helper, line(1));
         helper.assertTrue(placed.charge() == charge, "The placed accumulator has no charge");
         helper.killAllEntitiesOfClass(ItemEntity.class);
         helper.succeed();
@@ -322,7 +321,7 @@ final class PowerTests {
         helper.setBlock(pos, PowerContent.RADIOISOTOPE_GENERATOR.get());
         shaft(helper, pos.above(), Axis.Y);
         shaft(helper, pos.below(), Axis.Y);
-        return helper.getBlockEntity(pos);
+        return MachineTests.entity(helper, pos);
     }
 
     private static void generatorDecays(GameTestHelper helper) {
@@ -351,7 +350,7 @@ final class PowerTests {
         helper.setBlock(pos, PowerContent.RADIOISOTOPE_GENERATOR.get());
         helper.setBlock(pos.west(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.EAST));
         helper.setBlock(pos.east(), AllBlocks.ANDESITE_FUNNEL.get().defaultBlockState().setValue(FunnelBlock.FACING, Direction.EAST).setValue(FunnelBlock.EXTRACTING, true));
-        HopperBlockEntity hopper = helper.getBlockEntity(pos.west());
+        HopperBlockEntity hopper = MachineTests.entity(helper, pos.west());
         hopper.setItem(0, recipe.items().get(0).displayStacks().get(0).copy());
         hopper.setItem(1, new ItemStack(Items.COBBLESTONE));
         helper.succeedWhen(() -> {
@@ -368,16 +367,16 @@ final class PowerTests {
         helper.startSequence()
             .thenIdle(60)
             .thenExecute(() -> {
-                BlockEntity old = helper.getBlockEntity(pos);
-                CompoundTag saved = old.saveWithFullMetadata(helper.getLevel().registryAccess());
+                BlockEntity old = MachineTests.entity(helper, pos);
+                CompoundTag saved = old.saveWithFullMetadata();
                 helper.assertTrue(saved.getFloat("Progress") > 40, "No progress before the reload");
                 BlockPos absolute = helper.absolutePos(pos);
                 helper.getLevel().removeBlockEntity(absolute);
-                helper.getLevel().setBlockEntity(BlockEntity.loadStatic(absolute, helper.getBlockState(pos), saved, helper.getLevel().registryAccess()));
+                helper.getLevel().setBlockEntity(BlockEntity.loadStatic(absolute, helper.getBlockState(pos), saved));
             })
             .thenIdle(20)
             .thenExecute(() -> {
-                float progress = helper.<BlockEntity>getBlockEntity(pos).saveWithFullMetadata(helper.getLevel().registryAccess()).getFloat("Progress");
+                float progress = MachineTests.<BlockEntity>entity(helper, pos).saveWithFullMetadata().getFloat("Progress");
                 helper.assertTrue(progress > 60, "Progress was lost: " + progress);
                 assertAbsoluteSpeed(helper, pos.above(), recipe.speed() > 0 ? recipe.speed() : 16);
             })

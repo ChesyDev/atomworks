@@ -79,7 +79,7 @@ public final class GeigerClient {
     /** The needle turns around a point below the middle of the dial. */
     private static void renderParts(ItemParts.Context context) {
         PoseStack pose = context.pose();
-        float value = Mth.lerp(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false), lastNeedle, needle);
+        float value = Mth.lerp(Minecraft.getInstance().getFrameTime(), lastNeedle, needle);
         if (glow > 0) {
             context.draw(LAMP, true);
         }

@@ -6,7 +6,7 @@ import com.chesy.atomworks.element.Element;
 import com.chesy.atomworks.element.ElementHolder;
 import com.chesy.atomworks.fluid.ChemicalFluid;
 import com.chesy.atomworks.fluid.FluidDefinition;
-import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.fluid.ItemFluid;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -49,7 +49,7 @@ public final class SymbolOverlay {
             return holder.getElement(stack);
         }
         if (stack.getItem() instanceof FluidContainerItem) {
-            FluidDefinition definition = ChemicalFluid.definitionOf(ModComponents.fluid(stack).fluid());
+            FluidDefinition definition = ChemicalFluid.definitionOf(ItemFluid.get(stack).fluid());
             return definition == null ? null : Element.find(definition.id());
         }
         return null;

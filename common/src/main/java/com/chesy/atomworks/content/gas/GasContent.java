@@ -41,9 +41,9 @@ public final class GasContent {
         ModBlocks.storageBlockEntity("distillation_tray", DistillationTrayBlockEntity::new, DISTILLATION_TRAY);
 
     public static final RegistryHandler<GasVentBlock> NATURAL_GAS_VENT = ModBlocks.register("natural_gas_vent",
-        () -> new GasVentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(2.5f, 6).noOcclusion(), "natural_gas", false), Tab.MATERIALS);
+        () -> new GasVentBlock(BlockBehaviour.Properties.copy(Blocks.STONE).strength(2.5f, 6).noOcclusion(), "natural_gas", false), Tab.MATERIALS);
     public static final RegistryHandler<GasVentBlock> BRIMSTONE_VENT = ModBlocks.register("brimstone_vent",
-        () -> new GasVentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BLACKSTONE).strength(2.5f, 6).noOcclusion().lightLevel(state -> BRIMSTONE_LIGHT),
+        () -> new GasVentBlock(BlockBehaviour.Properties.copy(Blocks.BLACKSTONE).strength(2.5f, 6).noOcclusion().lightLevel(state -> BRIMSTONE_LIGHT),
             "sulfur_dioxide", true), Tab.MATERIALS);
 
     private GasContent() {

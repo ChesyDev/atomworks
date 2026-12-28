@@ -1,14 +1,17 @@
 package com.chesy.atomworks.recipe;
 
+import com.chesy.atomworks.Constants;
 import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.fluid.FluidRequirement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
-import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.FriendlyByteBuf;
+import com.chesy.atomworks.network.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
@@ -16,17 +19,20 @@ import java.util.List;
 import java.util.Optional;
 
 public class MachineRecipeSerializer implements RecipeSerializer<MachineRecipe> {
-    private static final StreamCodec<RegistryFriendlyByteBuf, List<CountedIngredient>> ITEMS = CountedIngredient.STREAM_CODEC.apply(ByteBufCodecs.list());
-    private static final StreamCodec<RegistryFriendlyByteBuf, Optional<CountedIngredient>> OPTIONAL_ITEM = CountedIngredient.STREAM_CODEC.apply(ByteBufCodecs::optional);
-    private static final StreamCodec<RegistryFriendlyByteBuf, List<FluidRequirement>> FLUIDS = FluidRequirement.STREAM_CODEC.apply(ByteBufCodecs.list());
-    private static final StreamCodec<RegistryFriendlyByteBuf, List<ItemResult>> RESULTS = ItemResult.STREAM_CODEC.apply(ByteBufCodecs.list());
-    private static final StreamCodec<RegistryFriendlyByteBuf, List<FluidAmount>> FLUID_RESULTS = FluidAmount.STREAM_CODEC.apply(ByteBufCodecs.list());
+    private static final StreamCodec<List<CountedIngredient>> ITEMS = CountedIngredient.STREAM_CODEC.list();
+    private static final StreamCodec<Optional<CountedIngredient>> OPTIONAL_ITEM = CountedIngredient.STREAM_CODEC.optional();
+    private static final StreamCodec<List<FluidRequirement>> FLUIDS = FluidRequirement.STREAM_CODEC.list();
+    private static final StreamCodec<List<ItemResult>> RESULTS = ItemResult.STREAM_CODEC.list();
+    private static final StreamCodec<List<FluidAmount>> FLUID_RESULTS = FluidAmount.STREAM_CODEC.list();
 
-    private final MapCodec<MachineRecipe> codec;
-    private final StreamCodec<RegistryFriendlyByteBuf, MachineRecipe> streamCodec;
+    private final MachineRecipeType kind;
 
     public MachineRecipeSerializer(MachineRecipeType kind) {
-        codec = RecordCodecBuilder.<MachineRecipe>mapCodec(instance -> instance.group(
+        this.kind = kind;
+    }
+
+    private static Codec<MachineRecipe> codec(ResourceLocation id, MachineRecipeType kind) {
+        return RecordCodecBuilder.<MachineRecipe>create(instance -> instance.group(
             CountedIngredient.CODEC.listOf().optionalFieldOf("ingredients", List.of()).forGetter(MachineRecipe::items),
             CountedIngredient.CODEC.optionalFieldOf("catalyst").forGetter(MachineRecipe::catalyst),
             CountedIngredient.CODEC.optionalFieldOf("container").forGetter(MachineRecipe::container),
@@ -39,9 +45,23 @@ public class MachineRecipeSerializer implements RecipeSerializer<MachineRecipe> 
             Codec.INT.optionalFieldOf("energy", 0).forGetter(MachineRecipe::energy),
             Codec.INT.optionalFieldOf("speed", 0).forGetter(MachineRecipe::speed)
         ).apply(instance, (items, catalyst, container, fluids, results, fluidResults, duration, heat, minSpeed, energy, speed) ->
-            new MachineRecipe(kind, items, catalyst, container, fluids, results, fluidResults, duration, heat, minSpeed, energy, speed)))
-            .validate(recipe -> validate(kind, recipe));
-        streamCodec = StreamCodec.of(MachineRecipeSerializer::write, buffer -> read(kind, buffer));
+            new MachineRecipe(id, kind, items, catalyst, container, fluids, results, fluidResults, duration, heat, minSpeed, energy, speed)));
+    }
+
+    /** The codecs of this Minecraft version skip optional fields with mistakes, so the number of entries is compared with the file. */
+    @Override
+    public MachineRecipe fromJson(ResourceLocation id, JsonObject json) {
+        MachineRecipe recipe = codec(id, kind).parse(JsonOps.INSTANCE, json).flatMap(value -> validate(kind, value))
+            .getOrThrow(false, message -> Constants.LOG.error("Recipe {}: {}", id, message));
+        if (size(json, "ingredients") != recipe.items().size() || size(json, "fluid_ingredients") != recipe.fluids().size() || size(json, "results") != recipe.results().size()
+            || size(json, "fluid_results") != recipe.fluidResults().size() || json.has("catalyst") != recipe.catalyst().isPresent() || json.has("container") != recipe.container().isPresent()) {
+            throw new JsonParseException("Recipe " + id + " has an unknown item, fluid or tag");
+        }
+        return recipe;
+    }
+
+    private static int size(JsonObject json, String key) {
+        return json.has(key) ? json.getAsJsonArray(key).size() : 0;
     }
 
     private static DataResult<MachineRecipe> validate(MachineRecipeType kind, MachineRecipe recipe) {
@@ -52,7 +72,8 @@ public class MachineRecipeSerializer implements RecipeSerializer<MachineRecipe> 
         return DataResult.success(recipe);
     }
 
-    private static void write(RegistryFriendlyByteBuf buffer, MachineRecipe recipe) {
+    @Override
+    public void toNetwork(FriendlyByteBuf buffer, MachineRecipe recipe) {
         ITEMS.encode(buffer, recipe.items());
         OPTIONAL_ITEM.encode(buffer, recipe.catalyst());
         OPTIONAL_ITEM.encode(buffer, recipe.container());
@@ -66,19 +87,10 @@ public class MachineRecipeSerializer implements RecipeSerializer<MachineRecipe> 
         buffer.writeVarInt(recipe.speed());
     }
 
-    private static MachineRecipe read(MachineRecipeType kind, RegistryFriendlyByteBuf buffer) {
-        return new MachineRecipe(kind, ITEMS.decode(buffer), OPTIONAL_ITEM.decode(buffer), OPTIONAL_ITEM.decode(buffer), FLUIDS.decode(buffer),
+    @Override
+    public MachineRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
+        return new MachineRecipe(id, kind, ITEMS.decode(buffer), OPTIONAL_ITEM.decode(buffer), OPTIONAL_ITEM.decode(buffer), FLUIDS.decode(buffer),
             RESULTS.decode(buffer), FLUID_RESULTS.decode(buffer), buffer.readVarInt(), buffer.readEnum(HeatRequirement.class),
             buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt());
-    }
-
-    @Override
-    public MapCodec<MachineRecipe> codec() {
-        return codec;
-    }
-
-    @Override
-    public StreamCodec<RegistryFriendlyByteBuf, MachineRecipe> streamCodec() {
-        return streamCodec;
     }
 }

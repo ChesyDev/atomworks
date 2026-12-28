@@ -2,6 +2,7 @@ package com.chesy.atomworks.content.knowledge.client;
 
 import com.chesy.atomworks.content.knowledge.PeriodicTable;
 import com.chesy.atomworks.element.Element;
+import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
 /** Position and size of the window and its tiles. The tiles grow with the space, from 14 by 15 up to 40 by 38 pixels. */
@@ -15,8 +16,8 @@ public record HandbookLayout(int x, int y, int width, int height, int tileWidth,
         Sprite frame = HandbookSprites.FRAME;
         int rimX = frame.left() + frame.right() + 2 * PAD;
         int rimY = frame.top() + frame.bottom() + 2 * PAD + GAP;
-        int tileWidth = Math.clamp((screenWidth - 2 * MARGIN - rimX) / PeriodicTable.COLUMNS, 14, 40);
-        int tileHeight = Math.clamp((screenHeight - 2 * MARGIN - rimY) / PeriodicTable.ROWS, 15, 38);
+        int tileWidth = Mth.clamp((screenWidth - 2 * MARGIN - rimX) / PeriodicTable.COLUMNS, 14, 40);
+        int tileHeight = Mth.clamp((screenHeight - 2 * MARGIN - rimY) / PeriodicTable.ROWS, 15, 38);
         tileHeight = Math.min(tileHeight, tileWidth + 3);
         tileWidth = Math.min(tileWidth, tileHeight * 4 / 3);
         int width = tileWidth * PeriodicTable.COLUMNS + rimX;

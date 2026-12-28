@@ -53,7 +53,7 @@ public final class Radiation {
     }
 
     static void init() {
-        Services.NETWORK.toClient(ExposurePayload.TYPE, ExposurePayload.CODEC, payload -> clientExposure = payload.exposure());
+        Services.NETWORK.toClient(ExposurePayload.TYPE, payload -> clientExposure = payload.exposure());
         CommonEvents.PLAYER_TICK.add(player -> {
             if ((player.tickCount + player.getId()) % INTERVAL == 0) {
                 update(player);
@@ -108,8 +108,8 @@ public final class Radiation {
         return RadiationData.ofPlayers(player.server).dose(player.getUUID());
     }
 
-    static Holder<MobEffect> sickness() {
-        return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(NuclearContent.RADIATION_SICKNESS.get());
+    static MobEffect sickness() {
+        return NuclearContent.RADIATION_SICKNESS.get();
     }
 
     static DamageSource damage(Level level) {

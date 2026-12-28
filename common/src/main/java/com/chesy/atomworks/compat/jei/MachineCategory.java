@@ -19,10 +19,9 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.world.item.crafting.RecipeHolder;
 
 /** One category per machine. Slots and drawing come from the layout that all recipe viewers share. */
-class MachineCategory extends AbstractRecipeCategory<RecipeHolder<MachineRecipe>> {
+class MachineCategory extends AbstractRecipeCategory<MachineRecipe> {
     private static final int SLOT = 16;
 
     /** Amount or chance on top of an ingredient. */
@@ -51,8 +50,8 @@ class MachineCategory extends AbstractRecipeCategory<RecipeHolder<MachineRecipe>
     }
 
     @Override
-    public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<MachineRecipe> holder, IFocusGroup focuses) {
-        for (LayoutSlot slot : RecipePainter.of(holder.value()).layout().slots()) {
+    public void setRecipe(IRecipeLayoutBuilder builder, MachineRecipe holder, IFocusGroup focuses) {
+        for (LayoutSlot slot : RecipePainter.of(holder).layout().slots()) {
             IRecipeSlotBuilder target = builder.addSlot(role(slot.role()), slot.x(), slot.y());
             if (slot.isFluid()) {
                 long amount = slot.fluids().get(0).amount() * bucket / 1000;
@@ -82,12 +81,12 @@ class MachineCategory extends AbstractRecipeCategory<RecipeHolder<MachineRecipe>
     }
 
     @Override
-    public void draw(RecipeHolder<MachineRecipe> holder, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
-        RecipePainter.of(holder.value()).draw(graphics);
+    public void draw(MachineRecipe holder, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
+        RecipePainter.of(holder).draw(graphics);
     }
 
     @Override
-    public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<MachineRecipe> holder, IRecipeSlotsView slots, double mouseX, double mouseY) {
-        tooltip.addAll(RecipePainter.of(holder.value()).tooltip(mouseX, mouseY));
+    public void getTooltip(ITooltipBuilder tooltip, MachineRecipe holder, IRecipeSlotsView slots, double mouseX, double mouseY) {
+        tooltip.addAll(RecipePainter.of(holder).tooltip(mouseX, mouseY));
     }
 }

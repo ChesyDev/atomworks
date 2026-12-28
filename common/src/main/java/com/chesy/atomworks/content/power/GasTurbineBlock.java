@@ -5,9 +5,8 @@ import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -38,19 +37,19 @@ public class GasTurbineBlock extends HorizontalMachineBlock<GasTurbineBlockEntit
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE.get(state.getValue(HORIZONTAL_FACING));
     }
 
     /** Pipes do not fit on the intake and the exhaust, but players may click there with a canister. */
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         boolean open = hit.getDirection().getAxis() != state.getValue(HORIZONTAL_FACING).getAxis();
-        return super.useItemOn(stack, state, level, pos, player, hand, open ? hit : hit.withDirection(Direction.UP));
+        return super.use(state, level, pos, player, hand, open ? hit : hit.withDirection(Direction.UP));
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbour, BlockPos neighbourPos, boolean movedByPiston) {
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbour, BlockPos neighbourPos, boolean movedByPiston) {
         super.neighborChanged(state, level, pos, neighbour, neighbourPos, movedByPiston);
         if (!level.isClientSide) {
             withBlockEntityDo(level, pos, GasTurbineBlockEntity::updateSignal);

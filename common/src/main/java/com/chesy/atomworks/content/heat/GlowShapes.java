@@ -1,5 +1,6 @@
 package com.chesy.atomworks.content.heat;
 
+import com.chesy.atomworks.client.render.GlowRenderType;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -23,7 +24,7 @@ final class GlowShapes {
     }
 
     static VertexConsumer halo(MultiBufferSource buffers) {
-        return buffers.getBuffer(RenderType.dragonRays());
+        return buffers.getBuffer(GlowRenderType.GLOW);
     }
 
     static int color(int rgb, float alpha) {
@@ -116,7 +117,7 @@ final class GlowShapes {
     }
 
     private static void vertex(VertexConsumer buffer, Matrix4f matrix, float x, float y, float z, int argb) {
-        buffer.addVertex(matrix, x * PIXEL, y * PIXEL, z * PIXEL).setColor(argb);
+        buffer.vertex(matrix, x * PIXEL, y * PIXEL, z * PIXEL).color(argb).endVertex();
     }
 
     /** Cheap random number from zero to one, always the same for the same input. */

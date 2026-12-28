@@ -106,7 +106,7 @@ public class ElementDisplayRenderer implements BlockEntityRenderer<ElementDispla
     }
 
     private static void vertex(VertexConsumer consumer, Matrix4f matrix, float x, float y, int color, float u, float v) {
-        consumer.addVertex(matrix, x, y, GLOW_Z).setColor(color).setUv(u, v).setLight(LightTexture.FULL_BRIGHT);
+        consumer.vertex(matrix, x, y, GLOW_Z).color(color).uv(u, v).uv2(LightTexture.FULL_BRIGHT).endVertex();
     }
 
     private DisplayWriting.Pen pen(PoseStack pose, MultiBufferSource buffers) {

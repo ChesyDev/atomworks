@@ -1,15 +1,12 @@
 package com.chesy.atomworks.content.nuclear;
 
 import com.chesy.atomworks.Constants;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import com.chesy.atomworks.network.Payload;
+import com.chesy.atomworks.network.StreamCodec;
 
 /** Tells a player how strong the radiation around them is. */
-record ExposurePayload(float exposure) implements CustomPacketPayload {
-    static final Type<ExposurePayload> TYPE = new Type<>(Constants.id("exposure"));
-    static final StreamCodec<RegistryFriendlyByteBuf, ExposurePayload> CODEC = StreamCodec.composite(ByteBufCodecs.FLOAT, ExposurePayload::exposure, ExposurePayload::new);
+record ExposurePayload(float exposure) implements Payload {
+    static final Type<ExposurePayload> TYPE = new Type<>(Constants.id("exposure"), StreamCodec.composite(StreamCodec.FLOAT, ExposurePayload::exposure, ExposurePayload::new));
 
     @Override
     public Type<ExposurePayload> type() {

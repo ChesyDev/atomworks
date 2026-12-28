@@ -1,14 +1,20 @@
 package com.chesy.atomworks.content.equipment;
 
+import com.google.common.collect.ImmutableMultimap;
+import com.google.common.collect.Multimap;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import org.jetbrains.annotations.Nullable;
 import com.chesy.atomworks.fluid.ChemicalFluid;
 import com.chesy.atomworks.fluid.FluidDefinition;
-import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.fluid.ItemFluid;
 import com.simibubi.create.foundation.item.CustomArmPoseItem;
 import net.minecraft.client.model.HumanoidModel.ArmPose;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -20,7 +26,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
@@ -38,16 +43,21 @@ public class PlasmaCutterItem extends TankItem implements CustomArmPoseItem {
     private static final int HYDROGEN_USE = 5;
     private static final float HYDROGEN_BOOST = 1.3F;
     private static final int HIT_USE = 20;
+    private static final double DAMAGE = 7;
+    private static final double ATTACK_SPEED = -2.4;
     private static final AABB CUBE = new AABB(BlockPos.ZERO);
 
     /** Set while the neighbours break, they must not spread again. Only used on the server thread. */
     private static boolean spreading;
 
+    private final Multimap<Attribute, AttributeModifier> modifiers;
+
     public PlasmaCutterItem(Properties properties) {
-        super(CAPACITY, properties.stacksTo(1).component(DataComponents.TOOL, new Tool(List.of(
-            Tool.Rule.deniesDrops(BlockTags.INCORRECT_FOR_NETHERITE_TOOL),
-            Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_PICKAXE, SPEED),
-            Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_SHOVEL, SPEED)), 1, 0)));
+        super(CAPACITY, properties.stacksTo(1));
+        modifiers = ImmutableMultimap.<Attribute, AttributeModifier>builder()
+            .put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Tool modifier", DAMAGE, AttributeModifier.Operation.ADDITION))
+            .put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Tool modifier", ATTACK_SPEED, AttributeModifier.Operation.ADDITION))
+            .build();
     }
 
     public static boolean isGas(Fluid fluid) {
@@ -56,7 +66,7 @@ public class PlasmaCutterItem extends TankItem implements CustomArmPoseItem {
     }
 
     static boolean isHydrogen(ItemStack stack) {
-        FluidDefinition definition = ChemicalFluid.definitionOf(ModComponents.fluid(stack).fluid());
+        FluidDefinition definition = ChemicalFluid.definitionOf(ItemFluid.get(stack).fluid());
         return definition != null && definition.id().equals("hydrogen");
     }
 
@@ -79,13 +89,22 @@ public class PlasmaCutterItem extends TankItem implements CustomArmPoseItem {
         if (!hasGas(stack)) {
             return 1;
         }
-        float speed = super.getDestroySpeed(stack, state);
+        float speed = isCuttable(state) ? SPEED : 1;
         return speed > 1 && isHydrogen(stack) ? speed * HYDROGEN_BOOST : speed;
     }
 
+    private static boolean isCuttable(BlockState state) {
+        return state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL);
+    }
+
+    /** Asked by the item stack, the method of the item does not know how much gas is left. */
+    public static boolean canHarvest(ItemStack stack, BlockState state) {
+        return hasGas(stack) && isCuttable(state);
+    }
+
     @Override
-    public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
-        return hasGas(stack) && super.isCorrectToolForDrops(stack, state);
+    public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
+        return slot == EquipmentSlot.MAINHAND ? modifiers : super.getDefaultAttributeModifiers(slot);
     }
 
     @Override
@@ -126,20 +145,24 @@ public class PlasmaCutterItem extends TankItem implements CustomArmPoseItem {
     /** Neighbours break if they are not much harder than the block in the middle. Blocks with contents such as machines and chests are left alone. */
     private boolean cuts(ServerLevel level, BlockPos pos, BlockState state, ItemStack stack, float hardness) {
         float other = state.getDestroySpeed(level, pos);
-        return other > 0 && other <= Math.max(3, hardness * 1.5F) && !state.hasBlockEntity() && getDestroySpeed(stack, state) > 1 && isCorrectToolForDrops(stack, state);
+        return other > 0 && other <= Math.max(3, hardness * 1.5F) && !state.hasBlockEntity() && getDestroySpeed(stack, state) > 1 && canHarvest(stack, state);
     }
 
     /** Side of the block the player looks at. The block is already on its way out, so its shape does not matter. */
     public static Direction hitSide(Player player, BlockPos pos) {
         Vec3 eye = player.getEyePosition();
         BlockHitResult hit = AABB.clip(List.of(CUBE), eye, eye.add(player.getLookAngle().scale(16)), pos);
-        return hit == null ? Direction.getNearest(player.getLookAngle()).getOpposite() : hit.getDirection();
+        return hit == null ? nearest(player.getLookAngle()).getOpposite() : hit.getDirection();
+    }
+
+    private static Direction nearest(Vec3 way) {
+        return Direction.getNearest(way.x, way.y, way.z);
     }
 
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         if (FluidContainerItem.amount(stack) >= HIT_USE) {
-            target.igniteForSeconds(4);
+            target.setSecondsOnFire(4);
             FluidContainerItem.drain(stack, HIT_USE, attacker instanceof Player player ? player : null);
         }
         return true;
@@ -161,7 +184,7 @@ public class PlasmaCutterItem extends TankItem implements CustomArmPoseItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         FluidContainerItem.describe(stack, tooltip, true);
     }
 

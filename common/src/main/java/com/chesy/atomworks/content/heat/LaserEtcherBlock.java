@@ -7,7 +7,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -35,25 +35,28 @@ public class LaserEtcherBlock extends HorizontalMachineBlock<LaserEtcherBlockEnt
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE.get(state.getValue(HORIZONTAL_FACING));
     }
 
     /** Another lens in the hand is exchanged with the one inside. */
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        ItemStack stack = player.getItemInHand(hand);
         if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof LaserEtcherBlockEntity etcher) || !etcher.isLens(stack) || etcher.lens().isEmpty()) {
-            return super.useItemOn(stack, state, level, pos, player, hand, hit);
+            return super.use(state, level, pos, player, hand, hit);
         }
-        if (ItemStack.isSameItemSameComponents(stack, etcher.lens())) {
-            return ItemInteractionResult.CONSUME;
+        if (ItemStack.isSameItemSameTags(stack, etcher.lens())) {
+            return InteractionResult.CONSUME;
         }
         if (!level.isClientSide) {
             ItemStack old = etcher.exchangeLens(stack.copyWithCount(1));
-            stack.consume(1, player);
+            if (!player.getAbilities().instabuild) {
+                stack.shrink(1);
+            }
             player.getInventory().placeItemBackInInventory(old);
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.5f, 1.2f);
         }
-        return ItemInteractionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
     }
 }

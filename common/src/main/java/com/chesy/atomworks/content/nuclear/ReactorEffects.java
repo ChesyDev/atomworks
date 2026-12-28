@@ -29,7 +29,7 @@ final class ReactorEffects {
         }
         RandomSource random = core.getLevel().random;
         if (core.isBoiling() && random.nextInt(4) == 0) {
-            vent(core, random, ParticleTypes.WHITE_SMOKE, 0.02);
+            vent(core, random, ParticleTypes.CLOUD, 0.02);
         }
         if (temperature >= ReactorRules.HOT && random.nextInt(core.countdown() > 0 ? 2 : 6) == 0) {
             vent(core, random, ParticleTypes.LARGE_SMOKE, 0.03);

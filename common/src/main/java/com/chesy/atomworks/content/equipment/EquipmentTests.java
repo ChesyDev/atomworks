@@ -4,7 +4,7 @@ import com.chesy.atomworks.content.nuclear.Radiation;
 import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.gametest.MachineTests;
 import com.chesy.atomworks.gametest.ModGameTests;
-import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.fluid.ItemFluid;
 import com.chesy.atomworks.registry.ModFluids;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.equipment.goggles.GogglesItem;
@@ -52,7 +52,7 @@ final class EquipmentTests {
     private static void canisterAtTank(GameTestHelper helper) {
         helper.setBlock(MIDDLE, AllBlocks.FLUID_TANK.get());
         helper.runAfterDelay(5, () -> {
-            Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+            Player player = MachineTests.mockPlayer(helper, GameType.SURVIVAL);
             Fluid oxygen = ModFluids.get("oxygen");
             player.setItemInHand(InteractionHand.MAIN_HAND, FluidContainerItem.filled(new ItemStack(EquipmentContent.CANISTER.get()), oxygen));
             click(helper, player);
@@ -60,7 +60,7 @@ final class EquipmentTests {
             helper.assertTrue(player.getMainHandItem().getMaxStackSize() == 16, "Empty canisters have to stack");
             click(helper, player);
             amount(helper, player, CanisterItem.CAPACITY, "after filling it again");
-            helper.assertTrue(ModComponents.fluid(player.getMainHandItem()).fluid() == oxygen, "Wrong fluid in the canister");
+            helper.assertTrue(ItemFluid.get(player.getMainHandItem()).fluid() == oxygen, "Wrong fluid in the canister");
             helper.succeed();
         });
     }
@@ -79,10 +79,10 @@ final class EquipmentTests {
         ItemStack canister = new ItemStack(EquipmentContent.CANISTER.get());
         ItemStack fresh = canister.copy();
         helper.assertTrue(canister.getMaxStackSize() == 16, "Empty canisters have to stack to 16");
-        ModComponents.setFluid(canister, new FluidAmount(ModFluids.get("neon"), 500));
+        ItemFluid.set(canister, new FluidAmount(ModFluids.get("neon"), 500));
         helper.assertTrue(canister.getMaxStackSize() == 1, "Filled canisters must not stack");
-        ModComponents.setFluid(canister, FluidAmount.EMPTY);
-        helper.assertTrue(ItemStack.isSameItemSameComponents(canister, fresh), "An emptied canister has to stack with a new one");
+        ItemFluid.set(canister, FluidAmount.EMPTY);
+        helper.assertTrue(ItemStack.isSameItemSameTags(canister, fresh), "An emptied canister has to stack with a new one");
         helper.assertTrue(PlasmaCutterItem.isGas(ModFluids.get("argon")) && !PlasmaCutterItem.isGas(ModFluids.get("oxygen")), "The cutter takes the wrong gas");
         helper.assertTrue(HydrogenJetpackItem.isFuel(ModFluids.get("hydrogen")) && !HydrogenJetpackItem.isFuel(ModFluids.get("methane")), "The jetpack takes the wrong gas");
         helper.succeed();
@@ -131,7 +131,7 @@ final class EquipmentTests {
     }
 
     private static void hazmat(GameTestHelper helper) {
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = MachineTests.mockPlayer(helper, GameType.SURVIVAL);
         wear(player, EquipmentContent.HAZMAT_HELMET.get(), EquipmentContent.HAZMAT_CHESTPLATE.get());
         helper.assertTrue(!HazmatArmor.isProtected(player), "Half a suit must not protect");
         float half = Radiation.armorFactor(player);

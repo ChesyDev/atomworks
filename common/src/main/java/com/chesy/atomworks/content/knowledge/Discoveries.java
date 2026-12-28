@@ -2,7 +2,7 @@ package com.chesy.atomworks.content.knowledge;
 
 import com.chesy.atomworks.Constants;
 import com.chesy.atomworks.element.Element;
-import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.advancements.CriterionProgress;
 import net.minecraft.resources.ResourceLocation;
@@ -32,12 +32,12 @@ public final class Discoveries {
         }
         int count = count(player);
         if (count > 0) {
-            KnowledgeContent.ELEMENTS_FOUND.get().trigger(player, count);
+            KnowledgeContent.ELEMENTS_FOUND.trigger(player, count);
         }
     }
 
     public static int count(ServerPlayer player) {
-        AdvancementHolder table = player.server.getAdvancements().get(TABLE);
+        Advancement table = player.server.getAdvancements().getAdvancement(TABLE);
         if (table == null) {
             return 0;
         }
@@ -53,9 +53,9 @@ public final class Discoveries {
 
     /** Finishes an advancement that is only given by code. */
     static void award(ServerPlayer player, ResourceLocation id) {
-        AdvancementHolder advancement = player.server.getAdvancements().get(id);
+        Advancement advancement = player.server.getAdvancements().getAdvancement(id);
         if (advancement != null) {
-            for (String criterion : advancement.value().criteria().keySet()) {
+            for (String criterion : advancement.getCriteria().keySet()) {
                 player.getAdvancements().award(advancement, criterion);
             }
         }

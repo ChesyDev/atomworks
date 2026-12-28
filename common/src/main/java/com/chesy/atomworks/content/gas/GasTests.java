@@ -105,7 +105,7 @@ final class GasTests {
     private static AtmosphericIntakeBlockEntity placeIntake(GameTestHelper helper) {
         helper.setBlock(INTAKE, facingNorth(GasContent.ATMOSPHERIC_INTAKE.get()));
         MachineTests.motor(helper, INTAKE.south(), Direction.NORTH, 64);
-        return helper.getBlockEntity(INTAKE);
+        return MachineTests.entity(helper, INTAKE);
     }
 
     private static BlockState facingNorth(Block block) {
@@ -123,11 +123,11 @@ final class GasTests {
             helper.setBlock(BASE.above(i), GasContent.DISTILLATION_TRAY.get());
         }
         MachineTests.motor(helper, BASE.south(), Direction.NORTH, 256);
-        return helper.getBlockEntity(BASE);
+        return MachineTests.entity(helper, BASE);
     }
 
     private static DistillationTrayBlockEntity tray(GameTestHelper helper, int number) {
-        return helper.getBlockEntity(BASE.above(number));
+        return MachineTests.entity(helper, BASE.above(number));
     }
 
     /** Every output has to be in the tray with its number and nowhere else. */
@@ -208,7 +208,7 @@ final class GasTests {
         helper.setBlock(source.east(2), AllBlocks.GLASS_FLUID_PIPE.get().defaultBlockState().setValue(GlassFluidPipeBlock.AXIS, Direction.Axis.X));
         helper.setBlock(source.east().above(), AllBlocks.COGWHEEL.get().defaultBlockState().setValue(CogWheelBlock.AXIS, Direction.Axis.X));
         MachineTests.motor(helper, source.east(2).above(), Direction.WEST, 128);
-        DistillationTrayBlockEntity tray = helper.getBlockEntity(source);
+        DistillationTrayBlockEntity tray = MachineTests.entity(helper, source);
         helper.onEachTick(() -> tray.tank().set(ModFluids.get(fluid), 4000));
         return helper.spawnWithNoFreeWill(EntityType.PIG, PIG);
     }

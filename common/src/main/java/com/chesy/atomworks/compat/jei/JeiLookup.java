@@ -9,7 +9,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.material.Fluid;
 
 import java.util.List;
@@ -37,13 +37,12 @@ record JeiLookup(IJeiRuntime runtime) implements RecipeViewer.Lookup {
 
     /** Only our own machine recipes have a category we know, for all others the caller shows the result. */
     @Override
-    @SuppressWarnings("unchecked")
-    public boolean showRecipe(RecipeHolder<?> recipe) {
-        if (!(recipe.value() instanceof MachineRecipe machine)) {
+    public boolean showRecipe(Recipe<?> recipe) {
+        if (!(recipe instanceof MachineRecipe machine)) {
             return false;
         }
-        IRecipeCategory<RecipeHolder<MachineRecipe>> category = runtime.getRecipeManager().getRecipeCategory(AtomworksJei.type(machine.kind()));
-        runtime.getRecipesGui().showRecipes(category, List.of((RecipeHolder<MachineRecipe>) recipe), List.of());
+        IRecipeCategory<MachineRecipe> category = runtime.getRecipeManager().getRecipeCategory(AtomworksJei.type(machine.kind()));
+        runtime.getRecipesGui().showRecipes(category, List.of(machine), List.of());
         return true;
     }
 }

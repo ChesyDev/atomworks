@@ -1,22 +1,21 @@
 package com.chesy.atomworks.content.equipment;
 
+import com.chesy.atomworks.Constants;
 import com.google.common.base.Suppliers;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.block.Block;
 
 import java.util.function.Supplier;
 
 /** Titanium is light and fast, tungsten carbide is heavy, strong and lasts very long. */
 public enum EquipmentTiers implements Tier {
-    TITANIUM(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1820, 10, 3.5F, 16, "titanium"),
-    TUNGSTEN_CARBIDE(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 4600, 7, 5, 7, "tungsten_carbide");
+    TITANIUM(Tiers.DIAMOND.getLevel(), 1820, 10, 3.5F, 16, "titanium"),
+    TUNGSTEN_CARBIDE(Tiers.NETHERITE.getLevel(), 4600, 7, 5, 7, "tungsten_carbide");
 
-    private final TagKey<Block> incorrectBlocks;
+    private final int level;
     private final int uses;
     private final float speed;
     private final float damage;
@@ -24,8 +23,8 @@ public enum EquipmentTiers implements Tier {
     private final Supplier<Ingredient> repair;
     final String metal;
 
-    EquipmentTiers(TagKey<Block> incorrectBlocks, int uses, float speed, float damage, int enchantmentValue, String metal) {
-        this.incorrectBlocks = incorrectBlocks;
+    EquipmentTiers(int level, int uses, float speed, float damage, int enchantmentValue, String metal) {
+        this.level = level;
         this.uses = uses;
         this.speed = speed;
         this.damage = damage;
@@ -35,7 +34,7 @@ public enum EquipmentTiers implements Tier {
     }
 
     public static Ingredient ingot(String metal) {
-        return Ingredient.of(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "ingots/" + metal)));
+        return Ingredient.of(TagKey.create(Registries.ITEM, Constants.id("ingots/" + metal)));
     }
 
     @Override
@@ -54,8 +53,8 @@ public enum EquipmentTiers implements Tier {
     }
 
     @Override
-    public TagKey<Block> getIncorrectBlocksForDrops() {
-        return incorrectBlocks;
+    public int getLevel() {
+        return level;
     }
 
     @Override

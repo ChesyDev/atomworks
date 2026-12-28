@@ -104,7 +104,7 @@ public class RadioisotopeGeneratorBlockEntity extends RecipeGeneratorBlockEntity
         super.addStatus(tooltip);
         if (running && duration > 0) {
             int ticks = Math.round(duration - progress);
-            GoggleText.line(tooltip, "decays_in", ChatFormatting.GRAY, Component.literal(StringUtil.formatTickDuration(ticks, 20)).withStyle(ChatFormatting.AQUA));
+            GoggleText.line(tooltip, "decays_in", ChatFormatting.GRAY, Component.literal(StringUtil.formatTickDuration(ticks)).withStyle(ChatFormatting.AQUA));
         }
     }
 }

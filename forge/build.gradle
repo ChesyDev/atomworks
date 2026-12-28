@@ -1,0 +1,109 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.neoforged.moddev.legacyforge'
+}
+
+legacyForge {
+    version = "${minecraft_version}-${forge_version}"
+    parchment {
+        minecraftVersion = parchment_minecraft
+        mappingsVersion = parchment_version
+    }
+    def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
+    if (at.exists()) {
+        accessTransformers.from(at.absolutePath)
+    }
+    runs {
+        configureEach {
+            systemProperty('forge.enabledGameTestNamespaces', mod_id)
+            ideName = "Forge ${it.name.capitalize()} (${project.path})"
+        }
+        client {
+            client()
+            gameDirectory = this.mkdir(this.file('runs/client'))
+        }
+        server {
+            server()
+            programArgument('--nogui')
+            gameDirectory = this.mkdir(this.file('runs/server'))
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            jvmArguments.addAll('-Xmx1500m', '-XX:TieredStopAtLevel=1', '-XX:+UseSerialGC')
+            systemProperty('atomworks.tests', System.getProperty('atomworks.tests', ''))
+            gameDirectory = this.mkdir(this.file('runs/gametest'))
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+sourceSets.main.resources.srcDir 'src/generated/resources'
+
+mixin {
+    add sourceSets.main, "${mod_id}.refmap.json"
+    config "${mod_id}.mixins.json"
+}
+
+jar {
+    manifest.attributes(['MixinConfigs': "${mod_id}.mixins.json"])
+}
+
+dependencies {
+    annotationProcessor("org.spongepowered:mixin:0.8.5:processor")
+    modImplementation("com.simibubi.create:create-${minecraft_version}:${create_forge_version}:slim") { transitive = false }
+    modImplementation("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_forge_version}")
+    modCompileOnly("dev.engine-room.flywheel:flywheel-forge-api-${minecraft_version}:${flywheel_forge_version}")
+    modRuntimeOnly("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_forge_version}")
+    modImplementation("com.tterrag.registrate:Registrate:${registrate_forge_version}")
+    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:${mixin_extras_version}"))
+    implementation("io.github.llamalad7:mixinextras-forge:${mixin_extras_version}")
+
+    modCompileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
+    modCompileOnly("maven.modrinth:emi:${emi_version}+forge")
+    modCompileOnly("maven.modrinth:jade:${jade_version}+forge")
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-api-forge:${rei_api_version}") { transitive = false }
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-default-plugin-forge:${rei_api_version}") { transitive = false }
+    modCompileOnly("me.shedaniel.cloth:cloth-config-forge:${cloth_config_version}") { transitive = false }
+    modCompileOnly("me.shedaniel.cloth:basic-math:0.6.1")
+    modCompileOnly("dev.architectury:architectury-forge:${architectury_api_version}") { transitive = false }
+    modCompileOnly("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
+
+    // Pick the recipe viewer of the dev client with -Pviewer=jei, emi or rei
+    modRuntimeOnly("maven.modrinth:jade:${jade_version}+forge")
+    def viewer = project.findProperty('viewer') ?: 'jei'
+    if (viewer == 'jei') {
+        modRuntimeOnly("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
+    } else if (viewer == 'emi') {
+        modRuntimeOnly("maven.modrinth:emi:${emi_version}+forge")
+    } else if (viewer == 'rei') {
+        modRuntimeOnly("maven.modrinth:rei:${rei_version}+forge")
+        modRuntimeOnly("maven.modrinth:architectury-api:${architectury_version}+forge")
+        modRuntimeOnly("maven.modrinth:cloth-config:${cloth_config_version}+forge")
+    }
+
+    if (project.hasProperty('mctest')) {
+        modRuntimeOnly("com.coolerpromc.mctest:mctest-forge-${minecraft_version}:${mctest_version}") { transitive = false }
+    }
+}
+
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements'].each { variant ->
+    configurations.named(variant) {
+        attributes {
+            attribute(loaderAttribute, 'forge')
+        }
+    }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName, it.getTaskName(null, 'jarJar')].each { variant ->
+        configurations.named(variant) {
+            attributes {
+                attribute(loaderAttribute, 'forge')
+            }
+        }
+    }
+}

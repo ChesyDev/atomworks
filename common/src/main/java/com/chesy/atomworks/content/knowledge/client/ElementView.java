@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.IntConsumer;
+import net.minecraft.util.Mth;
 
 /** Page of one element: tile, atom, facts, sources and uses. On narrow windows the right side turns into tabs. */
 final class ElementView {
@@ -36,7 +37,7 @@ final class ElementView {
             this.width = width;
             this.height = height;
             this.contents = contents;
-            offset = Math.clamp(offset, 0, Math.max(0, contents - height));
+            offset = Mth.clamp(offset, 0, Math.max(0, contents - height));
         }
 
         boolean active() {
@@ -47,7 +48,7 @@ final class ElementView {
             if (!active() || mouseX < x || mouseX >= x + width || mouseY < y || mouseY >= y + height) {
                 return false;
             }
-            offset = Math.clamp((float) (offset - amount * ROW), 0, contents - height);
+            offset = Mth.clamp((float) (offset - amount * ROW), 0, contents - height);
             return true;
         }
     }
@@ -93,11 +94,11 @@ final class ElementView {
         sourceScroll.height = 0;
         useScroll.height = 0;
         boolean wide = width >= 380;
-        int first = Math.clamp(width * 26 / 100, 92, 160);
+        int first = Mth.clamp(width * 26 / 100, 92, 160);
         drawPicture(canvas, x, y, first, height, seconds);
         int next = x + first + GAP;
         if (wide) {
-            int second = Math.clamp(width * 33 / 100, 128, 210);
+            int second = Mth.clamp(width * 33 / 100, 128, 210);
             drawFacts(canvas, next, y, second, height);
             int third = next + second + GAP;
             int thirdWidth = x + width - third;
@@ -124,7 +125,7 @@ final class ElementView {
     /** The sources get what they need, the uses keep at least two rows. */
     private int splitHeight(int width, int height) {
         int cells = Math.max(1, (width - 4 - BAR) / CELL);
-        int useRows = Math.clamp((ElementGuide.uses(element).size() + cells - 1) / cells, 1, 3);
+        int useRows = Mth.clamp((ElementGuide.uses(element).size() + cells - 1) / cells, 1, 3);
         int uses = HEADING + 6 + useRows * CELL;
         int sources = HEADING + 5 + Math.max(2, ElementGuide.sources(element).size()) * ROW;
         return Math.max(height * 2 / 5, Math.min(height - uses - 4, sources));
@@ -142,7 +143,7 @@ final class ElementView {
     }
 
     private void drawPicture(GuiCanvas canvas, int x, int y, int width, int height, float seconds) {
-        int tileHeight = Math.clamp(height * 42 / 100, 66, 110);
+        int tileHeight = Mth.clamp(height * 42 / 100, 66, 110);
         BigTile.draw(canvas, element, x, y, width, tileHeight, Discovery.isFound(element));
         int atomY = y + tileHeight + 4;
         int atomHeight = height - tileHeight - 4;
@@ -161,7 +162,7 @@ final class ElementView {
     }
 
     private void drawFacts(GuiCanvas canvas, int x, int y, int width, int height) {
-        int step = Math.clamp((height - 92) / 7, 11, 16);
+        int step = Mth.clamp((height - 92) / 7, 11, 16);
         canvas.text(GuiCanvas.Face.NORMAL, canvas.fit(GuiCanvas.Face.NORMAL, element.category.displayName().getString(), width), x, y + 1, Colors.of(element.category));
         int group = PeriodicTable.group(element);
         String place = group == 0 ? I18n.get("handbook.atomworks.period", PeriodicTable.period(element.number)) : I18n.get("handbook.atomworks.group_period", group, PeriodicTable.period(element.number));
@@ -234,7 +235,7 @@ final class ElementView {
     /** Samples at the lower end of the facts. Returns the number of rows. */
     private int drawForms(GuiCanvas canvas, int x, int y, int width, int height) {
         int columns = Math.max(1, (width + 1) / CELL);
-        int rows = Math.clamp((forms.size() + columns - 1) / columns, 1, height > 200 ? 3 : 2);
+        int rows = Mth.clamp((forms.size() + columns - 1) / columns, 1, height > 200 ? 3 : 2);
         int top = y + height - rows * CELL + 1;
         WindowFrame.heading(canvas, I18n.get("handbook.atomworks.forms"), x, top - HEADING, width);
         for (int i = 0; i < Math.min(forms.size(), rows * columns); i++) {
@@ -348,7 +349,7 @@ final class ElementView {
 
     private static List<Component> useTooltip(ElementGuide.Use use) {
         List<Component> lines = new ArrayList<>(use.result().tooltip());
-        lines.add(Math.min(1, lines.size()), Component.literal(use.title()).withColor(Colors.BRASS & 0xFFFFFF));
+        lines.add(Math.min(1, lines.size()), Component.literal(use.title()).withStyle(style -> style.withColor(Colors.BRASS & 0xFFFFFF)));
         return lines;
     }
 

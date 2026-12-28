@@ -4,13 +4,15 @@ import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.fluid.FluidRequirement;
 import com.chesy.atomworks.storage.MachineInventory;
 import com.chesy.atomworks.storage.MachineTank;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
@@ -23,19 +25,49 @@ import java.util.Optional;
  * One recipe class for every machine. Fluid amounts are in mB, the duration is in ticks at 64 RPM. The catalyst stays, the container is an
  * extra consumed item such as an empty ion trap.
  */
-public record MachineRecipe(MachineRecipeType kind, List<CountedIngredient> items, Optional<CountedIngredient> catalyst, Optional<CountedIngredient> container,
+public record MachineRecipe(ResourceLocation id, MachineRecipeType kind, List<CountedIngredient> items, Optional<CountedIngredient> catalyst, Optional<CountedIngredient> container,
                             List<FluidRequirement> fluids, List<ItemResult> results, List<FluidAmount> fluidResults,
                             int duration, HeatRequirement heat, int minSpeed, int energy, int speed) implements Recipe<MachineRecipe.Input> {
 
-    public record Input(MachineInventory inventory, List<MachineTank> tanks) implements RecipeInput {
+    public record Input(MachineInventory inventory, List<MachineTank> tanks) implements Container {
         @Override
         public ItemStack getItem(int slot) {
             return inventory.getItem(slot);
         }
 
         @Override
-        public int size() {
+        public int getContainerSize() {
             return inventory.getContainerSize();
+        }
+
+        @Override
+        public ItemStack removeItem(int slot, int amount) {
+            return inventory.removeItem(slot, amount);
+        }
+
+        @Override
+        public ItemStack removeItemNoUpdate(int slot) {
+            return inventory.removeItemNoUpdate(slot);
+        }
+
+        @Override
+        public void setItem(int slot, ItemStack stack) {
+            inventory.setItem(slot, stack);
+        }
+
+        @Override
+        public void setChanged() {
+            inventory.setChanged();
+        }
+
+        @Override
+        public boolean stillValid(Player player) {
+            return true;
+        }
+
+        @Override
+        public void clearContent() {
+            inventory.clearContent();
         }
 
         @Override
@@ -141,7 +173,7 @@ public record MachineRecipe(MachineRecipeType kind, List<CountedIngredient> item
     }
 
     @Override
-    public ItemStack assemble(Input input, HolderLookup.Provider registries) {
+    public ItemStack assemble(Input input, RegistryAccess registries) {
         return getResultItem(registries).copy();
     }
 
@@ -151,7 +183,7 @@ public record MachineRecipe(MachineRecipeType kind, List<CountedIngredient> item
     }
 
     @Override
-    public ItemStack getResultItem(HolderLookup.Provider registries) {
+    public ItemStack getResultItem(RegistryAccess registries) {
         return results.isEmpty() ? ItemStack.EMPTY : results.get(0).stack();
     }
 
@@ -165,6 +197,11 @@ public record MachineRecipe(MachineRecipeType kind, List<CountedIngredient> item
     @Override
     public boolean isSpecial() {
         return true;
+    }
+
+    @Override
+    public ResourceLocation getId() {
+        return id;
     }
 
     @Override

@@ -55,7 +55,7 @@ final class FusionTests {
 
     private static FusionControllerBlockEntity assemble(GameTestHelper helper) {
         place(helper, Direction.NORTH);
-        FusionControllerBlockEntity controller = helper.getBlockEntity(CONTROLLER);
+        FusionControllerBlockEntity controller = MachineTests.entity(helper, CONTROLLER);
         helper.assertTrue(controller.assemble(), "The complete ring was not accepted");
         return controller;
     }
@@ -67,7 +67,7 @@ final class FusionTests {
     }
 
     private static float speed(GameTestHelper helper, BlockPos pos) {
-        return helper.getBlockEntity(pos) instanceof KineticBlockEntity entity ? Math.abs(entity.getSpeed()) : 0;
+        return MachineTests.entity(helper, pos) instanceof KineticBlockEntity entity ? Math.abs(entity.getSpeed()) : 0;
     }
 
     /** The complete ring passes. Every block that is taken away, replaced or put into the ring gets named with its place. */
@@ -104,7 +104,7 @@ final class FusionTests {
             place(helper, front);
             BlockPos pos = FusionPattern.controller(CENTER, front);
             helper.setBlock(pos, helper.getBlockState(pos).setValue(FusionControllerBlock.HORIZONTAL_FACING, front.getClockWise()));
-            FusionControllerBlockEntity controller = helper.getBlockEntity(pos);
+            FusionControllerBlockEntity controller = MachineTests.entity(helper, pos);
             helper.assertTrue(controller.assemble(), "Not accepted while looking " + front);
             helper.assertTrue(controller.isFormed() && controller.front() == front, "The controller looks " + controller.front() + " and not " + front);
             helper.assertTrue(FusionPattern.isIntact(helper.getLevel(), helper.absolutePos(CENTER), front), "Wrong parts while looking " + front);
@@ -222,7 +222,7 @@ final class FusionTests {
         helper.setBlock(pump, AllBlocks.MECHANICAL_PUMP.get().defaultBlockState().setValue(PumpBlock.FACING, Direction.EAST));
         helper.setBlock(pump.above(), AllBlocks.COGWHEEL.get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
         MachineTests.motor(helper, source.above(), Direction.EAST, 128);
-        CentrifugeBlockEntity machine = helper.getBlockEntity(source);
+        CentrifugeBlockEntity machine = MachineTests.entity(helper, source);
         machine.tanks().get(1).set(ModFluids.get("deuterium"), 2000);
         helper.runAfterDelay(20, () -> {
             FusionControllerBlockEntity controller = assemble(helper);

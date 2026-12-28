@@ -14,14 +14,14 @@ public class ControlRodDriveBlock extends ReactorBlock implements IBE<ControlRod
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos neighbour, boolean moved) {
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos neighbour, boolean moved) {
         if (!level.isClientSide) {
             withBlockEntityDo(level, pos, ControlRodDriveBlockEntity::updateSignal);
         }
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         IBE.onRemove(state, level, pos, newState);
     }
 

@@ -42,7 +42,7 @@ public class ModGameTests {
             }
             functions.add(new TestFunction(Constants.MOD_ID, Constants.MOD_ID + "." + entry.name, entry.structure, Rotation.NONE, entry.ticks, 0, true, entry.test));
         }
-        Constants.LOG.info("Atomworks game tests: {}", functions.stream().map(function -> function.testName().substring(Constants.MOD_ID.length() + 1)).collect(Collectors.joining(", ")));
+        Constants.LOG.info("Atomworks game tests: {}", functions.stream().map(function -> function.getTestName().substring(Constants.MOD_ID.length() + 1)).collect(Collectors.joining(", ")));
         return functions;
     }
 }

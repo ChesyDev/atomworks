@@ -175,7 +175,7 @@ public class LaserEtcherBlockEntity extends MachineBlockEntity {
             for (ItemResult result : recipe.results()) {
                 ItemStack rolled = result.roll(level.random);
                 for (ItemStack present : stacks) {
-                    if (ItemStack.isSameItemSameComponents(present, rolled)) {
+                    if (ItemStack.isSameItemSameTags(present, rolled)) {
                         int moved = Math.min(rolled.getCount(), present.getMaxStackSize() - present.getCount());
                         present.grow(moved);
                         rolled.shrink(moved);

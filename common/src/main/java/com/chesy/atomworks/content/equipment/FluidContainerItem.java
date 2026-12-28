@@ -4,7 +4,7 @@ import com.chesy.atomworks.fluid.ChemicalFluid;
 import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.fluid.FluidDefinition;
 import com.chesy.atomworks.platform.Services;
-import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.fluid.ItemFluid;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -27,28 +27,28 @@ public interface FluidContainerItem {
     }
 
     static float fill(ItemStack stack) {
-        return stack.getItem() instanceof FluidContainerItem item ? Mth.clamp(ModComponents.fluid(stack).amount() / (float) item.capacity(), 0, 1) : 0;
+        return stack.getItem() instanceof FluidContainerItem item ? Mth.clamp(ItemFluid.get(stack).amount() / (float) item.capacity(), 0, 1) : 0;
     }
 
     static int amount(ItemStack stack) {
-        return ModComponents.fluid(stack).amount();
+        return ItemFluid.get(stack).amount();
     }
 
     /** Color of the contents without alpha, works on both sides. */
     static int color(ItemStack stack) {
-        return GasParticleOptions.of(ModComponents.fluid(stack).fluid()).color();
+        return GasParticleOptions.of(ItemFluid.get(stack).fluid()).color();
     }
 
     /** Takes fluid out of the stack, players in creative mode never run dry. */
     static void drain(ItemStack stack, int amount, @org.jetbrains.annotations.Nullable Player player) {
-        FluidAmount contents = ModComponents.fluid(stack);
-        if (!contents.isEmpty() && (player == null || !player.hasInfiniteMaterials())) {
-            ModComponents.setFluid(stack, new FluidAmount(contents.fluid(), contents.amount() - amount));
+        FluidAmount contents = ItemFluid.get(stack);
+        if (!contents.isEmpty() && (player == null || !player.getAbilities().instabuild)) {
+            ItemFluid.set(stack, new FluidAmount(contents.fluid(), contents.amount() - amount));
         }
     }
 
     static ItemStack filled(ItemStack stack, Fluid fluid) {
-        ModComponents.setFluid(stack, new FluidAmount(fluid, ((FluidContainerItem) stack.getItem()).capacity()));
+        ItemFluid.set(stack, new FluidAmount(fluid, ((FluidContainerItem) stack.getItem()).capacity()));
         return stack;
     }
 
@@ -58,7 +58,7 @@ public interface FluidContainerItem {
 
     /** Contents, amount and formula in one line, then the hazards. */
     static void describe(ItemStack stack, List<Component> tooltip, boolean withName) {
-        FluidAmount contents = ModComponents.fluid(stack);
+        FluidAmount contents = ItemFluid.get(stack);
         int capacity = ((FluidContainerItem) stack.getItem()).capacity();
         if (contents.isEmpty()) {
             tooltip.add(Component.translatable("tooltip.atomworks.tank_empty", capacity).withStyle(ChatFormatting.GRAY));
@@ -67,7 +67,7 @@ public interface FluidContainerItem {
         FluidDefinition definition = ChemicalFluid.definitionOf(contents.fluid());
         MutableComponent line = Component.empty();
         if (withName) {
-            line.append(Services.FLUIDS.name(contents.fluid()).copy().withColor(color(stack))).append(" ");
+            line.append(Services.FLUIDS.name(contents.fluid()).copy().withStyle(style -> style.withColor(color(stack)))).append(" ");
         }
         line.append(Component.translatable("tooltip.atomworks.tank", contents.amount(), capacity).withStyle(ChatFormatting.GRAY));
         if (definition != null && !definition.formula().isEmpty()) {
@@ -79,8 +79,9 @@ public interface FluidContainerItem {
         }
         MutableComponent hazards = Component.empty();
         for (int i = 0; i < HAZARDS.length; i++) {
+            int color = HAZARD_COLORS[i];
             if (definition.hazards().contains(HAZARDS[i])) {
-                hazards.append(hazards.getSiblings().isEmpty() ? "" : "  ").append(Component.translatable("hazard.atomworks." + HAZARDS[i]).withColor(HAZARD_COLORS[i]));
+                hazards.append(hazards.getSiblings().isEmpty() ? "" : "  ").append(Component.translatable("hazard.atomworks." + HAZARDS[i]).withStyle(style -> style.withColor(color)));
             }
         }
         tooltip.add(hazards);

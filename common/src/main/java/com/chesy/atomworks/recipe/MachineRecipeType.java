@@ -7,7 +7,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
@@ -74,7 +73,7 @@ public enum MachineRecipeType {
         return Component.translatable("recipe.atomworks." + id());
     }
 
-    public List<RecipeHolder<MachineRecipe>> all(Level level) {
+    public List<MachineRecipe> all(Level level) {
         return level.getRecipeManager().getAllRecipesFor(type());
     }
 }

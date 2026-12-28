@@ -1,6 +1,7 @@
 package com.chesy.atomworks.content.equipment;
 
 import com.chesy.atomworks.Constants;
+import com.chesy.atomworks.client.render.GlowRenderType;
 import com.chesy.atomworks.event.ClientEvents;
 import com.chesy.atomworks.mixin.equipment.LevelRendererAccessor;
 import com.chesy.atomworks.registry.ModSounds;
@@ -9,9 +10,9 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.createmod.catnip.animation.AnimationTickHolder;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -102,9 +103,10 @@ public final class PlasmaCutterClient {
     private static void beam(ItemParts.Context context, Vec3 target, float time) {
         Minecraft minecraft = Minecraft.getInstance();
         Vector3f start = context.pose().last().pose().transformPosition(NOZZLE, new Vector3f());
-        Vector3f end = target.subtract(minecraft.gameRenderer.getMainCamera().getPosition()).toVector3f();
+        Camera camera = minecraft.gameRenderer.getMainCamera();
+        Vector3f end = target.subtract(camera.getPosition()).toVector3f().rotateY((camera.getYRot() + 180) * Mth.DEG_TO_RAD).rotateX(camera.getXRot() * Mth.DEG_TO_RAD);
         float near = context.display().firstPerson() ? 0.45F : 1;
-        VertexConsumer buffer = context.buffers().getBuffer(RenderType.dragonRays());
+        VertexConsumer buffer = context.buffers().getBuffer(GlowRenderType.GLOW);
         int color = PlasmaCutterItem.isHydrogen(context.stack()) ? HYDROGEN_GLOW : ARGON_GLOW;
         float flicker = 0.85F + 0.15F * Mth.sin(time * 2.3F) * Mth.sin(time * 1.1F + 1);
         strip(buffer, start, end, 0.13F * near * flicker, 0.10F * flicker, color, 70, time, 0);
@@ -145,12 +147,12 @@ public final class PlasmaCutterClient {
     }
 
     private static void triangle(VertexConsumer buffer, Vector3f a, int colorA, Vector3f b, int colorB, Vector3f c, int colorC) {
-        buffer.addVertex(a.x, a.y, a.z).setColor(colorA);
-        buffer.addVertex(b.x, b.y, b.z).setColor(colorB);
-        buffer.addVertex(c.x, c.y, c.z).setColor(colorC);
-        buffer.addVertex(a.x, a.y, a.z).setColor(colorA);
-        buffer.addVertex(c.x, c.y, c.z).setColor(colorC);
-        buffer.addVertex(b.x, b.y, b.z).setColor(colorB);
+        buffer.vertex(a.x, a.y, a.z).color(colorA).endVertex();
+        buffer.vertex(b.x, b.y, b.z).color(colorB).endVertex();
+        buffer.vertex(c.x, c.y, c.z).color(colorC).endVertex();
+        buffer.vertex(a.x, a.y, a.z).color(colorA).endVertex();
+        buffer.vertex(c.x, c.y, c.z).color(colorC).endVertex();
+        buffer.vertex(b.x, b.y, b.z).color(colorB).endVertex();
     }
 
     private static void tick(Minecraft minecraft) {
