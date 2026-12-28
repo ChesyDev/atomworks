@@ -1,0 +1,34 @@
+# Compatibility and config
+
+## Recipe viewers
+
+JEI, EMI and REI show all machine recipes and info pages for things that no recipe makes, such as air and natural gas. One of them is enough. Click a sample in the [handbook](/guide/handbook) to open its recipes.
+
+## Jade
+
+Jade shows speed, contents and progress of the machines, and why one stands still.
+
+## Other mods
+
+Items use the common `c:` tags on both loaders: `c:ingots`, `c:nuggets`, `c:dusts`, `c:plates`, `c:storage_blocks` and `c:ores`. Recipes ask for the tags, so metals of other mods work too.
+
+For datapacks there are some tags of our own.
+
+| Tag | Contains |
+| --- | --- |
+| `atomworks:minerals/<id>` | One mineral |
+| `atomworks:elements/<id>` | Everything that counts as a sample of an element |
+| `atomworks:radiation_armor` | Armour where every piece stops a quarter of the radiation |
+| `atomworks:radiation_shielding` | Blocks that stop radiation |
+| `atomworks:moderators` | Blocks that raise the flux of a Fission Core |
+
+## Config
+
+The settings are in `config/atomworks.json`. The game reads them when it starts.
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `radiation` | `true` | Radiation makes players sick. The dose is still measured when this is off |
+| `meltdown_destroys_blocks` | `true` | Meltdowns break blocks and start fires. The game rule `mobGriefing` has to allow it too |
+| `dose_factor` | `1` | Multiplies every dose that players take |
+| `symbols_on_items` | `true` | Shows the element symbol in the corner of element items. This one is for each player |
