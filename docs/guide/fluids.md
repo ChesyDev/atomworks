@@ -1,0 +1,48 @@
+# Gases and fluids
+
+Gases are normal fluids. Create pipes, pumps, tanks, spouts and drains work with all of them.
+
+<FluidTable />
+
+## Air of the three dimensions
+
+An [Atmospheric Intake](/machines/atmospheric-intake) collects other air in every dimension. A [Distillation Column](/machines/distillation-column) splits it.
+
+| Air | Contains | Split it |
+| --- | --- | --- |
+| <ItemSlot id="atomworks:air" size="sm" label /> | Oxygen, argon, nitrogen, noble gases | Make it liquid first |
+| <ItemSlot id="atomworks:nether_air" size="sm" label /> | Sulfur dioxide, radon, carbon dioxide, nitrogen | As a gas |
+| <ItemSlot id="atomworks:end_air" size="sm" label /> | Xenon, tritium, hydrogen, helium | As a gas |
+
+## Canisters
+
+<RecipeCard id="crafting/canister" />
+
+A Canister holds 2000 mB of any liquid or gas.
+
+- Click a tank or a machine with it to fill or empty it.
+- A Spout fills it, an Item Drain empties it.
+- Use it on a source block to scoop up the liquid, like a bucket.
+- Sneak and use it to open the valve. 250 mB blow out in front of you.
+
+A filled Canister also counts as a sample for the [handbook and the element wall](/guide/handbook).
+
+## What gases do when they get out
+
+A valve, or a pipe with an open end, lets the fluid out. Everything close to it feels that.
+
+| Hazard | Effect |
+| --- | --- |
+| Toxic | Poison |
+| Corrosive | Damage |
+| Very cold | Slows and freezes you, puts out fires, turns water into ice for a while |
+| Flammable | Burns when a flame is near: fire, lava, torches, lit campfires, candles or Blaze Burners |
+| Oxidizer | Keeps burning creatures on fire |
+| Radioactive | Leaves a [contaminated spot](/guide/radiation) for a while |
+
+- Oxygen and air fill your lungs, so a canister of oxygen lets you stay under water.
+- Most other gases push the air away and make you run out of breath.
+- Harmless gases without oxygen, such as nitrogen and argon, put out fires.
+- Helium lets you fall slowly.
+
+A full Hazmat Suit keeps out toxic, corrosive and very cold gases. It does not stop fire.
