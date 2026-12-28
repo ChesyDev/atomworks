@@ -38,7 +38,7 @@ jobs:
       - run: npm ci
 
       # Runs the data sync first, from the committed files of the mod. Served from the repository's project site,
-      # https://<user>.github.io/TechMod/. For a custom (sub)domain, add DOCS_BASE: / under env.
+      # https://<user>.github.io/atomworks/. For a custom (sub)domain, add DOCS_BASE: / under env.
       - run: npm run build
 
       - uses: actions/upload-pages-artifact@v3

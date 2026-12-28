@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 
 // GitHub Pages serves a project site from /<repository>/. For a custom domain or a user site, build with DOCS_BASE=/.
-const base = process.env.DOCS_BASE ?? '/TechMod/'
+const base = process.env.DOCS_BASE ?? '/atomworks/'
 
 export default defineConfig({
   title: 'Create: Atomworks',
@@ -82,7 +82,7 @@ export default defineConfig({
     ],
     search: { provider: 'local' },
     outline: { level: [2, 3] },
-    socialLinks: [{ icon: 'github', link: 'https://github.com/ChesyDev/TechMod' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/ChesyDev/atomworks' }],
     footer: { message: 'Released under the MIT License. Create is made by the Create Team.' },
   },
 })
