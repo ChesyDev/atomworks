@@ -13,6 +13,7 @@ More realistic, thanks to player feedback.
 - Sneak and click with an empty hand turns the Bunsen burner off and on
 - Uranium metal is dark grey now, enriched uranium stays green
 - New config option `explosions_break_blocks`
+- Fixed: in singleplayer the handbook did not show newly found elements until the world was opened again
 
 ## 1.0.0
 

@@ -53,6 +53,9 @@ loom {
             setConfigName('Fabric Client')
             ideConfigGenerated(true)
             runDir('runs/client')
+            if (project.hasProperty('remote')) {
+                vmArg("-javaagent:${rootProject.file('build/remote/agent.jar')}=${project.property('remote')}")
+            }
         }
         server {
             server()
