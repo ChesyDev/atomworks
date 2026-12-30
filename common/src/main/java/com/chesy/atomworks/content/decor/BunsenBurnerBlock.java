@@ -69,11 +69,16 @@ public class BunsenBurnerBlock extends HorizontalDirectionalBlock implements IBE
     }
 
     private static boolean canBurn(BlockState state, LevelAccessor level, BlockPos pos) {
-        return !state.getValue(WATERLOGGED) && !level.hasNeighborSignal(pos);
+        return !state.getValue(WATERLOGGED) && !level.hasNeighborSignal(pos)
+            && !(level.getBlockEntity(pos) instanceof BunsenBurnerBlockEntity burner && burner.isClosed());
     }
 
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean moving) {
+        light(state, level, pos);
+    }
+
+    private static void light(BlockState state, Level level, BlockPos pos) {
         boolean lit = canBurn(state, level, pos);
         if (!level.isClientSide && lit != state.getValue(LIT)) {
             level.setBlock(pos, state.setValue(LIT, lit), UPDATE_ALL);
@@ -121,6 +126,9 @@ public class BunsenBurnerBlock extends HorizontalDirectionalBlock implements IBE
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (player.isSecondaryUseActive()) {
+            return hand == InteractionHand.MAIN_HAND ? turnValve(state, level, pos, player) : InteractionResult.PASS;
+        }
         InteractionResult result = useItem(player.getItemInHand(hand), state, level, pos, player, hand, hit);
         return result.consumesAction() || hand == InteractionHand.OFF_HAND ? result : useEmpty(state, level, pos, player, hit);
     }
@@ -146,6 +154,18 @@ public class BunsenBurnerBlock extends HorizontalDirectionalBlock implements IBE
         player.displayClientMessage(Component.translatable("message.atomworks.flame_test", element.displayName().withStyle(style -> style.withColor(color))), true);
         level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.25f, 1.7f);
         level.sendParticles(new DustParticleOptions(Vec3.fromRGB24(color).toVector3f(), 0.6f), pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 10, 0.08, 0.15, 0.08, 0.02);
+    }
+
+    /** The gas valve, for players without redstone. */
+    private InteractionResult turnValve(BlockState state, Level level, BlockPos pos, Player player) {
+        if (!level.isClientSide) {
+            withBlockEntityDo(level, pos, burner -> {
+                burner.setClosed(!burner.isClosed());
+                player.displayClientMessage(Component.translatable("message.atomworks.burner_" + (burner.isClosed() ? "closed" : "open")), true);
+            });
+            light(state, level, pos);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     /** An empty hand cleans the wire, the flame turns back to blue. */

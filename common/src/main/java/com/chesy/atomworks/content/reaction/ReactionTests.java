@@ -1,0 +1,149 @@
+package com.chesy.atomworks.content.reaction;
+
+import com.chesy.atomworks.content.equipment.EquipmentContent;
+import com.chesy.atomworks.content.equipment.FluidRelease;
+import com.chesy.atomworks.gametest.MachineTests;
+import com.chesy.atomworks.gametest.ModGameTests;
+import com.chesy.atomworks.registry.ModBlocks;
+import com.chesy.atomworks.registry.ModFluids;
+import com.chesy.atomworks.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+final class ReactionTests {
+    private static final BlockPos MIDDLE = new BlockPos(4, 2, 4);
+
+    private ReactionTests() {
+    }
+
+    static void init() {
+        ModGameTests.add("reaction_sodium", 120, ReactionTests::sodium);
+        ModGameTests.add("reaction_lithium", 200, ReactionTests::lithium);
+        ModGameTests.add("reaction_dry", 100, ReactionTests::dry);
+        ModGameTests.add("reaction_block", 120, ReactionTests::block);
+        ModGameTests.add("reaction_hand", 40, ReactionTests::hand);
+        ModGameTests.add("reaction_gas_later", 100, ReactionTests::gasLater);
+        ModGameTests.add("reaction_gas_thins", 200, ReactionTests::gasThins);
+        ModGameTests.add("reaction_exposure", 40, ReactionTests::exposure);
+    }
+
+    /** One block of water in a stone basin. */
+    private static void pool(GameTestHelper helper) {
+        for (BlockPos pos : BlockPos.betweenClosed(MIDDLE.offset(-1, -1, -1), MIDDLE.offset(1, 0, 1))) {
+            helper.setBlock(pos, Blocks.OBSIDIAN);
+        }
+        helper.setBlock(MIDDLE, Blocks.WATER);
+    }
+
+    private static ItemEntity drop(GameTestHelper helper, ItemStack stack, double x, double y, double z) {
+        Vec3 pos = helper.absoluteVec(new Vec3(x, y, z));
+        ItemEntity entity = new ItemEntity(helper.getLevel(), pos.x, pos.y, pos.z, stack, 0, 0, 0);
+        helper.getLevel().addFreshEntity(entity);
+        return entity;
+    }
+
+    private static void sodium(GameTestHelper helper) {
+        pool(helper);
+        LivingEntity witness = helper.spawnWithNoFreeWill(EntityType.VILLAGER, MIDDLE.offset(1, 1, 0));
+        ItemEntity metal = drop(helper, ModItems.stack("sodium_ingot"), 4.5, 2.6, 4.5);
+        helper.runAfterDelay(20, () -> helper.assertTrue(metal.isAlive() && witness.getHealth() == witness.getMaxHealth(), "It went off too early"));
+        helper.succeedWhen(() -> helper.assertTrue(!metal.isAlive() && witness.getHealth() < witness.getMaxHealth(), "Sodium did not explode"));
+    }
+
+    private static void lithium(GameTestHelper helper) {
+        pool(helper);
+        LivingEntity witness = helper.spawnWithNoFreeWill(EntityType.VILLAGER, MIDDLE.offset(1, 1, 0));
+        ItemEntity metal = drop(helper, new ItemStack(ModItems.get("lithium_ingot"), 2), 4.5, 2.6, 4.5);
+        helper.succeedWhen(() -> {
+            helper.assertTrue(!metal.isAlive(), "Lithium did not dissolve");
+            helper.assertTrue(witness.getHealth() == witness.getMaxHealth(), "Lithium must not explode");
+        });
+    }
+
+    private static void dry(GameTestHelper helper) {
+        pool(helper);
+        ItemEntity iron = drop(helper, new ItemStack(Items.IRON_INGOT), 4.5, 2.6, 4.5);
+        ItemEntity sodium = drop(helper, ModItems.stack("sodium_ingot"), 1.5, 1.2, 1.5);
+        helper.runAfterDelay(90, () -> {
+            helper.assertTrue(iron.isAlive(), "Iron must not react");
+            helper.assertTrue(sodium.isAlive(), "Dry sodium must not react");
+            helper.succeed();
+        });
+    }
+
+    private static void block(GameTestHelper helper) {
+        pool(helper);
+        helper.setBlock(new BlockPos(1, 1, 1), ModBlocks.get("sodium_block"));
+        helper.setBlock(MIDDLE.above(), ModBlocks.get("sodium_block"));
+        helper.runAfterDelay(80, () -> {
+            helper.assertBlockPresent(ModBlocks.get("sodium_block"), new BlockPos(1, 1, 1));
+            helper.assertBlockNotPresent(ModBlocks.get("sodium_block"), MIDDLE.above());
+            helper.succeed();
+        });
+    }
+
+    private static void hand(GameTestHelper helper) {
+        pool(helper);
+        ServerPlayer player = MachineTests.player(helper);
+        player.setPos(helper.absoluteVec(new Vec3(4.5, 2.1, 4.5)));
+        player.getInventory().setItem(20, new ItemStack(ModItems.get("sodium_ingot"), 5));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.get("sodium_ingot"), 5));
+        player.baseTick();
+        player.tickCount = 100;
+        player.invulnerableTime = 0;
+        WaterReactions.tick(player);
+        helper.assertTrue(player.getMainHandItem().getCount() == 4, "The wet piece is still there");
+        helper.assertTrue(player.getInventory().getItem(20).getCount() == 5, "The inventory has to stay dry");
+        helper.succeed();
+    }
+
+    private static void gasLater(GameTestHelper helper) {
+        Vec3 pos = helper.absoluteVec(Vec3.atCenterOf(MIDDLE));
+        LivingEntity witness = helper.spawnWithNoFreeWill(EntityType.VILLAGER, MIDDLE.offset(1, -1, 0));
+        FluidRelease.effects(helper.getLevel(), new AABB(pos, pos).inflate(1), ModFluids.get("hydrogen"), 2000);
+        helper.assertTrue(GasClouds.amountAt(helper.getLevel(), pos) >= 2000, "The gas did not stay in the air");
+        helper.assertTrue(witness.getHealth() == witness.getMaxHealth(), "It must not burn without a flame");
+        helper.setBlock(new BlockPos(4, 1, 4), Blocks.TORCH);
+        helper.succeedWhen(() -> helper.assertTrue(witness.getHealth() < witness.getMaxHealth() && GasClouds.amountAt(helper.getLevel(), pos) == 0, "The gas did not explode"));
+    }
+
+    private static void gasThins(GameTestHelper helper) {
+        Vec3 pos = helper.absoluteVec(Vec3.atCenterOf(MIDDLE));
+        GasClouds.add(helper.getLevel(), pos, ModFluids.get("methane"), 1000);
+        helper.succeedWhen(() -> helper.assertTrue(GasClouds.amountAt(helper.getLevel(), pos) == 0, "The gas stays for ever"));
+    }
+
+    private static void exposure(GameTestHelper helper) {
+        LivingEntity open = helper.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(4, 1, 4));
+        LivingEntity suited = helper.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(5, 1, 4));
+        suited.setItemSlot(EquipmentSlot.HEAD, new ItemStack(EquipmentContent.HAZMAT_HELMET.get()));
+        suited.setItemSlot(EquipmentSlot.CHEST, new ItemStack(EquipmentContent.HAZMAT_CHESTPLATE.get()));
+        suited.setItemSlot(EquipmentSlot.LEGS, new ItemStack(EquipmentContent.HAZMAT_LEGGINGS.get()));
+        suited.setItemSlot(EquipmentSlot.FEET, new ItemStack(EquipmentContent.HAZMAT_BOOTS.get()));
+        AABB area = new AABB(helper.absolutePos(new BlockPos(4, 1, 4))).inflate(1.5);
+        FluidRelease.effects(helper.getLevel(), area, ModFluids.get("sulfur_dioxide"), 250);
+        helper.assertTrue(open.hasEffect(MobEffects.POISON) && !open.hasEffect(MobEffects.BLINDNESS), "One breath has to be bad but not more");
+        FluidRelease.effects(helper.getLevel(), area, ModFluids.get("sulfur_dioxide"), 250);
+        helper.assertTrue(open.hasEffect(MobEffects.BLINDNESS) && open.getEffect(MobEffects.POISON).getAmplifier() == 1, "The second breath has to be worse");
+        helper.assertTrue(open.getHealth() == open.getMaxHealth(), "Two breaths must not hurt at once");
+        for (int i = 0; i < 12; i++) {
+            open.invulnerableTime = 0;
+            FluidRelease.effects(helper.getLevel(), area, ModFluids.get("sulfur_dioxide"), 250);
+        }
+        helper.assertTrue(!open.isAlive(), "A lot of toxic gas has to be deadly");
+        helper.assertTrue(GasExposure.of(suited) == 0 && !suited.hasEffect(MobEffects.POISON), "The suit has to keep the gas out");
+        helper.succeed();
+    }
+}

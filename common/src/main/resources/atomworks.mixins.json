@@ -8,7 +8,8 @@
         "equipment.EnchantmentMixin",
         "equipment.ItemStackMixin",
         "equipment.LivingEntityMixin",
-        "equipment.ServerGamePacketListenerAccessor"
+        "equipment.ServerGamePacketListenerAccessor",
+        "reaction.ItemEntityMixin"
     ],
     "client": [
         "equipment.HumanoidArmorLayerMixin",

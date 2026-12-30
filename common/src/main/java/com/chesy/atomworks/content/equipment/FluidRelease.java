@@ -1,5 +1,8 @@
 package com.chesy.atomworks.content.equipment;
 
+import com.chesy.atomworks.content.reaction.GasExposure;
+import com.chesy.atomworks.content.reaction.GasClouds;
+import com.chesy.atomworks.content.reaction.Blasts;
 import com.chesy.atomworks.Constants;
 import com.chesy.atomworks.content.nuclear.Radiation;
 import com.chesy.atomworks.fluid.ChemicalFluid;
@@ -63,8 +66,9 @@ public final class FluidRelease {
             return;
         }
         float power = Mth.clamp(Mth.sqrt(amount / FULL_DOSE), 0.15F, 1);
+        boolean explosive = definition.flammable() && (definition.isGas() || definition.kind() == FluidKind.CRYO);
         boolean burning = definition.flammable() && hasFlame(level, area, entities);
-        DamageSource corrosion = definition.corrosive() ? corrosion(level) : null;
+        DamageSource corrosion = definition.corrosive() ? Blasts.damage(level, CORROSION) : null;
         for (LivingEntity entity : entities) {
             breathe(entity, definition, power);
             if (burning || definition.temperature() > HOT || definition.hazards().contains("oxidizer") && entity.isOnFire()) {
@@ -77,7 +81,7 @@ public final class FluidRelease {
                 continue;
             }
             if (definition.toxic()) {
-                refresh(entity, MobEffects.POISON, 60 + (int) (100 * power));
+                GasExposure.breathe(level, entity, power);
             }
             if (corrosion != null) {
                 entity.hurt(corrosion, 1 + 2 * power);
@@ -86,11 +90,17 @@ public final class FluidRelease {
                 chill(entity, power);
             }
         }
+        if (explosive && !burning) {
+            GasClouds.add(level, area.getCenter(), fluid, amount);
+        }
         if (definition.radioactive()) {
             Radiation.contaminate(level, BlockPos.containing(area.getCenter()), 0.3F + 1.7F * power, 600);
         }
         if (burning) {
             flash(level, area, power);
+            if (explosive) {
+                GasClouds.light(level, area);
+            }
         } else if (definition.cryogenic()) {
             blocks(level, area, (pos, state) -> freeze(level, pos, state, power) || douse(level, pos, state));
         } else if (smothers(definition)) {
@@ -112,10 +122,6 @@ public final class FluidRelease {
 
     public static void hiss(ServerLevel level, Vec3 pos, float volume) {
         level.playSound(null, pos.x, pos.y, pos.z, ModSounds.GAS_HISS.get(), SoundSource.BLOCKS, volume, 0.9F + level.random.nextFloat() * 0.2F);
-    }
-
-    private static DamageSource corrosion(ServerLevel level) {
-        return level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolder(CORROSION).map(DamageSource::new).orElseGet(() -> level.damageSources().magic());
     }
 
     private static void vanilla(ServerLevel level, AABB area, Fluid fluid, List<LivingEntity> entities) {
@@ -162,6 +168,11 @@ public final class FluidRelease {
         }
     }
 
+    /** Fire, lava, torches or somebody who burns. */
+    public static boolean hasFlame(ServerLevel level, AABB area) {
+        return hasFlame(level, area, level.getEntitiesOfClass(LivingEntity.class, area));
+    }
+
     private static boolean hasFlame(ServerLevel level, AABB area, List<LivingEntity> entities) {
         return entities.stream().anyMatch(LivingEntity::isOnFire) || blocks(level, area.inflate(1), (pos, state) -> isFlame(state));
     }
@@ -173,7 +184,7 @@ public final class FluidRelease {
             || state.hasProperty(BlazeBurnerBlock.HEAT_LEVEL) && state.getValue(BlazeBurnerBlock.HEAT_LEVEL).isAtLeast(BlazeBurnerBlock.HeatLevel.FADING);
     }
 
-    private static void flash(ServerLevel level, AABB area, float power) {
+    public static void flash(ServerLevel level, AABB area, float power) {
         Vec3 center = area.getCenter();
         level.sendParticles(ParticleTypes.FLAME, center.x, center.y, center.z, 4 + (int) (24 * power), area.getXsize() / 4, area.getYsize() / 4, area.getZsize() / 4, 0.03);
         if (level.random.nextFloat() < power) {

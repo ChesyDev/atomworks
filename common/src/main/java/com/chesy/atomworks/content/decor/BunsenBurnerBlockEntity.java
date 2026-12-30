@@ -33,6 +33,7 @@ public class BunsenBurnerBlockEntity extends SmartBlockEntity implements IHaveGo
     private final Int2ObjectMap<Contact> contacts = new Int2ObjectOpenHashMap<>();
     @Nullable
     private Element sample;
+    private boolean closed;
     private int oldColor = FlameColors.GAS;
     private float oldStrength;
     private float blend = 1;
@@ -55,6 +56,15 @@ public class BunsenBurnerBlockEntity extends SmartBlockEntity implements IHaveGo
             sample = element;
             notifyUpdate();
         }
+    }
+
+    public boolean isClosed() {
+        return closed;
+    }
+
+    public void setClosed(boolean closed) {
+        this.closed = closed;
+        setChanged();
     }
 
     public void touch(LivingEntity entity) {
@@ -99,6 +109,7 @@ public class BunsenBurnerBlockEntity extends SmartBlockEntity implements IHaveGo
     @Override
     protected void write(CompoundTag tag, boolean clientPacket) {
         super.write(tag, clientPacket);
+        tag.putBoolean("Closed", closed);
         if (sample != null) {
             tag.putString("Sample", sample.id);
         }
@@ -107,6 +118,7 @@ public class BunsenBurnerBlockEntity extends SmartBlockEntity implements IHaveGo
     @Override
     protected void read(CompoundTag tag, boolean clientPacket) {
         super.read(tag, clientPacket);
+        closed = tag.getBoolean("Closed");
         Element next = Element.find(tag.getString("Sample"));
         if (clientPacket && next != sample) {
             oldColor = flameColor(0);

@@ -1,5 +1,11 @@
 package com.chesy.atomworks.content.equipment;
 
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -22,7 +28,8 @@ public class SpectrometerItem extends Item {
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         if (level.isClientSide) {
-            SpectrometerClient.show(level.getBlockState(context.getClickedPos()));
+            BlockPos liquid = context.getPlayer() == null ? null : liquidInSight(level, context.getPlayer());
+            SpectrometerClient.show(level, liquid == null ? context.getClickedPos() : liquid);
         }
         cooldown(context.getPlayer());
         return InteractionResult.sidedSuccess(level.isClientSide);
@@ -41,14 +48,27 @@ public class SpectrometerItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!player.isSecondaryUseActive()) {
+        BlockPos liquid = liquidInSight(level, player);
+        if (liquid == null && !player.isSecondaryUseActive()) {
             return InteractionResultHolder.pass(stack);
         }
-        if (level.isClientSide) {
+        if (level.isClientSide && liquid != null) {
+            SpectrometerClient.show(level, liquid);
+        } else if (level.isClientSide) {
             SpectrometerClient.show(player);
         }
         cooldown(player);
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
+    /** Water or lava in front of everything else. A diver looks through the water around the head. */
+    @Nullable
+    private static BlockPos liquidInSight(Level level, Player player) {
+        if (!level.getFluidState(BlockPos.containing(player.getEyePosition())).isEmpty()) {
+            return null;
+        }
+        BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.ANY);
+        return hit.getType() == HitResult.Type.BLOCK && level.getBlockState(hit.getBlockPos()).getBlock() instanceof LiquidBlock ? hit.getBlockPos() : null;
     }
 
     private void cooldown(Player player) {

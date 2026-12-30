@@ -169,6 +169,13 @@ final class DecorTests {
             DecorContent.BUNSEN_BURNER.get().pickupBlock(helper.getLevel(), pos, helper.getBlockState(POS));
             helper.assertBlockProperty(POS, BunsenBurnerBlock.WATERLOGGED, false);
             helper.assertBlockProperty(POS, BunsenBurnerBlock.LIT, true);
+            player.setShiftKeyDown(true);
+            click(helper, player, ItemStack.EMPTY);
+            helper.assertBlockProperty(POS, BunsenBurnerBlock.LIT, false);
+            helper.setBlock(POS.east(), Blocks.STONE);
+            helper.assertBlockProperty(POS, BunsenBurnerBlock.LIT, false);
+            click(helper, player, ItemStack.EMPTY);
+            helper.assertBlockProperty(POS, BunsenBurnerBlock.LIT, true);
             helper.succeed();
         });
     }

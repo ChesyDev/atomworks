@@ -1,5 +1,7 @@
 package com.chesy.atomworks.registry;
 
+import com.chesy.atomworks.content.reaction.Alkali;
+import com.chesy.atomworks.content.reaction.AlkaliBlock;
 import com.chesy.atomworks.Constants;
 import com.chesy.atomworks.element.DataFiles;
 import com.chesy.atomworks.element.Element;
@@ -43,7 +45,7 @@ public final class ModBlocks {
             if (element.hasBlock) {
                 String id = (element.kind == Element.Kind.CRYSTAL ? element.crystalId() : element.id) + "_block";
                 int light = element.radioactivity > 0 ? 4 : 0;
-                RegistryHandler<Block> block = Services.REGISTRY.register(Registries.BLOCK, id, () -> new Block(metal().lightLevel(state -> light)));
+                RegistryHandler<Block> block = Services.REGISTRY.register(Registries.BLOCK, id, () -> storage(element, metal().lightLevel(state -> light)));
                 Tab.ELEMENTS.add(Services.REGISTRY.register(Registries.ITEM, id, () -> new ElementBlockItem(element, block.get(), new Item.Properties())));
             }
         }
@@ -68,6 +70,11 @@ public final class ModBlocks {
                 default -> ore("end_" + id + "_ore", Blocks.END_STONE);
             }
         }
+    }
+
+    private static Block storage(Element element, BlockBehaviour.Properties properties) {
+        Alkali metal = Alkali.of(element);
+        return metal == null ? new Block(properties) : new AlkaliBlock(metal, properties);
     }
 
     private static void ore(String id, Block like) {
