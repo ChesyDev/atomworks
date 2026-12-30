@@ -19,10 +19,11 @@ public final class GasClouds {
     private static final int INTERVAL = 10;
     private static final float MERGE_RANGE = 3;
     private static final float LARGEST = 8000;
-    private static final float SMALLEST = 40;
+    /** A leaking pipe adds only a little at a time, so this has to be small. */
+    private static final float SMALLEST = 10;
     /** Less gas than this only burns. */
     private static final float EXPLOSIVE = 200;
-    private static final float OPEN = 0.85F;
+    private static final float OPEN = 0.9F;
     private static final float CLOSED = 0.985F;
     private static final int WALL_RANGE = 5;
 
