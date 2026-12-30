@@ -119,7 +119,22 @@ def colored(ix, ramp):
     return c
 
 
+# Where the ore still shines through the metal, as x, y and strength.
+URANIUM_SPOTS = ((4, 5, 0.45), (5, 5, 0.3), (5, 6, 0.2), (11, 4, 0.25), (10, 10, 0.45), (11, 10, 0.3), (10, 9, 0.2), (4, 12, 0.25))
+
+
+def uranium_block():
+    """Dark metal with a normal edge. A lit edge like on the other radioactive blocks is too loud on grey."""
+    ramp = block_ramp('uranium', 0.22)
+    canvas = colored(glowing(), ramp)
+    for x, y, strength in URANIUM_SPOTS:
+        canvas.set(x, y, mix_lab(ramp[4], GLOW['uranium'], strength))
+    return canvas
+
+
 def metal_block(id):
+    if id == 'uranium':
+        return uranium_block()
     if METALS[id][2] == 'glow':
         ramp, glow = block_ramp(id, 0.22), GLOW[id]
         return colored(glowing(), ramp[:6] + [mix_lab(ramp[5], glow, 0.55), glow, mix_lab(glow, '#ffffff', 0.45)])
