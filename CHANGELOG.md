@@ -2,6 +2,18 @@
 
 The part below the newest version number is shown on CurseForge.
 
+## 1.1.0
+
+More realistic, thanks to player feedback.
+
+- Sodium, potassium and the other alkali metals react with water. Dropped ones and storage blocks explode, held ones burn your hand, and lithium only fizzes. Items inside of an inventory stay dry
+- Hydrogen, methane and other flammable gases stay in the air for a while and explode when a flame gets near. In a closed room they stay much longer
+- Toxic gases such as chlorine get worse with every breath and can kill. The hazmat suit keeps them out
+- The spectrometer measures water, sea water and lava. Leaves and the Warden have their own results
+- Sneak and click with an empty hand turns the Bunsen burner off and on
+- Uranium metal is dark grey now, enriched uranium stays green
+- New config option `explosions_break_blocks`
+
 ## 1.0.0
 
 First release.

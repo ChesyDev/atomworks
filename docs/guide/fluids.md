@@ -33,10 +33,10 @@ A valve, or a pipe with an open end, lets the fluid out. Everything close to it 
 
 | Hazard | Effect |
 | --- | --- |
-| Toxic | Poison |
+| Toxic | Poison. Every breath makes it worse: first your eyes and head, and after about five full breaths it kills |
 | Corrosive | Damage |
 | Very cold | Slows and freezes you, puts out fires, turns water into ice for a while |
-| Flammable | Burns when a flame is near: fire, lava, torches, lit campfires, candles or Blaze Burners |
+| Flammable | Hangs in the air for a while and explodes when a flame gets near. In a closed room it stays much longer. A flame is a fire, lava, torches, lit campfires, candles, Blaze Burners or somebody who burns |
 | Oxidizer | Keeps burning creatures on fire |
 | Radioactive | Leaves a [contaminated spot](/guide/radiation) for a while |
 
@@ -46,3 +46,12 @@ A valve, or a pipe with an open end, lets the fluid out. Everything close to it 
 - Helium lets you fall slowly.
 
 A full Hazmat Suit keeps out toxic, corrosive and very cold gases. It does not stop fire.
+
+## Metals in water
+
+Lithium, sodium, potassium, rubidium, cesium and francium do not like water.
+
+- Dropped into water they fizz and then explode. Potassium is faster and stronger than sodium, cesium goes off almost at once. Lithium only fizzes until it is gone.
+- Held in the hand while you swim they burn away piece by piece and hurt you. In the rain this is much slower.
+- Their storage blocks go off as soon as water touches a side.
+- Everything inside an inventory, a chest or a machine stays dry.

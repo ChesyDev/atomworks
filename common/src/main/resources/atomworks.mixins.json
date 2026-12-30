@@ -5,7 +5,8 @@
     "compatibilityLevel": "JAVA_21",
     "mixins": [
         "equipment.LivingEntityMixin",
-        "equipment.ServerGamePacketListenerAccessor"
+        "equipment.ServerGamePacketListenerAccessor",
+        "reaction.ItemEntityMixin"
     ],
     "client": [
         "equipment.HumanoidArmorLayerMixin",

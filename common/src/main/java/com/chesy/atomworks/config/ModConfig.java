@@ -21,6 +21,8 @@ public final class ModConfig {
     public static boolean radiation = true;
     /** Meltdowns break blocks and start fires. The game rule mobGriefing has to allow it too. */
     public static boolean meltdownDestroysBlocks = true;
+    /** Explosions of alkali metals and gases break blocks. The game rule mobGriefing has to allow it too. */
+    public static boolean explosionsBreakBlocks = true;
     /** Multiplies every dose that players take. */
     public static float doseFactor = 1;
     /** Client setting. Shows the element symbol in the corner of element items. */
@@ -47,6 +49,7 @@ public final class ModConfig {
             int known = json.size();
             radiation = entry(json, "radiation", new JsonPrimitive(radiation)).getAsBoolean();
             meltdownDestroysBlocks = entry(json, "meltdown_destroys_blocks", new JsonPrimitive(meltdownDestroysBlocks)).getAsBoolean();
+            explosionsBreakBlocks = entry(json, "explosions_break_blocks", new JsonPrimitive(explosionsBreakBlocks)).getAsBoolean();
             doseFactor = Math.max(0, entry(json, "dose_factor", new JsonPrimitive(doseFactor)).getAsFloat());
             symbolsOnItems = entry(json, "symbols_on_items", new JsonPrimitive(symbolsOnItems)).getAsBoolean();
             if (json.size() > known) {

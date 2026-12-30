@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "atomworks:toxic_gas",
     "atomworks:radiation"
   ]
 }

@@ -25,6 +25,15 @@ def effects(g):
 
 def damage(g):
     g.data('damage_type/corrosion', {'message_id': NS + '.corrosion', 'exhaustion': 0.1, 'scaling': 'when_caused_by_living_non_player', 'effects': 'burning'})
+    g.data('damage_type/alkali', {'message_id': NS + '.alkali', 'exhaustion': 0.1, 'scaling': 'when_caused_by_living_non_player', 'effects': 'burning'})
+    g.lang('death.attack.atomworks.alkali', '%1$s took a sodium bath')
+    g.lang('death.attack.atomworks.alkali.player', '%1$s took a sodium bath while fighting %2$s')
+    g.data('damage_type/toxic_gas', {'message_id': NS + '.toxic_gas', 'exhaustion': 0.0, 'scaling': 'never'})
+    g.lang('death.attack.atomworks.toxic_gas', '%1$s breathed in too much toxic gas')
+    g.lang('death.attack.atomworks.toxic_gas.player', '%1$s breathed in too much toxic gas while fighting %2$s')
+    g.tag('damage_type', 'minecraft:bypasses_armor', 'toxic_gas')
+    g.lang('message.atomworks.toxic_gas', 'The gas burns in your lungs. Get out of here!')
+    g.lang('spectrometer.atomworks.seawater', 'Sea Water')
     g.lang('death.attack.atomworks.corrosion', '%1$s was dissolved by acid')
     g.lang('death.attack.atomworks.corrosion.player', '%1$s was dissolved by acid while fighting %2$s')
 
@@ -60,11 +69,11 @@ def tooltip(g, id, summary, *pairs):
 
 def tooltips(g):
     tooltip(g, 'canister', 'Holds _2000 mB_ of any _liquid_ or _gas_. Works with _pipes_, _spouts_, _drains_ and all machines.',
-            ('When used while sneaking', 'Opens the valve and _blows_ the contents out. Be careful with _toxic_ and _flammable_ gases.'),
+            ('When used while sneaking', 'Opens the valve and _blows_ the contents out. _Toxic_ gases get worse with every breath. _Flammable_ ones collect in the air and _explode_ near a flame.'),
             ('When used on a liquid', 'Takes a _source block_ like a bucket.'))
     tooltip(g, 'geiger_counter', '_Clicks_ faster near _radiation_. Works in the hand and in the hotbar.', ('When used', 'Shows the exact _dose_.'))
     tooltip(g, 'spectrometer', 'Finds out which _elements_ something is made of.',
-            ('When used on a block or creature', 'Lists the elements with their _share_ of the mass. _Sneak_ in front of blocks that open a menu.'), ('When used in the air while sneaking', 'Measures _yourself_.'))
+            ('When used on a block, liquid or creature', 'Lists the elements with their _share_ of the mass. _Sneak_ in front of blocks that open a menu.'), ('When used in the air while sneaking', 'Measures _yourself_.'))
     tooltip(g, 'plasma_cutter', 'Cuts _3 by 3_ blocks of stone, ore, metal and soil. Runs on _argon_ or _hydrogen_ and never wears out.',
             ('When sneaking', 'Cuts only _one block_.'), ('When filled with hydrogen', 'Cuts _faster_ but needs a little more gas.'))
     tooltip(g, 'hydrogen_jetpack', 'Burns _hydrogen_ to lift you into the air. Fill it like a canister.',

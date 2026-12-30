@@ -198,4 +198,8 @@ def build(g):
     g.lang('goggles.atomworks.flame_clean', 'Clean flame')
     g.lang('message.atomworks.flame_test', 'Flame test: %s')
     g.lang('message.atomworks.flame_clean', 'Clean flame')
+    g.lang('block.atomworks.bunsen_burner.tooltip.condition3', 'When clicked while sneaking')
+    g.lang('block.atomworks.bunsen_burner.tooltip.behaviour3', 'Turns the gas _off_ and _on_.')
+    g.lang('message.atomworks.burner_closed', 'Gas off')
+    g.lang('message.atomworks.burner_open', 'Gas on')
     g.lang('message.atomworks.burner_off', 'The burner is off')

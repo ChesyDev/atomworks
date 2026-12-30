@@ -1,5 +1,6 @@
 package com.chesy.atomworks;
 
+import com.chesy.atomworks.content.reaction.ReactionContent;
 import com.chesy.atomworks.content.accelerator.AcceleratorContent;
 import com.chesy.atomworks.content.chemistry.ChemistryContent;
 import com.chesy.atomworks.content.decor.DecorContent;
@@ -29,6 +30,7 @@ public final class Atomworks {
         AcceleratorContent.init();
         FusionContent.init();
         EquipmentContent.init();
+        ReactionContent.init();
         DecorContent.init();
         KnowledgeContent.init();
         UpperHalfBlockEntity.register();

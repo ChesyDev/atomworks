@@ -66,7 +66,7 @@ METALS = {
     'actinium': ('#dfe9ff', '#3b55c8', 'glow'),
     'thorium': ('#6d9078', '#1c3a2e', 'glow'),
     'protactinium': ('#ccb67c', '#5c4824', 'glow'),
-    'uranium': ('#76c44c', '#1f5020', 'glow'),
+    'uranium': ('#636a64', '#20251f', 'glow'),
     'neptunium': ('#5a9cdc', '#1a3a72', 'glow'),
     'plutonium': ('#e55e46', '#55142a', 'glow'),
     'americium': ('#ea8ca2', '#7c2648', 'glow'),

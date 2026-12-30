@@ -27,6 +27,7 @@ public final class Compositions {
     private static final String DEEP_ROCK = "58 SiO2, 16 Al2O3, 9 FeO, 7 MgO, 6 CaO, 3 Na2O, 1 TiO2";
     private static final String WOOD = "95 C6H10O5, 4 H2O, 1 CaCO3";
     private static final String PLANT = "75 H2O, 22 C6H10O5, 2 C5H9NO, 1 K2O";
+    private static final String LEAF = "60 H2O, 32 C6H10O5, 4 C5H9NO, 1.5 K2O, 1.5 CaO, 0.5 MgO, 0.3 P2O5, 0.2 S";
     private static final String SOIL = "50 SiO2, 15 Al2O3, 12 H2O, 10 C6H10O5, 6 Fe2O3, 4 CaO, 2 K2O, 1 P2O5";
     private static final String FLESH = "65 O, 18.5 C, 9.5 H, 3.2 N, 1.5 Ca, 1 P, 0.4 K, 0.3 S, 0.2 Na, 0.2 Cl, 0.1 Mg";
     private static final String BONE = "70 Ca5(PO4)3OH, 20 C5H9NO, 10 H2O";
@@ -68,6 +69,7 @@ public final class Compositions {
         block("55 P2O5, 30 SrAl2O4, 15 SiO2", "glowstone", "shroomlight", "froglight", "sea_lantern");
         block("92 H2O, 7 C6H12O6, 1 C5H9NO", "melon", "pumpkin", "jack_o_lantern", "cactus", "slime", "honey");
         block(PLANT, "moss");
+        block(LEAF, "leaves", "azalea", "vine");
         block(SOIL, "dirt", "mud", "farmland", "podzol", "mycelium", "grass_block");
         block("60 Cu, 40 CuCO3", "exposed_", "weathered_", "oxidized_");
         block("Fe", "iron_", "heavy_weighted", "chain", "cauldron", "hopper", "anvil", "rail");
@@ -95,6 +97,7 @@ public final class Compositions {
 
         entity(FLESH, "player", "villager", "wandering_trader", "witch", "pillager", "vindicator", "evoker", "illusioner", "piglin", "piglin_brute");
         entity("55 O, 21 C, 8 H, 5 N, 6 Ca, 3 P, 1 S, 1 Fe", "zombie", "husk", "drowned", "zombie_villager", "zombified_piglin", "zoglin", "giant", "phantom");
+        entity("35 Ca5(PO4)3OH, 30 H2O, 20 C5H9NO, 10 Fe3O4, 5 C", "warden");
         entity(BONE, "skeleton", "stray", "bogged", "skeleton_horse");
         entity("60 Ca5(PO4)3OH, 30 C, 10 S", "wither_skeleton", "wither");
         entity("80 Fe, 12 C, 8 O", "iron_golem");
@@ -167,6 +170,10 @@ public final class Compositions {
             }
         }
         return parsed(guess(state));
+    }
+
+    public static Composition seawater() {
+        return parsed("96.5 H2O, 2.8 NaCl, 0.5 MgCl2, 0.1 CaSO4, 0.1 KCl");
     }
 
     private static Composition ore(String id, Composition mineral, double percent) {

@@ -1,5 +1,9 @@
 package com.chesy.atomworks.content.equipment;
 
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.Level;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.core.BlockPos;
 import com.chesy.atomworks.element.Element;
 import com.chesy.atomworks.event.ClientEvents;
 import net.minecraft.client.DeltaTracker;
@@ -40,7 +44,12 @@ public final class SpectrometerClient {
         ClientEvents.HUD.add(SpectrometerClient::renderHud);
     }
 
-    static void show(BlockState state) {
+    static void show(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (state.is(Blocks.WATER) && level.getBiome(pos).is(BiomeTags.IS_OCEAN)) {
+            show(Component.translatable("spectrometer.atomworks.seawater"), Compositions.seawater());
+            return;
+        }
         show(state.getBlock().getName(), Compositions.of(state));
     }
 

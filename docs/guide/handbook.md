@@ -27,10 +27,10 @@ Hang up all 118 in the shape of the periodic table and see what happens. The two
 
 <RecipeCard id="crafting/bunsen_burner" />
 
-Hold a sample into the flame and it takes the colour of the element. The sample is not used up. An empty hand cleans the flame, redstone or water turns it off.
+Hold a sample into the flame and it takes the colour of the element. The sample is not used up. An empty hand cleans the flame, redstone or water turns it off. Sneak and click with an empty hand to turn the gas off and on yourself.
 
 ## Spectrometer
 
 <RecipeCard id="crafting/spectrometer" />
 
-Use it on a block or a creature to see which elements it is made of, and how much of each. Sneak in front of blocks that open a menu. Sneak and use it in the air to measure yourself.
+Use it on a block, water, lava or a creature to see which elements it is made of, and how much of each. Sneak in front of blocks that open a menu. Sneak and use it in the air to measure yourself.

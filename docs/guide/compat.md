@@ -30,5 +30,6 @@ The settings are in `config/atomworks.json`. The game reads them when it starts.
 | --- | --- | --- |
 | `radiation` | `true` | Radiation makes players sick. The dose is still measured when this is off |
 | `meltdown_destroys_blocks` | `true` | Meltdowns break blocks and start fires. The game rule `mobGriefing` has to allow it too |
+| `explosions_break_blocks` | `true` | Explosions of alkali metals and gases break blocks. The game rule `mobGriefing` has to allow it too |
 | `dose_factor` | `1` | Multiplies every dose that players take |
 | `symbols_on_items` | `true` | Shows the element symbol in the corner of element items. This one is for each player |
