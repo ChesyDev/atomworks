@@ -121,6 +121,10 @@ public class Remote implements Runnable, CommandSource {
                 Thread.sleep(hold);
                 game.submit(() -> game.keyboardHandler.keyPress(game.getWindow().getWindow(), key, 0, 0, 0)).get();
             }
+            case "press", "release" -> {
+                int key = InputConstants.getKey("key.keyboard." + params.get("key").getAsString()).getValue();
+                game.submit(() -> game.keyboardHandler.keyPress(game.getWindow().getWindow(), key, 0, method.equals("press") ? 1 : 0, 0)).get();
+            }
             case "type" -> {
                 Method typed = KeyboardHandler.class.getDeclaredMethod("charTyped", long.class, int.class, int.class);
                 typed.setAccessible(true);
