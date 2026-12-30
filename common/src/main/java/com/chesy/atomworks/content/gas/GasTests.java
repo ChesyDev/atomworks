@@ -1,5 +1,7 @@
 package com.chesy.atomworks.content.gas;
 
+import com.chesy.atomworks.content.reaction.GasClouds;
+import net.minecraft.world.phys.Vec3;
 import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.gametest.MachineTests;
 import com.chesy.atomworks.gametest.ModGameTests;
@@ -84,6 +86,19 @@ final class GasTests {
         openPipe("cold", "liquid_nitrogen", pig -> pig.getTicksFrozen() > 0 && pig.hasEffect(MobEffects.MOVEMENT_SLOWDOWN));
         openPipe("helium", "helium", pig -> pig.hasEffect(MobEffects.SLOW_FALLING));
         openPipe("choke", "argon", pig -> pig.getAirSupply() < pig.getMaxAirSupply());
+        ModGameTests.add("pipe_blast", 300, helper -> {
+            Pig pig = vent(helper, "hydrogen");
+            Vec3 above = helper.absoluteVec(Vec3.atCenterOf(PIG).add(0, 1, 0));
+            // The pig bumps into the wall of the pit when it spawns.
+            helper.runAfterDelay(20, () -> pig.setHealth(pig.getMaxHealth()));
+            helper.runAfterDelay(140, () -> {
+                float amount = GasClouds.amountAt(helper.getLevel(), above);
+                helper.assertTrue(amount > 200, "Only " + amount + " mB of the leak stayed in the air");
+                helper.assertTrue(pig.getHealth() == pig.getMaxHealth(), "Hydrogen hurts without a flame");
+                helper.setBlock(PIG.east(), Blocks.CAMPFIRE);
+                helper.succeedWhen(() -> helper.assertTrue(pig.getHealth() < pig.getMaxHealth() - 3, "The leak did not explode"));
+            });
+        });
         ModGameTests.add("pipe_fire", 200, helper -> {
             Pig pig = vent(helper, "methane");
             helper.runAfterDelay(80, () -> {

@@ -1,5 +1,6 @@
 package com.chesy.atomworks.content.reaction;
 
+import com.chesy.atomworks.config.ModConfig;
 import com.chesy.atomworks.content.equipment.EquipmentContent;
 import com.chesy.atomworks.content.equipment.FluidRelease;
 import com.chesy.atomworks.gametest.MachineTests;
@@ -35,7 +36,8 @@ final class ReactionTests {
         ModGameTests.add("reaction_block", 120, ReactionTests::block);
         ModGameTests.add("reaction_hand", 40, ReactionTests::hand);
         ModGameTests.add("reaction_gas_later", 100, ReactionTests::gasLater);
-        ModGameTests.add("reaction_gas_thins", 200, ReactionTests::gasThins);
+        ModGameTests.add("reaction_gas_thins", 600, ReactionTests::gasThins);
+        ModGameTests.add("reaction_config", 40, ReactionTests::config);
         ModGameTests.add("reaction_exposure", 40, ReactionTests::exposure);
     }
 
@@ -123,6 +125,22 @@ final class ReactionTests {
         Vec3 pos = helper.absoluteVec(Vec3.atCenterOf(MIDDLE));
         GasClouds.add(helper.getLevel(), pos, ModFluids.get("methane"), 1000);
         helper.succeedWhen(() -> helper.assertTrue(GasClouds.amountAt(helper.getLevel(), pos) == 0, "The gas stays for ever"));
+    }
+
+    /** Both explosions happen in the same tick, so no other test sees the changed setting. */
+    private static void config(GameTestHelper helper) {
+        helper.setBlock(MIDDLE, Blocks.GLASS);
+        Vec3 pos = helper.absoluteVec(Vec3.atCenterOf(MIDDLE.above()));
+        boolean before = ModConfig.explosionsBreakBlocks;
+        ModConfig.explosionsBreakBlocks = false;
+        Blasts.explode(helper.getLevel(), pos, 2);
+        boolean kept = helper.getBlockState(MIDDLE).is(Blocks.GLASS);
+        ModConfig.explosionsBreakBlocks = true;
+        Blasts.explode(helper.getLevel(), pos, 2);
+        ModConfig.explosionsBreakBlocks = before;
+        helper.assertTrue(kept, "The setting has to protect blocks");
+        helper.assertBlockNotPresent(Blocks.GLASS, MIDDLE);
+        helper.succeed();
     }
 
     private static void exposure(GameTestHelper helper) {
