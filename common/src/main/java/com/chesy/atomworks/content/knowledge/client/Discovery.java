@@ -18,11 +18,11 @@ import java.util.List;
 public final class Discovery {
     /** More elements than this in one go only get one common message. */
     private static final int SINGLE_TOASTS = 3;
+    private static final int INTERVAL = 5;
     private static final BitSet FOUND = new BitSet();
     @Nullable
     private static ClientAdvancements source;
-    @Nullable
-    private static AdvancementProgress seen;
+    private static boolean loaded;
 
     private Discovery() {
     }
@@ -40,19 +40,20 @@ public final class Discovery {
         ClientAdvancements advancements = connection == null ? null : connection.getAdvancements();
         if (advancements != source) {
             source = advancements;
-            seen = null;
+            loaded = false;
             FOUND.clear();
         }
-        if (advancements == null) {
+        if (advancements == null || minecraft.level == null || minecraft.level.getGameTime() % INTERVAL != 0) {
             return;
         }
         AdvancementHolder table = advancements.get(Discoveries.TABLE);
         AdvancementProgress progress = table == null ? null : ((ClientAdvancementsAccessor) advancements).atomworks$progress().get(table);
-        if (progress == null || progress == seen) {
+        if (progress == null) {
             return;
         }
-        boolean first = seen == null;
-        seen = progress;
+        // In singleplayer the object can be the one of the server, which changes without a new packet. So the content is compared.
+        boolean first = !loaded;
+        loaded = true;
         List<Element> added = new ArrayList<>();
         for (Element element : Element.ALL) {
             boolean found = Discoveries.has(progress, element);
