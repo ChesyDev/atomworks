@@ -6,6 +6,7 @@ import com.chesy.atomworks.platform.ForgeRegistryHelper;
 import com.chesy.atomworks.platform.ForgeStorageHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.RegisterGameTestsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -39,6 +40,7 @@ public class AtomworksForge {
                 CommonEvents.fire(CommonEvents.SERVER_TICK, event.getServer());
             }
         });
+        MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> CommonEvents.fire(CommonEvents.COMMANDS, event.getDispatcher()));
         MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> CommonEvents.fire(CommonEvents.SERVER_STOPPED, event.getServer()));
         ForgeStorageHelper.attach();
         if (FMLEnvironment.dist.isClient()) {

@@ -9,6 +9,7 @@
         "equipment.ItemStackMixin",
         "equipment.LivingEntityMixin",
         "equipment.ServerGamePacketListenerAccessor",
+        "nuclear.LootContainerAccessor",
         "reaction.ItemEntityMixin"
     ],
     "client": [

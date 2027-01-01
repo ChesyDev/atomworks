@@ -2,6 +2,12 @@
 
 The part below the newest version number is shown on CurseForge.
 
+## 1.2.0
+
+- The Atmospheric Intake pushes gas through short pipes on its own. It reaches 2 to 10 pipes, more speed means further. Longer pipes still need a pump
+- Radioactive items in chests, barrels, hoppers and item vaults radiate now. Check your storage room! Lead blocks around it protect you
+- New command for admins: `/atomworks gas show`, `list` and `clear` to see and remove flammable gas in the air
+
 ## 1.1.1
 
 - Flammable gas that leaks is visible now. It fills the air as a cloud in its own color, and more gas looks thicker

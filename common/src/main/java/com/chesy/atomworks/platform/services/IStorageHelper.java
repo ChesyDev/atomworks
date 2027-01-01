@@ -2,16 +2,19 @@ package com.chesy.atomworks.platform.services;
 
 import com.chesy.atomworks.machine.UpperHalfBlockEntity;
 import com.chesy.atomworks.storage.MachineStorage;
+import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.Fluid;
 
+import java.util.List;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
@@ -39,6 +42,9 @@ public interface IStorageHelper {
 
     /** Fills or empties the held item at a block. Returns true if something moved. */
     boolean useFluidContainer(Level level, BlockPos pos, Player player, InteractionHand hand, Direction side);
+
+    /** Items in one block of an item vault of Create. */
+    List<ItemStack> vaultItems(ItemVaultBlockEntity vault);
 
     /** True if the held item can hold fluids. */
     boolean isFluidContainer(Player player, InteractionHand hand);

@@ -41,6 +41,7 @@ final class ReactionTests {
         ModGameTests.add("reaction_gas_later", 100, ReactionTests::gasLater);
         ModGameTests.add("reaction_gas_thins", 600, ReactionTests::gasThins);
         ModGameTests.add("reaction_gas_measured", 40, ReactionTests::gasMeasured);
+        ModGameTests.add("reaction_gas_command", 40, ReactionTests::gasCommand);
         ModGameTests.add("reaction_config", 40, ReactionTests::config);
         ModGameTests.add("reaction_exposure", 40, ReactionTests::exposure);
     }
@@ -140,6 +141,19 @@ final class ReactionTests {
         Component gas = GasClouds.measure(helper.getLevel(), pos);
         helper.assertTrue(hasKey(gas, "spectrometer.atomworks.air.explosive"), "This much gas explodes");
         helper.assertTrue(((TranslatableContents) gas.getContents()).getArgs()[0].equals(Services.FLUIDS.name(ModFluids.get("methane"))), "The bigger part gives the name");
+        helper.succeed();
+    }
+
+    /** Only looks at its own cloud, other tests have gas in the air too. */
+    private static void gasCommand(GameTestHelper helper) {
+        Vec3 pos = helper.absoluteVec(Vec3.atCenterOf(MIDDLE));
+        GasClouds.add(helper.getLevel(), pos, ModFluids.get("hydrogen"), 1000);
+        GasClouds.View cloud = GasClouds.all(helper.getLevel()).stream().filter(view -> view.pos().closerThan(pos, 1)).findFirst().orElse(null);
+        helper.assertTrue(cloud != null && cloud.explosive() && cloud.amount() >= 900, "The list does not have the cloud");
+        var server = helper.getLevel().getServer();
+        var root = server.getCommands().getDispatcher().getRoot().getChild("atomworks");
+        helper.assertTrue(root != null && root.getChild("gas") != null && root.getChild("gas").getChildren().size() == 3, "The command is missing");
+        helper.assertTrue(!root.canUse(server.createCommandSourceStack().withPermission(0)), "Players without rights can use it");
         helper.succeed();
     }
 
