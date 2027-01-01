@@ -173,7 +173,7 @@ public final class Compositions {
     }
 
     public static Composition seawater() {
-        return parsed("96.5 H2O, 2.8 NaCl, 0.5 MgCl2, 0.1 CaSO4, 0.1 KCl");
+        return parsed("96.5 H2O, 2.72 NaCl, 0.38 MgCl2, 0.17 MgSO4, 0.13 CaSO4, 0.09 K2SO4");
     }
 
     private static Composition ore(String id, Composition mineral, double percent) {

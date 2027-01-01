@@ -113,7 +113,7 @@ public final class SpectrometerClient {
         int length = Math.max(1, Math.round(BAR * share.percent() / 100 * grow));
         graphics.fill(left, y + 2, left + length, y + 8, alpha(color, fade));
         graphics.fill(left, y + 2, left + length, y + 3, alpha(0xFFFFFF, fade * 0.35F));
-        String text = String.format(Locale.ROOT, share.percent() < 9.95F ? "%.1f%%" : "%.0f%%", share.percent());
+        String text = String.format(Locale.ROOT, share.percent() < 0.995F ? "%.2f%%" : share.percent() < 9.95F ? "%.1f%%" : "%.0f%%", share.percent());
         graphics.drawString(font, text, x + WIDTH - font.width(text), y + 1, alpha | 0xC8D2DA);
     }
 

@@ -36,7 +36,7 @@ A valve, or a pipe with an open end, lets the fluid out. Everything close to it 
 | Toxic | Poison. Every breath makes it worse: first your eyes and head, and after about five full breaths it kills |
 | Corrosive | Damage |
 | Very cold | Slows and freezes you, puts out fires, turns water into ice for a while |
-| Flammable | Hangs in the air for a while and explodes when a flame gets near. In a closed room it stays much longer. A flame is a fire, lava, torches, lit campfires, candles, Blaze Burners or somebody who burns |
+| Flammable | Hangs in the air as a visible cloud for a while and explodes when a flame gets near. In a closed room it stays much longer. A flame is a fire, lava, torches, lit campfires, candles, Blaze Burners or somebody who burns |
 | Oxidizer | Keeps burning creatures on fire |
 | Radioactive | Leaves a [contaminated spot](/guide/radiation) for a while |
 
@@ -44,6 +44,7 @@ A valve, or a pipe with an open end, lets the fluid out. Everything close to it 
 - Most other gases push the air away and make you run out of breath.
 - Harmless gases without oxygen, such as nitrogen and argon, put out fires.
 - Helium lets you fall slowly.
+- Use a [Spectrometer](/guide/handbook#spectrometer) inside a cloud of flammable gas to see which gas it is, how much is left and if it can explode.
 
 A full Hazmat Suit keeps out toxic, corrosive and very cold gases. It does not stop fire.
 

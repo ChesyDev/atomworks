@@ -33,4 +33,4 @@ Hold a sample into the flame and it takes the colour of the element. The sample 
 
 <RecipeCard id="crafting/spectrometer" />
 
-Use it on a block, water, lava or a creature to see which elements it is made of, and how much of each. Sneak in front of blocks that open a menu. Sneak and use it in the air to measure yourself.
+Use it on a block, water, lava or a creature to see which elements it is made of, and how much of each. Sneak in front of blocks that open a menu. Sneak and use it in the air to measure yourself. Inside a cloud of flammable gas it also shows the gas, the amount and if it can explode.

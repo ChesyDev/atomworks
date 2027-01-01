@@ -8,8 +8,11 @@ import com.chesy.atomworks.gametest.ModGameTests;
 import com.chesy.atomworks.registry.ModBlocks;
 import com.chesy.atomworks.registry.ModFluids;
 import com.chesy.atomworks.registry.ModItems;
+import com.chesy.atomworks.platform.Services;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
@@ -37,6 +40,7 @@ final class ReactionTests {
         ModGameTests.add("reaction_hand", 40, ReactionTests::hand);
         ModGameTests.add("reaction_gas_later", 100, ReactionTests::gasLater);
         ModGameTests.add("reaction_gas_thins", 600, ReactionTests::gasThins);
+        ModGameTests.add("reaction_gas_measured", 40, ReactionTests::gasMeasured);
         ModGameTests.add("reaction_config", 40, ReactionTests::config);
         ModGameTests.add("reaction_exposure", 40, ReactionTests::exposure);
     }
@@ -125,6 +129,22 @@ final class ReactionTests {
         Vec3 pos = helper.absoluteVec(Vec3.atCenterOf(MIDDLE));
         GasClouds.add(helper.getLevel(), pos, ModFluids.get("methane"), 1000);
         helper.succeedWhen(() -> helper.assertTrue(GasClouds.amountAt(helper.getLevel(), pos) == 0, "The gas stays for ever"));
+    }
+
+    private static void gasMeasured(GameTestHelper helper) {
+        Vec3 pos = helper.absoluteVec(Vec3.atCenterOf(MIDDLE));
+        helper.assertTrue(GasClouds.measure(helper.getLevel(), pos) == null, "The air should be clean");
+        GasClouds.add(helper.getLevel(), pos, ModFluids.get("hydrogen"), 100);
+        helper.assertTrue(hasKey(GasClouds.measure(helper.getLevel(), pos), "spectrometer.atomworks.air.flammable"), "A little gas only burns");
+        GasClouds.add(helper.getLevel(), pos, ModFluids.get("methane"), 1000);
+        Component gas = GasClouds.measure(helper.getLevel(), pos);
+        helper.assertTrue(hasKey(gas, "spectrometer.atomworks.air.explosive"), "This much gas explodes");
+        helper.assertTrue(((TranslatableContents) gas.getContents()).getArgs()[0].equals(Services.FLUIDS.name(ModFluids.get("methane"))), "The bigger part gives the name");
+        helper.succeed();
+    }
+
+    private static boolean hasKey(Component text, String key) {
+        return text != null && text.getContents() instanceof TranslatableContents contents && contents.getKey().equals(key);
     }
 
     /** Both explosions happen in the same tick, so no other test sees the changed setting. */
