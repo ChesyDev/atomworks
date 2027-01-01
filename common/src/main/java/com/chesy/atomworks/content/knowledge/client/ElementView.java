@@ -3,6 +3,7 @@ package com.chesy.atomworks.content.knowledge.client;
 import com.chesy.atomworks.content.knowledge.ElectronShells;
 import com.chesy.atomworks.content.knowledge.PeriodicTable;
 import com.chesy.atomworks.element.Element;
+import com.chesy.atomworks.fluid.FluidDefinition;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 
@@ -177,6 +178,10 @@ final class ElementView {
             case UNKNOWN -> HandbookSprites.ICON_UNKNOWN;
         };
         fact(canvas, x, rowY, width, state, "handbook.atomworks.state", element.state.displayName().getString());
+        String danger = danger();
+        if (danger != null) {
+            hits.add(x, rowY - 2, width, 11, null, () -> List.of(Component.translatable(danger)));
+        }
         rowY += step;
         boolean hovered = hits.add(x - 2, rowY - 2, width + 4, step * 2, button -> celsius = !celsius, () -> List.of(Component.translatable("handbook.atomworks.unit")));
         if (hovered) {
@@ -197,6 +202,23 @@ final class ElementView {
         for (int i = 0; i < lines.size() && factTop + (i + 1) * 10 <= factBottom; i++) {
             canvas.text(GuiCanvas.Face.NORMAL, lines.get(i), x, factTop + i * 10, Colors.SOFT);
         }
+        int dangerTop = factTop + lines.size() * 10 + 4;
+        List<String> warning = danger == null ? List.of() : canvas.wrap(I18n.get(danger), width);
+        if (dangerTop + warning.size() * 10 <= factBottom) {
+            for (int i = 0; i < warning.size(); i++) {
+                canvas.text(GuiCanvas.Face.NORMAL, warning.get(i), x, dangerTop + i * 10, Colors.BRASS);
+            }
+        }
+    }
+
+    /** What the pure element does when it leaks, null when it is harmless. */
+    private String danger() {
+        for (FluidDefinition fluid : FluidDefinition.ALL) {
+            if (fluid.id().equals(element.id)) {
+                return fluid.flammable() ? "handbook.atomworks.danger.flammable" : fluid.toxic() ? "handbook.atomworks.danger.toxic" : null;
+            }
+        }
+        return null;
     }
 
     private void fact(GuiCanvas canvas, int x, int y, int width, Sprite icon, String label, String value) {

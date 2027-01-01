@@ -192,6 +192,7 @@ final class EquipmentTests {
         helper.assertTrue(Math.abs(water.shares().get(0).percent() - 88.8F) < 0.2F, "Water has to be 88.8 percent oxygen");
         helper.assertTrue(Formula.pretty("H2SO4").equals("H\u2082SO\u2084") && Formula.pretty("235UF6").equals("\u00b2\u00b3\u2075UF\u2086"), "Wrong small digits");
         helper.assertTrue(Compositions.seawater().shares().stream().anyMatch(share -> share.element().id.equals("chlorine")), "Sea water has no salt");
+        helper.assertTrue(Compositions.seawater().shares().stream().anyMatch(share -> share.element().id.equals("sulfur") && share.percent() > 0.08F), "Sea water has too little sulfur");
         Composition warden = Compositions.of(EntityType.WARDEN.create(helper.getLevel()));
         Composition pig = Compositions.of(EntityType.PIG.create(helper.getLevel()));
         helper.assertTrue(calcium(warden) > 5 * calcium(pig), "A warden needs strong bones");

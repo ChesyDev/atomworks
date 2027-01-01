@@ -11,6 +11,8 @@ LABELS = {
     'back': 'Back to the table', 'close': 'Close', 'previous': 'Previous element', 'next': 'Next element', 'turn': 'Scroll or use the arrow keys to turn pages',
     'mass': 'Mass', 'state': 'State', 'melting': 'Melts at', 'boiling': 'Boils at', 'half_life': 'Half life', 'stable': 'Stable', 'radiation': 'Radiation',
     'unit': 'Click to switch between Celsius and Kelvin', 'shells': 'Electrons per shell: %s', 'period': 'Period %s', 'group_period': 'Group %s, Period %s',
+    'danger.flammable': 'Leaks hang in the air as a cloud and explode near a flame. They stay longer in closed rooms.',
+    'danger.toxic': 'Every breath of it makes you sicker. Wear a full hazmat suit.',
     'radiation.0': 'Not radioactive', 'radiation.1': 'Weak radiation, safe for a while', 'radiation.2': 'Radioactive, do not carry it for long',
     'radiation.3': 'Strong radiation, wear a suit', 'radiation.4': 'Deadly radiation, wear a full suit',
     'forms': 'Samples', 'sources': 'Where to get it', 'uses': 'Used for',

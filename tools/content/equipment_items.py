@@ -34,8 +34,8 @@ def damage(g):
     g.tag('damage_type', 'minecraft:bypasses_armor', 'toxic_gas')
     g.lang('message.atomworks.toxic_gas', 'The gas burns in your lungs. Get out of here!')
     g.lang('spectrometer.atomworks.seawater', 'Sea Water')
-    g.lang('spectrometer.atomworks.air.explosive', '%s in the air: %s mB. Can explode!')
-    g.lang('spectrometer.atomworks.air.flammable', '%s in the air: %s mB. Burns near a flame')
+    g.lang('spectrometer.atomworks.air.explosive', '%s: %s mB, can explode!')
+    g.lang('spectrometer.atomworks.air.flammable', '%s: %s mB, can burn')
     g.lang('death.attack.atomworks.corrosion', '%1$s was dissolved by acid')
     g.lang('death.attack.atomworks.corrosion.player', '%1$s was dissolved by acid while fighting %2$s')
 
@@ -73,7 +73,7 @@ def tooltips(g):
             ('When used on a liquid', 'Takes a _source block_ like a bucket.'))
     tooltip(g, 'geiger_counter', '_Clicks_ faster near _radiation_. Works in the hand and in the hotbar.', ('When used', 'Shows the exact _dose_.'))
     tooltip(g, 'spectrometer', 'Finds out which _elements_ something is made of.',
-            ('When used on a block, liquid or creature', 'Lists the elements with their _share_ of the mass. _Sneak_ in front of blocks that open a menu.'), ('When used in the air while sneaking', 'Measures _yourself_.'))
+            ('When used on a block, liquid or creature', 'Lists the elements with their _share_ of the mass. Inside a cloud of _flammable gas_ it also measures the gas. _Sneak_ in front of blocks that open a menu.'), ('When used in the air while sneaking', 'Measures _yourself_.'))
     tooltip(g, 'plasma_cutter', 'Cuts _3 by 3_ blocks of stone, ore, metal and soil. Runs on _argon_ or _hydrogen_ and never wears out.',
             ('When sneaking', 'Cuts only _one block_.'), ('When filled with hydrogen', 'Cuts _faster_ but needs a little more gas.'))
     tooltip(g, 'hydrogen_jetpack', 'Burns _hydrogen_ to lift you into the air. Fill it like a canister.',

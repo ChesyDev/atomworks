@@ -2,6 +2,13 @@
 
 The part below the newest version number is shown on CurseForge.
 
+## 1.1.1
+
+- Flammable gas that leaks is visible now. It fills the air as a cloud in its own color, and more gas looks thicker
+- Use the spectrometer inside a gas cloud to see which gas it is, how much there is and if it can explode
+- The handbook warns about elements that are dangerous when they leak
+- The spectrometer shows two decimals for values below 1%, and sea water has the right amount of sulfur
+
 ## 1.1.0
 
 More realistic, thanks to player feedback.

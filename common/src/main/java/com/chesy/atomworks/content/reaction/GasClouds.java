@@ -42,7 +42,7 @@ public final class GasClouds {
     private static final class Cloud {
         private Vec3 pos;
         private float amount;
-        private final Fluid fluid;
+        private Fluid fluid;
         private boolean lit;
 
         private Cloud(Vec3 pos, Fluid fluid) {
@@ -76,6 +76,9 @@ public final class GasClouds {
         if (cloud == null) {
             cloud = new Cloud(pos, fluid);
             clouds.add(cloud);
+        }
+        if (amount > cloud.amount) {
+            cloud.fluid = fluid;
         }
         cloud.pos = cloud.pos.lerp(pos, amount / (cloud.amount + amount));
         cloud.amount = Math.min(LARGEST, cloud.amount + amount);
