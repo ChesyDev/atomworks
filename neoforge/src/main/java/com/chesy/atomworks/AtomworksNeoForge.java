@@ -11,6 +11,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -37,6 +38,7 @@ public class AtomworksNeoForge {
             }
         });
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> CommonEvents.fire(CommonEvents.SERVER_TICK, event.getServer()));
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> CommonEvents.fire(CommonEvents.COMMANDS, event.getDispatcher()));
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> CommonEvents.fire(CommonEvents.SERVER_STOPPED, event.getServer()));
         if (dist.isClient()) {
             AtomworksNeoForgeClient.init(modBus);

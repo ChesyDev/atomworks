@@ -6,6 +6,11 @@ import com.chesy.atomworks.fluid.ChemicalFluid;
 import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.fluid.FluidDefinition;
 import com.chesy.atomworks.registry.ModComponents;
+import com.chesy.atomworks.platform.Services;
+import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
+import net.minecraft.world.Container;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.component.DataComponents;
@@ -43,6 +48,7 @@ final class RadiationSources {
     private static final int BLOCK_RANGE = 5;
     private static final int DROP_RANGE = 4;
     private static final int EMITTER_LIFETIME = 40;
+    private static final int CONTAINER_INTERVAL = 60;
     private static final float SHIELD = 0.2f;
     /** Dose of one ingot by the radioactivity of its element. */
     private static final float[] INGOT = {0, 0.01f, 0.04f, 0.15f, 0.6f};
@@ -59,6 +65,12 @@ final class RadiationSources {
     private record Emitter(float strength, long time) {
     }
 
+    /** Opening every slot of a big storage room each second would be slow. */
+    private record Measured(float strength, long time) {
+    }
+
+    private static final Map<BlockEntity, Measured> CONTAINERS = new WeakHashMap<>();
+
     private RadiationSources() {
     }
 
@@ -66,6 +78,7 @@ final class RadiationSources {
         ITEMS.clear();
         BLOCKS.clear();
         EMITTERS.clear();
+        CONTAINERS.clear();
     }
 
     static void emit(ServerLevel level, BlockPos pos, float strength) {
@@ -129,6 +142,7 @@ final class RadiationSources {
             dose += ofStack(drop.getItem()) * falloff(drop.position().distanceToSqr(body));
         }
         dose += blocks(level, player, body);
+        dose += containers(level, player, body);
         dose += emitters(level, body);
         return dose + RadiationData.of(level).strengthAt(level, body);
     }
@@ -173,6 +187,58 @@ final class RadiationSources {
                         }
                     }
                 }
+            }
+        }
+        return dose;
+    }
+
+    /** Chests, barrels, hoppers and vaults do not stop radiation. */
+    private static float containers(ServerLevel level, ServerPlayer player, Vec3 body) {
+        BlockPos center = player.blockPosition();
+        float dose = 0;
+        for (int chunkX = SectionPos.blockToSectionCoord(center.getX() - BLOCK_RANGE); chunkX <= SectionPos.blockToSectionCoord(center.getX() + BLOCK_RANGE); chunkX++) {
+            for (int chunkZ = SectionPos.blockToSectionCoord(center.getZ() - BLOCK_RANGE); chunkZ <= SectionPos.blockToSectionCoord(center.getZ() + BLOCK_RANGE); chunkZ++) {
+                LevelChunk chunk = level.getChunkSource().getChunkNow(chunkX, chunkZ);
+                if (chunk == null) {
+                    continue;
+                }
+                for (BlockEntity entity : chunk.getBlockEntities().values()) {
+                    BlockPos pos = entity.getBlockPos();
+                    if (Math.abs(pos.getX() - center.getX()) <= BLOCK_RANGE && Math.abs(pos.getY() - center.getY()) <= BLOCK_RANGE && Math.abs(pos.getZ() - center.getZ()) <= BLOCK_RANGE) {
+                        float strength = ofContainer(entity, level.getGameTime());
+                        if (strength > 0) {
+                            dose += reaching(level, pos, strength, body);
+                        }
+                    }
+                }
+            }
+        }
+        return dose;
+    }
+
+    private static float ofContainer(BlockEntity entity, long time) {
+        Measured before = CONTAINERS.get(entity);
+        if (before != null && time - before.time < CONTAINER_INTERVAL) {
+            return before.strength;
+        }
+        float strength = contents(entity);
+        CONTAINERS.put(entity, new Measured(strength, time));
+        return strength;
+    }
+
+    /** Looking into an unopened treasure chest would roll its loot, so those are left alone. */
+    static float contents(BlockEntity entity) {
+        if (entity instanceof RandomizableContainerBlockEntity random && random.getLootTable() != null) {
+            return 0;
+        }
+        float dose = 0;
+        if (entity instanceof Container container) {
+            for (int slot = 0; slot < container.getContainerSize(); slot++) {
+                dose += ofStack(container.getItem(slot));
+            }
+        } else if (entity instanceof ItemVaultBlockEntity vault) {
+            for (ItemStack stack : Services.STORAGE.vaultItems(vault)) {
+                dose += ofStack(stack);
             }
         }
         return dose;

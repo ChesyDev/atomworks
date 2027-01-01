@@ -1,5 +1,7 @@
 package com.chesy.atomworks.platform;
 
+import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
+import net.minecraft.world.item.ItemStack;
 import com.chesy.atomworks.machine.UpperHalfBlockEntity;
 import com.chesy.atomworks.platform.services.IStorageHelper;
 import com.chesy.atomworks.platform.storage.ContainerStorage;
@@ -24,6 +26,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.Fluid;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -61,6 +64,16 @@ public class FabricStorageHelper implements IStorageHelper {
             FluidStorageUtil.interactWithFluidStorage(storage, player, hand);
         }
         return true;
+    }
+
+    @Override
+    public List<ItemStack> vaultItems(ItemVaultBlockEntity vault) {
+        List<ItemStack> items = new ArrayList<>();
+        var inventory = vault.getInventoryOfBlock();
+        for (int slot = 0; slot < inventory.getSlotCount(); slot++) {
+            items.add(inventory.getStackInSlot(slot));
+        }
+        return items;
     }
 
     @Override

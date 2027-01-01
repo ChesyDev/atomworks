@@ -45,7 +45,7 @@ public final class GasScenes {
         scene.openPump(pump);
         scene.side(PonderPalette.OUTPUT, intake, Direction.WEST, 70);
         scene.step(70, scene.surface(intake, Direction.WEST)).colored(PonderPalette.OUTPUT)
-            .text("Pipes can take the gas from the sides, the top and the bottom");
+            .text("It pushes the gas into pipes at the sides, the top and the bottom. Long pipes need a pump");
         scene.idle(90);
 
         scene.world().multiplyKineticSpeed(util.select().everywhere(), 2);

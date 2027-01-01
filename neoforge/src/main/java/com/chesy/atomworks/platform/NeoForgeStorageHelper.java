@@ -1,5 +1,7 @@
 package com.chesy.atomworks.platform;
 
+import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
+import net.minecraft.world.item.ItemStack;
 import com.chesy.atomworks.platform.services.IStorageHelper;
 import com.chesy.atomworks.platform.storage.ContainerHandler;
 import com.chesy.atomworks.platform.storage.TankHandler;
@@ -66,6 +68,16 @@ public class NeoForgeStorageHelper implements IStorageHelper {
             FluidUtil.interactWithFluidHandler(player, hand, level, pos, side);
         }
         return true;
+    }
+
+    @Override
+    public List<ItemStack> vaultItems(ItemVaultBlockEntity vault) {
+        List<ItemStack> items = new ArrayList<>();
+        var inventory = vault.getInventoryOfBlock();
+        for (int slot = 0; slot < inventory.getSlots(); slot++) {
+            items.add(inventory.getStackInSlot(slot));
+        }
+        return items;
     }
 
     @Override

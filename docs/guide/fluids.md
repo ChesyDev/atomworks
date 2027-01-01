@@ -46,6 +46,16 @@ A valve, or a pipe with an open end, lets the fluid out. Everything close to it 
 - Helium lets you fall slowly.
 - Use a [Spectrometer](/guide/handbook#spectrometer) inside a cloud of flammable gas to see which gas it is, how much is left and if it can explode.
 
+## Commands for admins
+
+| Command | What it does |
+| --- | --- |
+| `/atomworks gas show` | Draws the edges of every cloud of flammable gas near you. Use it again to turn it off |
+| `/atomworks gas list` | Writes the place, gas and amount of the clouds into the chat |
+| `/atomworks gas clear` | Removes all flammable gas in your dimension |
+
+## Protection
+
 A full Hazmat Suit keeps out toxic, corrosive and very cold gases. It does not stop fire.
 
 ## Metals in water

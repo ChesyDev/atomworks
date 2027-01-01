@@ -14,6 +14,7 @@ import com.simibubi.create.content.fluids.pipes.GlassFluidPipeBlock;
 import com.simibubi.create.content.fluids.pump.PumpBlock;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.content.kinetics.simpleRelays.CogWheelBlock;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -61,6 +62,29 @@ final class GasTests {
             helper.runAfterDelay(60, () -> {
                 helper.assertTrue(intake.tank().isEmpty(), "Works although the front is blocked");
                 helper.succeed();
+            });
+        });
+        ModGameTests.add("intake_pushes", 300, helper -> {
+            FluidTankBlockEntity tank = pipeline(helper, 3);
+            helper.succeedWhen(() -> helper.assertTrue(tank.getTankInventory().getFluidAmount() > 500, "Only " + tank.getTankInventory().getFluidAmount() + " mB arrived"));
+        });
+        ModGameTests.add("intake_too_far", 200, helper -> {
+            FluidTankBlockEntity tank = pipeline(helper, 4);
+            helper.runAfterDelay(150, () -> {
+                helper.assertTrue(tank.getTankInventory().isEmpty(), "A slow fan pushes too far");
+                helper.succeed();
+            });
+        });
+        ModGameTests.add("intake_stops", 300, helper -> {
+            FluidTankBlockEntity tank = pipeline(helper, 3);
+            helper.runAfterDelay(120, () -> helper.setBlock(INTAKE.south(), Blocks.AIR));
+            helper.runAfterDelay(140, () -> {
+                long amount = tank.getTankInventory().getFluidAmount();
+                helper.assertTrue(amount > 0, "Nothing arrived before the stop");
+                helper.runAfterDelay(60, () -> {
+                    helper.assertTrue(tank.getTankInventory().getFluidAmount() == amount, "It pushes without rotation");
+                    helper.succeed();
+                });
             });
         });
         ModGameTests.add("intake_rate", 160, helper -> {
@@ -115,6 +139,17 @@ final class GasTests {
             AtmosphericIntakeBlockEntity intake = placeIntake(helper);
             helper.succeedWhen(() -> assertTank(helper, intake.tank(), expected.get(), 200));
         });
+    }
+
+    /** Pipes straight up from a slow intake with a tank at the end. */
+    private static FluidTankBlockEntity pipeline(GameTestHelper helper, int pipes) {
+        helper.setBlock(INTAKE, facingNorth(GasContent.ATMOSPHERIC_INTAKE.get()));
+        MachineTests.motor(helper, INTAKE.south(), Direction.NORTH, 16);
+        for (int i = 1; i <= pipes; i++) {
+            helper.setBlock(INTAKE.above(i), AllBlocks.GLASS_FLUID_PIPE.getDefaultState().setValue(GlassFluidPipeBlock.AXIS, Direction.Axis.Y));
+        }
+        helper.setBlock(INTAKE.above(pipes + 1), AllBlocks.FLUID_TANK.get());
+        return helper.getBlockEntity(INTAKE.above(pipes + 1));
     }
 
     private static AtmosphericIntakeBlockEntity placeIntake(GameTestHelper helper) {

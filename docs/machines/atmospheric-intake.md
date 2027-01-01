@@ -25,5 +25,6 @@ It collects 10 mB per tick at 64 RPM, which is 200 mB per second. Twice the spee
 ## Good to know
 
 - Pipes fit on the sides, the top and the bottom, not on the fan and not on the shaft.
+- It pushes the gas through short pipes into a tank or machine, without a Mechanical Pump. It reaches 3 pipes at 16 RPM, 6 pipes at 64 RPM and 10 pipes from 128 RPM on. The goggles show the number. Longer pipes need a pump.
 - When it still holds another gas, empty it first. It does not mix gases.
 - A block in front of the fan stops it.

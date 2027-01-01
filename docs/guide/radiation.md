@@ -30,6 +30,8 @@ The number is what one item in your inventory does to you. Nuggets have a ninth,
 
 The [page of an element](/elements/) tells you its level. Boxes and bundles do not stop radiation.
 
+Items in chests, barrels, hoppers and item vaults of Create radiate through the walls too. Build your storage of radioactive items away from your base, or put lead around it.
+
 ## How to stay healthy
 
 - **Distance.** Four blocks away only a fifth arrives. After {{ data.rules.radiation.range }} blocks nothing is left.

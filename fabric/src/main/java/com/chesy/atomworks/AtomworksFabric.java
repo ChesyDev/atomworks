@@ -4,6 +4,7 @@ import com.chesy.atomworks.event.CommonEvents;
 import com.chesy.atomworks.gametest.ModGameTests;
 import com.chesy.atomworks.worldgen.FabricWorldgen;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -24,6 +25,7 @@ public class AtomworksFabric implements ModInitializer {
             CommonEvents.fire(CommonEvents.SERVER_TICK, server);
         });
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> CommonEvents.fire(CommonEvents.PLAYER_JOIN, handler.getPlayer()));
+        CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> CommonEvents.fire(CommonEvents.COMMANDS, dispatcher));
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> CommonEvents.fire(CommonEvents.SERVER_STOPPED, server));
     }
 }

@@ -59,6 +59,23 @@ public final class GasClouds {
     private GasClouds() {
     }
 
+    /** What a debug tool gets to see of a cloud. */
+    record View(Vec3 pos, float amount, Fluid fluid, AABB area, boolean closed) {
+        boolean explosive() {
+            return amount >= EXPLOSIVE;
+        }
+    }
+
+    static List<View> all(ServerLevel level) {
+        return CLOUDS.getOrDefault(level, List.of()).stream()
+            .map(cloud -> new View(cloud.pos, cloud.amount, cloud.fluid, cloud.area(), isClosed(level, BlockPos.containing(cloud.pos)))).toList();
+    }
+
+    static int remove(ServerLevel level) {
+        List<Cloud> removed = CLOUDS.remove(level);
+        return removed == null ? 0 : removed.size();
+    }
+
     public static void clear() {
         CLOUDS.clear();
     }

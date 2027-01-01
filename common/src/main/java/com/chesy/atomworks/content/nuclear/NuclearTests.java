@@ -9,6 +9,10 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.kinetics.steamEngine.SteamEngineBlock;
+import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -39,6 +43,7 @@ final class NuclearTests {
         ModGameTests.add("fission_water", 300, NuclearTests::waterCools);
         ModGameTests.add("fission_meltdown", 400, NuclearTests::meltdownWithoutGriefing);
         ModGameTests.add("radiation_items", 20, NuclearTests::itemsRadiate);
+        ModGameTests.add("radiation_containers", 20, NuclearTests::containersRadiate);
         ModGameTests.add("radiation_spots", 60, NuclearTests::spotsAndLead);
         ModGameTests.add("radiation_sickness", 60, NuclearTests::playerGetsSick);
     }
@@ -157,6 +162,34 @@ final class NuclearTests {
         helper.assertTrue(Radiation.ofStack(ModItems.stack("spent_fuel_rod")) >= 1, "Spent fuel is too weak");
         helper.assertTrue(Radiation.ofStack(ModItems.stack("oganesson_ion_trap")) == 0, "Ion traps are shielded");
         helper.assertTrue(Radiation.ofStack(new ItemStack(Items.IRON_INGOT)) == 0 && Radiation.ofStack(ModItems.stack("titanium_ingot")) == 0, "Stable items must be clean");
+        helper.succeed();
+    }
+
+    private static void containersRadiate(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(4, 1, 4);
+        ServerPlayer player = MachineTests.player(helper);
+        player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(2, 1, 4))));
+        helper.setBlock(pos, Blocks.CHEST);
+        ChestBlockEntity chest = helper.getBlockEntity(pos);
+        helper.assertTrue(RadiationSources.contents(chest) == 0, "An empty chest radiates");
+        chest.setItem(5, ModItems.stack("spent_fuel_rod"));
+        float dose = Radiation.ofStack(ModItems.stack("spent_fuel_rod"));
+        helper.assertTrue(RadiationSources.contents(chest) == dose, "The chest stops the radiation");
+        float open = RadiationSources.measure(player);
+        helper.assertTrue(open > dose / 4, "Only " + open + " reaches the player");
+        helper.setBlock(new BlockPos(3, 1, 4), ModBlocks.get("lead_lined_casing"));
+        helper.setBlock(new BlockPos(3, 2, 4), ModBlocks.get("lead_lined_casing"));
+        float shielded = RadiationSources.measure(player);
+        helper.assertTrue(shielded < open / 2, "Lead does not help, " + open + " and " + shielded);
+        chest.clearContent();
+        chest.setLootTable(BuiltInLootTables.SIMPLE_DUNGEON, 1);
+        helper.assertTrue(RadiationSources.contents(chest) == 0, "Treasure is not radioactive");
+        CompoundTag saved = chest.saveWithoutMetadata(helper.getLevel().registryAccess());
+        helper.assertTrue(saved.contains("LootTable"), "The treasure was rolled");
+        helper.setBlock(new BlockPos(6, 1, 6), AllBlocks.ITEM_VAULT.get());
+        ItemVaultBlockEntity vault = helper.getBlockEntity(new BlockPos(6, 1, 6));
+        vault.getInventoryOfBlock().setStackInSlot(0, ModItems.stack("spent_fuel_rod"));
+        helper.assertTrue(RadiationSources.contents(vault) == dose, "The vault stops the radiation");
         helper.succeed();
     }
 

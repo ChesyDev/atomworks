@@ -89,11 +89,30 @@ public class AtmosphericIntakeBlockEntity extends KineticBlockEntity implements 
         if (level == null || level.isClientSide) {
             return;
         }
+        if (getSpeed() != 0) {
+            IntakePressure.push(level, worldPosition, facing().getAxis(), getSpeed());
+        }
         Fluid found = findProduct(level);
         if (found != product) {
             product = found;
             pending = 0;
             sync.queue();
+        }
+    }
+
+    @Override
+    public void onSpeedChanged(float previousSpeed) {
+        super.onSpeedChanged(previousSpeed);
+        if (level != null && !level.isClientSide && Math.abs(previousSpeed) != Math.abs(getSpeed())) {
+            IntakePressure.release(level, worldPosition, facing().getAxis());
+        }
+    }
+
+    @Override
+    public void destroy() {
+        super.destroy();
+        if (level != null && !level.isClientSide) {
+            IntakePressure.release(level, worldPosition, facing().getAxis());
         }
     }
 
@@ -250,6 +269,9 @@ public class AtmosphericIntakeBlockEntity extends KineticBlockEntity implements 
         } else {
             GoggleText.line(tooltip, "intake_product", ChatFormatting.GRAY, Services.FLUIDS.name(product).copy().withStyle(ChatFormatting.AQUA));
             GoggleText.line(tooltip, "intake_rate", ChatFormatting.GRAY, Component.literal(String.valueOf(Math.round(rate()))).withStyle(ChatFormatting.GOLD));
+        }
+        if (getSpeed() != 0) {
+            GoggleText.line(tooltip, "intake_reach", ChatFormatting.GRAY, Component.literal(String.valueOf(IntakePressure.reach(getSpeed()))).withStyle(ChatFormatting.GOLD));
         }
         if (tank.isEmpty()) {
             GoggleText.line(tooltip, "empty", ChatFormatting.DARK_GRAY);
