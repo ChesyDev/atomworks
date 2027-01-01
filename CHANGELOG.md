@@ -2,7 +2,7 @@
 
 The part below the newest version number is shown on CurseForge.
 
-## 1.2.0
+## 1.1.2
 
 - The Atmospheric Intake pushes gas through short pipes on its own. It reaches 2 to 10 pipes, more speed means further. Longer pipes still need a pump
 - Radioactive items in chests, barrels, hoppers and item vaults radiate now. Check your storage room! Lead blocks around it protect you
