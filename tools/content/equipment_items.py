@@ -34,6 +34,8 @@ def damage(g):
     g.tag('damage_type', 'minecraft:bypasses_armor', 'toxic_gas')
     g.lang('message.atomworks.toxic_gas', 'The gas burns in your lungs. Get out of here!')
     g.lang('spectrometer.atomworks.seawater', 'Sea Water')
+    g.lang('spectrometer.atomworks.air.explosive', '%s in the air: %s mB. Can explode!')
+    g.lang('spectrometer.atomworks.air.flammable', '%s in the air: %s mB. Burns near a flame')
     g.lang('death.attack.atomworks.corrosion', '%1$s was dissolved by acid')
     g.lang('death.attack.atomworks.corrosion.player', '%1$s was dissolved by acid while fighting %2$s')
 

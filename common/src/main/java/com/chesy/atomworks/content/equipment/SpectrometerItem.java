@@ -1,5 +1,8 @@
 package com.chesy.atomworks.content.equipment;
 
+import com.chesy.atomworks.content.reaction.GasClouds;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.BlockHitResult;
@@ -31,6 +34,7 @@ public class SpectrometerItem extends Item {
             BlockPos liquid = context.getPlayer() == null ? null : liquidInSight(level, context.getPlayer());
             SpectrometerClient.show(level, liquid == null ? context.getClickedPos() : liquid);
         }
+        measureAir(level, context.getPlayer());
         cooldown(context.getPlayer());
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -50,6 +54,7 @@ public class SpectrometerItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         BlockPos liquid = liquidInSight(level, player);
         if (liquid == null && !player.isSecondaryUseActive()) {
+            measureAir(level, player);
             return InteractionResultHolder.pass(stack);
         }
         if (level.isClientSide && liquid != null) {
@@ -59,6 +64,15 @@ public class SpectrometerItem extends Item {
         }
         cooldown(player);
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
+    private static void measureAir(Level level, Player player) {
+        if (level instanceof ServerLevel server && player != null) {
+            Component gas = GasClouds.measure(server, player.getEyePosition());
+            if (gas != null) {
+                player.displayClientMessage(gas, true);
+            }
+        }
     }
 
     /** Water or lava in front of everything else. A diver looks through the water around the head. */

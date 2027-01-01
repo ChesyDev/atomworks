@@ -1,13 +1,20 @@
 package com.chesy.atomworks.content.reaction;
 
 import com.chesy.atomworks.content.equipment.FluidRelease;
+import com.chesy.atomworks.content.equipment.GasParticleOptions;
+import com.chesy.atomworks.platform.Services;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -26,6 +33,9 @@ public final class GasClouds {
     private static final float OPEN = 0.9F;
     private static final float CLOSED = 0.985F;
     private static final int WALL_RANGE = 5;
+    private static final float HAZE_AMOUNT = 60;
+    private static final int MOST_HAZE = 30;
+    private static final float HAZE_SIZE = 2;
 
     private static final Map<ServerLevel, List<Cloud>> CLOUDS = new HashMap<>();
 
@@ -115,13 +125,44 @@ public final class GasClouds {
         cloud.amount *= closed ? CLOSED : OPEN;
         if (cloud.amount < SMALLEST) {
             clouds.remove(cloud);
-        } else if (closed && step(level) % 4 == 0) {
-            FluidRelease.puff(level, cloud.pos, Vec3.ZERO, cloud.fluid, (int) Math.min(80, cloud.amount / 10));
+        } else {
+            haze(level, cloud);
         }
     }
 
-    private static int step(ServerLevel level) {
-        return level.getServer().getTickCount() / INTERVAL;
+    /** Fills the whole cloud with soft particles, more gas looks thicker. */
+    private static void haze(ServerLevel level, Cloud cloud) {
+        AABB area = cloud.area();
+        GasParticleOptions gas = GasParticleOptions.of(cloud.fluid);
+        GasParticleOptions particle = new GasParticleOptions(gas.color(), HAZE_SIZE, 0);
+        int count = Mth.clamp(Math.round(cloud.amount / HAZE_AMOUNT), 2, MOST_HAZE);
+        for (int i = 0; i < count; i++) {
+            double x = Mth.lerp(level.random.nextDouble(), area.minX, area.maxX);
+            double y = Mth.lerp(level.random.nextDouble(), area.minY, area.maxY);
+            double z = Mth.lerp(level.random.nextDouble(), area.minZ, area.maxZ);
+            BlockPos at = BlockPos.containing(x, y, z);
+            if (!level.getBlockState(at).isCollisionShapeFullBlock(level, at)) {
+                level.sendParticles(particle, x, y, z, 0, level.random.triangle(0, 0.02), level.random.triangle(0, 0.02), level.random.triangle(0, 0.02), 1);
+            }
+        }
+    }
+
+    /** Text for the spectrometer, null when the air is clean. */
+    @Nullable
+    public static Component measure(ServerLevel level, Vec3 pos) {
+        Cloud most = null;
+        for (Cloud cloud : CLOUDS.getOrDefault(level, List.of())) {
+            if (cloud.area().contains(pos) && (most == null || cloud.amount > most.amount)) {
+                most = cloud;
+            }
+        }
+        if (most == null) {
+            return null;
+        }
+        boolean explosive = most.amount >= EXPLOSIVE;
+        Component name = Services.FLUIDS.name(most.fluid);
+        return Component.translatable(explosive ? "spectrometer.atomworks.air.explosive" : "spectrometer.atomworks.air.flammable", name, Math.round(most.amount))
+            .withStyle(explosive ? ChatFormatting.RED : ChatFormatting.GOLD);
     }
 
     /** Walls on all six sides within a few blocks. */

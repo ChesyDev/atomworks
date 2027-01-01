@@ -1511,6 +1511,8 @@
   "recipe.atomworks.liquefaction": "Liquefaction",
   "recipe.atomworks.reacting": "Chemical Reaction",
   "recipe.atomworks.turbine_fuel": "Turbine Fuel",
+  "spectrometer.atomworks.air.explosive": "%s in the air: %s mB. Can explode!",
+  "spectrometer.atomworks.air.flammable": "%s in the air: %s mB. Burns near a flame",
   "spectrometer.atomworks.seawater": "Sea Water",
   "spectrometer.atomworks.traces": "Traces",
   "state.atomworks.gas": "Gas",
