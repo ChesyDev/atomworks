@@ -25,6 +25,10 @@ public final class ModConfig {
     public static boolean boilOff = true;
     /** Meltdowns break blocks and start fires. The game rule mobGriefing has to allow it too. */
     public static boolean meltdownDestroysBlocks = true;
+    /** The nuclear bomb can be armed. */
+    public static boolean nuclearBomb = true;
+    /** Radius of its crater in blocks. */
+    public static int nuclearBombRadius = 40;
     /** Explosions of alkali metals and gases break blocks. The game rule mobGriefing has to allow it too. */
     public static boolean explosionsBreakBlocks = true;
     /** Multiplies every dose that players take. */
@@ -55,6 +59,8 @@ public final class ModConfig {
             radioactiveDecay = entry(json, "radioactive_decay", new JsonPrimitive(radioactiveDecay)).getAsBoolean();
             boilOff = entry(json, "boil_off", new JsonPrimitive(boilOff)).getAsBoolean();
             meltdownDestroysBlocks = entry(json, "meltdown_destroys_blocks", new JsonPrimitive(meltdownDestroysBlocks)).getAsBoolean();
+            nuclearBomb = entry(json, "nuclear_bomb", new JsonPrimitive(nuclearBomb)).getAsBoolean();
+            nuclearBombRadius = Math.clamp(entry(json, "nuclear_bomb_radius", new JsonPrimitive(nuclearBombRadius)).getAsInt(), 8, 96);
             explosionsBreakBlocks = entry(json, "explosions_break_blocks", new JsonPrimitive(explosionsBreakBlocks)).getAsBoolean();
             doseFactor = Math.max(0, entry(json, "dose_factor", new JsonPrimitive(doseFactor)).getAsFloat());
             symbolsOnItems = entry(json, "symbols_on_items", new JsonPrimitive(symbolsOnItems)).getAsBoolean();

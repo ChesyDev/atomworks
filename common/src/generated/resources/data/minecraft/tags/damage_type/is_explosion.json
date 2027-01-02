@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "atomworks:meltdown"
+    "atomworks:meltdown",
+    "atomworks:nuclear_bomb"
   ]
 }

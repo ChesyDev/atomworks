@@ -17,6 +17,7 @@ public final class ModSounds {
     public static final RegistryHandler<SoundEvent> REACTOR_HUM = sound("reactor_hum");
     public static final RegistryHandler<SoundEvent> REACTOR_ALARM = sound("reactor_alarm");
     public static final RegistryHandler<SoundEvent> ALARM_SIREN = sound("alarm_siren");
+    public static final RegistryHandler<SoundEvent> NUCLEAR_BLAST = sound("nuclear_blast");
     public static final RegistryHandler<SoundEvent> GEIGER_CLICK = sound("geiger_click");
     public static final RegistryHandler<SoundEvent> ACCELERATOR_PULSE = sound("accelerator_pulse");
     public static final RegistryHandler<SoundEvent> COLLISION = sound("collision");

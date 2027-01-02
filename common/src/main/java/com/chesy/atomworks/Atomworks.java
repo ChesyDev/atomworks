@@ -1,5 +1,6 @@
 package com.chesy.atomworks;
 
+import com.chesy.atomworks.content.bomb.BombContent;
 import com.chesy.atomworks.content.control.ControlContent;
 import com.chesy.atomworks.content.reaction.ReactionContent;
 import com.chesy.atomworks.content.accelerator.AcceleratorContent;
@@ -31,6 +32,7 @@ public final class Atomworks {
         ElectricContent.init();
         NuclearContent.init();
         ControlContent.init();
+        BombContent.init();
         AcceleratorContent.init();
         FusionContent.init();
         EquipmentContent.init();

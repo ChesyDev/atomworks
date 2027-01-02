@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TQT",
+    "PCP",
+    "TLT"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "Q": {
+      "item": "atomworks:quantum_processor"
+    },
+    "P": {
+      "tag": "c:ingots/plutonium"
+    },
+    "C": {
+      "item": "create:precision_mechanism"
+    },
+    "L": {
+      "item": "atomworks:lead_lined_casing"
+    }
+  },
+  "result": {
+    "id": "atomworks:nuclear_bomb",
+    "count": 1
+  }
+}

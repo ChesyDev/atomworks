@@ -68,6 +68,12 @@
       }
     ]
   },
+  "nuclear_blast": {
+    "subtitle": "subtitles.atomworks.nuclear_blast",
+    "sounds": [
+      "atomworks:nuclear_blast"
+    ]
+  },
   "geiger_click": {
     "subtitle": "subtitles.atomworks.geiger_click",
     "sounds": [

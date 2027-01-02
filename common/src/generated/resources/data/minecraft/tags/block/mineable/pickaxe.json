@@ -642,6 +642,10 @@
       "required": false
     },
     {
+      "id": "atomworks:nuclear_bomb",
+      "required": false
+    },
+    {
       "id": "atomworks:control_gauge",
       "required": false
     },

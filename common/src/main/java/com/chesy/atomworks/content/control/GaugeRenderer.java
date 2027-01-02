@@ -1,11 +1,10 @@
 package com.chesy.atomworks.content.control;
 
+import com.chesy.atomworks.client.render.PanelText;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
 import net.createmod.catnip.render.CachedBuffers;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -41,14 +40,6 @@ public class GaugeRenderer extends SafeBlockEntityRenderer<GaugeBlockEntity> {
             .light(light).renderInto(pose, buffers.getBuffer(RenderType.solid()));
         Monitored.Reading reading = gauge.reading();
         String text = reading == null ? "---" : reading.value();
-        float scale = Math.min(TEXT_HEIGHT / 7, TEXT_WIDTH / font.width(text)) / 16;
-        pose.pushPose();
-        pose.translate(0.5, 0.5, 0.5);
-        pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
-        pose.translate(0, (TEXT_Y - 8) / 16, FRONT / 16);
-        pose.scale(scale, -scale, scale);
-        font.drawInBatch(text, -(font.width(text) - 1) / 2f, -3.5f, reading == null ? OFF : reading.bad() ? BAD : GOOD, false, pose.last().pose(), buffers, Font.DisplayMode.NORMAL, 0,
-            LightTexture.FULL_BRIGHT);
-        pose.popPose();
+        PanelText.draw(font, text, reading == null ? OFF : reading.bad() ? BAD : GOOD, facing, 8, TEXT_Y, FRONT, TEXT_WIDTH, TEXT_HEIGHT, pose, buffers);
     }
 }

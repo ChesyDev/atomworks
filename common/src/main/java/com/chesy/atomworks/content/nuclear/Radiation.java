@@ -24,6 +24,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.Map;
 import java.util.UUID;
@@ -92,6 +93,11 @@ public final class Radiation {
     /** Leaves a contaminated spot that fades over the given ticks. */
     public static void contaminate(ServerLevel level, BlockPos pos, float strength, int ticks) {
         RadiationData.of(level).contaminate(level.getGameTime(), Ships.instance.toWorld(level, pos), strength, ticks);
+    }
+
+    /** Dose from contaminated ground at this place. */
+    public static float contamination(ServerLevel level, Vec3 pos) {
+        return RadiationData.of(level).strengthAt(level, pos);
     }
 
     /** Lets a machine radiate for the next two seconds. The strength is the dose right next to it. */

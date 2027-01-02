@@ -559,6 +559,7 @@
   "block.atomworks.nitrogen_lamp.tooltip.behaviour1": "A lâmpada se _apaga_.",
   "block.atomworks.nitrogen_lamp.tooltip.condition1": "Quando energizada por Redstone",
   "block.atomworks.nitrogen_lamp.tooltip.summary": "Brilha em um _roxo_ profundo.",
+  "block.atomworks.nuclear_bomb.tooltip.condition2": "Com redstone",
   "block.atomworks.nuclear_thermal_engine": "Motor Nuclear Térmico",
   "block.atomworks.nuclear_thermal_engine.tooltip.behaviour1": "Liga a _400 °C_ e tem potência máxima a _1000 °C_. Também _resfria_ o núcleo.",
   "block.atomworks.nuclear_thermal_engine.tooltip.behaviour2": "Quanto mais forte o _sinal_, mais forte o empuxo.",

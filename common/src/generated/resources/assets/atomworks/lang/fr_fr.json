@@ -559,6 +559,7 @@
   "block.atomworks.nitrogen_lamp.tooltip.behaviour1": "La lampe _s'éteint_.",
   "block.atomworks.nitrogen_lamp.tooltip.condition1": "Quand alimentée par la redstone",
   "block.atomworks.nitrogen_lamp.tooltip.summary": "Brille d'un _pourpre_ profond.",
+  "block.atomworks.nuclear_bomb.tooltip.condition2": "Avec de la redstone",
   "block.atomworks.nuclear_thermal_engine": "Moteur nucléaire thermique",
   "block.atomworks.nuclear_thermal_engine.tooltip.behaviour1": "Démarre à _400 °C_ et atteint sa pleine puissance à _1000 °C_. Il _refroidit_ aussi le cœur.",
   "block.atomworks.nuclear_thermal_engine.tooltip.behaviour2": "Plus le _signal_ est fort, plus la poussée est forte.",

@@ -98,6 +98,12 @@ def nuclear_machines(g):
     g.shaped('breeding_blanket', ['SBS', 'GCG', 'SBS'], {'S': STAINLESS, 'B': '#c:nuggets/beryllium', 'G': 'create:fluid_pipe', 'C': 'reactor_casing'}, 'breeding_blanket')
 
 
+def weapons(g):
+    """Needs plutonium and the best electronics."""
+    g.shaped('nuclear_bomb', ['TQT', 'PCP', 'TLT'], {
+        'T': 'minecraft:tnt', 'Q': 'quantum_processor', 'P': '#c:ingots/plutonium', 'C': 'create:precision_mechanism', 'L': 'lead_lined_casing'}, 'nuclear_bomb')
+
+
 def ship_machines(g):
     g.needs = 'sable'
     g.shaped('rocket_engine', ['STS', 'PCP', 'WTW'], {
@@ -197,6 +203,7 @@ def build(g):
     electric_machines(g)
     control_room(g)
     nuclear_machines(g)
+    weapons(g)
     ship_machines(g)
     high_energy_machines(g)
     decoration(g)

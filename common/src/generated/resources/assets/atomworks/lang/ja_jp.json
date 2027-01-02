@@ -559,6 +559,7 @@
   "block.atomworks.nitrogen_lamp.tooltip.behaviour1": "ランプが_消えます_。",
   "block.atomworks.nitrogen_lamp.tooltip.condition1": "レッドストーン信号を受けたとき",
   "block.atomworks.nitrogen_lamp.tooltip.summary": "深い_紫色_に光ります。",
+  "block.atomworks.nuclear_bomb.tooltip.condition2": "レッドストーン信号を受けたとき",
   "block.atomworks.nuclear_thermal_engine": "核熱エンジン",
   "block.atomworks.nuclear_thermal_engine.tooltip.behaviour1": "_400 °C_で始動し、_1000 °C_で最大出力になります。炉心を_冷やす_効果もあります。",
   "block.atomworks.nuclear_thermal_engine.tooltip.behaviour2": "_信号_が強いほど、推力が強くなります。",

@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "atomworks:block/nuclear_bomb_particle",
+    "0": "atomworks:block/nuclear_bomb"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        10,
+        0.3
+      ],
+      "to": [
+        9,
+        10.9,
+        0.58
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "down": {
+          "uv": [
+            10.25,
+            10.84,
+            10.75,
+            10.91
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10.25,
+            10.84,
+            10.75,
+            10.91
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            10.25,
+            10.7625,
+            10.75,
+            10.9875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10.25,
+            10.7625,
+            10.75,
+            10.9875
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            3.84,
+            10.2625,
+            3.91,
+            10.4875
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            3.84,
+            10.2625,
+            3.91,
+            10.4875
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

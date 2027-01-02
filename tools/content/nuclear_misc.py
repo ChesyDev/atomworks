@@ -146,9 +146,12 @@ def build(g):
     g.lang('death.attack.atomworks.radiation.player', '%1$s took in too much radiation while fighting %2$s')
     g.lang('death.attack.atomworks.meltdown', '%1$s stood too close to a meltdown')
     g.lang('death.attack.atomworks.meltdown.player', '%1$s stood too close to a meltdown while fighting %2$s')
+    g.data('damage_type/nuclear_bomb', {'message_id': 'atomworks.nuclear_bomb', 'scaling': 'never', 'exhaustion': 0.1})
+    g.lang('death.attack.atomworks.nuclear_bomb', '%1$s was too close to a nuclear bomb')
+    g.lang('death.attack.atomworks.nuclear_bomb.player', '%1$s was too close to a nuclear bomb while fighting %2$s')
     for tag in ('bypasses_armor', 'no_knockback'):
         g.tag('damage_type', 'minecraft:' + tag, 'radiation')
-    g.tag('damage_type', 'minecraft:is_explosion', 'meltdown')
+    g.tag('damage_type', 'minecraft:is_explosion', 'meltdown', 'nuclear_bomb')
 
     g.tag('block', 'radiation_shielding', 'lead_lined_casing', 'lead_glass', 'lead_block', 'reactor_casing', 'reactor_controller', 'reactor_port', 'breeding_blanket')
     g.tag('block', 'reactor_walls', 'reactor_casing', 'lead_glass', 'breeding_blanket', 'control_rod_drive', 'reactor_controller', 'reactor_port')

@@ -196,6 +196,20 @@ def alarm_siren(rnd):
     return room(shape(horn, low(2600)), rnd, 1.1, 0.3)
 
 
+@sound('Nuclear bomb explodes', target=-13.0)
+def nuclear_blast(rnd):
+    """A hard crack, then a very deep boom that rolls away for a long time."""
+    n = seconds(9)
+    t = time(n)
+    sub = glide(C2 * (0.48 + 1.5 * np.exp(-t / 0.09))) * swell(n, 0.004, 1.5)
+    crack = noise(rnd, n, band(200, 3600)) * swell(n, 0.002, 0.16)
+    boom = noise(rnd, n, band(32, 190)) * swell(n, 0.03, 1.3)
+    roll = noise(rnd, n, band(40, 320)) * wander(rnd, n, 2.2, 0.6) * swell(n, 0.5, 2.6)
+    wind = noise(rnd, n, band(250, 1100)) * swell(n, 0.7, 1.4)
+    out = soft(0.9 * sub + 0.5 * crack + 1.2 * level(boom, -12) + 0.9 * level(roll, -17) + 0.5 * level(wind, -30), 1.6)
+    return room(out, rnd, 2.4, 0.25, loop=False) * fade_out(n, 2.5)
+
+
 @sound('Geiger counter clicks', target=-24.0)
 def geiger_click(rnd):
     n = seconds(0.06)
