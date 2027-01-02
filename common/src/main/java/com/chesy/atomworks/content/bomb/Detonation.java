@@ -12,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -20,6 +21,7 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
@@ -55,6 +57,10 @@ public final class Detonation {
     private static final int CONTAMINATION_TICKS = 72000;
     private static final double SEEN_DISTANCE = 768;
 
+    /** Keeps the area loaded until the crater is done. */
+    private static final TicketType<ChunkPos> TICKET = TicketType.create("atomworks_blast", Comparator.comparingLong(ChunkPos::toLong), 600);
+    private static final int PATIENCE = 400;
+
     private static final List<Detonation> RUNNING = new ArrayList<>();
 
     private record Column(int x, int z, float distance) {
@@ -66,6 +72,7 @@ public final class Detonation {
     private final List<Column> columns = new ArrayList<>();
     private final float[] bumps = new float[3];
     private int next;
+    private int waited;
 
     private Detonation(ServerLevel level, BlockPos center, int radius) {
         this.level = level;
@@ -84,6 +91,8 @@ public final class Detonation {
             }
         }
         columns.sort(Comparator.comparingDouble(Column::distance));
+        ChunkPos chunk = new ChunkPos(center);
+        level.getChunkSource().addRegionTicket(TICKET, chunk, outer / 16 + 2, chunk);
     }
 
     static void init() {
@@ -167,10 +176,15 @@ public final class Detonation {
     private boolean work() {
         long end = System.nanoTime() + BUDGET_NANOS;
         for (int i = 0; i < MAX_COLUMNS && next < columns.size() && System.nanoTime() < end; i++) {
-            Column column = columns.get(next++);
+            Column column = columns.get(next);
             int x = center.getX() + column.x;
             int z = center.getZ() + column.z;
             LevelChunk chunk = level.getChunkSource().getChunkNow(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z));
+            if (chunk == null && waited < PATIENCE) {
+                waited++;
+                return false;
+            }
+            next++;
             if (chunk == null) {
                 continue;
             }

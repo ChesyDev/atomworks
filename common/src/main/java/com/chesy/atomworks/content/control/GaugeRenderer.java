@@ -35,7 +35,7 @@ public class GaugeRenderer extends SafeBlockEntityRenderer<GaugeBlockEntity> {
         CachedBuffers.partial(ControlClient.NEEDLE, gauge.getBlockState())
             .rotateYCenteredDegrees(180 - facing.toYRot())
             .translate(0.5f, pivot, 0)
-            .rotateZDegrees(SWEEP - 2 * SWEEP * gauge.needle(partialTicks))
+            .rotateZDegrees(2 * SWEEP * gauge.needle(partialTicks) - SWEEP)
             .translate(-0.5f, -pivot, 0)
             .light(light).renderInto(pose, buffers.getBuffer(RenderType.solid()));
         Monitored.Reading reading = gauge.reading();

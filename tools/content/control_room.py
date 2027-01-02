@@ -63,8 +63,8 @@ def light(g):
     b.octagon(10, 0, 2, dark_steel.facet(1), ends=dark_steel.lid())
     b.octagon(8, 2, 3, steel.facet(0), ends=steel.lid())
     b.column(2, 3, 5, dark_steel)
-    b.octagon(7, 3, 10, AMBER, close=(False, True))
-    b.octagon(5, 10.02, 11, AMBER, close=(False, True))
+    b.octagon(7, 3, 10, AMBER, ends=AMBER, close=(False, True))
+    b.octagon(5, 10.02, 11, AMBER, ends=AMBER, close=(False, True))
     for x, z in ((4, 4), (11, 4), (4, 11), (11, 11)):
         b.box((x, 2, z), (x + 1, 3.5, z + 1), brass, ao=False)
     m.part('bulb').box((7, 5, 7), (9, 8.5, 9), glow('white'))

@@ -60,14 +60,14 @@ public class WarningLightRenderer extends SafeBlockEntityRenderer<AlarmBlockEnti
         for (int i = 0; i < 4; i++) {
             float[] a = corners[i];
             float[] b = corners[(i + 1) % 4];
-            vertex(beams, matrix, a[0] * near, a[1] * near, 0.3f, 150);
-            vertex(beams, matrix, b[0] * near, b[1] * near, 0.3f, 150);
+            vertex(beams, matrix, a[0] * near, a[1] * near, 0.3f, 95);
+            vertex(beams, matrix, b[0] * near, b[1] * near, 0.3f, 95);
             vertex(beams, matrix, b[0] * far, b[1] * far, LENGTH, 0);
             vertex(beams, matrix, a[0] * far, a[1] * far, LENGTH, 0);
-            vertex(beams, matrix, a[0] * near, a[1] * near, 0.3f, 150);
+            vertex(beams, matrix, a[0] * near, a[1] * near, 0.3f, 95);
             vertex(beams, matrix, a[0] * far, a[1] * far, LENGTH, 0);
             vertex(beams, matrix, b[0] * far, b[1] * far, LENGTH, 0);
-            vertex(beams, matrix, b[0] * near, b[1] * near, 0.3f, 150);
+            vertex(beams, matrix, b[0] * near, b[1] * near, 0.3f, 95);
         }
     }
 

@@ -1,11 +1,18 @@
 package com.chesy.atomworks.content.bomb;
 
 import com.chesy.atomworks.Constants;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -27,6 +34,24 @@ final class BlastParticle extends TextureSheetParticle {
             this.lifetime = lifetime;
         }
     }
+
+    /** Without fog, the cloud is much higher than the view distance of most players. */
+    private static final ParticleRenderType CLOUD = new ParticleRenderType() {
+        @Override
+        public BufferBuilder begin(Tesselator tesselator, TextureManager textures) {
+            RenderSystem.depthMask(true);
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
+            RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+            RenderSystem.setShaderTexture(0, InventoryMenu.BLOCK_ATLAS);
+            return tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
+        }
+
+        @Override
+        public String toString() {
+            return "ATOMWORKS_BLAST";
+        }
+    };
 
     private static final int[] HOT = {0xFFFFFBE8, 0xFFFFE08A, 0xFFFF9A35, 0xFFC8481C, 0xFF5B3A30};
     private static final int VARIANTS = 3;
@@ -146,6 +171,8 @@ final class BlastParticle extends TextureSheetParticle {
             now = FastColor.ARGB32.lerp(Mth.clamp((step - index) * 1.6f, 0, 1), HOT[index], smoke);
         }
         float shade = shape == Shape.CAP || shape == Shape.STEM ? Mth.lerp(1 - heat, 1, Mth.clamp(0.62f + 0.38f * relative, 0.55f, 1)) : 1;
+        // Glows while it is hot, later it takes the light of the sky.
+        shade *= Math.max((float) Math.exp(-age / 200f), level.getSkyDarken(1));
         setColor(FastColor.ARGB32.red(now) / 255f * shade, FastColor.ARGB32.green(now) / 255f * shade, FastColor.ARGB32.blue(now) / 255f * shade);
     }
 
@@ -156,13 +183,11 @@ final class BlastParticle extends TextureSheetParticle {
 
     @Override
     public ParticleRenderType getRenderType() {
-        return ParticleRenderType.TERRAIN_SHEET;
+        return CLOUD;
     }
 
-    /** Glows while it is hot, later it takes the light of the sky. */
     @Override
     protected int getLightColor(float partialTicks) {
-        float heat = (float) Math.exp(-age / 200f);
-        return LightTexture.pack(Mth.clamp(Math.round(15 * heat), 0, 15), 15);
+        return LightTexture.FULL_BRIGHT;
     }
 }
