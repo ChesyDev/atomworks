@@ -19,6 +19,6 @@ public class CryogenicTankRenderer extends SafeBlockEntityRenderer<CryogenicTank
         float low = entity.getBlockState().getValue(CryogenicTankBlock.BOTTOM) ? 3 * PIXEL : 0;
         float high = entity.getBlockState().getValue(CryogenicTankBlock.TOP) ? 12 * PIXEL : 1;
         FluidBoxes.tank(entity.tank(), 3.5f * PIXEL, low, 3.5f * PIXEL, 12.5f * PIXEL, high, 12.5f * PIXEL, pose, buffers, light);
-        CachedBuffers.partial(GasClient.CRYO_TANK_GLASS, entity.getBlockState()).light(light).renderInto(pose, buffers.getBuffer(RenderType.translucent()));
+        CachedBuffers.partial(GasClient.CRYO_TANK_GLASS, entity.getBlockState()).light(light).renderInto(pose, buffers.getBuffer(RenderType.translucentMovingBlock()));
     }
 }

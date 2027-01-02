@@ -532,7 +532,81 @@ def canister():
     return power(s, 4, 6, 3)
 
 
-STAGES = [atmospheric_intake, intake_sources, cryocooler, distillation_column, electrolyzer, centrifuge, chemical_reactor, arc_furnace, crystal_puller, laser_etcher,
+def reactor_vessel():
+    """A vessel of four blocks on every side with two cores. The left side has the pipes, so the front stays free for the controller."""
+    s = lab(6, 6)
+    low, high = (3, 1, 3), (6, 4, 6)
+    for x in range(3, 7):
+        for y in range(1, 5):
+            for z in range(3, 7):
+                edges = sum(p in (a, b) for p, a, b in zip((x, y, z), low, high))
+                if edges:
+                    window = edges == 1 and (z == 3 or x == 3)
+                    s.set(x, y, z, 'atomworks:lead_glass' if window else 'atomworks:reactor_casing')
+    s.machine(4, 2, 4, 'fission_core')
+    s.machine(5, 2, 5, 'fission_core')
+    s.set(5, 2, 4, 'atomworks:graphite_moderator')
+    s.set(4, 2, 5, 'atomworks:graphite_moderator')
+    s.machine(5, 3, 3, 'reactor_controller', 'north', formed='false')
+    s.machine(3, 2, 5, 'reactor_port', connected='true')
+    s.machine(3, 3, 4, 'reactor_port', connected='true')
+    s.pump(2, 2, 5, 'east').pump(2, 3, 4, 'west')
+    s.tank(1, 1, 5, 2, fluid='minecraft:water', amount=15000)
+    s.tank(1, 1, 4, 3)
+    s.cog(2, 2, 4, 'x').cog(2, 2, 6, 'x').large(2, 1, 7, 'x')
+    return s.drive(2, 2, 6, 64)
+
+
+def steam_turbine():
+    """Three stages in a row, a cooling tower behind them and two pumps that share the cogwheels at the back."""
+    s = lab(5, 6)
+    for i, x in enumerate((2, 3, 4)):
+        s.machine(x, 1, 2, 'steam_turbine', shaft='x', nbt={'Index': i, 'Stages': 3}, axis='x', first=str(i == 0).lower(), last=str(i == 2).lower())
+    s.gauge(1, 1, 2, 'stressometer', 'north', along_first=True)
+    s.machine(3, 1, 4, 'cooling_tower', 'north', 'south')
+    s.cog(3, 1, 5, 'z').shaft(3, 1, 6, 'z')
+    s.cog(5, 1, 3, 'z').shaft(5, 1, 4, 'z', 3).cog(5, 1, 7, 'z')
+    s.pump(4, 1, 3, 'south').pump(2, 1, 5, 'south').pump(5, 2, 3, 'north')
+    s.tank(5, 2, 4, 2, fluid='steam', amount=16000).tank(2, 1, 6, 2)
+    s.pipes((4, 1, 3), (4, 1, 4), (3, 1, 4), (2, 1, 4), (2, 1, 5))
+    s.pipes((5, 2, 3), (5, 2, 2), (4, 2, 2), (4, 1, 2))
+    s.drive(2, 1, 2, 256)
+    return power(s, 3, 7)
+
+
+def spent_fuel():
+    """Small pool with lead glass on the two sides that the camera sees."""
+    s = lab(4)
+    for x in range(1, 6):
+        for z in range(1, 6):
+            if x in (1, 5) or z in (1, 5):
+                s.set(x, 1, z, 'atomworks:lead_glass' if x == 1 and z < 5 or z == 1 and x < 5 else 'atomworks:lead_block')
+            elif z != 3 or x == 4:
+                s.set(x, 1, z, ('minecraft:water', {'level': '0'}))
+    for x in (2, 3):
+        s.machine(x, 1, 3, 'spent_fuel_rack', waterlogged='false', glowing='false')
+    return s
+
+
+def breeding_blanket():
+    s = lab()
+    s.machine(4, 1, 3, 'fission_core')
+    s.set(5, 1, 3, 'atomworks:graphite_moderator')
+    s.machine(3, 1, 3, 'breeding_blanket')
+    s.pump(3, 1, 4, 'south').tank(3, 1, 5, 2)
+    s.cog(4, 1, 4, 'z').shaft(4, 1, 5, 'z')
+    return power(s, 4)
+
+
+def cryogenic_tank():
+    s = lab()
+    s.tank(2, 1, 3, 2, fluid='liquid_nitrogen', amount=16000).tank(2, 1, 4, 2)
+    for y in (1, 2):
+        s.machine(4, y, 3, 'cryogenic_tank', top=str(y == 2).lower(), bottom=str(y == 1).lower())
+    return s
+
+
+STAGES = [reactor_vessel, steam_turbine, spent_fuel, breeding_blanket, cryogenic_tank, atmospheric_intake, intake_sources, cryocooler, distillation_column, electrolyzer, centrifuge, chemical_reactor, arc_furnace, crystal_puller, laser_etcher,
           gas_turbine, accumulator, solar_array, radioisotope_generator, fission_reactor, fission_control, radiation, particle_accelerator, fusion_reactor,
           bunsen_burner, element_display, canister]
 

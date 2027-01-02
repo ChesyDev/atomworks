@@ -1,0 +1,31 @@
+{
+  "parent": "atomworks:spent_fuel_rack",
+  "display": {
+    "icon": {
+      "id": "atomworks:reactor_controller"
+    },
+    "title": {
+      "translate": "advancement.atomworks.reactor_vessel"
+    },
+    "description": {
+      "translate": "advancement.atomworks.reactor_vessel.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:reactor_controller"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

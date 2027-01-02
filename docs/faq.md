@@ -32,9 +32,9 @@ Turn the Ion Injector faster, make the ring longer or add cold magnets. The [cal
 
 Yes. At {{ data.rules.reactor.melting }} °C you have {{ data.rules.reactor.countdown }} seconds. Lower the control rods with a full redstone signal or bring in water. See [fission reactor](/power/fission).
 
-### Is there an official Fabric version of Create for 1.21.1?
+### Is there a version for Fabric or Minecraft 1.20.1?
 
-No. Atomworks on Fabric needs the unofficial port of Create 6.0.6, see [getting started](/guide/getting-started#install-it).
+Version 1.1.2 is the last one for Fabric and for 1.20.1. Newer versions are only for NeoForge 1.21.1, so they can work together with Sable and Create Aeronautics.
 
 ### Where is NEI?
 

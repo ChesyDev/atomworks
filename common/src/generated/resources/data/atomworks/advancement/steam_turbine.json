@@ -1,0 +1,28 @@
+{
+  "parent": "atomworks:reactor_vessel",
+  "display": {
+    "icon": {
+      "id": "atomworks:steam_turbine"
+    },
+    "title": {
+      "translate": "advancement.atomworks.steam_turbine"
+    },
+    "description": {
+      "translate": "advancement.atomworks.steam_turbine.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:steam_turbine"
+          }
+        ]
+      }
+    }
+  }
+}

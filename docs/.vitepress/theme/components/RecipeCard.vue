@@ -22,6 +22,8 @@ function port(index: number): string {
 const TIME_NOTES: Record<string, string> = {
   irradiation: 'at full flux',
   fission: 'at full flux',
+  breeding: 'at full flux',
+  fuel_cooling: 'under water',
   decay: 'life',
   collision: 'to build up the beam',
   turbine_fuel: 'for this amount',
@@ -32,7 +34,7 @@ const notes = computed(() => {
   const list: { text: string; tone?: string }[] = []
   if (r.time) {
     const cooking = type.value === 'smelting' || type.value === 'blasting'
-    const machine = ['reacting', 'arc_smelting', 'electrolysis', 'centrifuging', 'distillation', 'liquefaction', 'crystal_growing', 'laser_etching'].includes(type.value)
+    const machine = ['reacting', 'arc_smelting', 'electrolysis', 'centrifuging', 'distillation', 'liquefaction', 'crystal_growing', 'laser_etching', 'condensing'].includes(type.value)
     // Create counts the work of its own machines differently, so there is no honest time to show for them.
     if (cooking || machine || TIME_NOTES[type.value] || type.value === 'fusion') list.push({ text: `${duration(r.time)}${machine ? ' at 64 RPM' : TIME_NOTES[type.value] ? ` ${TIME_NOTES[type.value]}` : ''}` })
   }

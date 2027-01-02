@@ -25,6 +25,7 @@ The number is what one item in your inventory does to you. Nuggets have a ninth,
 | <ItemSlot id="atomworks:uranium_fuel_rod" size="sm" label /> | 0.05 |
 | <ItemSlot id="atomworks:thorium_fuel_rod" size="sm" label /> | 0.04 |
 | <ItemSlot id="atomworks:mox_fuel_rod" size="sm" label /> | 0.4 |
+| <ItemSlot id="atomworks:hot_spent_fuel_rod" size="sm" label /> | 4 |
 | <ItemSlot id="atomworks:spent_fuel_rod" size="sm" label /> | 2 |
 | Running Fission Core at full flux | 3 |
 

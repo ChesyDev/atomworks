@@ -1,0 +1,28 @@
+{
+  "parent": "atomworks:distillation",
+  "display": {
+    "icon": {
+      "id": "atomworks:cryogenic_tank"
+    },
+    "title": {
+      "translate": "advancement.atomworks.cryogenic_tank"
+    },
+    "description": {
+      "translate": "advancement.atomworks.cryogenic_tank.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:cryogenic_tank"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
+import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.material.Fluid;
 import org.joml.Matrix4f;
 
@@ -45,11 +46,11 @@ public final class FluidBoxes {
         }
     }
 
-    /** Larger box that is drawn from pieces of one block. */
+    /** Larger box that is drawn from pieces of one block. It is drawn before glass blocks, so it can be seen through them. */
     public static void pool(Fluid fluid, float x0, float y0, float z0, float x1, float y1, float z1, PoseStack pose, MultiBufferSource buffers, int light) {
         TextureAtlasSprite sprite = ClientServices.CLIENT.fluidSprite(fluid, false);
         int color = ClientServices.CLIENT.fluidColor(fluid);
-        VertexConsumer consumer = buffers.getBuffer(RenderType.translucentMovingBlock());
+        VertexConsumer consumer = buffers.getBuffer(RenderType.entityTranslucentCull(InventoryMenu.BLOCK_ATLAS));
         for (float x = x0; x < x1; x++) {
             for (float y = y0; y < y1; y++) {
                 for (float z = z0; z < z1; z++) {

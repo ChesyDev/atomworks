@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Atomworks
   text: All 118 elements for Create
-  tagline: Split air, brew acids, etch circuits, run reactors and smash atoms together. Everything turns on Create rotation. For Minecraft 1.21.1 on NeoForge and Fabric.
+  tagline: Split air, brew acids, etch circuits, run reactors and smash atoms together. Everything turns on Create rotation. For Minecraft 1.21.1 on NeoForge.
   image:
     src: /logo.png
     alt: Brass gear with an atomic core and glowing orbits
@@ -30,7 +30,7 @@ features:
     details: Create pipes, pumps, tanks and spouts carry all of them. The Nether and the End have their own air.
     link: /guide/fluids
   - title: Build your own reactor
-    details: Fuel channels, moderators and control rods under a Create boiler. Watch the temperature.
+    details: Start with one core under a Create boiler and end with a pressure vessel, a steam turbine and a cooling tower.
     link: /power/fission
   - title: A ring you lay out yourself
     details: Speed, length and cold magnets decide which of the heaviest elements your accelerator can make.

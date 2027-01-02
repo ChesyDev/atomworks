@@ -9,6 +9,7 @@ import com.chesy.atomworks.ponder.scenes.HeatScenes;
 import com.chesy.atomworks.ponder.scenes.LaboratoryScenes;
 import com.chesy.atomworks.ponder.scenes.NuclearScenes;
 import com.chesy.atomworks.ponder.scenes.PowerScenes;
+import com.chesy.atomworks.ponder.scenes.ReactorScenes;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
 import net.createmod.ponder.api.registration.MultiSceneBuilder;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
@@ -57,6 +58,16 @@ public final class PonderScenes {
             .addStoryBoard("fission_control", NuclearScenes::control, PonderTags.NUCLEAR);
         of(helper, "fission_core", "lead_block", "lead_glass", "lead_lined_casing", "geiger_counter", "iodine_tablets", "hazmat_helmet", "hazmat_chestplate", "hazmat_leggings", "hazmat_boots")
             .addStoryBoard("radiation", NuclearScenes::radiation, PonderTags.NUCLEAR);
+        of(helper, "reactor_casing", "reactor_controller", "reactor_port", "fission_core")
+            .addStoryBoard("reactor_vessel", ReactorScenes::vessel, PonderTags.NUCLEAR);
+        of(helper, "steam_turbine", "cooling_tower")
+            .addStoryBoard("steam_turbine", ReactorScenes::turbine, PonderTags.NUCLEAR, AllCreatePonderTags.KINETIC_SOURCES);
+        of(helper, "spent_fuel_rack", "hot_spent_fuel_rod")
+            .addStoryBoard("spent_fuel", ReactorScenes::spentFuel, PonderTags.NUCLEAR);
+        of(helper, "breeding_blanket")
+            .addStoryBoard("breeding_blanket", ReactorScenes::blanket, PonderTags.NUCLEAR);
+        of(helper, "cryogenic_tank")
+            .addStoryBoard("cryogenic_tank", ReactorScenes::cryogenicTank, PonderTags.GASES, AllCreatePonderTags.FLUIDS);
         of(helper, "beam_pipe", "ion_injector", "collision_chamber", "superconducting_magnet")
             .addStoryBoard("particle_accelerator", AcceleratorScenes::ring, PonderTags.ACCELERATOR)
             .addStoryBoard("particle_accelerator", AcceleratorScenes::collision, PonderTags.ACCELERATOR);

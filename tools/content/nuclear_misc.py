@@ -112,6 +112,15 @@ GOGGLES = {
 }
 
 
+READOUTS = {
+    'core_temperature': 'Core Temperature',
+    'core_flux': 'Neutron Flux',
+    'vessel_temperature': 'Hottest Core',
+    'vessel_steam': 'Steam Production',
+    'vessel_water': 'Water Level',
+    'turbine_output': 'Turbine Output',
+    'turbine_flow': 'Steam Use',
+}
 MESSAGES = {
     'unchecked': 'The vessel was not checked yet', 'blocked': 'Something is in the way inside the vessel', 'too_big': 'The vessel is not closed or bigger than %s blocks',
     'wall_missing': 'A wall block is missing', 'second_controller': 'A vessel can only have one controller', 'no_cores': 'There is no Fission Core inside', 'complete': 'The reactor vessel is complete',
@@ -119,6 +128,8 @@ MESSAGES = {
 
 
 def build(g):
+    for key, text in READOUTS.items():
+        g.lang('atomworks.display_source.' + key, text)
     for key, text in MESSAGES.items():
         g.lang('message.atomworks.vessel_' + key, text)
     g.texture('mob_effect/radiation_sickness', effect_icon())

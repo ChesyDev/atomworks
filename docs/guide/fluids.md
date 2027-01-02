@@ -27,6 +27,16 @@ A Canister holds 2000 mB of any liquid or gas.
 
 A filled Canister also counts as a sample for the [handbook and the element wall](/guide/handbook).
 
+## Liquid gases boil away
+
+Very cold liquids slowly turn back into gas in normal tanks. In a single Fluid Tank half of the liquid helium is gone after 15 minutes, half of the liquid hydrogen after 20 and half of the others after 40. Big tanks keep them cold for much longer. An empty Fluid Tank next to the cold one catches the gas.
+
+<MachineCard id="cryogenic_tank" tank="32000 mB" />
+
+<RecipeCard id="crafting/cryogenic_tank" />
+
+In a Cryogenic Tank nothing boils away. Stack several for more room. Canisters keep liquids cold too.
+
 ## What gases do when they get out
 
 A valve, or a pipe with an open end, lets the fluid out. Everything close to it feels that.

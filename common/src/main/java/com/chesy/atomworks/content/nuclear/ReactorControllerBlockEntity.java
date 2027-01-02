@@ -29,7 +29,7 @@ import java.util.Objects;
 /** Checks the vessel once per second, turns the heat of all cores into steam and works as one big control rod. */
 public class ReactorControllerBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
     static final int MAX_INSIDE = 5;
-    static final int WATER = 32000;
+    public static final int WATER = 32000;
     static final int STEAM = 64000;
     private static final int STEP = 20;
     private static final float SCRAM_AT = 1000;

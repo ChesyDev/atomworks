@@ -5,7 +5,7 @@ const base = process.env.DOCS_BASE ?? '/atomworks/'
 
 export default defineConfig({
   title: 'Create: Atomworks',
-  description: 'All 118 elements for Create. Air separation, electrolysis, chemistry, semiconductors, reactors, a particle accelerator and fusion. For Minecraft 1.21.1 on NeoForge and Fabric.',
+  description: 'All 118 elements for Create. Air separation, electrolysis, chemistry, semiconductors, reactors, a particle accelerator and fusion. For Minecraft 1.21.1 on NeoForge.',
   lang: 'en-US',
   base,
   cleanUrls: true,
@@ -38,6 +38,7 @@ export default defineConfig({
           { text: 'Tools and armour', link: '/guide/equipment' },
           { text: 'Radiation', link: '/guide/radiation' },
           { text: 'Lamps and decoration', link: '/guide/decoration' },
+          { text: 'Flying ships', link: '/guide/ships' },
           { text: 'Advancements', link: '/guide/advancements' },
         ],
       },
@@ -69,6 +70,8 @@ export default defineConfig({
         items: [
           { text: 'Overview', link: '/power/' },
           { text: 'Fission reactor', link: '/power/fission' },
+          { text: 'Reactor vessel', link: '/power/reactor-vessel' },
+          { text: 'Steam turbine', link: '/power/steam' },
           { text: 'Fusion reactor', link: '/power/fusion' },
         ],
       },

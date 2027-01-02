@@ -24,7 +24,7 @@ public final class NuclearScenes {
     }
 
     /** Moves flux and temperature of a core smoothly to new values. The block shines like in the real reactor. */
-    private static void react(MachineSceneBuilder scene, BlockPos core, int ticks, float flux, float temperature) {
+    static void react(MachineSceneBuilder scene, BlockPos core, int ticks, float flux, float temperature) {
         float[] start = new float[2];
         scene.sync(core, tag -> {
             start[0] = tag.getFloat("Flux");
@@ -104,11 +104,11 @@ public final class NuclearScenes {
         scene.idle(80);
 
         scene.slot(core, 0, item("uranium_fuel_rod", 2));
-        scene.slot(core, 2, item("spent_fuel_rod", 2));
-        scene.overlay().showControls(scene.surface(core, Direction.NORTH), Pointing.RIGHT, 60).rightClick().withItem(item("spent_fuel_rod"));
+        scene.slot(core, 2, item("hot_spent_fuel_rod", 2));
+        scene.overlay().showControls(scene.surface(core, Direction.NORTH), Pointing.RIGHT, 60).rightClick().withItem(item("hot_spent_fuel_rod"));
         scene.idle(7);
         scene.step(80, scene.surface(core, Direction.WEST)).colored(PonderPalette.MEDIUM)
-            .text("Take Spent Fuel Rods out with an empty hand or a Funnel. They still hold useful elements");
+            .text("Take Spent Fuel Rods out with an empty hand or a Funnel. They stay hot for a while and need a Spent Fuel Rack");
         scene.idle(90);
     }
 

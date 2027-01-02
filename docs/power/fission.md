@@ -27,7 +27,9 @@ At {{ reactor.melting }} °C a core melts down after {{ reactor.countdown }} sec
 4. Add one or two Graphite Moderators next to the core for more power.
 5. Put a Control Rod Drive next to the core and give it a redstone signal. A full signal stops the core.
 
-Take spent rods out with an empty hand or a funnel. The core stops when it is full of them.
+Take used rods out with an empty hand or a funnel. The core stops when it is full of them.
+
+For more power, build a [reactor vessel](./reactor-vessel) around several cores.
 
 ## Neutron flux
 
@@ -59,6 +61,14 @@ Cores that touch share their coolant, so one pipe is enough. A Comparator reads 
 
 A boiler that has no water or no engine takes no heat at all. That is the most common reason for a meltdown.
 
+## Decay heat
+
+A core does not go cold when you stop it. The fresh waste inside still gives up to 20% of the heat for some minutes. Keep the water running after a stop, or take the used rods out.
+
+## Xenon
+
+A running reaction makes xenon, which swallows neutrons. At steady power it burns away and does not matter. After a stop it builds up, and for about seven minutes the core is weak or does not start at all. Goggles show how much flux it takes away. Slow the reactor down with control rods when you only need a short break.
+
 ## Fuel
 
 <RecipeList type="fission" />
@@ -70,7 +80,20 @@ A boiler that has no water or no engine takes no heat at all. That is the most c
 <RecipeCard id="crafting/mox_fuel_rod" />
 </div>
 
-How to get enriched uranium is on the [progression page](/guide/progression#atoms). Spent rods are worth a lot, see the [Centrifuge](/machines/centrifuge).
+How to get enriched uranium is on the [progression page](/guide/progression#atoms). 
+
+## Spent fuel
+
+<MachineCard id="spent_fuel_rack" :facts="['Holds 4 rods']" />
+
+<div class="aw-recipes">
+<RecipeCard id="crafting/spent_fuel_rack" />
+<RecipeCard id="fuel_cooling/spent_fuel_rod" />
+</div>
+
+Used rods come out of the core hot and radiate a lot. Build a pool: place Spent Fuel Racks and cover them with water. After ten minutes the rods are cold, and funnels can take them out. In dry racks they stay hot.
+
+Cold rods are worth a lot, see the [Centrifuge](/machines/centrifuge).
 
 ## Breeding elements
 

@@ -2,13 +2,41 @@
 
 The part below the newest version number is shown on CurseForge.
 
-## 1.1.3
+## 1.2.0
 
-- Radioactive decay! Very unstable elements slowly turn into the next one in inventories, chests, item vaults, canisters and fluid tanks. Examples: polonium becomes lead, oganesson becomes livermorium, tritium becomes helium-3
-- The fastest ones need 20 minutes until half of them is gone, the slowest 8 hours. The tooltip shows the time and the result
-- Uranium, thorium, plutonium and the other slow elements stay as they are. Nothing decays while the chest is not loaded or has no room for the new item
+The reactor update. From now on new versions are only for NeoForge 1.21.1, so Atomworks can work together with Sable and Create Aeronautics. Version 1.1.2 stays available for Fabric and for 1.20.1.
+
+**Reactor vessel and steam**
+
+- Build a closed vessel of Reactor Casing, up to 7 blocks long on every side, with a Reactor Controller and Reactor Ports. All cores inside boil water to steam
+- New Steam Turbine. Put up to seven in a row, more stages get more out of the same steam
+- New Cooling Tower. It turns the used steam into water again
+
+**More realistic fission**
+
+- Decay heat: a stopped core stays hot for some minutes. Keep the water running!
+- Xenon: after a stop a core is weak or does not start for about seven minutes
+- Used fuel rods come out hot. Cool them under water in the new Spent Fuel Rack before you take them apart
+- The new Breeding Blanket makes tritium from lithium next to a running core
+
+**Cold liquids and decay**
+
+- Liquid gases slowly boil away in normal tanks. The new Cryogenic Tank keeps them cold
+- Very unstable elements slowly turn into the next one in inventories, chests, item vaults, canisters and tanks. Examples: polonium becomes lead, tritium becomes helium-3. The tooltip shows the time and the result. Uranium, thorium and plutonium stay as they are
 - New gas: Helium-3. Put an empty Fluid Tank next to your tritium tank to catch it. It is a strong fuel for the fusion reactor
-- Server owners can turn decay off with `radioactive_decay` in `config/atomworks.json`
+
+**Ships**
+
+- With Sable: a Rocket Engine that burns hydrogen or methane with oxygen, and a Nuclear Thermal Engine that uses a hot Fission Core
+- With Create Aeronautics: a Lifting Gas Valve that fills balloons with helium or hydrogen
+- Radioactive cargo on a ship radiates too
+
+**Other**
+
+- Display Links read the values of cores, reactor vessels and steam turbines
+- Translations: Simplified Chinese, Russian, Spanish, German, French, Brazilian Portuguese and Japanese
+- New Ponder scenes, advancements and wiki pages
+- Server owners can turn off `radioactive_decay` and `boil_off` in `config/atomworks.json`
 
 ## 1.1.2
 

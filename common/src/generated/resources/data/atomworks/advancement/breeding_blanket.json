@@ -1,0 +1,28 @@
+{
+  "parent": "atomworks:fission_core",
+  "display": {
+    "icon": {
+      "id": "atomworks:breeding_blanket"
+    },
+    "title": {
+      "translate": "advancement.atomworks.breeding_blanket"
+    },
+    "description": {
+      "translate": "advancement.atomworks.breeding_blanket.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:breeding_blanket"
+          }
+        ]
+      }
+    }
+  }
+}

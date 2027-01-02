@@ -45,9 +45,11 @@ Turn pitchblende into yellowcake, make uranium hexafluoride from it and spin tha
 <RecipeCard id="crafting/uranium_fuel_rod" />
 </div>
 
-A [fission reactor](/power/fission) gives power, breeds new elements and leaves spent fuel, which is a rich source of rare metals. Dissolve it in nitric acid and choose with one more item what the centrifuge takes out.
+A [fission reactor](/power/fission) gives power, breeds new elements and leaves spent fuel, which is a rich source of rare metals. Let it cool down in a [pool](/power/fission#spent-fuel) first. Dissolve it in nitric acid and choose with one more item what the centrifuge takes out.
 
 <RecipeCard id="reacting/spent_fuel_slurry" />
+
+Several cores in a [reactor vessel](/power/reactor-vessel) make steam for a big [turbine](/power/steam).
 
 ## The end of the table
 

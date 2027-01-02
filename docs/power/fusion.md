@@ -51,7 +51,7 @@ When the plasma goes out nothing explodes. The reactor cools down for 15 seconds
 
 **Helium-3** comes from tritium that [decays](/guide/radiation#decay). It is rare, but it gives much more power.
 
-**Tritium** is in the air of the End and in spent fuel. Americium or californium make it from lithium. A reactor that burns only deuterium makes some too.
+**Tritium** is best made from lithium in a [Breeding Blanket](./reactor-vessel#breeding-blanket). It is also in the air of the End and in spent fuel. Americium or californium make it from lithium. A reactor that burns only deuterium makes some too.
 
 <div class="aw-recipes">
 <RecipeCard id="reacting/tritium_with_americium" />

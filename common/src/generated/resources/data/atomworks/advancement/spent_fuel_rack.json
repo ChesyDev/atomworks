@@ -1,0 +1,28 @@
+{
+  "parent": "atomworks:fission_core",
+  "display": {
+    "icon": {
+      "id": "atomworks:spent_fuel_rack"
+    },
+    "title": {
+      "translate": "advancement.atomworks.spent_fuel_rack"
+    },
+    "description": {
+      "translate": "advancement.atomworks.spent_fuel_rack.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:spent_fuel_rack"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@
 
 A tech addon for [Create](https://modrinth.com/mod/create). It brings all 118 elements of the periodic table and a chain of modern machines that run on rotation: air separation, electrolysis, chemistry, semiconductors, reactors, a particle accelerator and a fusion reactor.
 
-Minecraft 1.21.1, NeoForge and Fabric.
+Minecraft 1.21.1, NeoForge. Version 1.1.2 is the last one for Fabric and for Minecraft 1.20.1.
 
 ![Burning fusion reactor](docs/images/fusion.jpg)
 
@@ -36,6 +36,10 @@ Minecraft 1.21.1, NeoForge and Fabric.
 | Gas Turbine, Solar Array, Radioisotope Generator | Rotation from gas, sun and decay |
 | Accumulator | Stores rotation and gives it back with a redstone signal |
 | Fission Core, Graphite Moderator, Control Rod Drive | Build your own reactor under a Create boiler. Watch the temperature |
+| Reactor Controller, Reactor Casing, Reactor Port | A pressure vessel for many cores that makes steam |
+| Steam Turbine, Cooling Tower | Up to seven stages in a row turn steam into a lot of rotation and get the water back |
+| Breeding Blanket, Spent Fuel Rack, Cryogenic Tank | Make tritium, cool used fuel under water, keep liquid gases cold |
+| Rocket Engine, Nuclear Thermal Engine, Lifting Gas Valve | Engines and balloon gas for ships of Sable and Create Aeronautics |
 | Ion Injector, Beam Pipe, Superconducting Magnet, Collision Chamber | A particle accelerator ring you lay out yourself, it makes the elements 100 to 118 |
 | Fusion Reactor | The last power source |
 
@@ -56,9 +60,8 @@ Minecraft 1.21.1, NeoForge and Fabric.
 | Loader | Needs |
 |---|---|
 | NeoForge 21.1 | [Create](https://modrinth.com/mod/create) 6.0.6 or newer |
-| Fabric | Fabric API and the unofficial Fabric port of Create 6.0.6 ([source](https://github.com/Bomb-Shelter/Create), [jar](https://mvn.devos.one/snapshots/com/simibubi/create/create-fucked-up-1.21.1/)). There is no official Create for Fabric on 1.21.1 |
 
-Optional: JEI, EMI or REI for recipes, Jade for tooltips. NEI has no version for 1.21.1.
+Optional: JEI, EMI or REI for recipes, Jade for tooltips, [Sable](https://modrinth.com/mod/sable) and [Create Aeronautics](https://modrinth.com/mod/create-aeronautics) for flying ships. NEI has no version for 1.21.1.
 
 ## How to start
 
@@ -73,7 +76,7 @@ Hold Shift on a machine for a short description, press W on it for its Ponder sc
 ## New release
 
 1. Raise `version` in `gradle.properties` and add a section with the same number to `CHANGELOG.md`.
-2. Merge it into `main`. GitHub builds both jars, uploads them to CurseForge and sets the tag.
+2. Merge it into `main`. GitHub builds the jar, uploads them to CurseForge and sets the tag.
 
 Needs the repository secret `CURSEFORGE_TOKEN` and the repository variable `CURSEFORGE_PROJECT_ID`. Files are marked as beta, set the variable `CURSEFORGE_RELEASE_TYPE` to `stable` to change that. The workflow "Upload to CurseForge" can also be started by hand.
 

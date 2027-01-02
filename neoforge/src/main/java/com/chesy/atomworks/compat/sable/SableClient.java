@@ -11,6 +11,7 @@ public final class SableClient {
     }
 
     public static void init() {
+        EngineRenderer.init();
         ClientServices.CLIENT.registerRenderer(SableContent.ROCKET_ENGINE_ENTITY, context -> new EngineRenderer(EngineRenderer.FIRE));
         ClientServices.CLIENT.registerRenderer(SableContent.NUCLEAR_ENGINE_ENTITY, context -> new EngineRenderer(EngineRenderer.PLASMA));
         ClientServices.CLIENT.setRenderLayer(SableContent.ROCKET_ENGINE, RenderType::cutoutMipped);

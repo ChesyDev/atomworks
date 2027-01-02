@@ -51,6 +51,7 @@ public final class PowerContent {
     }
 
     public static void init() {
+        Readouts.init();
         Tab.MACHINES.addAll(() -> List.of(AccumulatorItem.charged()));
         CommonEvents.SETUP.add(() -> {
             BlockStressValues.IMPACTS.register(ACCUMULATOR.get(), () -> AccumulatorBlockEntity.LOAD);

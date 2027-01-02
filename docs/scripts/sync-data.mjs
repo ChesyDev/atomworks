@@ -53,6 +53,7 @@ const rules = {
     }),
     ...constants('content/nuclear/FissionCoreBlockEntity.java', { rods: 'RODS', countdown: 'COUNTDOWN' }),
   },
+  turbine: constants('content/power/SteamTurbineBlockEntity.java', { stages: 'MAX_STAGES', flow: 'MAX_FLOW', units: 'UNITS_PER_FLOW' }),
   radiation: {
     ...constants('content/nuclear/Radiation.java', { weakDose: 'WEAK_DOSE', deadlyDose: 'DEADLY_DOSE', maxDose: 'MAX_DOSE', dosePerExposure: 'DOSE_PER_EXPOSURE' }),
     ...constants('content/nuclear/RadiationSources.java', { range: 'RANGE', blockRange: 'BLOCK_RANGE', shield: 'SHIELD' }),
@@ -92,6 +93,7 @@ for (const [key, value] of Object.entries(lang)) {
 const tags = {
   '#minecraft:coals': ['minecraft:coal', 'minecraft:charcoal'],
   '#minecraft:logs': ['minecraft:oak_log'],
+  '#minecraft:wool': ['minecraft:white_wool'],
   '#minecraft:sand': ['minecraft:sand', 'minecraft:red_sand'],
   '#c:stripped_logs': ['minecraft:stripped_oak_log'],
   '#c:stripped_woods': ['minecraft:stripped_oak_wood'],

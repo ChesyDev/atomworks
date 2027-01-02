@@ -20,6 +20,10 @@ public class EngineRenderer extends SafeBlockEntityRenderer<EngineBlockEntity> {
         this.model = model;
     }
 
+    /** Models have to be known before the game loads its resources. */
+    static void init() {
+    }
+
     @Override
     protected void renderSafe(EngineBlockEntity engine, float partialTicks, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         float flame = engine.flame(partialTicks);
@@ -28,8 +32,8 @@ public class EngineRenderer extends SafeBlockEntityRenderer<EngineBlockEntity> {
         }
         float time = engine.getLevel().getGameTime() % 1000 + partialTicks;
         float flicker = 1 + 0.06f * (float) Math.sin(time * 2.3f) + 0.04f * (float) Math.sin(time * 3.7f);
-        CachedBuffers.partial(model, engine.getBlockState()).center().rotate(engine.nozzle().getRotation()).rotateXDegrees(180).uncenter()
-            .translate(0.5f, 0, 0.5f).scale(0.6f + 0.4f * flame, (0.3f + 0.9f * flame) * flicker, 0.6f + 0.4f * flame).translateBack(0.5f, 0, 0.5f)
+        CachedBuffers.partial(model, engine.getBlockState()).center().rotate(engine.nozzle().getRotation()).uncenter()
+            .translate(0.5f, 1, 0.5f).scale(0.6f + 0.4f * flame, (0.5f + 1.7f * flame) * flicker, 0.6f + 0.4f * flame).translateBack(0.5f, 1, 0.5f)
             .light(LightTexture.FULL_BRIGHT).disableDiffuse().renderInto(pose, buffers.getBuffer(RenderTypes.additive()));
     }
 

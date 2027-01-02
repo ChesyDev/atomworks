@@ -8,6 +8,7 @@ All generators of Atomworks give Create rotation. Pick one that fits your stage.
 | [Radioisotope Generator](#radioisotope-generator) | 256 to 65,536 su | A radioactive element |
 | [Gas Turbine](#gas-turbine) | 4,096 to 16,384 su | Fuel gas |
 | [Fission reactor](./fission) | Heat for Create boilers | Fuel rods |
+| [Reactor vessel](./reactor-vessel) and [Steam Turbine](./steam) | Up to 672,000 su per turbine | Fuel rods and water |
 | [Fusion reactor](./fusion) | 262,144 to 2,097,152 su | Deuterium and more |
 
 ## Solar Array

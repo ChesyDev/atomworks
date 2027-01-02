@@ -7,9 +7,8 @@ Atomworks is a tech addon for [Create](https://modrinth.com/mod/create). You sho
 | Loader | Needs |
 | --- | --- |
 | NeoForge 21.1 | [Create](https://modrinth.com/mod/create) 6.0.6 or newer |
-| Fabric | Fabric API and the unofficial Fabric port of Create 6.0.6 ([source](https://github.com/Bomb-Shelter/Create), [jar](https://mvn.devos.one/snapshots/com/simibubi/create/create-fucked-up-1.21.1/)) |
 
-Both are for Minecraft 1.21.1. There is no official Create for Fabric on this version. A recipe viewer (JEI, EMI or REI) is optional but helps a lot, see [compatibility](/guide/compat).
+New versions are for Minecraft 1.21.1 on NeoForge. Fabric and Minecraft 1.20.1 stay on version 1.1.2, which does not have everything on this wiki. A recipe viewer (JEI, EMI or REI) is optional but helps a lot, see [compatibility](/guide/compat).
 
 ## 1. Mine and get the handbook
 

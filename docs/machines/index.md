@@ -35,7 +35,9 @@ A Comparator reads some of them.
 | Atmospheric Intake, Distillation Tray | How full the tank is |
 | Accumulator | How full it is |
 | Collision Chamber | How far the beam is |
-| Fission Core | Temperature, 15 is the melting point |
+| Fission Core, Reactor Controller | Temperature, 15 is the melting point |
+| Cryogenic Tank, Breeding Blanket | How full it is |
+| Spent Fuel Rack | Number of cold rods |
 
 ## All machines
 
