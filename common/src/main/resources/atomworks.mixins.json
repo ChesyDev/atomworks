@@ -9,6 +9,7 @@
         "equipment.ItemStackMixin",
         "equipment.LivingEntityMixin",
         "equipment.ServerGamePacketListenerAccessor",
+        "nuclear.ChunkMapAccessor",
         "nuclear.LootContainerAccessor",
         "reaction.ItemEntityMixin"
     ],

@@ -36,6 +36,9 @@ INFO = {
                    'Speed, a longer ring and magnets that are cooled with Liquid Helium make the beam stronger.',
     'fission': 'Put fuel rods into a Fission Core and a boiler on top of it. Cores and Graphite Moderators that touch it raise the neutron flux, a Control Rod Drive with a redstone signal lowers it. '
                'Too much heat ends in a meltdown.',
+    'helium_3': 'Tritium slowly decays to it. Keep tritium in a canister, or put an empty Fluid Tank right next to a Fluid Tank with tritium to catch the helium-3.',
+    'decay': 'This element is not stable. In your inventory, in chests and in vaults it slowly turns into the next element. The tooltip shows how fast. '
+             'It stops when there is no room for the new item. A Radioisotope Generator gets rotation out of it.',
     'fusion': 'Place a Fusion Controller and click it with an empty hand, it shows where the other blocks go. Give it fuel and Liquid Helium and turn its shaft until the plasma burns on its own. '
               'The top of the middle column then gives rotation.',
 }

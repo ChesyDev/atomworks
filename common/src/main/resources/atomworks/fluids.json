@@ -1,6 +1,7 @@
 [
   {"id": "hydrogen", "name": "Hydrogen", "formula": "H2", "color": "#cfe6f7", "kind": "gas", "temperature": 300, "hazards": ["flammable"], "element": "hydrogen"},
   {"id": "helium", "name": "Helium", "formula": "He", "color": "#f7dfc2", "kind": "gas", "temperature": 300, "hazards": [], "element": "helium"},
+  {"id": "helium_3", "name": "Helium-3", "formula": "3He", "color": "#f2c6a0", "kind": "gas", "temperature": 300, "hazards": [], "element": null},
   {"id": "nitrogen", "name": "Nitrogen", "formula": "N2", "color": "#86a8ea", "kind": "gas", "temperature": 300, "hazards": [], "element": "nitrogen"},
   {"id": "oxygen", "name": "Oxygen", "formula": "O2", "color": "#8fd6f4", "kind": "gas", "temperature": 300, "hazards": ["oxidizer"], "element": "oxygen"},
   {"id": "fluorine", "name": "Fluorine", "formula": "F2", "color": "#e8ea8c", "kind": "gas", "temperature": 300, "hazards": ["toxic", "corrosive"], "element": "fluorine"},

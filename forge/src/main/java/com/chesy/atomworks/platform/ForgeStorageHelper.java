@@ -1,5 +1,9 @@
 package com.chesy.atomworks.platform;
 
+import org.jetbrains.annotations.Nullable;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.fluids.FluidStack;
+import com.chesy.atomworks.fluid.FluidAmount;
 import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
 import com.chesy.atomworks.Constants;
 import com.chesy.atomworks.platform.services.IStorageHelper;
@@ -82,6 +86,30 @@ public class ForgeStorageHelper implements IStorageHelper {
             FluidUtil.interactWithFluidHandler(player, hand, level, pos, side);
         }
         return true;
+    }
+
+    private static @Nullable IFluidHandler tank(Level level, BlockPos pos) {
+        BlockEntity entity = level.getBlockEntity(pos);
+        return entity == null ? null : entity.getCapability(ForgeCapabilities.FLUID_HANDLER).orElse(null);
+    }
+
+    @Override
+    public FluidAmount tankContents(Level level, BlockPos pos) {
+        IFluidHandler tank = tank(level, pos);
+        FluidStack contents = tank == null || tank.getTanks() == 0 ? FluidStack.EMPTY : tank.getFluidInTank(0);
+        return contents.isEmpty() ? FluidAmount.EMPTY : new FluidAmount(contents.getFluid(), contents.getAmount());
+    }
+
+    @Override
+    public int drainTank(Level level, BlockPos pos, Fluid fluid, int amount) {
+        IFluidHandler tank = tank(level, pos);
+        return tank == null ? 0 : tank.drain(new FluidStack(fluid, amount), IFluidHandler.FluidAction.EXECUTE).getAmount();
+    }
+
+    @Override
+    public int fillTank(Level level, BlockPos pos, Fluid fluid, int amount) {
+        IFluidHandler tank = tank(level, pos);
+        return tank == null ? 0 : tank.fill(new FluidStack(fluid, amount), IFluidHandler.FluidAction.EXECUTE);
     }
 
     @Override

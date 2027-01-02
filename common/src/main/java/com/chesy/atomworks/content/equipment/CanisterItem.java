@@ -1,5 +1,6 @@
 package com.chesy.atomworks.content.equipment;
 
+import com.chesy.atomworks.content.nuclear.Decay;
 import org.jetbrains.annotations.Nullable;
 import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.platform.Services;
@@ -55,6 +56,7 @@ public class CanisterItem extends TankItem {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         FluidContainerItem.describe(stack, tooltip, false);
+        Decay.describe(stack, tooltip);
     }
 
     /** One click empties or fills the whole canister at a tank or machine. */

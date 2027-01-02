@@ -3,6 +3,7 @@
   "values": [
     "atomworks:hydrogen",
     "atomworks:helium",
+    "atomworks:helium_3",
     "atomworks:nitrogen",
     "atomworks:oxygen",
     "atomworks:fluorine",

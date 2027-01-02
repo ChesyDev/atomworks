@@ -1,5 +1,6 @@
 package com.chesy.atomworks.compat.layout;
 
+import com.chesy.atomworks.content.nuclear.Decay;
 import com.chesy.atomworks.Constants;
 import com.chesy.atomworks.registry.ModFluids;
 import com.chesy.atomworks.registry.ModItems;
@@ -35,6 +36,8 @@ public final class InfoPages {
             page("seawater", List.of(), "seawater"),
             page("natural_gas", List.of("natural_gas_vent"), "natural_gas"),
             page("sulfur_dioxide", List.of("brimstone_vent"), "sulfur_dioxide"),
+            page("helium_3", List.of(), "helium_3"),
+            page("decay", Decay.items(), "tritium", "radon"),
             page("accelerator", List.of("ion_injector", "beam_pipe", "superconducting_magnet", "collision_chamber")),
             page("fission", List.of("fission_core", "graphite_moderator", "control_rod_drive")),
             page("fusion", List.of("fusion_controller", "fusion_vessel", "fusion_coil", "fusion_glass")));
