@@ -1,5 +1,10 @@
 package com.chesy.atomworks.platform;
 
+import java.util.function.ToLongBiFunction;
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
+import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
+import com.chesy.atomworks.fluid.FluidAmount;
 import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
 import net.minecraft.world.item.ItemStack;
 import com.chesy.atomworks.machine.UpperHalfBlockEntity;
@@ -64,6 +69,41 @@ public class FabricStorageHelper implements IStorageHelper {
             FluidStorageUtil.interactWithFluidStorage(storage, player, hand);
         }
         return true;
+    }
+
+    @Override
+    public FluidAmount tankContents(Level level, BlockPos pos) {
+        Storage<FluidVariant> tank = FluidStorage.SIDED.find(level, pos, null);
+        if (tank != null) {
+            for (StorageView<FluidVariant> view : tank) {
+                if (!view.isResourceBlank() && view.getAmount() >= FluidConstants.BUCKET / 1000) {
+                    return new FluidAmount(view.getResource().getFluid(), (int) (view.getAmount() * 1000 / FluidConstants.BUCKET));
+                }
+            }
+        }
+        return FluidAmount.EMPTY;
+    }
+
+    @Override
+    public int drainTank(Level level, BlockPos pos, Fluid fluid, int amount) {
+        return move(level, pos, (tank, transaction) -> tank.extract(FluidVariant.of(fluid), amount * (FluidConstants.BUCKET / 1000), transaction));
+    }
+
+    @Override
+    public int fillTank(Level level, BlockPos pos, Fluid fluid, int amount) {
+        return move(level, pos, (tank, transaction) -> tank.insert(FluidVariant.of(fluid), amount * (FluidConstants.BUCKET / 1000), transaction));
+    }
+
+    private static int move(Level level, BlockPos pos, ToLongBiFunction<Storage<FluidVariant>, Transaction> action) {
+        Storage<FluidVariant> tank = FluidStorage.SIDED.find(level, pos, null);
+        if (tank == null) {
+            return 0;
+        }
+        try (Transaction transaction = Transaction.openOuter()) {
+            long moved = action.applyAsLong(tank, transaction);
+            transaction.commit();
+            return (int) (moved * 1000 / FluidConstants.BUCKET);
+        }
     }
 
     @Override

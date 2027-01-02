@@ -2,6 +2,14 @@
 
 The part below the newest version number is shown on CurseForge.
 
+## 1.1.3
+
+- Radioactive decay! Very unstable elements slowly turn into the next one in inventories, chests, item vaults, canisters and fluid tanks. Examples: polonium becomes lead, oganesson becomes livermorium, tritium becomes helium-3
+- The fastest ones need 20 minutes until half of them is gone, the slowest 8 hours. The tooltip shows the time and the result
+- Uranium, thorium, plutonium and the other slow elements stay as they are. Nothing decays while the chest is not loaded or has no room for the new item
+- New gas: Helium-3. Put an empty Fluid Tank next to your tritium tank to catch it. It is a strong fuel for the fusion reactor
+- Server owners can turn decay off with `radioactive_decay` in `config/atomworks.json`
+
 ## 1.1.2
 
 - The Atmospheric Intake pushes gas through short pipes on its own. It reaches 2 to 10 pipes, more speed means further. Longer pipes still need a pump

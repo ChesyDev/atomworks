@@ -51,6 +51,33 @@ Items in chests, barrels, hoppers and item vaults of Create radiate through the 
 <RecipeCard id="crafting/hazmat_boots" />
 </div>
 
+## Decay
+
+Very unstable elements slowly turn into the next one. The half-life is the time until half of them is gone.
+
+| Element | Half-life in the game | Turns into |
+| --- | --- | --- |
+| Elements 106 to 118 in an ion trap | 20 min | The element two places down |
+| Francium | 20 min | Radium |
+| Nobelium, rutherfordium | 25 min | Fermium, nobelium |
+| Astatine | 30 min | Bismuth |
+| Lawrencium | 30 min | Mendelevium |
+| Dubnium | 40 min | Lawrencium |
+| Radon | 1 h | Lead Nuggets |
+| Einsteinium | 2 h | Berkelium |
+| Mendelevium | 2.5 h | An Empty Ion Trap |
+| Polonium | 3 h | Lead |
+| Fermium | 3 h | An Empty Ion Trap |
+| Berkelium | 4 h | Californium |
+| Californium | 6 h | Curium |
+| Tritium | 8 h | Helium-3 |
+
+- It happens in your inventory, chests, barrels, hoppers, item vaults, canisters and fluid tanks. Machines, belts and boxes that you carry are safe.
+- It only happens while the place is loaded, and it waits when there is no room for the new item.
+- A Fluid Tank can not hold two gases. Put an **empty Fluid Tank** right next to the one with tritium to catch the helium-3, and a **chest** next to radon to catch the lead. Without them the product is lost.
+- In a closed canister nothing is lost.
+- All other elements, such as uranium and plutonium, are too slow to see it. A [Radioisotope Generator](/power/) makes some of them decay faster and gives rotation.
+
 ## Contaminated places
 
 A meltdown and radioactive gas that gets out leave spots that radiate. They fade on their own. After a meltdown this takes up to 30 minutes.

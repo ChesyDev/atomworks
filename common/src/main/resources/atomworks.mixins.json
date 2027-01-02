@@ -6,6 +6,7 @@
     "mixins": [
         "equipment.LivingEntityMixin",
         "equipment.ServerGamePacketListenerAccessor",
+        "nuclear.ChunkMapAccessor",
         "reaction.ItemEntityMixin"
     ],
     "client": [

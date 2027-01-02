@@ -1,0 +1,22 @@
+{
+  "type": "atomworks:fusion",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:deuterium",
+      "amount": 20
+    },
+    {
+      "fluid": "atomworks:helium_3",
+      "amount": 20
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:helium",
+      "amount": 20
+    }
+  ],
+  "duration": 100,
+  "min_speed": 256,
+  "energy": 3145728
+}

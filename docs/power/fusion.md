@@ -49,6 +49,8 @@ When the plasma goes out nothing explodes. The reactor cools down for 15 seconds
 <RecipeCard id="distillation/liquid_hydrogen" />
 </div>
 
+**Helium-3** comes from tritium that [decays](/guide/radiation#decay). It is rare, but it gives much more power.
+
 **Tritium** is in the air of the End and in spent fuel. Americium or californium make it from lithium. A reactor that burns only deuterium makes some too.
 
 <div class="aw-recipes">

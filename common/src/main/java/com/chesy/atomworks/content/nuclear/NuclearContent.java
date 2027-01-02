@@ -37,8 +37,10 @@ public final class NuclearContent {
     public static void init() {
         ModConfig.init();
         Radiation.init();
+        DecayTicker.init();
         CommonEvents.SETUP.add(() -> BoilerHeater.REGISTRY.register(FISSION_CORE.get(),
             (level, pos, state) -> level.getBlockEntity(pos) instanceof FissionCoreBlockEntity core ? core.boilerHeat() : BoilerHeater.NO_HEAT));
         NuclearTests.init();
+        DecayTests.init();
     }
 }

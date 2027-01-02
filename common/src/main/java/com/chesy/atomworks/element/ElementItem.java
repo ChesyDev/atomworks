@@ -1,5 +1,6 @@
 package com.chesy.atomworks.element;
 
+import com.chesy.atomworks.content.nuclear.Decay;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -24,6 +25,7 @@ public class ElementItem extends Item implements ElementHolder {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(describe(element));
+        Decay.describe(stack, tooltip);
     }
 
     public static Component describe(Element element) {

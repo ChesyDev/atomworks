@@ -112,6 +112,7 @@ def fusion(g):
         g.machine_recipe(id, 'fusion', fluids=fluids, fluids_out=[product], energy=energy, min_speed=speed, duration=100)
     fuse('deuterium_tritium', [('deuterium', 50), ('tritium', 50)], ('helium', 50), 1048576, 128)
     fuse('deuterium', [('deuterium', 100)], ('tritium', 25), 262144, 192)
+    fuse('deuterium_helium_3', [('deuterium', 20), ('helium_3', 20)], ('helium', 20), 3145728, 256)
     fuse('deuterium_helium', [('deuterium', 50), ('helium', 100)], ('hydrogen', 50), 2097152, 256)
 
 

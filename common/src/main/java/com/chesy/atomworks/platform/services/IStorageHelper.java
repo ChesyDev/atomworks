@@ -1,5 +1,6 @@
 package com.chesy.atomworks.platform.services;
 
+import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.machine.UpperHalfBlockEntity;
 import com.chesy.atomworks.storage.MachineStorage;
 import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
@@ -45,6 +46,15 @@ public interface IStorageHelper {
 
     /** Items in one block of an item vault of Create. */
     List<ItemStack> vaultItems(ItemVaultBlockEntity vault);
+
+    /** What a fluid tank of Create holds, in mB. */
+    FluidAmount tankContents(Level level, BlockPos pos);
+
+    /** Returns how many mB were taken. */
+    int drainTank(Level level, BlockPos pos, Fluid fluid, int amount);
+
+    /** Returns how many mB fitted in. */
+    int fillTank(Level level, BlockPos pos, Fluid fluid, int amount);
 
     /** True if the held item can hold fluids. */
     boolean isFluidContainer(Player player, InteractionHand hand);

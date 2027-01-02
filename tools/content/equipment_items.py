@@ -58,6 +58,9 @@ def text(g):
     g.lang('item.atomworks.canister.filled', '%s Canister')
     g.lang('tooltip.atomworks.tank', '%s / %s mB')
     g.lang('tooltip.atomworks.tank_empty', 'Empty, holds %s mB')
+    g.lang('tooltip.atomworks.decay', 'Becomes %s, half-life %s')
+    g.lang('tooltip.atomworks.minutes', '%s min')
+    g.lang('tooltip.atomworks.hours', '%s h')
     for id, name in {'flammable': 'Flammable', 'toxic': 'Toxic', 'corrosive': 'Corrosive', 'oxidizer': 'Oxidizer', 'cryogenic': 'Very Cold', 'radioactive': 'Radioactive'}.items():
         g.lang('hazard.atomworks.' + id, name)
     g.lang('message.atomworks.dose', 'Radiation: %s ')

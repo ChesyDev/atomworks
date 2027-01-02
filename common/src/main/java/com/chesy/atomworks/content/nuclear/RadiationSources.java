@@ -227,8 +227,12 @@ final class RadiationSources {
     }
 
     /** Looking into an unopened treasure chest would roll its loot, so those are left alone. */
+    static boolean isUnopened(BlockEntity entity) {
+        return entity instanceof RandomizableContainerBlockEntity random && random.getLootTable() != null;
+    }
+
     static float contents(BlockEntity entity) {
-        if (entity instanceof RandomizableContainerBlockEntity random && random.getLootTable() != null) {
+        if (isUnopened(entity)) {
             return 0;
         }
         float dose = 0;
