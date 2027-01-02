@@ -18,17 +18,17 @@ ARC = [
     '............',
     '...kkkkkk...',
     '..kk....kk..',
-    '.kk......kk.',
-    '.k........k.',
+    '.kk......rr.',
+    '.k........r.',
     '............',
     '............',
 ]
 
 
 def dial(w, h, rnd, edges):
-    """Cream scale with an arc around the middle of the lower edge."""
+    """Cream scale with an arc and a red end around the middle of the lower edge."""
     c = Canvas(w, h, '#e8e0c8').stamp(['1' * w] + ['.' * w] * (h - 1), 0, 0, {'1': '#cfc6aa'})
-    return c.stamp(ARC, 0, 0, {'k': '#4a4750'})
+    return c.stamp(ARC, 0, 0, {'k': '#4a4750', 'r': '#c8331f'})
 
 
 def border(b, y0, y1, paint):
