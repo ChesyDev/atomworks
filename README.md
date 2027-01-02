@@ -15,6 +15,8 @@ Only for Minecraft 1.21.1 with NeoForge. It needs [Create](https://modrinth.com/
 
 Jar: `atomworks-neoforge-1.21.1-1.2.0.jar`
 
+New since the last test jar: electricity, control room, nuclear waste and the nuclear bomb.
+
 ## 1.1.3, older test version
 
 Not on CurseForge yet. It needs the same mods as in the table above.
