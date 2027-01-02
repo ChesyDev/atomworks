@@ -8,6 +8,8 @@ import net.minecraft.world.phys.Vec3;
 
 /** Sound and smoke of a running engine, client only. */
 final class EngineEffects {
+    private static final double RANGE = 64;
+
     private EngineEffects() {
     }
 
@@ -16,7 +18,7 @@ final class EngineEffects {
         if (flame < 0.05f) {
             return;
         }
-        MachineSounds.loop(engine, ModSounds.TURBINE_LOOP, 0.4f + 0.8f * flame, 0.5f + 0.2f * flame);
+        MachineSounds.loop(engine, ModSounds.TURBINE_LOOP, 0.4f + 0.6f * flame, 0.5f + 0.2f * flame, RANGE);
         RandomSource random = engine.getLevel().random;
         Vec3 out = Vec3.atLowerCornerOf(engine.nozzle().getNormal());
         Vec3 pos = Vec3.atCenterOf(engine.getBlockPos()).add(out.scale(0.8 + 1.6 * flame))
