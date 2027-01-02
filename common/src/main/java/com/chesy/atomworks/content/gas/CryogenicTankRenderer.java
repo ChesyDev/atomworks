@@ -7,6 +7,7 @@ import net.createmod.catnip.render.CachedBuffers;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.world.inventory.InventoryMenu;
 
 import static com.chesy.atomworks.content.gas.GasClient.PIXEL;
 
@@ -19,6 +20,7 @@ public class CryogenicTankRenderer extends SafeBlockEntityRenderer<CryogenicTank
         float low = entity.getBlockState().getValue(CryogenicTankBlock.BOTTOM) ? 3 * PIXEL : 0;
         float high = entity.getBlockState().getValue(CryogenicTankBlock.TOP) ? 12 * PIXEL : 1;
         FluidBoxes.tank(entity.tank(), 3.5f * PIXEL, low, 3.5f * PIXEL, 12.5f * PIXEL, high, 12.5f * PIXEL, pose, buffers, light);
-        CachedBuffers.partial(GasClient.CRYO_TANK_GLASS, entity.getBlockState()).light(light).renderInto(pose, buffers.getBuffer(RenderType.translucentMovingBlock()));
+        // This type is drawn after the liquid, so the glass can not hide it.
+        CachedBuffers.partial(GasClient.CRYO_TANK_GLASS, entity.getBlockState()).light(light).renderInto(pose, buffers.getBuffer(RenderType.entityTranslucentCull(InventoryMenu.BLOCK_ATLAS)));
     }
 }

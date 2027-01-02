@@ -1,0 +1,1286 @@
+Hydrogen	水素
+Helium	ヘリウム
+Lithium	リチウム
+Beryllium	ベリリウム
+Boron	ホウ素
+Carbon	炭素
+Nitrogen	窒素
+Oxygen	酸素
+Fluorine	フッ素
+Neon	ネオン
+Sodium	ナトリウム
+Magnesium	マグネシウム
+Aluminum	アルミニウム
+Silicon	ケイ素
+Phosphorus	リン
+Sulfur	硫黄
+Chlorine	塩素
+Argon	アルゴン
+Potassium	カリウム
+Calcium	カルシウム
+Scandium	スカンジウム
+Titanium	チタン
+Vanadium	バナジウム
+Chromium	クロム
+Manganese	マンガン
+Iron	鉄
+Cobalt	コバルト
+Nickel	ニッケル
+Copper	銅
+Zinc	亜鉛
+Gallium	ガリウム
+Germanium	ゲルマニウム
+Arsenic	ヒ素
+Selenium	セレン
+Bromine	臭素
+Krypton	クリプトン
+Rubidium	ルビジウム
+Strontium	ストロンチウム
+Yttrium	イットリウム
+Zirconium	ジルコニウム
+Niobium	ニオブ
+Molybdenum	モリブデン
+Technetium	テクネチウム
+Ruthenium	ルテニウム
+Rhodium	ロジウム
+Palladium	パラジウム
+Silver	銀
+Cadmium	カドミウム
+Indium	インジウム
+Tin	スズ
+Antimony	アンチモン
+Tellurium	テルル
+Iodine	ヨウ素
+Xenon	キセノン
+Cesium	セシウム
+Barium	バリウム
+Lanthanum	ランタン
+Cerium	セリウム
+Praseodymium	プラセオジム
+Neodymium	ネオジム
+Promethium	プロメチウム
+Samarium	サマリウム
+Europium	ユウロピウム
+Gadolinium	ガドリニウム
+Terbium	テルビウム
+Dysprosium	ジスプロシウム
+Holmium	ホルミウム
+Erbium	エルビウム
+Thulium	ツリウム
+Ytterbium	イッテルビウム
+Lutetium	ルテチウム
+Hafnium	ハフニウム
+Tantalum	タンタル
+Tungsten	タングステン
+Rhenium	レニウム
+Osmium	オスミウム
+Iridium	イリジウム
+Platinum	白金
+Gold	金
+Mercury	水銀
+Thallium	タリウム
+Lead	鉛
+Bismuth	ビスマス
+Polonium	ポロニウム
+Astatine	アスタチン
+Radon	ラドン
+Francium	フランシウム
+Radium	ラジウム
+Actinium	アクチニウム
+Thorium	トリウム
+Protactinium	プロトアクチニウム
+Uranium	ウラン
+Neptunium	ネプツニウム
+Plutonium	プルトニウム
+Americium	アメリシウム
+Curium	キュリウム
+Berkelium	バークリウム
+Californium	カリホルニウム
+Einsteinium	アインスタイニウム
+Fermium	フェルミウム
+Mendelevium	メンデレビウム
+Nobelium	ノーベリウム
+Lawrencium	ローレンシウム
+Rutherfordium	ラザホージウム
+Dubnium	ドブニウム
+Seaborgium	シーボーギウム
+Bohrium	ボーリウム
+Hassium	ハッシウム
+Meitnerium	マイトネリウム
+Darmstadtium	ダームスタチウム
+Roentgenium	レントゲニウム
+Copernicium	コペルニシウム
+Nihonium	ニホニウム
+Flerovium	フレロビウム
+Moscovium	モスコビウム
+Livermorium	リバモリウム
+Tennessine	テネシン
+Oganesson	オガネソン
+Bauxite	ボーキサイト
+Cassiterite	錫石
+Galena	方鉛鉱	方鉛
+Ilmenite	チタン鉄鉱	チタン鉄
+Chromite	クロム鉄鉱	クロム鉄
+Pentlandite	ペントランド鉱	ペントランド
+Wolframite	鉄マンガン重石
+Molybdenite	輝水鉛鉱	輝水鉛
+Monazite	モナザイト
+Pitchblende	瀝青ウラン鉱	瀝青ウラン
+Coltan	コルタン
+Zircon	ジルコン
+Lepidolite	リチア雲母
+Barite	重晶石
+Halite	岩塩
+Sylvite	カリ岩塩
+Fluorite	蛍石
+Borax	ホウ砂
+Apatite	燐灰石
+Stibnite	輝安鉱	輝安
+Cinnabar	辰砂
+Native Sulfur	自然硫黄
+Iridosmine	イリドスミン
+Manganese Nodule	マンガン団塊
+Graphite	黒鉛
+Stainless Steel	ステンレス
+Steel	鋼鉄
+Superalloy	超合金
+Tungsten Carbide	炭化タングステン
+Neodymium Alloy	ネオジム合金
+Niobium-Titanium	ニオブチタン
+End Stone	エンドストーン
+Block of {}	{}ブロック
+{} Ore	{2}鉱石
+{} Lamp	{}ランプ
+Deepslate {} Ore	深層{2}鉱石
+{} Slurry	{}スラリー
+Liquid {}	液体{}
+{} Dust	{}粉末
+{} Ingot	{}インゴット
+{} Nugget	{}塊
+{} Plate	{}の板
+{} Ion Trap	{}イオントラップ
+{} Ores	{2}鉱石
+Blocks of {}	{}ブロック
+{} Samples	{}のサンプル
+{} Dusts	{}粉末
+{} Ingots	{}インゴット
+{} Nuggets	{}塊
+{} Plates	{}の板
+Do Not Lick	なめないでください
+Fill a canister with sulfuric acid	キャニスターに硫酸を入れる
+Geology Rocks	地質学はロックだ
+Collect all 24 minerals	24種類の鉱物をすべて集める
+Foiled Again	アルミホイルの素
+Make aluminum	アルミニウムを作る
+Arc You Ready	アークが強い
+Place an arc furnace	アーク炉を設置する
+Out of Thin Air	空気も資源
+Place an atmospheric intake. This ore is free.	大気インテークを設置する。この鉱石はタダ
+Tucked In	毛布にくるまって
+Place a breeding blanket and make your own tritium	増殖ブランケットを設置して、トリチウムを自作する
+You Spin Me Round	目が回る～
+Place a centrifuge	遠心分離機を設置する
+Stir It Up	よくかき混ぜて
+Place a chemical reactor	化学反応器を設置する
+Just a Cloud Factory	ただの雲工場です
+Place a cooling tower. That is water, not smoke.	冷却塔を設置する。あれは煙じゃなくて水
+Chill Out	キンキンに冷えてます
+Place a cryocooler	極低温冷却機を設置する
+Keep It Cool	クールにいこう
+Place a cryogenic tank. Nothing boils away in there.	極低温タンクを設置する。この中なら何も蒸発しない
+They Grow Up So Fast	大きくなったねえ
+Place a crystal puller	結晶引き上げ機を設置する
+Air, Sorted	空気の分別
+Place a distillation base and stack some trays on it	蒸留塔ベースを設置して、蒸留塔トレイを積み重ねる
+It Is Electrifying	しびれるね
+Place an electrolyzer. Water comes apart in two gases.	電解槽を設置する。水が2つの気体に分かれる
+Show and Tell	自慢の一品
+Place an element display and put a sample in it	元素ディスプレイを設置して、サンプルを入れる
+Ten Down	まずは10個
+Find 10 elements	元素を10種類見つける
+Gotta Fuse Them All	元素、ゲットだぜ！
+Find all 118 elements	118種類の元素をすべて見つける
+Elementary	初歩的なことだよ
+Find 30 elements	元素を30種類見つける
+More Than Half	半分突破
+Find 60 elements	元素を60種類見つける
+Serious Collector	本気のコレクター
+Find 90 elements. Natural ones will not be enough.	元素を90種類見つける。天然のものだけでは足りない
+What Could Go Wrong	事故なんて起きないって
+Place a fission core	核分裂炉心を設置する
+Star in a Bottle	瓶の中の星
+Place a fusion controller and build the rest around it	核融合コントローラーを設置して、その周りに残りを組み立てる
+Light Reading	すいへーりーべ
+Make a Periodic Handbook	周期表ハンドブックを作る
+Dress Code	ドレスコード
+Own a full hazmat suit	防護服一式をそろえる
+Caught One	原子、捕獲！
+Smash atoms together and trap a superheavy element	原子をぶつけ合って、超重元素を捕まえる
+No Smoking	火気厳禁
+Make a hydrogen jetpack	水素ジェットパックを作る
+Pew Pew	ピュンピュン
+Place a laser etcher	レーザーエッチャーを設置する
+Very Attractive	惹かれ合うふたり
+Make a neodymium magnet	ネオジム磁石を作る
+Mendeleev Would Be Proud	メンデレーエフもにっこり
+Hang up all 118 elements in the shape of the periodic table	118種類の元素をすべて周期表の形に飾る
+Rock Collection	石ころ集め
+Pick up a new mineral	新しい鉱物を拾う
+Open All Night	深夜営業中
+Make a neon lamp	ネオンランプを作る
+Noble Lights	高貴な輝き
+Own a lamp with every noble gas	すべての貴ガスのランプをそろえる
+End of the Line	周期表の終着駅
+Make oganesson, element 118	118番元素、オガネソンを作る
+Homemade	自家製
+Breed plutonium in a reactor	原子炉でプルトニウムを増殖する
+Sand That Thinks	考える砂
+Make a processor	プロセッサーを作る
+Yes and No	「はい」であり「いいえ」
+Make a quantum processor	量子プロセッサーを作る
+Hot Rock	ホットな石
+Place a radioisotope generator	放射性同位体原動機を設置する
+Under Pressure	プレッシャーに負けるな
+Place a reactor controller and build a closed vessel around your cores	原子炉コントローラーを設置して、炉心を囲む密閉した容器を作る
+Atomworks	Atomworks
+There are 118 elements. Better start now.	元素は118種類。早めに始めよう
+Too Hot to Handle	熱すぎ注意
+Place a spent fuel rack. Used fuel rods cool down in it, but only under water.	使用済み燃料ラックを設置する。使用済み燃料棒を冷やせるが、水中に限る
+Rust in Peace	身から錆は出ない
+Make stainless steel	ステンレスを作る
+Full Steam Ahead	蒸気全開
+Place a steam turbine	蒸気タービンを設置する
+Iron, But Better	鉄よりいい鉄
+Make steel	鋼鉄を作る
+Resistance Is Gone	抵抗は無意味だ
+Make a superconducting coil	超伝導コイルを作る
+Strong and Light	強くて軽い
+Make titanium	チタンを作る
+Heavy Metal	ヘヴィメタル
+Make a tungsten ingot	タングステンインゴットを作る
+Not a Dessert	デザートではありません
+Make yellowcake	イエローケーキを作る
+Neutron Flux	中性子束
+Core Temperature	炉心温度
+Steam Use	蒸気消費量
+Turbine Output	タービン出力
+Steam Production	蒸気生成量
+Hottest Core	最も熱い炉心
+Water Level	水位
+Storing Rotational Force in the Accumulator	アキュムレーターによる回転力の蓄積
+The Accumulator charges while its shaft turns	アキュムレーターは、シャフトが回っている間に充填されます
+It charges faster with more speed, but also needs more Stress	回転が速いほど早く充填されますが、必要な応力も増えます
+Comparators can read how full it is	コンパレーターで残量を読み取れます
+When the other generators stop...	他の原動機が止まったときは...
+...a Redstone signal makes it give the stored rotation back at 64 RPM	...レッドストーン信号を送ると、蓄えた回転を64 RPMで放出します
+Full power lasts for ten minutes	最大出力は10分間続きます
+Melting Metals in the Arc Furnace	アーク炉による金属の溶解
+The Arc Furnace melts metals that are too tough for every other furnace	アーク炉は、他のかまどでは歯が立たない金属も溶かせます
+Its electric arcs need a lot of Stress	電気アークには大きな応力が必要です
+Throw up to four ingredients in from above, for example Steel, Chromium and Nickel	材料を上から4種類まで投げ入れます。例えば鋼鉄、クロム、ニッケルです
+Many metals burn in air. Argon keeps the air away	多くの金属は空気中で燃えてしまいます。アルゴンが空気を遠ざけます
+The electrodes come down and the melt begins to glow	電極が下りてきて、溶けた金属が光り始めます
+Take the Stainless Steel out by hand or with a Funnel	できたステンレスは、手やファンネルで取り出します
+Belts can feed it from the sides	横からベルトで材料を入れることもできます
+Collecting Air with the Atmospheric Intake	大気インテークによる空気の収集
+The Atmospheric Intake sucks in the air in front of its fan	大気インテークは、ファンの前にある空気を吸い込みます
+It takes Rotational Force from behind	回転力は後ろから受け取ります
+In the Overworld it collects Air. The Nether and the End have their own mixtures	オーバーワールドでは空気を集めます。ネザーとエンドには、それぞれ独自の混合ガスがあります
+It pushes the gas into pipes at the sides, the top and the bottom. Long pipes need a pump	気体を側面、上面、下面のパイプへ押し出します。長いパイプにはポンプが必要です
+More speed means more air	回転が速いほど、多くの空気を集めます
+Breeding Tritium	トリチウムの増殖
+A Breeding Blanket catches the neutrons of every Fission Core that touches it	増殖ブランケットは、接しているすべての核分裂炉心から中性子を受け取ります
+Fill it with Lithium Dust by hand or with a Funnel	手やファンネルでリチウム粉末を入れます
+It gives Tritium for Fusion Reactors and some Helium	核融合炉に使うトリチウムと、少量のヘリウムができます
+It also counts as a wall of a Reactor Vessel	原子炉容器の壁としても使えます
+Flame Tests with the Bunsen Burner	ブンゼンバーナーによる炎色反応
+The Bunsen Burner burns on its own with a clean blue flame	ブンゼンバーナーは、燃料なしできれいな青い炎を出します
+Hold a sample into it. Every element colours the flame in its own way	サンプルをかざしてみましょう。炎の色は元素ごとに違います
+The sample is not used up. An empty hand cleans the flame again	サンプルはなくなりません。素手でクリックすると炎が元に戻ります
+Redstone turns it off	レッドストーン信号で消えます
+Filling Canisters and Gas Lamps	キャニスターとガスランプの充填
+Canisters hold 2000 mB of any gas or liquid. A Spout can fill them	キャニスターには、どんな気体や液体も2000 mBまで入ります。アイテム注液口で充填できます
+Or click a tank or a machine with them, that works in both directions	キャニスターでタンクや機械をクリックしても、出し入れができます
+A Spout also turns Empty Lamps into gas lamps	アイテム注液口は、空のランプをガスランプに変えることもできます
+Every gas glows in its own colour	気体ごとに違う色で光ります
+Redstone turns the lamps off	レッドストーン信号でランプが消えます
+Splitting Materials in the Centrifuge	遠心分離機による素材の分離
+The Centrifuge spins materials and splits them by weight	遠心分離機は、素材を回して重さごとに分けます
+Its shaft is at the bottom	シャフトは下にあります
+Pump in a slurry from the Chemical Reactor...	化学反応器で作ったスラリーをポンプで送り込むと...
+...and a Funnel takes out up to six different results	...最大6種類の生成物をファンネルで取り出せます
+Crushed ores and mixed dusts go in as items, together with a bit of acid or mercury	砕いた鉱石や混合粉末はアイテムのまま、少量の酸や水銀と一緒に入れます
+Reactions in the Chemical Reactor	化学反応器による化学反応
+The Chemical Reactor mixes up to three items and three fluids	化学反応器は、アイテムと液体をそれぞれ3種類まで混ぜ合わせます
+Nitrogen and Hydrogen can become Ammonia, but not on their own	窒素と水素からアンモニアを作れますが、そのままでは反応しません
+Many reactions need a Blaze Burner below, some even a Super-Heated one	多くの反応には下にブレイズバーナーが必要です。極度の加熱が必要なものもあります
+Some need a catalyst too. It is never used up	触媒が必要な反応もあります。触媒はなくなりません
+Pipes, belts and funnels fit on both halves	パイプ、ベルト、ファンネルは上下どちらの半分にもつなげます
+Sneak and right-click with an empty hand to get the catalyst back	素手でスニークしながら右クリックすると、触媒を取り出せます
+Making Cold Liquids with the Cryocooler	極低温冷却機による低温液体の製造
+The Cryocooler turns gases into very cold liquids	極低温冷却機は、気体をとても冷たい液体に変えます
+Pump a gas such as Air into it...	空気などの気体をポンプで送り込むと...
+...and get one bucket of liquid for four buckets of gas	...気体4バケツ分から、液体が1バケツ分できます
+Every gas needs a minimum speed. Helium only gets cold enough at 128 RPM	気体ごとに最低限の回転速度があります。ヘリウムを十分に冷やすには128 RPMが必要です
+Storing Liquid Gases	液化ガスの貯蔵
+Liquid gases slowly boil away in normal Fluid Tanks. Bigger tanks keep them cold for longer	普通の液体タンクでは、液化ガスが少しずつ蒸発します。大きなタンクほど長く冷たさを保ちます
+A tank next to it catches the gas	隣にタンクを置くと、蒸発した気体を回収できます
+In a Cryogenic Tank nothing boils away	極低温タンクなら何も蒸発しません
+Stack them to store more. The liquid flows down on its own	積み重ねるとより多く貯められます。液体はひとりでに下へ流れます
+Growing Crystals in the Crystal Puller	結晶引き上げ機による結晶の育成
+The Crystal Puller grows one large crystal out of a melt	結晶引き上げ機は、溶けた材料から大きな結晶を1つ育てます
+Silicon and a bit of Boron Dust make a Silicon Boule	ケイ素と少量のホウ素粉末からシリコン単結晶ができます
+Fill it with Argon to keep the melt clean	アルゴンを入れて、溶けた材料をきれいに保ちます
+It lifts the crystal very slowly. More speed helps	結晶はとてもゆっくり引き上げられます。回転を速くすると早まります
+A Mechanical Saw cuts the boule into wafers for circuits	メカニカルソーで単結晶を切ると、回路用のウェハーになります
+Splitting Fluids in a Distillation Column	蒸留塔による液体の分離
+The Distillation Base boils a mixture of fluids	蒸留塔ベースは、混合液を沸騰させます
+Up to six Distillation Trays fit on top of it. Each one collects one product	その上に蒸留塔トレイを6段まで積めます。1段ごとに1種類の生成物が集まります
+Liquid Air from a Cryocooler is a good start	手始めには、極低温冷却機で作った液体空気がおすすめです
+Noble Gas Mix, split it again to get Helium and Neon	混合貴ガスは、もう一度分けるとヘリウムとネオンになります
+Take every product from its own tray. The column stops when one of them is full	生成物はそれぞれのトレイから取り出します。どれか1つでも満杯になると蒸留塔は止まります
+It also waits when a mixture needs more trays than there are	混合液に必要なトレイの数が足りないときも止まります
+Splitting Fluids in the Electrolyzer	電解槽による液体の分解
+The Electrolyzer splits fluids with electricity	電解槽は、電気で液体を分解します
+It has its own dynamo, so all it needs is Rotational Force	発電機を内蔵しているので、必要なのは回転力だけです
+Water can go in through the top, the front and the bottom	水は上面、前面、下面から入れられます
+The left side is the cathode, Hydrogen comes out here	左側は陰極で、ここから水素が出てきます
+The right side is the anode, it gives Oxygen	右側は陽極で、酸素が出てきます
+With a molten salt inside it also turns dusts into pure metals like Aluminum	溶融塩を入れると、粉末をアルミニウムなどの純粋な金属に変えられます
+Collecting the Elements	元素の収集
+An Element Display keeps a sample of one element behind glass	元素ディスプレイは、元素のサンプルを1つガラスの中に飾れます
+Use ingots, dusts and crystals, or a Canister for the gases and liquids	インゴット、粉末、結晶を使います。気体や液体にはキャニスターを使います
+Click a display to read more about its element	ディスプレイをクリックすると、その元素について詳しく読めます
+Can you find all 118? Hang them up in the shape of the periodic table and see what happens	118種類すべてを見つけられますか？周期表の形に飾ると何かが起こります
+Controlling a Fission Reactor	核分裂炉の制御
+A strong reaction makes a Core very hot	反応が強いと、炉心はとても熱くなります
+A Control Rod Drive next to it can slow the reaction down	隣に制御棒駆動装置を置くと、反応を抑えられます
+The stronger the Redstone signal, the deeper goes the rod	レッドストーン信号が強いほど、制御棒は深く入ります
+Water or Molten Salt cools the Core when it gets too hot. Cores that touch share it	炉心が熱くなりすぎると、水や溶融塩が冷やします。接している炉心どうしで共有します
+A Comparator reads the temperature	コンパレーターで温度を読み取れます
+Never let the signal reach 15. At 1200 degrees the Core melts down	信号を15まで上げてはいけません。1200度で炉心が溶け落ちます
+Building a Fission Reactor	核分裂炉の建設
+Put up to four Fuel Rods into a Fission Core and it starts to react	核分裂炉心に燃料棒を4本まで入れると、反応が始まります
+Graphite Moderators that touch the Core make the reaction stronger	炉心に接している黒鉛減速材は、反応を強めます
+So do other running Cores	稼働中の他の炉心も同じです
+A Fluid Tank on top becomes a boiler. One Core heats it like several Blaze Burners	上に置いた液体タンクはボイラーになります。炉心1つでブレイズバーナー数個分の熱を出します
+With enough Water, Steam Engines turn the heat into Rotational Force	水が十分にあれば、蒸気エンジンが熱を回転力に変えます
+Take Spent Fuel Rods out with an empty hand or a Funnel. They stay hot for a while and need a Spent Fuel Rack	使用済み燃料棒は、素手かファンネルで取り出します。しばらく熱いままなので、使用済み燃料ラックが必要です
+Starting the Fusion Reactor	核融合炉の起動
+Pipes at any Fusion Vessel bring in Deuterium, Tritium and Liquid Helium for the coils	重水素とトリチウム、そしてコイル用の液体ヘリウムを、パイプで好きな核融合容器に送ります
+Turn the Controller with at least 128 RPM and a lot of Stress to heat the plasma	128 RPM以上の回転と大きな応力でコントローラーを回し、プラズマを加熱します
+At 100 million degrees it ignites and burns on its own	1億度になると点火し、自力で燃え続けます
+The middle column now gives more than a million Stress Units	これで中央の柱が100万suを超える許容応力を生み出します
+The plasma goes out without fuel or coolant, or when no pipe takes the Helium away	燃料や冷却材が切れたり、ヘリウムをパイプで排出しなかったりすると、プラズマは消えます
+Building a Fusion Reactor	核融合炉の建設
+A Fusion Reactor is a ring of nine by nine blocks. Fusion Vessels make the floor and the inner wall	核融合炉は9×9ブロックのリングです。核融合容器で床と内側の壁を作ります
+The Fusion Controller knows the plan. Click it with an empty hand and it shows every missing block	設計図は核融合コントローラーが知っています。素手でクリックすると、足りないブロックをすべて表示します
+Fusion Coils hold the hot plasma in place	核融合コイルは、熱いプラズマを閉じ込めます
+Fusion Glass lets you watch it. The room inside of the ring has to stay empty	核融合ガラスからは中を眺められます。リングの内部は空けておいてください
+Click the Controller again when everything is in place, and the ring closes	すべてそろったら、もう一度コントローラーをクリックするとリングが閉じます
+Generating Rotational Force with the Gas Turbine	ガスタービンによる回転力の生成
+The Gas Turbine burns gas and turns a shaft at its back	ガスタービンは気体を燃やして、後ろのシャフトを回します
+Hydrogen, Methane, Ammonia and Natural Gas are good fuels	水素、メタン、アンモニア、天然ガスがよい燃料です
+The fuel decides how fast and how strong it is	回転の速さと強さは燃料で決まります
+Collect the exhaust if you like. Hydrogen burns to clean Water	排気は回収することもできます。水素は燃えるときれいな水になります
+A Redstone signal stops it and saves fuel	レッドストーン信号を送ると止まり、燃料を節約できます
+Gas Vents and Seawater	ガス噴出孔と海水
+In front of a Natural Gas Vent it collects Natural Gas. Vents never run dry	天然ガス噴出孔の前では天然ガスを集めます。噴出孔が枯れることはありません
+Brimstone Vents in the Nether give Sulfur Dioxide	ネザーの硫黄噴出孔からは二酸化硫黄が出ます
+In oceans and at beaches it takes in Seawater, a source of salt and magnesium	海や砂浜では海水を取り込みます。塩とマグネシウムの原料になります
+Making Circuits with the Laser Etcher	レーザーエッチャーによる回路の製造
+The Laser Etcher works on items two blocks below it, like a Mechanical Press	レーザーエッチャーは、メカニカルプレスのように2ブロック下のアイテムを加工します
+First it needs a lens. The lens decides what it makes	まずレンズが必要です。何を作るかはレンズで決まります
+With a Ruby Lens, Silicon Wafers become Basic Circuits	ルビーレンズを使うと、シリコンウェハーが基本回路になります
+It stops items on a belt until they are done	ベルトの上のアイテムは、加工が終わるまで止まります
+A Garnet Lens makes Solar Cells, an Excimer Cell makes the traps for single atoms	ガーネットレンズは太陽電池を、エキシマセルは原子を1個ずつ捕まえるトラップを作ります
+Building a Particle Accelerator	粒子加速器の建設
+Beam Pipes guide tiny particles in a flat ring. It has to be at least 12 blocks long	ビームパイプは、小さな粒子を平らなリングに沿って導きます。長さは12ブロック以上必要です
+One Ion Injector shoots them in. The faster it turns, the better	イオン入射器1台で粒子を撃ち込みます。速く回すほど効果的です
+One Collision Chamber holds the target and closes the ring	衝突チャンバー1台が標的を保持し、リングを閉じます
+Superconducting Magnets hold faster particles and make the beam stronger	超伝導磁石は、より速い粒子を導き、ビームを強くします
+They only work when they are cold. Fill each of them with Liquid Helium	冷えていないと働きません。1つずつ液体ヘリウムを入れてください
+Speed, length and cold magnets decide how strong the beam is. Heavy elements need a large ring	ビームの強さは、回転速度、長さ、冷えた磁石で決まります。重い元素には大きなリングが必要です
+Making New Elements	新しい元素の合成
+Put the target into the Collision Chamber, here it is Curium	衝突チャンバーに標的を入れます。ここではキュリウムです
+The Ion Injector takes the element for the beam, as an item or as a gas	イオン入射器には、ビームにする元素をアイテムか気体で入れます
+The heaviest atoms fall apart at once. An Empty Ion Trap keeps one of them safe	最も重い原子はすぐに壊れてしまいます。空のイオントラップがあれば1個を守れます
+Now the beam gets faster with every round	ビームは1周するたびに速くなります
+With enough energy it hits the target. With some luck the atoms melt into a new element	十分なエネルギーになると標的に当たります。運がよければ、原子が融合して新しい元素になります
+You just made Nobelium, element 102	102番元素、ノーベリウムができました
+Staying Safe near Radiation	放射線から身を守る
+Running Cores give off radiation. Radioactive metals, fuel and waste do it all the time	稼働中の炉心は放射線を出します。放射性の金属、燃料、廃棄物は常に出しています
+It gets weaker with every step you take back	離れるほど弱くなります
+Lead Blocks and Lead Glass between you and the source stop most of it	間に鉛ブロックや鉛ガラスを置くと、大部分を防げます
+Every piece of the Hazmat Suit stops a quarter. The full suit stops everything	防護服は1部位ごとに4分の1を防ぎます。一式そろえるとすべて防ぎます
+A Geiger Counter clicks faster where the radiation is strong	ガイガーカウンターは、放射線が強い場所ほど速く鳴ります
+Did you get too much? Iodine Tablets cure Radiation Sickness	浴びすぎたときは、ヨウ素剤で放射線障害を治せます
+Power from Radioactive Decay	放射性崩壊による動力
+Radioactive elements get warm on their own. This generator turns that heat into rotation	放射性元素はひとりでに熱を出します。この原動機はその熱を回転に変えます
+Put in an ingot of a radioactive element. No fuel, no fire, it just runs	放射性元素のインゴットを入れるだけです。燃料も火もなしで動き続けます
+Elements with a short life are strong but soon used up. Others last for many hours	寿命の短い元素は強力ですが、すぐになくなります。何時間も持つ元素もあります
+In the end only its daughter element is left, here it is Lead	最後には娘元素だけが残ります。ここでは鉛です
+The shaft goes through, so you can stack them	シャフトは貫通しているので、積み重ねられます
+The samples are radioactive. Keep your distance or wear a Hazmat Suit	サンプルは放射性です。距離を取るか、防護服を着てください
+Building a Reactor Vessel	原子炉容器の建設
+For a big reactor, build a closed box of Reactor Casing. It can be up to 7 blocks long on every side	大きな原子炉を作るには、原子炉ケーシングで密閉した箱を作ります。各辺は7ブロックまでです
+Put Fission Cores and Graphite Moderators inside. Leave free space next to the Cores, water has to reach them	中に核分裂炉心と黒鉛減速材を置きます。水が届くように、炉心の隣は空けておいてください
+One Reactor Controller in the wall checks the box. Lead Glass works as a window. Click it to see what is missing	壁に置いた原子炉コントローラー1台が箱を点検します。鉛ガラスは窓になります。クリックすると足りないものがわかります
+Reactor Ports connect it with the outside. Pump Water into one of them	原子炉ポートは外とつながる出入口です。その1つに水を送り込みます
+The hot Cores boil the water. Another Port gives you Steam for a Steam Turbine	熱い炉心が水を沸騰させます。別のポートから、蒸気タービン用の蒸気が出てきます
+Ports also take Fuel Rods and give back the used ones, so belts and funnels can do the work	ポートは燃料棒を受け取り、使用済みのものを返します。作業はベルトとファンネルに任せられます
+A Redstone signal on the Controller slows all Cores down. At 1000 degrees it stops them on its own	コントローラーにレッドストーン信号を送ると、すべての炉心が抑えられます。1000度になると自動で止めます
+Free Rotation from the Solar Array	ソーラーアレイによる無料の回転
+Solar Arrays turn sunlight into a little Rotational Force	ソーラーアレイは、日光を少しの回転力に変えます
+Their shaft is at the bottom	シャフトは下にあります
+They follow the sun and are strongest at noon	太陽を追いかけ、正午に最も強くなります
+They need open sky above. Rain and night stop most of their work	上に空が開けている必要があります。雨や夜にはほとんど働きません
+Cooling Spent Fuel	使用済み燃料の冷却
+Used Fuel Rods are still hot and radiate a lot. Store them in Spent Fuel Racks	使用済み燃料棒はまだ熱く、強い放射線を出します。使用済み燃料ラックに保管しましょう
+They only cool down under Water. The Water also stops most of the radiation	水中でしか冷えません。水は放射線の大部分も防ぎます
+After ten minutes they are cold. Now a Centrifuge can take them apart	10分たつと冷えます。その後は遠心分離機で分離できます
+Turning Steam into Rotation	蒸気を回転に変える
+A Steam Turbine turns Steam from a Reactor Vessel into a lot of Rotational Force	蒸気タービンは、原子炉容器の蒸気を大きな回転力に変えます
+Put up to 7 in a row. Every stage gets more out of the same Steam, and seven stages waste nothing	7台まで一列に並べられます。段を増やすほど同じ蒸気から多くの力を引き出し、7段なら無駄がありません
+Pipes fit on every side without a shaft. It always turns with 256 RPM, more Steam gives more Stress Units	シャフトのない面ならどこにでもパイプをつなげます。回転は常に256 RPMで、蒸気が多いほどsuが増えます
+Used Steam comes out again. Pump it into a Cooling Tower	使い終わると排蒸気が出てきます。ポンプで冷却塔に送りましょう
+There it becomes Water again for the reactor. Only a small part gets lost	そこで水に戻り、また原子炉で使えます。失われるのはごくわずかです
+Particle Accelerator	粒子加速器
+Smash atoms together to make the heaviest elements	原子をぶつけ合って、最も重い元素を作ります
+Chemistry	化学
+Machines that turn one substance into another	物質を別の物質に変える機械
+Electronics	エレクトロニクス
+From molten silicon to finished circuits	溶けたケイ素から完成した回路まで
+Fusion Power	核融合
+Everything a tokamak needs	トカマクに必要なものすべて
+Gas Processing	ガス処理
+Collect gases, cool them down and split them into pure elements	気体を集め、冷やし、純粋な元素に分けます
+Laboratory	実験室
+Tools and blocks to discover and show the elements	元素を発見して飾るための道具とブロック
+Nuclear Power	原子力
+Reactors, isotopes and how to stay healthy near them	原子炉、同位体、そしてそばで健康に過ごす方法
+Accumulator	アキュムレーター
+_Charges_ from the shaft. More speed means faster charging. A full accumulator needs no stress.	シャフトの回転で_充填_します。速く回すほど早くたまります。満杯になると応力を使いません。
+Turns the shaft with _64 RPM_ until it is empty. It lasts _longer_ when less stress is used.	空になるまでシャフトを_64 RPM_で回します。使う応力が少ないほど_長持ち_します。
+Without a redstone signal	レッドストーン信号がないとき
+With a redstone signal	レッドストーン信号を受けたとき
+Stores _rotation_ for later. It keeps its charge when you break it with a pickaxe.	_回転_を蓄えて後で使えます。ツルハシで壊しても中身は残ります。
+Arc Furnace	アーク炉
+Lowers its electrodes and melts the items in the crucible. Some metals need a _shield gas_ such as _argon_, pipe it in from any side.	電極を下ろして、るつぼの中のアイテムを溶かします。_アルゴン_などの_保護ガス_が必要な金属もあります。ガスはどの面からでもパイプで送れます。
+Takes them in. Belts, funnels and your hand work too.	アイテムを受け取ります。ベルト、ファンネル、手でも入れられます。
+When rotated from behind	後ろから回転を受けたとき
+When items fall into the crucible	アイテムがるつぼに落ちたとき
+Melts metals that are too hard for a normal furnace with three _electric arcs_. Makes _alloys_ from up to _four_ different items.	普通のかまどでは溶けない金属を、3本の_電気アーク_で溶かします。_4種類_までのアイテムから_合金_を作れます。
+The lamp turns _off_.	ランプが_消えます_。
+When powered by Redstone	レッドストーン信号を受けたとき
+Glows in a soft _violet_.	柔らかい_すみれ色_に光ります。
+Atmospheric Intake	大気インテーク
+Collects _air_. More speed means more air. Pushes it through _short pipes_ without a pump.	_空気_を集めます。速く回すほど多く集まります。_短いパイプ_ならポンプなしで送り出せます。
+Takes the _gas of the vent_, up to _3 blocks_ in front. The vent may lie in the ground.	_噴出孔のガス_を集めます。前方_3ブロック_まで届きます。噴出孔は地面に埋まっていても構いません。
+Pumps _water_, or _seawater_ at oceans and beaches.	_水_をくみ上げます。海や砂浜では_海水_になります。
+When the front is free	前が空いているとき
+When a gas vent is close	ガス噴出孔が近くにあるとき
+When facing a water source	水源に向いているとき
+Sucks in what is _in front of the fan_ and stores it for pipes. Every _dimension_ has its own air.	_ファンの前_にあるものを吸い込み、パイプで送れるように蓄えます。空気は_ディメンション_ごとに違います。
+Beam Pipe	ビームパイプ
+Changes its _shape_.	_形_が変わります。
+When wrenched	レンチを使ったとき
+Vacuum tube for fast particles. It connects _by itself_ and goes around corners. An accelerator ring needs at least _12 blocks_ on one level.	高速の粒子が通る真空の管です。_自動的に_つながり、角も曲がれます。加速器のリングには、同じ高さに_12ブロック_以上必要です。
+Blue LED Panel	青色LEDパネル
+Breeding Blanket	増殖ブランケット
+It works _faster_.	_速く_動きます。
+With more neutron flux	中性子束が多いとき
+Makes _tritium_ and _helium_ out of _lithium dust_. Place it next to a _Fission Core_ or into the wall of a _reactor vessel_.	_リチウム粉末_から_トリチウム_と_ヘリウム_を作ります。_核分裂炉心_の隣か、_原子炉容器_の壁に置いてください。
+Brimstone Vent	硫黄噴出孔
+Endless source of _sulfur dioxide_. Put an _Atmospheric Intake_ in front of it. Only _Silk Touch_ picks it up.	_二酸化硫黄_が無限に出てきます。前に_大気インテーク_を置いてください。_シルクタッチ_でのみ回収できます。
+Bunsen Burner	ブンゼンバーナー
+Shows the _flame colour_ of the element. The sample is not used up. An empty hand _cleans_ the flame.	その元素の_炎の色_を見せます。サンプルはなくなりません。素手でクリックすると炎が_元に戻ります_。
+The flame goes _out_. Water does the same.	炎が_消えます_。水でも消えます。
+Turns the gas _off_ and _on_.	ガスを_止めたり_、_出したり_します。
+When clicked with a Sample	サンプルでクリックしたとき
+When clicked while sneaking	スニークしながらクリックしたとき
+Every element _colours the flame_ in its own way. Hold a _sample_ into it and see.	元素はそれぞれ違った_色に炎を染めます_。_サンプル_をかざして確かめてみましょう。
+Centrifuge	遠心分離機
+Turns one input into up to _six items_ and _two fluids_. More speed means faster work.	1つの材料を、最大_6種類のアイテム_と_2種類の液体_に分けます。速く回すほど早く終わります。
+When powered from below	下から動力を供給したとき
+Spins _items_ and _slurries_ and splits them _by weight_.	_アイテム_や_スラリー_を回して、_重さごとに_分けます。
+Chemical Reactor	化学反応器
+Stirs the contents. Many reactions need the heat of a _Blaze Burner_ directly below.	中身をかき混ぜます。多くの反応には、真下の_ブレイズバーナー_の熱が必要です。
+Starts reactions that need it. The catalyst is _not used up_, take it back with an _empty hand_ while _sneaking_.	触媒が必要な反応を始めます。触媒は_なくならず_、_スニーク_しながら_素手_で取り出せます。
+When powered from the back	後ろから動力を供給したとき
+With a catalyst inside	触媒が入っているとき
+Turns up to _three items_ and _three fluids_ into something new.	最大_3種類のアイテム_と_3種類の液体_を、新しいものに変えます。
+Collision Chamber	衝突チャンバー
+Uses one _target_. With some luck a trap catches the _new element_, otherwise the trap stays empty and can be used again.	_標的_を1つ使います。運がよければトラップが_新しい元素_を捕まえます。失敗してもトラップは空のままで、また使えます。
+Shows how far the beam is.	ビームの進み具合を示します。
+When the beam hits	ビームが当たったとき
+When read by a Comparator	コンパレーターで読み取ったとき
+Part of an accelerator ring where _new elements_ are made, atom by atom. Holds the _target_ and _Empty Ion Traps_.	加速器のリングの一部で、ここで_新しい元素_が原子1個ずつ作られます。_標的_と_空のイオントラップ_を入れます。
+Control Rod Drive	制御棒駆動装置
+The stronger the _signal_, the deeper the rods. A _full signal_ stops all cores that touch it.	_信号_が強いほど、制御棒が深く入ります。_最大の信号_で、接している炉心をすべて止めます。
+With redstone	レッドストーン信号を受けたとき
+Moves _control rods_ next to _Fission Cores_.	_核分裂炉心_の隣で_制御棒_を動かします。
+Cooling Tower	冷却塔
+Cools down _used steam_ until it is _water_ again. More _speed_ cools faster.	_排蒸気_を冷やして_水_に戻します。_回転速度_が上がるほど早く冷えます。
+Cryocooler	極低温冷却機
+Fills the _frosted glass_ with liquid from the _copper glass_. Colder liquids need _more speed_.	_銅のガラス_の中身を液体にして、_霜の付いたガラス_にためます。冷たい液体ほど_速い回転_が必要です。
+Cools _gas_ until it turns into a _cold liquid_.	_気体_を_冷たい液体_になるまで冷やします。
+Cryogenic Tank	極低温タンク
+Cold liquids slowly turn into _gas_. An empty _Fluid Tank_ next to it catches the gas.	冷たい液体は少しずつ_気体_になります。隣に空の_液体タンク_を置くと、気体を回収できます。
+In other tanks	他のタンクでは
+Keeps very cold liquids without _boiling away_. Place tanks on top of each other for more room.	とても冷たい液体を_蒸発させずに_保存します。積み重ねると容量が増えます。
+Crystal Puller	結晶引き上げ機
+Melts up to _three_ different items and pulls a crystal out of the melt while it turns. Most crystals grow in a _gas_, pipe it in from any side.	最大_3種類_のアイテムを溶かし、回転しながら結晶を引き上げます。多くの結晶は_ガス_の中で育ちます。ガスはどの面からでもパイプで送れます。
+Waits when there is no room for the next one. Take it with your hand or a funnel.	次の結晶を作る場所がないと待機します。手かファンネルで取り出してください。
+When the last crystal is not taken	前の結晶が残っているとき
+Grows large _crystals_ out of a melt, slow and very pure. Needed for _wafers_ and _lenses_.	溶けた材料から、大きくて純度の高い_結晶_をゆっくり育てます。_ウェハー_や_レンズ_に必要です。
+Dark Lab Tiles	ダークラボタイル
+Distillation Base	蒸留塔ベース
+Sends every part to its own _Distillation Tray_ above. Solid leftovers stay in the base.	成分をそれぞれ上の_蒸留塔トレイ_へ送ります。固体の残りはベースにたまります。
+Place a _Blaze Burner_ below.	下に_ブレイズバーナー_を置いてください。
+When a recipe needs heat	レシピに熱が必要なとき
+Boiler of a _distillation column_. It splits a fluid into its parts.	_蒸留塔_のボイラーです。液体を成分ごとに分けます。
+Distillation Tray	蒸留塔トレイ
+The first output goes into tray _1_, the next one into tray _2_ and so on. A column has up to _6 trays_.	1つ目の生成物は_1_段目、2つ目は_2_段目のトレイに入り、以降も同じです。蒸留塔には_6段_まで積めます。
+When stacked on a base	ベースの上に積んだとき
+Collects _one part_ of the fluid that is boiled in the _Distillation Base_ below.	下の_蒸留塔ベース_で沸騰した液体から、_1つの成分_を集めます。
+Electrolyzer	電解槽
+The _blue_ port on the _left_ gives the gas of the _cathode_, the _red_ port on the _right_ the gas of the _anode_. The fluid goes in on any other side.	_左_の_青い_ポートからは_陰極_の気体、_右_の_赤い_ポートからは_陽極_の気体が出ます。液体は他のどの面からでも入れられます。
+Splits _fluids_ into their parts with _electricity_ from its own dynamo.	内蔵の発電機の_電気_で、_液体_を成分に分解します。
+Element Display	元素ディスプレイ
+Takes _one item_, or a _canister_ with a pure element. _Sneak_ and use it with an empty hand to get the sample back.	_アイテム1個_か、純粋な元素の入った_キャニスター_を入れられます。素手で_スニーク_しながら使うと、サンプルを取り出せます。
+Opens the _handbook page_ of the element. A _Comparator_ reads a full signal.	その元素の_ハンドブックのページ_を開きます。_コンパレーター_は最大の信号を読み取ります。
+When used with an element	元素を持って使ったとき
+When used while it is lit	点灯中に使ったとき
+Shows a _sample_ of one element behind glass. Hang up all _118_ in the shape of the _periodic table_ and see what happens.	元素の_サンプル_を1つガラスの中に飾ります。_118_種類すべてを_周期表_の形に飾ると、何かが起こります。
+Empty Lamp	空のランプ
+Glass tube without gas. Fill it to get _light_.	ガスの入っていないガラス管です。ガスを入れると_光ります_。
+End Iridosmine Ore	エンドイリドスミン鉱石
+Fission Core	核分裂炉心
+The _neutrons_ slowly turn the sample into _another element_.	_中性子_がサンプルを少しずつ_別の元素_に変えます。
+At _1200 °C_ it melts down. A _working boiler_, _water_ in the core or _control rods_ keep it cool.	_1200 °C_で炉心が溶け落ちます。_稼働中のボイラー_、炉心の中の_水_、_制御棒_で冷やせます。
+It _radiates_. Stay behind _lead_ or wear a _hazmat suit_.	_放射線を出します_。_鉛_の後ろに隠れるか、_防護服_を着てください。
+With a sample inside	サンプルが入っているとき
+When it gets too hot	熱くなりすぎたとき
+While it runs	稼働中
+Fuel channel of a reactor. _Fuel rods_ inside heat a _boiler_ on top of it. Cores that touch make each other stronger.	原子炉の燃料チャンネルです。中の_燃料棒_が、上に置いた_ボイラー_を温めます。接している炉心は互いに強め合います。
+Fusion Coil	核融合コイル
+The top of the _middle column_ gives rotation while the plasma burns.	プラズマが燃えている間、_中央の柱_の上端が回転を生み出します。
+In the finished reactor	完成した核融合炉では
+_Magnet_ that holds the plasma of the fusion reactor.	核融合炉のプラズマを閉じ込める_磁石_です。
+Fusion Controller	核融合コントローラー
+An _empty hand_ builds the reactor. Give it fuel, _Liquid Helium_ and _128 RPM_ to heat the plasma. After the ignition the plasma burns on its own.	_素手_でクリックすると核融合炉が組み上がります。燃料と_液体ヘリウム_、_128 RPM_の回転でプラズマを加熱します。点火後は自力で燃え続けます。
+When the ring is complete	リングが完成したとき
+The heart of the _fusion reactor_. Click it with an _empty hand_ to see which blocks are missing.	_核融合炉_の心臓部です。_素手_でクリックすると、足りないブロックがわかります。
+Fusion Glass	核融合ガラス
+_Window_ of the fusion reactor. It shines with the plasma behind it.	核融合炉の_窓_です。向こう側のプラズマで輝きます。
+Fusion Vessel	核融合容器
+Pipes can bring _fuel_ and _coolant_ to every vessel block and take the _exhaust_ out again.	どの核融合容器にも、パイプで_燃料_や_冷却材_を送り込み、_排気_を取り出せます。
+_Heat shield_ of the fusion reactor.	核融合炉の_熱シールド_です。
+Gas Turbine	ガスタービン
+Turns the shaft at the back. Some fuels leave _exhaust gas_ that pipes can take from the side ports, the rest is vented.	後ろのシャフトを回します。燃料によっては_排気ガス_が出ます。側面のポートからパイプで回収でき、残りは外へ逃げます。
+_Stops_ and saves fuel.	_停止_して燃料を節約します。
+When supplied with fuel gas	燃料ガスを供給したとき
+When powered by redstone	レッドストーン信号を受けたとき
+Burns _gas_ such as hydrogen or methane and gives fast and strong _rotation_ at the back.	水素やメタンなどの_気体_を燃やし、後ろから速くて強い_回転_を生み出します。
+Graphite Moderator	黒鉛減速材
+Slows down neutrons. Every _Fission Core_ that touches it gets _more flux_.	中性子を減速します。接している_核分裂炉心_はすべて_中性子束が増えます_。
+Green LED Panel	緑色LEDパネル
+Hazard Block	警告ブロック
+Glows in a warm _peach_.	温かい_桃色_に光ります。
+Glows in a bright _pink_.	明るい_ピンク色_に光ります。
+Ion Injector	イオン入射器
+Builds up the _beam energy_. More _speed_, a longer _ring_ and _cold magnets_ make the beam stronger.	_ビームエネルギー_を高めます。_回転速度_を上げ、_リング_を長くし、_冷えた磁石_を増やすとビームが強くなります。
+Shoots one _projectile_, an item or a gas, at the target in the _Collision Chamber_.	アイテムか気体の_入射粒子_を1つ、_衝突チャンバー_の標的に撃ち込みます。
+When the beam is strong enough	ビームが十分に強いとき
+Start of the _particle accelerator_. Put it into a closed ring of _Beam Pipes_ together with a _Collision Chamber_.	_粒子加速器_の出発点です。_衝突チャンバー_と一緒に、_ビームパイプ_の閉じたリングに組み込みます。
+Glows in a pale _green_.	淡い_緑色_に光ります。
+Lab Tiles	ラボタイル
+Laser Etcher	レーザーエッチャー
+Stops items _two blocks below_ and etches them. Items that do not fit the lens pass by.	_2ブロック下_のアイテムを止めて加工します。レンズに合わないアイテムは素通りします。
+Puts in a _Ruby Lens_, _Garnet Lens_ or _Excimer Cell_. The lens decides what is made. _Sneak_ with an empty hand to take it out.	_ルビーレンズ_、_ガーネットレンズ_、_エキシマセル_のどれかを取り付けます。何を作るかはレンズで決まります。素手で_スニーク_しながら使うと取り外せます。
+When rotated	回転を受けたとき
+When right clicked with a lens	レンズで右クリックしたとき
+Draws fine lines into items on _belts_ and _depots_ below, like a press but without touching them.	下の_ベルト_や_デポ_にあるアイテムに細かい線を刻みます。プレスに似ていますが、アイテムには触れません。
+Lead Glass	鉛ガラス
+A window that stops _radiation_.	_放射線_を防ぐ窓です。
+Lead Lined Casing	鉛張りケーシング
+Thick lead inside steel. It stops _radiation_.	鋼鉄の内側に厚い鉛を張っています。_放射線_を防ぎます。
+Lifting Gas Valve	浮揚ガスバルブ
+The stronger the _signal_, the more gas goes into the balloon.	_信号_が強いほど、気球に多くのガスが入ります。
+Fills a balloon of _Create Aeronautics_ above it with _helium_ or _hydrogen_. They lift more than hot air.	上にある_Create Aeronautics_の気球に、_ヘリウム_や_水素_を入れます。熱い空気よりも浮く力が強くなります。
+Glows in a cold _blue white_.	冷たい_青白色_に光ります。
+Natural Gas Vent	天然ガス噴出孔
+Endless source of _natural gas_. Put an _Atmospheric Intake_ in front of it. Only _Silk Touch_ picks it up.	_天然ガス_が無限に出てきます。前に_大気インテーク_を置いてください。_シルクタッチ_でのみ回収できます。
+Glows in the _orange red_ of old shop signs.	昔のお店の看板のような_赤橙色_に光ります。
+Nether Cinnabar Ore	ネザー辰砂鉱石
+Nether Sulfur Ore	ネザー硫黄鉱石
+Glows in a deep _purple_.	深い_紫色_に光ります。
+Nuclear Thermal Engine	核熱エンジン
+Starts at _400 °C_ and has full power at _1000 °C_. It also _cools_ the core.	_400 °C_で始動し、_1000 °C_で最大出力になります。炉心を_冷やす_効果もあります。
+The stronger the _signal_, the stronger the thrust.	_信号_が強いほど、推力が強くなります。
+With a hot Fission Core at its back	後ろに熱い核分裂炉心があるとき
+Blows _hydrogen_ through a hot _Fission Core_ and pushes a ship of _Sable_. Needs no oxygen and very little hydrogen.	熱い_核分裂炉心_に_水素_を通して噴き出し、_Sable_の船を押します。酸素は不要で、水素もほんの少しで済みます。
+Radioisotope Generator	放射性同位体原動機
+Turns the shafts on _both ends_ without a break. The isotope becomes its _daughter element_.	_両端_のシャフトを休みなく回します。同位体は_娘元素_に変わります。
+The fins are _hot_ and hurt.	フィンは_熱く_、触るとダメージを受けます。
+When filled with an isotope	同位体を入れたとき
+When touched without shoes	靴なしで触れたとき
+Uses the heat of _decaying isotopes_ to turn its shaft. Weak isotopes last _very long_, strong ones give more _stress capacity_.	_崩壊する同位体_の熱でシャフトを回します。弱い同位体は_とても長持ち_し、強いものは_許容応力_が大きくなります。
+Glows in a poisonous _green_.	毒々しい_緑色_に光ります。
+Reactor Casing	原子炉ケーシング
+Wall of a _reactor vessel_. Build a closed box of it around your _Fission Cores_. It also stops _radiation_.	_原子炉容器_の壁です。_核分裂炉心_の周りを囲んで、密閉した箱を作ってください。_放射線_も防ぎます。
+Reactor Controller	原子炉コントローラー
+Checks the vessel and shows _what is missing_.	容器を点検し、_足りないもの_を表示します。
+Lowers the _control rods_ inside, a _full signal_ stops the reactor.	中の_制御棒_を下ろします。_最大の信号_で原子炉が止まります。
+When clicked with an empty hand	素手でクリックしたとき
+Brain of a _reactor vessel_. Goes into a wall of the box, every vessel needs exactly _one_.	_原子炉容器_の頭脳です。箱の壁に置きます。容器ごとにちょうど_1つ_必要です。
+Reactor Port	原子炉ポート
+Takes _water_ and _fuel rods_, gives _steam_ and _spent fuel_.	_水_と_燃料棒_を受け取り、_蒸気_と_使用済み燃料_を出します。
+On a complete vessel	完成した容器では
+Opening in the wall of a _reactor vessel_ for pipes, funnels and belts.	_原子炉容器_の壁にある、パイプ、ファンネル、ベルト用の出入口です。
+Red LED Panel	赤色LEDパネル
+Reinforced Glass	強化ガラス
+Glass with a steel mesh. Even _TNT_ does not break it.	鋼鉄の網が入ったガラスです。_TNT_でも割れません。
+Rocket Engine	ロケットエンジン
+Burns _hydrogen_, _methane_ or _natural gas_ with _oxygen_ and pushes a ship of _Sable_. Liquid hydrogen and liquid oxygen last _four times_ as long.	_水素_、_メタン_、_天然ガス_を_酸素_で燃やし、_Sable_の船を押します。液体水素と液体酸素なら_4倍_長持ちします。
+Server Rack	サーバーラック
+Glows in the _yellow_ of street lamps.	街灯のような_黄色_に光ります。
+Solar Array	ソーラーアレイ
+Turns the shaft below. It is strongest at _noon_ and weaker in _rain_.	下のシャフトを回します。_正午_に最も強く、_雨_の日は弱くなります。
+By day under open sky	日中、空の下にあるとき
+Follows the sun and gives a little _rotation_ for free. The shaft is at the _bottom_.	太陽を追いかけ、無料で少しの_回転_を生み出します。シャフトは_下_にあります。
+Spent Fuel Rack	使用済み燃料ラック
+The rods cool down in _ten minutes_ and do _not radiate_.	燃料棒は_10分_で冷え、_放射線を出しません_。
+The rods stay hot and _radiate_.	燃料棒は熱いままで、_放射線を出します_。
+With water around and above it	周りと上に水があるとき
+Without water	水がないとき
+Holds four _hot fuel rods_ while they cool down. Place it under _water_.	_高温の燃料棒_を4本、冷えるまで保管します。_水中_に置いてください。
+Stainless Steel Casing	ステンレスケーシング
+Steam Turbine	蒸気タービン
+_Used steam_ comes out on all sides without the shaft. A _Cooling Tower_ turns it back into water.	シャフトのないすべての面から_排蒸気_が出ます。_冷却塔_で水に戻せます。
+The turbine _stops_.	タービンが_止まります_。
+Turns _steam_ from a reactor vessel into _rotation_. Put up to _seven_ in a row, more stages get more out of the same steam.	原子炉容器の_蒸気_を_回転_に変えます。_7台_まで一列に並べられ、段が多いほど同じ蒸気から多くの力を引き出します。
+Superconducting Magnet	超伝導磁石
+Gets _cold_ and works. It needs a little helium while the beam runs. Magnets that touch _share_ their helium.	_冷えて_働き始めます。ビームの稼働中はヘリウムを少し使います。接している磁石どうしはヘリウムを_共有_します。
+When filled with Liquid Helium	液体ヘリウムを入れたとき
+Straight part of an accelerator ring. Every _cold_ magnet makes the beam _a lot stronger_.	加速器のリングの直線部分です。_冷えた_磁石が1つ増えるごとに、ビームが_ぐんと強く_なります。
+Titanium Casing	チタンケーシング
+Vent Grate	通気格子
+You can walk on it, but _air_, _light_ and _water_ go through. Create fans blow through it as well.	上を歩けますが、_空気_、_光_、_水_は通り抜けます。Createのファンの風も通ります。
+White LED Panel	白色LEDパネル
+Glows in a clear _blue_.	澄んだ_青色_に光ります。
+Actinide	アクチノイド
+Alkali Metal	アルカリ金属
+Alkaline Earth Metal	アルカリ土類金属
+Halogen	ハロゲン
+Lanthanide	ランタノイド
+Metalloid	半金属
+Noble Gas	貴ガス
+Nonmetal	非金属
+Post Transition Metal	ポスト遷移金属
+Transition Metal	遷移金属
+Unknown Properties	性質不明
+Removed gas clouds: %s	消去したガス雲: %s
+%s: %s mB, closed room	%s: %s mB、密閉空間
+Gas clouds in this dimension: %s	このディメンションのガス雲: %s
+No gas in the air	空気中にガスはありません
+%s: %s mB, open air	%s: %s mB、開けた場所
+Gas clouds are hidden again	ガス雲を再び非表示にしました
+Gas clouds are shown to you now. Use the command again to hide them	ガス雲を表示しています。もう一度コマンドを使うと非表示になります
+Create: Atomworks	Create: Atomworks
+State of machines and elements	機械と元素の状態
+%1$s took a sodium bath	%1$sはナトリウム風呂に入った
+%1$s took a sodium bath while fighting %2$s	%1$sは%2$sと戦いながらナトリウム風呂に入った
+%1$s was dissolved by acid	%1$sは酸に溶けた
+%1$s was dissolved by acid while fighting %2$s	%1$sは%2$sと戦いながら酸に溶けた
+%1$s stood too close to a meltdown	%1$sはメルトダウンに近づきすぎた
+%1$s stood too close to a meltdown while fighting %2$s	%1$sは%2$sと戦いながらメルトダウンに近づきすぎた
+%1$s took in too much radiation	%1$sは放射線を浴びすぎた
+%1$s took in too much radiation while fighting %2$s	%1$sは%2$sと戦いながら放射線を浴びすぎた
+%1$s breathed in too much toxic gas	%1$sは有毒ガスを吸いすぎた
+%1$s breathed in too much toxic gas while fighting %2$s	%1$sは%2$sと戦いながら有毒ガスを吸いすぎた
+Radiation Sickness	放射線障害
+Glows pale blue in the dark.	暗闇で青白く光る。
+Once worth more than gold. Now we wrap food in it.	かつては金より高価だった。今では食べ物を包んでいる。
+A speck of it sits in many smoke detectors.	多くの煙感知器に、ほんのひとかけら入っている。
+Ancient eye makeup. Today it keeps plastic from burning.	古代のアイメイク。今はプラスチックを燃えにくくしている。
+Its name means lazy. It shields hot metal from the air.	名前の意味は「怠け者」。熱い金属を空気から守る。
+The favorite poison of old crime stories.	昔の推理小説で大人気の毒。
+The rarest natural element. All of Earth holds less than a spoon of it.	天然で最も希少な元素。地球全体でもスプーン1杯に満たない。
+Heavy stones, and the green in fireworks.	重い石、そして花火の緑色。
+Made in Berkeley, one tiny grain at a time.	バークレーで、小さな粒を1つずつ作った。
+Light and very stiff. Its dust is bad for the lungs.	軽くてとても硬い。粉は肺に悪い。
+Grows rainbow stairs when it cools down.	冷えると虹色の階段ができる。
+Named after Niels Bohr, who put electrons on orbits.	電子を軌道に乗せたニールス・ボーアにちなむ。
+Stops neutrons. Good for control rods and tough glass.	中性子を止める。制御棒や丈夫なガラスにぴったり。
+One of two elements that are liquid at room temperature.	室温で液体の元素は2つだけ。その1つ。
+A bright yellow paint and a slow poison.	鮮やかな黄色の絵の具で、ゆっくり効く毒。
+Bones, teeth, shells and chalk. Also a soft metal.	骨、歯、貝殻、チョーク。実は柔らかい金属でもある。
+Throws out so many neutrons that it can start a reactor.	原子炉を起動できるほど大量の中性子を放つ。
+Soft as graphite, hard as diamond. All life is built on it.	黒鉛のように柔らかく、ダイヤモンドのように硬い。すべての生命の土台。
+Makes the sparks in lighters.	ライターの火花を生む。
+Explodes in water. Its atoms define the second.	水に入れると爆発する。その原子が1秒の長さを決めている。
+Keeps pools clean. As a gas it is a poison.	プールを清潔に保つ。気体のままだと毒。
+The shine on old cars and the stainless in steel.	クラシックカーの輝き、そしてステンレスが錆びない理由。
+Has made glass blue for thousands of years.	何千年も前からガラスを青く染めてきた。
+Named after Copernicus, who moved the sun to the center.	太陽を中心に据えたコペルニクスにちなむ。
+Carries current and turns green with age.	電気をよく通し、年を取ると緑色になる。
+Named after Marie and Pierre Curie.	マリーとピエールのキュリー夫妻にちなむ。
+Made in Darmstadt, one atom at a time.	ダルムシュタットで、原子1個ずつ作られた。
+Named after Dubna, a town full of physicists.	物理学者だらけの町、ドゥブナにちなむ。
+Its name means hard to get.	名前の意味は「手に入れにくい」。
+First seen in the dust of a hydrogen bomb.	水素爆弾の塵から初めて見つかった。
+Boosts the light in the glass cables of the internet.	インターネットを支える光ファイバーの光を強める。
+The red in old TV screens. It guards euro notes.	昔のテレビの赤色。ユーロ紙幣の偽造も防いでいる。
+The heaviest element that neutrons alone can build.	中性子だけで作れる最も重い元素。
+Named after the lab that made it.	作った研究所にちなむ。
+Reacts with almost everything. Even glass is not safe.	ほぼ何とでも反応する。ガラスでさえ無事ではない。
+Half of it is gone after 22 minutes.	22分たつと半分が消えている。
+Swallows more neutrons than any other element.	どの元素よりも多くの中性子を飲み込む。
+Melts in your hand.	手の中で溶ける。
+Mendeleev described it before anyone had found it.	誰かが見つける前に、メンデレーエフが予言していた。
+Never rusts. It was made when stars crashed.	決して錆びない。星どうしの衝突で生まれた。
+The twin of zirconium, but this one stops neutrons.	ジルコニウムの双子。ただし、こちらは中性子を止める。
+Named after Hesse, the home of its lab.	研究所のあるヘッセン州にちなむ。
+The coldest liquid there is. It cools the strongest magnets.	最も冷たい液体。最強の磁石を冷やす。
+Pulls magnetic fields together like nothing else.	磁場を集める力は随一。
+The lightest element. Most of the universe is made of it.	最も軽い元素。宇宙の大部分はこれでできている。
+So soft that it writes on paper. Hides in every touch screen.	紙に字が書けるほど柔らかい。どのタッチパネルにも隠れている。
+Turns into violet vapor. A little of it keeps you healthy.	紫色の蒸気になる。少しだけなら健康に欠かせない。
+A thin layer of it marks the end of the dinosaurs.	その薄い地層が、恐竜時代の終わりを示している。
+The core of the planet and the start of industry.	惑星の核であり、産業の始まり。
+Not a planet. A quiet gas for bright lamps.	惑星ではない。明るいランプに使う静かな気体。
+The first of the rare earths, which are not that rare.	希土類のトップバッター。実はそれほど希少ではない。
+The end of the actinides.	アクチノイドの終点。
+Heavy and soft. It blocks radiation, but do not eat it.	重くて柔らかい。放射線を防ぐが、食べないこと。
+The lightest metal. It floats on oil and fills batteries.	最も軽い金属。油に浮き、電池に詰まっている。
+Named after a lab in Livermore.	リバモアの研究所にちなむ。
+The last and densest of the lanthanides.	ランタノイドの最後で、最も密度が高い。
+Burns with a blinding white flame. Every green leaf has some.	まぶしい白い炎で燃える。どの緑の葉にも含まれている。
+Lies around in lumps on the deep sea floor.	深海の底に塊でごろごろ転がっている。
+Named after Lise Meitner, who explained fission.	核分裂を解き明かしたリーゼ・マイトナーにちなむ。
+Named after the man who drew this table.	この表を描いた人物にちなむ。
+The only metal that is liquid at room temperature.	室温で液体の唯一の金属。
+Stays strong while it glows.	赤熱しても強いまま。
+Named after the region around Moscow.	モスクワ周辺の地域にちなむ。
+The strongest magnets need it.	最強の磁石に欠かせない。
+The red orange glow of the first shop signs.	最初のネオン看板の赤橙色の輝き。
+The first element beyond uranium.	ウランを超えた最初の元素。
+Common in meteorites. Helps steel to resist rust.	隕石によく含まれる。鋼鉄を錆びにくくする。
+The first element found in Asia. Nihon means Japan.	アジアで初めて見つかった元素。名前はもちろん「日本」から。
+Very cold niobium carries current without any loss.	とても冷やしたニオブは、まったく損失なしで電気を通す。
+Most of the air. Every plant wants it as food.	空気の大部分を占める。どの植物も栄養として欲しがる。
+Named after Alfred Nobel. Three labs claimed it.	アルフレッド・ノーベルにちなむ。3つの研究所が発見を主張した。
+The end of the table. So far.	周期表の終わり。今のところは。
+The densest of all elements.	すべての元素の中で最も密度が高い。
+Fire needs it, and so do you.	火に必要で、あなたにも必要。
+Soaks up hydrogen like a sponge.	水素をスポンジのように吸い込む。
+Found by an alchemist who boiled urine to make gold.	金を作ろうと尿を煮詰めた錬金術師が見つけた。
+A noble metal that makes other things react.	他の物質の反応を助ける貴金属。
+Stays warm by itself. It powers probes in deep space.	ひとりでに温かい。深宇宙の探査機を動かす。
+Found by the Curies and named after Poland.	キュリー夫妻が見つけ、ポーランドにちなんで名付けた。
+Catches fire in water. Bananas have plenty of it.	水に入れると火がつく。バナナにたっぷり含まれる。
+Colors the goggles of glass workers.	ガラス職人のゴーグルに色を付ける。
+All of it decays. It once made watch hands glow.	すべて崩壊してしまう。昔は時計の針を光らせていた。
+Rare, poisonous and radioactive.	希少で、有毒で、放射性。
+Once painted on clocks because it glows. A bad idea.	光るので時計に塗られていた。ひどい思いつきだった。
+A radioactive gas that creeps into cellars.	地下室に忍び込む放射性の気体。
+One of the last stable elements to be found.	最後のほうに見つかった安定元素の1つ。
+Cleans the exhaust of cars. Often costs more than gold.	車の排気をきれいにする。金より高いことも多い。
+Named after the man who found X rays.	X線を発見した人物にちなむ。
+Its atoms keep the time in many atomic clocks.	多くの原子時計で時を刻んでいる。
+A rare and hard metal for tiny electric contacts.	小さな電気接点に使う、希少で硬い金属。
+Named after the man who found the atomic nucleus.	原子核を発見した人物にちなむ。
+Its magnets stay strong in the heat.	その磁石は熱の中でも強いまま。
+A little of it makes aluminum much stronger.	少し加えるだけでアルミニウムがずっと強くなる。
+Named after Glenn Seaborg while he was still alive.	グレン・シーボーグの存命中に、その名が付けられた。
+Conducts better when light shines on it.	光が当たると電気をよく通す。
+Sand that learned to think. Every chip is made of it.	考えることを覚えた砂。どのチップもこれでできている。
+No other metal conducts better.	これより電気をよく通す金属はない。
+Throw it in water and step back, really. With chlorine it is salt.	水に投げたら下がって。本当に。塩素と合わせれば塩になる。
+Gives fireworks their deep red.	花火に深い赤色を与える。
+The yellow crust near vents. The smell is free.	噴出孔の周りの黄色い殻。においは無料。
+Most acids can not hurt it. Phones are full of it.	ほとんどの酸に負けない。スマホの中にたくさんある。
+The first element made by people. It has no stable form.	人が作った最初の元素。安定な同位体がない。
+Touch it and you smell of garlic for weeks.	触ると何週間もニンニク臭くなる。
+The last one to be found, in 2010.	2010年、最後に見つかった元素。
+The green light in lamps and screens.	ランプや画面の緑色の光。
+A poison without taste. Keep your hands off.	味のしない毒。触らないこと。
+A patient fuel. Earth has more of it than uranium.	気長な燃料。地球にはウランより多くある。
+The rarest of the stable rare earths.	安定な希土類の中で最も希少。
+Cries when you bend it. With copper it started an age.	曲げると泣く。銅と合わさり、1つの時代を始めた。
+As strong as steel with about half the weight.	鋼鉄並みに強く、重さは約半分。
+No other metal needs more heat to melt.	溶かすのにこれほど熱が必要な金属は他にない。
+The heaviest element that you can mine. The metal is grey, only its glass glows green under UV light.	採掘できる最も重い元素。金属は灰色で、紫外線で緑に光るのはウランガラスだけ。
+A pinch of it makes steel tough.	ひとつまみで鋼鉄が丈夫になる。
+Drives ion engines through space.	イオンエンジンで宇宙を進む。
+Runs some of the most exact clocks ever built.	史上最も正確な時計のいくつかを動かしている。
+Named after Ytterby, a village that gave its name to four elements.	4つの元素の名前の由来となった村、イッテルビーにちなむ。
+Keeps steel from rusting. With copper it becomes brass.	鋼鉄を錆から守る。銅と合わせると真鍮になる。
+Neutrons fly right through it, so fuel rods wear it.	中性子が素通りするので、燃料棒の服になっている。
+Compressed Air	圧縮空気
+Ammonia	アンモニア
+Aqua Regia	王水
+Bittern	にがり
+Brine	塩水
+Carbon Dioxide	二酸化炭素
+Trichlorosilane	トリクロロシラン
+Deuterium	重水素
+Void Ether	奈落のエーテル
+Enriched Uranium Hexafluoride	濃縮六フッ化ウラン
+Exhaust Steam	排蒸気
+Heavy Water	重水
+Helium-3	ヘリウム3
+Hydrochloric Acid	塩酸
+Hydrofluoric Acid	フッ化水素酸
+Liquid Air	液体空気
+Methane	メタン
+Molten Salt	溶融塩
+Natural Gas	天然ガス
+Nether Fumes	ネザーの瘴気
+Nitric Acid	硝酸
+Noble Gas Mix	混合貴ガス
+Platinum Group Slurry	白金族スラリー
+Polymer Resin	ポリマー樹脂
+Seawater	海水
+Spent Fuel Slurry	使用済み燃料スラリー
+Steam	蒸気
+Sulfur Dioxide	二酸化硫黄
+Sulfuric Acid	硫酸
+Tritium	トリチウム
+Uranium Hexafluoride	六フッ化ウラン
+Zinc Leachate	亜鉛浸出液
+Charging	充填中
+Giving rotation	回転を放出中
+Full	満杯
+Waiting for rotation	回転を待っています
+Right side: %s	右側: %s
+Beam: %s of %s MeV	ビーム: %s / %s MeV
+Beam: %s MeV	ビーム: %s MeV
+Fits: %s	使えるもの: %s
+Take the result out of the collision chamber	衝突チャンバーから生成物を取り出してください
+Put a projectile into the ion injector	イオン入射器に入射粒子を入れてください
+Needs rotation	回転が必要です
+Put a target into the collision chamber	衝突チャンバーに標的を入れてください
+Put an empty ion trap into the collision chamber	衝突チャンバーに空のイオントラップを入れてください
+Beam is running	ビーム稼働中
+Needs more target or projectile	標的か入射粒子が足りません
+Strongest beam of this ring: %s MeV	このリングの最大ビーム: %s MeV
+Beam is too weak. Add cold magnets, pipes or speed	ビームが弱すぎます。冷えた磁石かパイプを増やすか、回転を速くしてください
+Target and projectile do not fit together	標的と入射粒子の組み合わせが合いません
+No neutrons, needs a running Fission Core	中性子がありません。稼働中の核分裂炉心が必要です
+Needs lithium dust	リチウム粉末が必要です
+Catalyst: %s	触媒: %s
+Left side: %s	左側: %s
+Tray %s is full or holds another fluid	トレイ%sが満杯か、別の液体が入っています
+No distillation base below	下に蒸留塔ベースがありません
+Trays missing: %s	足りないトレイ: %s
+Holds output %s	生成物%sを回収
+Trays: %s	トレイ: %s
+Meltdown is close!	メルトダウン寸前！
+Full of spent fuel	使用済み燃料でいっぱいです
+Take out the spent fuel rods	使用済み燃料棒を取り出してください
+The boiler needs a steam engine	ボイラーに蒸気エンジンが必要です
+The boiler needs water	ボイラーに水が必要です
+No boiler on top	上にボイラーがありません
+Boiler heat: %s, more than it can use	ボイラーの熱量: %s、使い切れません
+The boiler needs four tanks or more	ボイラーにはタンクが4つ以上必要です
+Boiler heat: %s	ボイラーの熱量: %s
+Still makes %s heat after the stop	停止後もまだ熱を出しています: %s
+Neutron flux: %s	中性子束: %s
+Fuel: %s, %s left	燃料: %s、残り%s
+Too hot!	熱すぎます！
+Lower control rods or add water	制御棒を下ろすか、水を足してください
+MELTDOWN in %s s	メルトダウンまで%s秒
+Cool it down now or run!	今すぐ冷やすか、逃げて！
+From moderators: +%s	減速材から: +%s
+From other cores: +%s	他の炉心から: +%s
+No fuel	燃料なし
+Ready: %s	完了: %s
+Stopped by control rods: %s	制御棒による抑制: %s
+Sample: %s, %s done	サンプル: %s、%s完了
+Temperature: %s	温度: %s
+Cooled by the reactor vessel	原子炉容器が冷却中
+Xenon poisoning: -%s	キセノン毒作用: -%s
+Decays in %s	崩壊まで: %s
+Empty	空
+Empty in %s	空になるまで: %s
+The core is too cold	炉心が冷たすぎます
+Needs a Fission Core at its back	後ろに核分裂炉心が必要です
+No hydrogen	水素がありません
+No oxygen	酸素がありません
+Needs a redstone signal	レッドストーン信号が必要です
+Thrust: %s of %s	推力: %s / %s
+Clean flame	きれいな炎
+No flame	炎なし
+Fuel for %s	燃料の残り時間: %s
+Full in %s	満杯になるまで: %s
+%s blocks are in the way inside the ring	リングの中で%s個のブロックが邪魔をしています
+The plasma burns on its own	プラズマは自力で燃えています
+Complete, click with an empty hand to build it	完成です。素手でクリックすると組み上がります
+Coolant: 	冷却材: 
+Plasma lost, cooling down	プラズマが消えました。冷却中です
+Exhaust: 	排気: 
+Fuel: 	燃料: 
+Heating the plasma	プラズマを加熱中
+%s of %s blocks are in place	設置済みのブロック: %s / %s
+Still missing:	足りないもの:
+Needs %s to cool the magnets	磁石を冷やすために%sが必要です
+Needs fuel, such as Deuterium and Tritium	重水素とトリチウムなどの燃料が必要です
+Needs %s RPM to heat the plasma	プラズマの加熱に%s RPMが必要です
+Middle column: %s su	中央の柱: %s su
+Fusion Reactor	核融合炉
+BLOCKS	ブロック
+FUSION	核融合中
+STANDBY	待機中
+COOLDOWN	冷却中
+HEATING	加熱中
+Click with an empty hand to see where	素手でクリックすると場所を表示します
+%s million °C	%s×100万 °C
+%s M°C	%s M°C
+The plasma is failing!	プラズマが消えそうです！
+%s blocks are in the wrong place	%s個のブロックの位置が違います
+The front is blocked	前がふさがっています
+Empty the tank first	先にタンクを空にしてください
+Takes in %s	%sを取り込み中
+%s mB per tick	1ティックあたり%s mB
+Pushes through up to %s pipes	パイプ%s本先まで送り出せます
+Lens: %s	レンズ: %s
+Cold, adds up to %s	冷えています。最大で%s追加
+Too warm, needs liquid helium	温かすぎます。液体ヘリウムが必要です
+Missing catalyst: %s	足りない触媒: %s
+Needs heat from below: %s	下からの熱が必要: %s
+Needs at least %s RPM	%s RPM以上が必要です
+Needs a lens	レンズが必要です
+Output is full	出力が満杯です
+Connected to the reactor	原子炉に接続済み
+Not part of a complete vessel	完成した容器の一部ではありません
+Needs water!	水が必要です！
+Needs one more block of water above it	上にもう1ブロック水が必要です
+Hot rods: %s, cold rods: %s	高温の燃料棒: %s、冷えた燃料棒: %s
+Ring: %s blocks	リング: %sブロック
+Cold magnets: %s of %s	冷えた磁石: %s / %s
+Needs a collision chamber	衝突チャンバーが必要です
+Needs an ion injector	イオン入射器が必要です
+Ring is open at %s	リングが%sで途切れています
+Ring is longer than %s blocks	リングが%sブロックより長くなっています
+Ring is too short, it needs %s blocks	リングが短すぎます。%sブロック必要です
+Only one collision chamber per ring, remove the one at %s	衝突チャンバーはリングに1つだけです。%sのものを取り除いてください
+Only one ion injector per ring, remove the one at %s	イオン入射器はリングに1つだけです。%sのものを取り除いてください
+The ring is not loaded at %s	リングの%sが読み込まれていません
+Control rods: %s in	制御棒の挿入: %s
+Touching cores run freely	接している炉心は全力で稼働します
+Touching cores get less flux	接している炉心の中性子束が減ります
+Touching cores are stopped	接している炉心は停止しています
+Needs open sky	開けた空が必要です
+Sunlight: %s	日光: %s
+Stopped by redstone	レッドストーン信号で停止中
+Steam: %s	蒸気: %s
+No steam	蒸気がありません
+Output: %s su	出力: %s su
+Stages: %s, efficiency: %s	段数: %s、効率: %s
+Used steam escapes, connect a Cooling Tower	排蒸気が逃げています。冷却塔をつないでください
+Needs helium or hydrogen	ヘリウムか水素が必要です
+Fission Cores: %s	核分裂炉心: %s
+Hottest core: %s	最も熱い炉心: %s
+No water!	水がありません！
+Emergency stop! Waits until the cores are cold	緊急停止！炉心が冷えるまで待機します
+Heavy and radioactive. Bring a suit.	重くて放射性。防護服を忘れずに。
+Soft metals that fight with water. Keep them under oil.	水とけんかする柔らかい金属。油の中で保管しよう。
+Light and reactive metals. You find them in bones and fireworks.	軽くて反応しやすい金属。骨や花火の中にある。
+Hungry elements that turn metals into salt. Do not breathe them.	金属を塩に変える食いしん坊な元素。吸い込まないこと。
+The rare earths. Magnets, lasers and bright colors.	希土類。磁石、レーザー、鮮やかな色に。
+Half metal, half not. Electronics are built on them.	半分金属で、半分非金属。電子機器の土台。
+Quiet gases that hardly ever react. Current makes them glow.	めったに反応しない静かな気体。電流を流すと光る。
+The building blocks of life. Gases, crystals and coal.	生命の材料。気体、結晶、そして石炭。
+Softer metals that melt easily.	溶けやすい、柔らかめの金属。
+The big middle of the table. Strong, shiny and useful.	表の真ん中を占める大所帯。強くて、輝いて、役に立つ。
+Only a few atoms were ever made. Nobody knows how they behave.	これまでに数個の原子しか作られていない。性質は誰も知らない。
+All elements	すべての元素
+%s mB	%s mB
+Back to the table	表に戻る
+Boils at	沸点
+%s, %s u	%s, %s u
+%s%% chance	確率%s%%
+Click for recipes, right click for uses	クリックでレシピ、右クリックで使い道
+Close	閉じる
+The table is complete	周期表が完成しました
+You found all 118 elements. Now show them on a wall of element displays.	118種類の元素をすべて見つけました。次は元素ディスプレイで壁に飾りましょう。
+Leaks hang in the air as a cloud and explode near a flame. They stay longer in closed rooms.	漏れると雲になって空気中に漂い、炎の近くで爆発します。密閉した部屋ではより長く残ります。
+Every breath of it makes you sicker. Wear a full hazmat suit.	吸うたびに具合が悪くなります。防護服一式を着てください。
+Samples	サンプル
+Found	発見済み
+%s: %s of %s	%s: %s / %s
+Group %s, Period %s	%s族、第%s周期
+Half life	半減期
+Ore in the End	エンドの鉱石
+Ore in the Nether	ネザーの鉱石
+On the sea floor	海底
+Ore in the Overworld	オーバーワールドの鉱石
+Mass	質量
+Melts at	融点
+Not found yet	未発見
+Next element	次の元素
+No recipe makes this element.	この元素を作るレシピはありません。
+No use yet. It still looks good on a wall.	まだ使い道はありません。でも壁に飾ると映えます。
+Period %s	第%s周期
+Previous element	前の元素
+%s of %s	%s / %s
+Radiation	放射線
+Not radioactive	放射性ではない
+Weak radiation, safe for a while	弱い放射線、しばらくは安全
+Radioactive, do not carry it for long	放射性、長く持ち歩かないこと
+Strong radiation, wear a suit	強い放射線、防護服を着ること
+Deadly radiation, wear a full suit	致死的な放射線、防護服一式を着ること
+Search	検索
+Electrons per shell: %s	電子殻ごとの電子数: %s
+Where to get it	入手方法
+Stable	安定
+State	状態
+Facts	豆知識
+Sources	入手方法
+Uses	使い道
+%s billion y	%s×10億年
+%s million y	%s×100万年
+%s days	%s日
+%s hours	%s時間
+%s years	%s年
+Periodic Handbook	周期表ハンドブック
+%s new elements	新しい元素%s種類
+New element	新しい元素
+Scroll or use the arrow keys to turn pages	スクロールか矢印キーでページをめくる
+Click to switch between Celsius and Kelvin	クリックで摂氏とケルビンを切り替え
+Used for	使い道
+All 118 elements	118種類の元素
+Point at a tile to look at an element. Click it to open its page.	マスにカーソルを合わせると元素を見られます。クリックするとページが開きます。
+Corrosive	腐食性
+Very Cold	極低温
+Flammable	可燃性
+Oxidizer	酸化剤
+Radioactive	放射性
+Toxic	有毒
+Heated	加熱
+No Heat	加熱なし
+Super-Heated	極度の加熱
+Charge: %s	充填量: %s
+Alumina	アルミナ
+Anode Sludge	陽極泥
+Basic Circuit	基本回路
+Blue Phosphor	青色蛍光体
+Canister	キャニスター
+%s Canister	%s入りキャニスター
+Opens the valve and _blows_ the contents out. _Toxic_ gases get worse with every breath. _Flammable_ ones collect in the air and _explode_ near a flame.	バルブを開けて中身を_噴き出します_。_有毒_ガスは吸うたびに症状が重くなります。_可燃性_ガスは空気中にたまり、炎の近くで_爆発_します。
+Takes a _source block_ like a bucket.	バケツのように液体の_源ブロック_をすくいます。
+When used while sneaking	スニークしながら使ったとき
+When used on a liquid	液体に使ったとき
+Holds _2000 mB_ of any _liquid_ or _gas_. Works with _pipes_, _spouts_, _drains_ and all machines.	どんな_液体_や_気体_も_2000 mB_まで入ります。_パイプ_、_アイテム注液口_、_アイテム排液口_、そしてすべての機械で使えます。
+Carbon Fiber	炭素繊維
+Caustic Soda	苛性ソーダ
+Control Rod	制御棒
+Depleted Uranium	劣化ウラン
+Empty Excimer Cell	空のエキシマセル
+Empty Fuel Rod	空の燃料棒
+Empty Ion Trap	空のイオントラップ
+Enriched Uranium	濃縮ウラン
+Excimer Cell	エキシマセル
+NPK Fertilizer	NPK肥料
+Feeds all plants in a _3 by 3_ area, _stronger_ than bone meal.	_3×3_の範囲の植物をすべて育てます。骨粉よりも_強力_です。
+Gallium Arsenide Boule	ガリウムヒ素単結晶
+Gallium Arsenide Wafer	ガリウムヒ素ウェハー
+Garnet Boule	ガーネット単結晶
+Garnet Lens	ガーネットレンズ
+Geiger Counter	ガイガーカウンター
+Shows the exact _dose_.	正確な_線量_を表示します。
+When used	使用したとき
+_Clicks_ faster near _radiation_. Works in the hand and in the hotbar.	_放射線_の近くで速く_鳴ります_。手に持っていてもホットバーにあっても働きます。
+Graphite Electrode	黒鉛電極
+Green Phosphor	緑色蛍光体
+Hazmat Boots	防護ブーツ
+Every piece stops _a quarter_ of the radiation. The full suit also keeps out _toxic_, _corrosive_ and _very cold_ gases.	1部位ごとに放射線の_4分の1_を防ぎます。一式そろえると、_有毒_、_腐食性_、_極低温_のガスも防ぎます。
+Hazmat Suit	防護服
+Hazmat Mask	防護マスク
+The visor works like _goggles_.	バイザーが_ゴーグル_の働きをします。
+When worn	装備したとき
+Hazmat Pants	防護ズボン
+Heavy Lanthanide Concentrate	重ランタノイド精鉱
+Hot Spent Fuel Rod	高温の使用済み燃料棒
+Hydrogen Jetpack	水素ジェットパック
+_Rises_ and slows down a fall.	_上昇_し、落下を遅くします。
+_Hovers_ at the same height with half of the gas.	半分のガスで同じ高さに_ホバリング_します。
+When holding jump	ジャンプを長押ししたとき
+When sneaking in the air	空中でスニークしたとき
+Burns _hydrogen_ to lift you into the air. Fill it like a canister.	_水素_を燃やして空を飛びます。キャニスターと同じように充填できます。
+Iodine Tablets	ヨウ素剤
+Eat them to cure _radiation sickness_.	食べると_放射線障害_が治ります。
+Light Lanthanide Concentrate	軽ランタノイド精鉱
+Lithium Cell	リチウム電池
+MOX Fuel Rod	MOX燃料棒
+Neodymium Magnet	ネオジム磁石
+Everything about all _118 elements_, where to find them and what to do with them.	_118種類の元素_のすべてがわかる本です。見つかる場所も使い道も載っています。
+Plasma Cutter	プラズマカッター
+Cuts only _one block_.	_1ブロック_だけを切ります。
+Cuts _faster_ but needs a little more gas.	_速く_切れますが、ガスを少し多く使います。
+When sneaking	スニークしているとき
+When filled with hydrogen	水素を入れたとき
+Cuts _3 by 3_ blocks of stone, ore, metal and soil. Runs on _argon_ or _hydrogen_ and never wears out.	石、鉱石、金属、土を_3×3_ブロックで切り取ります。_アルゴン_か_水素_で動き、決して壊れません。
+Platinum Group Residue	白金族残渣
+Polymer Sheet	ポリマーシート
+Processor	プロセッサー
+Quantum Processor	量子プロセッサー
+Red Phosphor	赤色蛍光体
+Ruby Boule	ルビー単結晶
+Ruby Lens	ルビーレンズ
+Samarium Magnet	サマリウム磁石
+Silicon Boule	シリコン単結晶
+Silicon Wafer	シリコンウェハー
+Slag	スラグ
+Solar Cell	太陽電池
+Spectrometer	分光計
+Lists the elements with their _share_ of the mass. Inside a cloud of _flammable gas_ it also measures the gas. _Sneak_ in front of blocks that open a menu.	元素とその質量の_割合_を一覧表示します。_可燃性ガス_の雲の中ではガスも測ります。メニューが開くブロックには_スニーク_しながら使ってください。
+Measures _yourself_.	_自分自身_を測ります。
+When used on a block, liquid or creature	ブロック、液体、生き物に使ったとき
+When used in the air while sneaking	スニークしながら空中に使ったとき
+Finds out which _elements_ something is made of.	ものがどんな_元素_でできているかを調べます。
+Spent Fuel Rod	使用済み燃料棒
+Superconducting Coil	超伝導コイル
+Superconducting Wire	超伝導ワイヤー
+Thorium Fuel Rod	トリウム燃料棒
+Titanium Axe	チタンの斧
+Titanium Boots	チタンのブーツ
+Titanium Chestplate	チタンのチェストプレート
+Titanium Helmet	チタンのヘルメット
+Titanium Hoe	チタンのクワ
+Titanium Leggings	チタンのレギンス
+Titanium Pickaxe	チタンのツルハシ
+Titanium Shovel	チタンのシャベル
+Titanium Sword	チタンの剣
+Tungsten Carbide Axe	炭化タングステンの斧
+Tungsten Carbide Pickaxe	炭化タングステンのツルハシ
+Tungsten Carbide Shovel	炭化タングステンのシャベル
+Tungsten Carbide Sword	炭化タングステンの剣
+Turbine Blade	タービンブレード
+Uranium Fuel Rod	ウラン燃料棒
+Yellowcake	イエローケーキ
+Atomworks Elements	Atomworks 元素
+Atomworks Fluids	Atomworks 液体
+Atomworks Machines	Atomworks 機械
+Atomworks Materials	Atomworks 素材
+Cold and ready	冷えていて準備完了
+Gives %s su at %s RPM	%2$s RPMで%1$s suを生成
+Input	入力
+No rotation	回転なし
+Output	出力
+Overstressed	応力超過
+Speed: %s RPM	回転速度: %s RPM
+Gas off	ガスを止めました
+The burner is off	バーナーは消えています
+Gas on	ガスを出しました
+A column has up to %s trays	蒸留塔のトレイは%s段までです
+Radiation: %s 	放射線: %s 
+Clean	なし
+Deadly	致死的
+High	高い
+Low	低い
+ (%s through your suit)	 (防護服越しに%s)
+Flame test: %s	炎色反応: %s
+The gas burns in your lungs. Get out of here!	ガスで肺が焼けるようだ。ここから逃げて！
+Something is in the way inside the vessel	容器の中に邪魔なものがあります
+The reactor vessel is complete	原子炉容器が完成しました
+There is no Fission Core inside	中に核分裂炉心がありません
+A vessel can only have one controller	コントローラーは容器に1つだけです
+The vessel is not closed or bigger than %s blocks	容器が閉じていないか、%sブロックを超えています
+The vessel was not checked yet	容器はまだ点検されていません
+A wall block is missing	壁のブロックが足りません
+Arc Smelting	アーク溶解
+Tritium Breeding	トリチウム増殖
+Centrifuging	遠心分離
+Particle Collision	粒子衝突
+Condensing	凝縮
+Crystal Growing	結晶育成
+Radioactive Decay	放射性崩壊
+Distillation	蒸留
+Electrolysis	電気分解
+Fission	核分裂
+Fuel Cooling	燃料冷却
+Fusion	核融合
+Neutron Irradiation	中性子照射
+Laser Etching	レーザーエッチング
+Liquefaction	液化
+Chemical Reaction	化学反応
+Turbine Fuel	タービン燃料
+%s: %s mB, can explode!	%s: %s mB、爆発の危険あり！
+%s: %s mB, can burn	%s: %s mB、燃える可能性あり
+Sea Water	海水
+Traces	微量
+Gas	気体
+Liquid	液体
+Solid	固体
+Unknown	不明
+Particles accelerate	粒子が加速する
+Arc crackles	アークがバチバチ鳴る
+Centrifuge spins	遠心分離機が回る
+Particles collide	粒子が衝突する
+Cryocooler pumps	極低温冷却機が動く
+Crystal chimes	結晶が澄んだ音を立てる
+Element discovered	元素を発見する
+Electrolyzer hums	電解槽がうなる
+Plasma flows	プラズマが流れる
+Gas hisses	ガスが噴き出す
+Geiger counter clicks	ガイガーカウンターが鳴る
+Laser etches	レーザーが刻む
+Reactor alarm sounds	原子炉の警報が鳴る
+Reactor hums	原子炉がうなる
+Turbine whirs	タービンが回る
+Carbonate Rocks	炭酸塩岩
+Minerals	鉱物
+Radiation Protection	放射線防護具
+Becomes %s, half-life %s	%sに崩壊、半減期%s
+%s h	%s時間
+%s min	%s分
+%s / %s mB	%s / %s mB
+Empty, holds %s mB	空、容量%s mB
+Anode	陽極
+Leaves on the right side, seen from the front	前から見て右側から出ます
+The beam needs at least %s MeV	%s MeV以上のビームが必要です
+Time to build up the beam in a ring that is just strong enough	必要最低限の強さのリングで、ビームを高めるのにかかる時間
+This amount burns so long	この量で燃え続ける時間
+Catalyst, is not used up	触媒、なくなりません
+Cathode	陰極
+Leaves on the left side, seen from the front	前から見て左側から出ます
+Chance: %s	確率: %s
+Only used up when it catches a new atom	新しい原子を捕まえたときだけ消費します
+Time under water. The rack keeps warm rods safe	水中での時間。ラックなら高温の燃料棒も安全に保管できます
+Time until the isotope has decayed	同位体が崩壊するまでの時間
+Time at full neutron flux, less flux takes longer	中性子束が最大のときの時間。少ないと長くかかります
+Turns with %s RPM	%s RPMで回転
+Gives %s stress units	%s suを生成
+Heat %s	熱量%s
+Needs a burning Blaze Burner below	下に燃えているブレイズバーナーが必要です
+Needs %s RPM until the plasma burns on its own	プラズマが自力で燃えるまで%s RPMが必要です
+Build a closed ring of at least 12 blocks on one level with one Ion Injector and one Collision Chamber. The target and empty ion traps go into the chamber, the projectile into the injector. Speed, a longer ring and magnets that are cooled with Liquid Helium make the beam stronger.	同じ高さに12ブロック以上の閉じたリングを作り、イオン入射器と衝突チャンバーを1つずつ組み込みます。標的と空のイオントラップはチャンバーに、入射粒子は入射器に入れます。回転を速くし、リングを長くし、液体ヘリウムで冷やした磁石を増やすと、ビームが強くなります。
+Put an Atmospheric Intake into the Overworld and keep the space in front of the fan free. More speed gives more air.	大気インテークをオーバーワールドに置き、ファンの前を空けておきます。速く回すほど多くの空気が集まります。
+Very cold liquids slowly boil away in normal tanks and turn into gas. A Cryogenic Tank holds them without loss. Put an empty Fluid Tank next to a normal tank to catch the gas.	とても冷たい液体は、普通のタンクでは少しずつ蒸発して気体になります。極低温タンクなら減りません。普通のタンクの隣に空の液体タンクを置くと、気体を回収できます。
+This element is not stable. In your inventory, in chests and in vaults it slowly turns into the next element. The tooltip shows how fast. It stops when there is no room for the new item. A Radioisotope Generator gets rotation out of it.	この元素は安定していません。インベントリ、チェスト、アイテム保管庫の中で、少しずつ次の元素に変わります。速さはツールチップで確認できます。新しいアイテムの入る場所がないと止まります。放射性同位体原動機を使うと、ここから回転を取り出せます。
+Put an Atmospheric Intake into the End and keep the space in front of the fan free. More speed gives more air.	大気インテークをエンドに置き、ファンの前を空けておきます。速く回すほど多くの空気が集まります。
+Put fuel rods into a Fission Core and a boiler on top of it. Cores and Graphite Moderators that touch it raise the neutron flux, a Control Rod Drive with a redstone signal lowers it. Too much heat ends in a meltdown.	核分裂炉心に燃料棒を入れ、上にボイラーを置きます。接している炉心と黒鉛減速材は中性子束を増やし、レッドストーン信号を受けた制御棒駆動装置は減らします。熱くなりすぎるとメルトダウンします。
+Place a Fusion Controller and click it with an empty hand, it shows where the other blocks go. Give it fuel and Liquid Helium and turn its shaft until the plasma burns on its own. The top of the middle column then gives rotation.	核融合コントローラーを置いて素手でクリックすると、他のブロックの位置がわかります。燃料と液体ヘリウムを入れ、プラズマが自力で燃えるまでシャフトを回します。すると中央の柱の上端が回転を生み出します。
+Tritium slowly decays to it. Keep tritium in a canister, or put an empty Fluid Tank right next to a Fluid Tank with tritium to catch the helium-3.	トリチウムが少しずつ崩壊してできます。トリチウムをキャニスターに入れておくか、トリチウムの入った液体タンクのすぐ隣に空の液体タンクを置くと、ヘリウム3を回収できます。
+Comes from Natural Gas Vents in deserts, badlands and plains. Point an Atmospheric Intake at a vent, up to three blocks away. The vent may also be in the ground one block lower.	砂漠、荒野、平原の天然ガス噴出孔から出ます。大気インテークを噴出孔に向けてください。3ブロック先まで届きます。噴出孔は1ブロック低い地面の中にあっても構いません。
+Put an Atmospheric Intake into the Nether and keep the space in front of the fan free. More speed gives more air.	大気インテークをネザーに置き、ファンの前を空けておきます。速く回すほど多くの空気が集まります。
+Point an Atmospheric Intake at water in an ocean or on a beach. Water in other places stays normal water.	海や砂浜で、大気インテークを水に向けてください。他の場所の水は普通の水のままです。
+Fuel rods come out of the reactor hot and stay dangerous. Put them into a Spent Fuel Rack under water for ten minutes. One more block of water above the rack stops the radiation. Cold rods can then be recycled.	燃料棒は熱いまま原子炉から出てきて、しばらく危険です。水中の使用済み燃料ラックに10分間入れてください。ラックの上にもう1ブロック水があると、放射線を防げます。冷えた燃料棒はリサイクルできます。
+Steam from a reactor vessel drives Steam Turbines. Put up to seven in a row, a longer row gets more out of the same steam. Used steam leaves the turbine, a Cooling Tower turns it back into water.	原子炉容器の蒸気で蒸気タービンを動かします。7台まで一列に並べられ、列が長いほど同じ蒸気から多くの力を引き出します。タービンから出た排蒸気は、冷却塔で水に戻せます。
+Comes from Brimstone Vents in the Nether. Point an Atmospheric Intake at a vent, up to three blocks away. The vent may also be in the ground one block lower.	ネザーの硫黄噴出孔から出ます。大気インテークを噴出孔に向けてください。3ブロック先まで届きます。噴出孔は1ブロック低い地面の中にあっても構いません。
+Build a closed box of Reactor Casing, 3 to 7 blocks on each side, with one Reactor Controller in a wall. Put Fission Cores, Graphite Moderators and Control Rod Drives inside. Walls can also be Lead Glass, Breeding Blankets and Reactor Ports. Click the controller with an empty hand, it shows what is missing. Pipe water into a port and the cores turn it into steam. The reactor stops on its own when it gets too hot.	原子炉ケーシングで各辺3～7ブロックの密閉した箱を作り、壁に原子炉コントローラーを1つ置きます。中には核分裂炉心、黒鉛減速材、制御棒駆動装置を置きます。壁には鉛ガラス、増殖ブランケット、原子炉ポートも使えます。コントローラーを素手でクリックすると、足りないものがわかります。ポートにパイプで水を送ると、炉心が蒸気に変えます。熱くなりすぎると原子炉は自動で止まります。
+Stays in the Distillation Base	蒸留塔ベースに残ります
+Time at %s RPM, more speed is faster	%s RPMでの時間。速く回すほど短くなります
+%s MeV	%s MeV
+Projectile, goes into the Ion Injector	入射粒子、イオン入射器に入れます
+Heats a boiler above the core with %s levels at full neutron flux	中性子束が最大のとき、炉心の上のボイラーを%sレベル分加熱します
+%s RPM	%s RPM
+%s s	%s秒
+%s su	%s su
+Needs a Blaze Burner below that got a Blaze Cake	下にブレイズケーキを与えたブレイズバーナーが必要です
+Target, goes into the Collision Chamber	標的、衝突チャンバーに入れます
+Leaves at tray %s, counted from the bottom	下から%s段目のトレイから出ます

@@ -1,0 +1,1286 @@
+Hydrogen	Wasserstoff
+Helium	Helium
+Lithium	Lithium
+Beryllium	Beryllium
+Boron	Bor
+Carbon	Kohlenstoff
+Nitrogen	Stickstoff
+Oxygen	Sauerstoff
+Fluorine	Fluor
+Neon	Neon
+Sodium	Natrium
+Magnesium	Magnesium
+Aluminum	Aluminium
+Silicon	Silicium
+Phosphorus	Phosphor
+Sulfur	Schwefel
+Chlorine	Chlor
+Argon	Argon
+Potassium	Kalium
+Calcium	Calcium
+Scandium	Scandium
+Titanium	Titan
+Vanadium	Vanadium
+Chromium	Chrom
+Manganese	Mangan
+Iron	Eisen
+Cobalt	Cobalt
+Nickel	Nickel
+Copper	Kupfer
+Zinc	Zink
+Gallium	Gallium
+Germanium	Germanium
+Arsenic	Arsen
+Selenium	Selen
+Bromine	Brom
+Krypton	Krypton
+Rubidium	Rubidium
+Strontium	Strontium
+Yttrium	Yttrium
+Zirconium	Zirconium
+Niobium	Niob
+Molybdenum	Molybdän
+Technetium	Technetium
+Ruthenium	Ruthenium
+Rhodium	Rhodium
+Palladium	Palladium
+Silver	Silber
+Cadmium	Cadmium
+Indium	Indium
+Tin	Zinn
+Antimony	Antimon
+Tellurium	Tellur
+Iodine	Iod
+Xenon	Xenon
+Cesium	Caesium
+Barium	Barium
+Lanthanum	Lanthan
+Cerium	Cer
+Praseodymium	Praseodym
+Neodymium	Neodym
+Promethium	Promethium
+Samarium	Samarium
+Europium	Europium
+Gadolinium	Gadolinium
+Terbium	Terbium
+Dysprosium	Dysprosium
+Holmium	Holmium
+Erbium	Erbium
+Thulium	Thulium
+Ytterbium	Ytterbium
+Lutetium	Lutetium
+Hafnium	Hafnium
+Tantalum	Tantal
+Tungsten	Wolfram
+Rhenium	Rhenium
+Osmium	Osmium
+Iridium	Iridium
+Platinum	Platin
+Gold	Gold
+Mercury	Quecksilber
+Thallium	Thallium
+Lead	Blei
+Bismuth	Bismut
+Polonium	Polonium
+Astatine	Astat
+Radon	Radon
+Francium	Francium
+Radium	Radium
+Actinium	Actinium
+Thorium	Thorium
+Protactinium	Protactinium
+Uranium	Uran
+Neptunium	Neptunium
+Plutonium	Plutonium
+Americium	Americium
+Curium	Curium
+Berkelium	Berkelium
+Californium	Californium
+Einsteinium	Einsteinium
+Fermium	Fermium
+Mendelevium	Mendelevium
+Nobelium	Nobelium
+Lawrencium	Lawrencium
+Rutherfordium	Rutherfordium
+Dubnium	Dubnium
+Seaborgium	Seaborgium
+Bohrium	Bohrium
+Hassium	Hassium
+Meitnerium	Meitnerium
+Darmstadtium	Darmstadtium
+Roentgenium	Roentgenium
+Copernicium	Copernicium
+Nihonium	Nihonium
+Flerovium	Flerovium
+Moscovium	Moscovium
+Livermorium	Livermorium
+Tennessine	Tenness
+Oganesson	Oganesson
+Bauxite	Bauxit
+Cassiterite	Kassiterit
+Galena	Galenit
+Ilmenite	Ilmenit
+Chromite	Chromit
+Pentlandite	Pentlandit
+Wolframite	Wolframit
+Molybdenite	Molybdänit
+Monazite	Monazit
+Pitchblende	Pechblende	Pechblenden
+Coltan	Coltan
+Zircon	Zirkon
+Lepidolite	Lepidolith
+Barite	Baryt
+Halite	Halit
+Sylvite	Sylvin
+Fluorite	Fluorit
+Borax	Borax
+Apatite	Apatit
+Stibnite	Antimonit
+Cinnabar	Zinnober
+Native Sulfur	Naturschwefel
+Iridosmine	Iridosmium
+Manganese Nodule	Manganknolle	Manganknollen
+Graphite	Graphit
+Stainless Steel	Edelstahl
+Steel	Stahl
+Superalloy	Superlegierung	Superlegierungs
+Tungsten Carbide	Wolframcarbid
+Neodymium Alloy	Neodymlegierung	Neodymlegierungs
+Niobium-Titanium	Niobtitan
+End Stone	Endstein
+Block of {}	{2}block
+{} Ore	{2}erz
+{} Lamp	{2}lampe
+Deepslate {} Ore	Tiefenschiefer-{2}erz
+{} Slurry	{2}schlamm
+Liquid {}	Flüssig-{}
+{} Dust	{2}staub
+{} Ingot	{2}barren
+{} Nugget	{2}klumpen
+{} Plate	{2}platte
+{} Ion Trap	{2}-Ionenfalle
+{} Ores	{2}erze
+Blocks of {}	{2}blöcke
+{} Samples	{2}proben
+{} Dusts	{2}stäube
+{} Ingots	{2}barren
+{} Nuggets	{2}klumpen
+{} Plates	{2}platten
+Do Not Lick	Bitte nicht ablecken
+Fill a canister with sulfuric acid	Fülle einen Kanister mit Schwefelsäure
+Geology Rocks	Steinreich
+Collect all 24 minerals	Sammle alle 24 Minerale
+Foiled Again	Alu-Hut nicht enthalten
+Make aluminum	Stelle Aluminium her
+Arc You Ready	Im hohen Bogen
+Place an arc furnace	Platziere einen Lichtbogenofen
+Out of Thin Air	Aus der Luft gegriffen
+Place an atmospheric intake. This ore is free.	Platziere einen Luftansauger. Dieses Erz ist gratis.
+Tucked In	Gut zugedeckt
+Place a breeding blanket and make your own tritium	Platziere einen Brutmantel und erbrüte dein eigenes Tritium
+You Spin Me Round	Schleudergang
+Place a centrifuge	Platziere eine Zentrifuge
+Stir It Up	Gut umrühren
+Place a chemical reactor	Platziere einen Chemiereaktor
+Just a Cloud Factory	Nur eine Wolkenfabrik
+Place a cooling tower. That is water, not smoke.	Platziere einen Kühlturm. Das ist Wasser, kein Rauch.
+Chill Out	Ganz cool bleiben
+Place a cryocooler	Platziere einen Kryokühler
+Keep It Cool	Immer schön kühl lagern
+Place a cryogenic tank. Nothing boils away in there.	Platziere einen Kryotank. Darin verdampft nichts.
+They Grow Up So Fast	Sie werden so schnell groß
+Place a crystal puller	Platziere einen Kristallzieher
+Air, Sorted	Luft, sortiert
+Place a distillation base and stack some trays on it	Platziere eine Destillationsbasis und staple ein paar Böden darauf
+It Is Electrifying	Elektrisierend
+Place an electrolyzer. Water comes apart in two gases.	Platziere einen Elektrolyseur. Er zerlegt Wasser in zwei Gase.
+Show and Tell	Zeig mal her
+Place an element display and put a sample in it	Platziere eine Elementvitrine und lege eine Probe hinein
+Ten Down	Die ersten zehn
+Find 10 elements	Finde 10 Elemente
+Gotta Fuse Them All	Fusionier sie alle
+Find all 118 elements	Finde alle 118 Elemente
+Elementary	Elementar, mein lieber Watson
+Find 30 elements	Finde 30 Elemente
+More Than Half	Mehr als die Hälfte
+Find 60 elements	Finde 60 Elemente
+Serious Collector	Ernsthaft am Sammeln
+Find 90 elements. Natural ones will not be enough.	Finde 90 Elemente. Die natürlichen reichen dafür nicht.
+What Could Go Wrong	Was soll schon schiefgehen?
+Place a fission core	Platziere einen Reaktorkern
+Star in a Bottle	Ein Stern in der Flasche
+Place a fusion controller and build the rest around it	Platziere eine Fusionssteuerung und baue den Rest darum herum
+Light Reading	Leichte Lektüre
+Make a Periodic Handbook	Stelle ein Periodenhandbuch her
+Dress Code	Kleiderordnung
+Own a full hazmat suit	Besitze einen vollständigen Schutzanzug
+Caught One	Hab eins!
+Smash atoms together and trap a superheavy element	Lass Atome zusammenstoßen und fange ein superschweres Element ein
+No Smoking	Rauchen verboten
+Make a hydrogen jetpack	Stelle einen Wasserstoff-Jetpack her
+Pew Pew	Piu piu
+Place a laser etcher	Platziere einen Lasergravierer
+Very Attractive	Sehr anziehend
+Make a neodymium magnet	Stelle einen Neodymmagneten her
+Mendeleev Would Be Proud	Mendelejew wäre stolz
+Hang up all 118 elements in the shape of the periodic table	Hänge alle 118 Elemente in der Form des Periodensystems auf
+Rock Collection	Steinesammlung
+Pick up a new mineral	Hebe ein neues Mineral auf
+Open All Night	Die ganze Nacht geöffnet
+Make a neon lamp	Stelle eine Neonlampe her
+Noble Lights	Edle Lichter
+Own a lamp with every noble gas	Besitze eine Lampe mit jedem Edelgas
+End of the Line	Endstation
+Make oganesson, element 118	Stelle Oganesson her, Element 118
+Homemade	Hausgemacht
+Breed plutonium in a reactor	Erbrüte Plutonium in einem Reaktor
+Sand That Thinks	Denkender Sand
+Make a processor	Stelle einen Prozessor her
+Yes and No	Jein
+Make a quantum processor	Stelle einen Quantenprozessor her
+Hot Rock	Heißer Stein
+Place a radioisotope generator	Platziere einen Radioisotopengenerator
+Under Pressure	Unter Druck
+Place a reactor controller and build a closed vessel around your cores	Platziere eine Reaktorsteuerung und baue einen geschlossenen Behälter um deine Kerne
+Atomworks	Atomworks
+There are 118 elements. Better start now.	Es gibt 118 Elemente. Fang lieber gleich an.
+Too Hot to Handle	Zu heiß zum Anfassen
+Place a spent fuel rack. Used fuel rods cool down in it, but only under water.	Platziere ein Abklinggestell. Abgebrannte Brennstäbe kühlen darin ab, aber nur unter Wasser.
+Rust in Peace	Wer rostet, der rastet
+Make stainless steel	Stelle Edelstahl her
+Full Steam Ahead	Volldampf voraus
+Place a steam turbine	Platziere eine Dampfturbine
+Iron, But Better	Eisen, nur besser
+Make steel	Stelle Stahl her
+Resistance Is Gone	Widerstand ist weg
+Make a superconducting coil	Stelle eine Supraleiterspule her
+Strong and Light	Stark und leicht
+Make titanium	Stelle Titan her
+Heavy Metal	Schwermetall
+Make a tungsten ingot	Stelle einen Wolframbarren her
+Not a Dessert	Kein Nachtisch
+Make yellowcake	Stelle Yellowcake her
+Neutron Flux	Neutronenfluss
+Core Temperature	Kerntemperatur
+Steam Use	Dampfverbrauch
+Turbine Output	Turbinenleistung
+Steam Production	Dampfproduktion
+Hottest Core	Heißester Kern
+Water Level	Wasserstand
+Storing Rotational Force in the Accumulator	Rotationsenergie im Rotationsspeicher speichern
+The Accumulator charges while its shaft turns	Der Rotationsspeicher lädt, während sich seine Welle dreht
+It charges faster with more speed, but also needs more Stress	Mit mehr Geschwindigkeit lädt er schneller, verursacht aber auch mehr Belastung
+Comparators can read how full it is	Komparatoren können auslesen, wie voll er ist
+When the other generators stop...	Wenn die anderen Generatoren stehen bleiben...
+...a Redstone signal makes it give the stored rotation back at 64 RPM	...gibt er auf ein Redstone-Signal hin die gespeicherte Rotation mit 64 RPM zurück
+Full power lasts for ten minutes	Bei voller Leistung hält er zehn Minuten durch
+Melting Metals in the Arc Furnace	Metalle im Lichtbogenofen schmelzen
+The Arc Furnace melts metals that are too tough for every other furnace	Der Lichtbogenofen schmilzt Metalle, an denen jeder andere Ofen scheitert
+Its electric arcs need a lot of Stress	Seine Lichtbögen verursachen viel Belastung
+Throw up to four ingredients in from above, for example Steel, Chromium and Nickel	Wirf von oben bis zu vier Zutaten hinein, zum Beispiel Stahl, Chrom und Nickel
+Many metals burn in air. Argon keeps the air away	Viele Metalle verbrennen an der Luft. Argon hält die Luft fern
+The electrodes come down and the melt begins to glow	Die Elektroden fahren herunter und die Schmelze beginnt zu glühen
+Take the Stainless Steel out by hand or with a Funnel	Nimm den Edelstahl von Hand oder mit einer Schleuse heraus
+Belts can feed it from the sides	Förderbänder können ihn von den Seiten beliefern
+Collecting Air with the Atmospheric Intake	Luft sammeln mit dem Luftansauger
+The Atmospheric Intake sucks in the air in front of its fan	Der Luftansauger saugt die Luft vor seinem Lüfter ein
+It takes Rotational Force from behind	Er bekommt seine Rotationsenergie von hinten
+In the Overworld it collects Air. The Nether and the End have their own mixtures	In der Oberwelt sammelt er Luft. Der Nether und das Ende haben ihre eigenen Gemische
+It pushes the gas into pipes at the sides, the top and the bottom. Long pipes need a pump	Er drückt das Gas in Rohre an den Seiten, oben und unten. Lange Rohre brauchen eine Pumpe
+More speed means more air	Mehr Geschwindigkeit bedeutet mehr Luft
+Breeding Tritium	Tritium erbrüten
+A Breeding Blanket catches the neutrons of every Fission Core that touches it	Ein Brutmantel fängt die Neutronen jedes Reaktorkerns auf, der ihn berührt
+Fill it with Lithium Dust by hand or with a Funnel	Fülle ihn von Hand oder mit einer Schleuse mit Lithiumstaub
+It gives Tritium for Fusion Reactors and some Helium	Er liefert Tritium für Fusionsreaktoren und etwas Helium
+It also counts as a wall of a Reactor Vessel	Er zählt auch als Wand eines Reaktorbehälters
+Flame Tests with the Bunsen Burner	Flammenproben mit dem Bunsenbrenner
+The Bunsen Burner burns on its own with a clean blue flame	Der Bunsenbrenner brennt von allein mit einer sauberen blauen Flamme
+Hold a sample into it. Every element colours the flame in its own way	Halte eine Probe hinein. Jedes Element färbt die Flamme auf seine eigene Art
+The sample is not used up. An empty hand cleans the flame again	Die Probe wird nicht verbraucht. Eine leere Hand reinigt die Flamme wieder
+Redstone turns it off	Redstone schaltet ihn aus
+Filling Canisters and Gas Lamps	Kanister und Gaslampen befüllen
+Canisters hold 2000 mB of any gas or liquid. A Spout can fill them	Kanister fassen 2000 mB von jedem Gas oder jeder Flüssigkeit. Ein Ausguss kann sie befüllen
+Or click a tank or a machine with them, that works in both directions	Oder klicke damit auf einen Tank oder eine Maschine, das klappt in beide Richtungen
+A Spout also turns Empty Lamps into gas lamps	Ein Ausguss macht auch aus Leeren Lampen Gaslampen
+Every gas glows in its own colour	Jedes Gas leuchtet in seiner eigenen Farbe
+Redstone turns the lamps off	Redstone schaltet die Lampen aus
+Splitting Materials in the Centrifuge	Stoffe in der Zentrifuge trennen
+The Centrifuge spins materials and splits them by weight	Die Zentrifuge schleudert Stoffe und trennt sie nach Gewicht
+Its shaft is at the bottom	Ihre Welle ist unten
+Pump in a slurry from the Chemical Reactor...	Pumpe einen Schlamm aus dem Chemiereaktor hinein...
+...and a Funnel takes out up to six different results	...und eine Schleuse holt bis zu sechs verschiedene Ergebnisse heraus
+Crushed ores and mixed dusts go in as items, together with a bit of acid or mercury	Zerkleinerte Erze und gemischte Stäube kommen als Items hinein, zusammen mit etwas Säure oder Quecksilber
+Reactions in the Chemical Reactor	Reaktionen im Chemiereaktor
+The Chemical Reactor mixes up to three items and three fluids	Der Chemiereaktor mischt bis zu drei Items und drei Flüssigkeiten oder Gase
+Nitrogen and Hydrogen can become Ammonia, but not on their own	Aus Stickstoff und Wasserstoff kann Ammoniak werden, aber nicht von allein
+Many reactions need a Blaze Burner below, some even a Super-Heated one	Viele Reaktionen brauchen einen Lohenbrenner darunter, manche sogar einen überhitzten
+Some need a catalyst too. It is never used up	Manche brauchen auch einen Katalysator. Er wird nie verbraucht
+Pipes, belts and funnels fit on both halves	Rohre, Förderbänder und Schleusen passen an beide Hälften
+Sneak and right-click with an empty hand to get the catalyst back	Schleiche und rechtsklicke mit leerer Hand, um den Katalysator zurückzubekommen
+Making Cold Liquids with the Cryocooler	Kalte Flüssigkeiten mit dem Kryokühler herstellen
+The Cryocooler turns gases into very cold liquids	Der Kryokühler macht aus Gasen sehr kalte Flüssigkeiten
+Pump a gas such as Air into it...	Pumpe ein Gas wie Luft hinein...
+...and get one bucket of liquid for four buckets of gas	...und du bekommst einen Eimer Flüssigkeit für vier Eimer Gas
+Every gas needs a minimum speed. Helium only gets cold enough at 128 RPM	Jedes Gas braucht eine Mindestgeschwindigkeit. Helium wird erst bei 128 RPM kalt genug
+Storing Liquid Gases	Flüssige Gase lagern
+Liquid gases slowly boil away in normal Fluid Tanks. Bigger tanks keep them cold for longer	In normalen Flüssigkeitstanks verdampfen flüssige Gase langsam. Größere Tanks halten sie länger kalt
+A tank next to it catches the gas	Ein Tank daneben fängt das Gas auf
+In a Cryogenic Tank nothing boils away	In einem Kryotank verdampft nichts
+Stack them to store more. The liquid flows down on its own	Staple sie, um mehr zu lagern. Die Flüssigkeit fließt von allein nach unten
+Growing Crystals in the Crystal Puller	Kristalle im Kristallzieher züchten
+The Crystal Puller grows one large crystal out of a melt	Der Kristallzieher züchtet einen großen Kristall aus einer Schmelze
+Silicon and a bit of Boron Dust make a Silicon Boule	Silicium und etwas Borstaub ergeben einen Silicium-Einkristall
+Fill it with Argon to keep the melt clean	Fülle ihn mit Argon, damit die Schmelze sauber bleibt
+It lifts the crystal very slowly. More speed helps	Er zieht den Kristall sehr langsam hoch. Mehr Geschwindigkeit hilft
+A Mechanical Saw cuts the boule into wafers for circuits	Eine Mechanische Säge schneidet den Einkristall in Wafer für Schaltkreise
+Splitting Fluids in a Distillation Column	Flüssigkeiten in einer Destillationskolonne trennen
+The Distillation Base boils a mixture of fluids	Die Destillationsbasis kocht ein Flüssigkeitsgemisch
+Up to six Distillation Trays fit on top of it. Each one collects one product	Bis zu sechs Destillationsböden passen darauf. Jeder sammelt ein Produkt
+Liquid Air from a Cryocooler is a good start	Flüssige Luft aus einem Kryokühler ist ein guter Anfang
+Noble Gas Mix, split it again to get Helium and Neon	Edelgasgemisch, trenne es noch einmal, um Helium und Neon zu bekommen
+Take every product from its own tray. The column stops when one of them is full	Entnimm jedes Produkt an seinem eigenen Boden. Die Kolonne stoppt, wenn einer davon voll ist
+It also waits when a mixture needs more trays than there are	Sie wartet auch, wenn ein Gemisch mehr Böden braucht, als da sind
+Splitting Fluids in the Electrolyzer	Flüssigkeiten im Elektrolyseur zerlegen
+The Electrolyzer splits fluids with electricity	Der Elektrolyseur zerlegt Flüssigkeiten mit Strom
+It has its own dynamo, so all it needs is Rotational Force	Er hat seinen eigenen Dynamo, also braucht er nur Rotationsenergie
+Water can go in through the top, the front and the bottom	Wasser kann von oben, von vorne und von unten hinein
+The left side is the cathode, Hydrogen comes out here	Die linke Seite ist die Kathode, hier kommt Wasserstoff heraus
+The right side is the anode, it gives Oxygen	Die rechte Seite ist die Anode, sie liefert Sauerstoff
+With a molten salt inside it also turns dusts into pure metals like Aluminum	Mit einer Salzschmelze darin macht er auch aus Stäuben reine Metalle wie Aluminium
+Collecting the Elements	Die Elemente sammeln
+An Element Display keeps a sample of one element behind glass	Eine Elementvitrine bewahrt eine Probe eines Elements hinter Glas auf
+Use ingots, dusts and crystals, or a Canister for the gases and liquids	Nimm Barren, Stäube und Kristalle oder einen Kanister für die Gase und Flüssigkeiten
+Click a display to read more about its element	Klicke auf eine Vitrine, um mehr über ihr Element zu lesen
+Can you find all 118? Hang them up in the shape of the periodic table and see what happens	Findest du alle 118? Hänge sie in der Form des Periodensystems auf und schau, was passiert
+Controlling a Fission Reactor	Einen Spaltungsreaktor steuern
+A strong reaction makes a Core very hot	Eine starke Reaktion macht einen Kern sehr heiß
+A Control Rod Drive next to it can slow the reaction down	Ein Steuerstabantrieb daneben kann die Reaktion bremsen
+The stronger the Redstone signal, the deeper goes the rod	Je stärker das Redstone-Signal, desto tiefer fährt der Stab hinein
+Water or Molten Salt cools the Core when it gets too hot. Cores that touch share it	Wasser oder Salzschmelze kühlt den Kern, wenn er zu heiß wird. Kerne, die sich berühren, teilen sie sich
+A Comparator reads the temperature	Ein Komparator liest die Temperatur aus
+Never let the signal reach 15. At 1200 degrees the Core melts down	Lass das Signal nie 15 erreichen. Bei 1200 Grad schmilzt der Kern durch
+Building a Fission Reactor	Einen Spaltungsreaktor bauen
+Put up to four Fuel Rods into a Fission Core and it starts to react	Stecke bis zu vier Brennstäbe in einen Reaktorkern und er beginnt zu reagieren
+Graphite Moderators that touch the Core make the reaction stronger	Graphitmoderatoren, die den Kern berühren, verstärken die Reaktion
+So do other running Cores	Andere laufende Kerne tun das auch
+A Fluid Tank on top becomes a boiler. One Core heats it like several Blaze Burners	Ein Flüssigkeitstank obendrauf wird zum Kessel. Ein Kern heizt ihn wie mehrere Lohenbrenner
+With enough Water, Steam Engines turn the heat into Rotational Force	Mit genug Wasser machen Dampfmaschinen aus der Wärme Rotationsenergie
+Take Spent Fuel Rods out with an empty hand or a Funnel. They stay hot for a while and need a Spent Fuel Rack	Nimm abgebrannte Brennstäbe mit leerer Hand oder einer Schleuse heraus. Sie bleiben eine Weile heiß und brauchen ein Abklinggestell
+Starting the Fusion Reactor	Den Fusionsreaktor starten
+Pipes at any Fusion Vessel bring in Deuterium, Tritium and Liquid Helium for the coils	Rohre an einer beliebigen Fusionshülle bringen Deuterium, Tritium und Flüssig-Helium für die Spulen hinein
+Turn the Controller with at least 128 RPM and a lot of Stress to heat the plasma	Drehe die Steuerung mit mindestens 128 RPM und viel Belastung, um das Plasma zu heizen
+At 100 million degrees it ignites and burns on its own	Bei 100 Millionen Grad zündet es und brennt von allein
+The middle column now gives more than a million Stress Units	Die Mittelsäule liefert jetzt mehr als eine Million Belastungseinheiten
+The plasma goes out without fuel or coolant, or when no pipe takes the Helium away	Das Plasma erlischt ohne Brennstoff oder Kühlmittel, oder wenn kein Rohr das Helium abführt
+Building a Fusion Reactor	Einen Fusionsreaktor bauen
+A Fusion Reactor is a ring of nine by nine blocks. Fusion Vessels make the floor and the inner wall	Ein Fusionsreaktor ist ein Ring von neun mal neun Blöcken. Boden und Innenwand bestehen aus Fusionshüllen
+The Fusion Controller knows the plan. Click it with an empty hand and it shows every missing block	Die Fusionssteuerung kennt den Bauplan. Klicke sie mit leerer Hand an und sie zeigt jeden fehlenden Block
+Fusion Coils hold the hot plasma in place	Fusionsspulen halten das heiße Plasma an seinem Platz
+Fusion Glass lets you watch it. The room inside of the ring has to stay empty	Durch Fusionsglas kannst du zusehen. Der Raum im Inneren des Rings muss leer bleiben
+Click the Controller again when everything is in place, and the ring closes	Klicke die Steuerung noch einmal an, wenn alles an seinem Platz ist, und der Ring schließt sich
+Generating Rotational Force with the Gas Turbine	Rotationsenergie mit der Gasturbine erzeugen
+The Gas Turbine burns gas and turns a shaft at its back	Die Gasturbine verbrennt Gas und dreht eine Welle an ihrer Rückseite
+Hydrogen, Methane, Ammonia and Natural Gas are good fuels	Wasserstoff, Methan, Ammoniak und Erdgas sind gute Brennstoffe
+The fuel decides how fast and how strong it is	Der Brennstoff bestimmt, wie schnell und wie stark sie ist
+Collect the exhaust if you like. Hydrogen burns to clean Water	Fang das Abgas auf, wenn du magst. Wasserstoff verbrennt zu sauberem Wasser
+A Redstone signal stops it and saves fuel	Ein Redstone-Signal stoppt sie und spart Brennstoff
+Gas Vents and Seawater	Gasschlote und Meerwasser
+In front of a Natural Gas Vent it collects Natural Gas. Vents never run dry	Vor einem Erdgasschlot sammelt er Erdgas. Schlote versiegen nie
+Brimstone Vents in the Nether give Sulfur Dioxide	Schwefelschlote im Nether liefern Schwefeldioxid
+In oceans and at beaches it takes in Seawater, a source of salt and magnesium	In Ozeanen und an Stränden saugt er Meerwasser an, eine Quelle für Salz und Magnesium
+Making Circuits with the Laser Etcher	Schaltkreise mit dem Lasergravierer herstellen
+The Laser Etcher works on items two blocks below it, like a Mechanical Press	Der Lasergravierer bearbeitet Items zwei Blöcke unter sich, wie eine Mechanische Presse
+First it needs a lens. The lens decides what it makes	Zuerst braucht er eine Linse. Die Linse bestimmt, was er herstellt
+With a Ruby Lens, Silicon Wafers become Basic Circuits	Mit einer Rubinlinse werden aus Silicium-Wafern Einfache Schaltkreise
+It stops items on a belt until they are done	Er hält Items auf einem Förderband an, bis sie fertig sind
+A Garnet Lens makes Solar Cells, an Excimer Cell makes the traps for single atoms	Eine Granatlinse macht Solarzellen, eine Excimer-Zelle macht die Fallen für einzelne Atome
+Building a Particle Accelerator	Einen Teilchenbeschleuniger bauen
+Beam Pipes guide tiny particles in a flat ring. It has to be at least 12 blocks long	Strahlrohre führen winzige Teilchen in einem flachen Ring. Er muss mindestens 12 Blöcke lang sein
+One Ion Injector shoots them in. The faster it turns, the better	Ein Ioneninjektor schießt sie hinein. Je schneller er sich dreht, desto besser
+One Collision Chamber holds the target and closes the ring	Eine Kollisionskammer hält das Ziel und schließt den Ring
+Superconducting Magnets hold faster particles and make the beam stronger	Supraleitermagnete halten schnellere Teilchen in der Bahn und machen den Strahl stärker
+They only work when they are cold. Fill each of them with Liquid Helium	Sie arbeiten nur, wenn sie kalt sind. Fülle jeden von ihnen mit Flüssig-Helium
+Speed, length and cold magnets decide how strong the beam is. Heavy elements need a large ring	Geschwindigkeit, Länge und kalte Magnete bestimmen, wie stark der Strahl ist. Schwere Elemente brauchen einen großen Ring
+Making New Elements	Neue Elemente erzeugen
+Put the target into the Collision Chamber, here it is Curium	Lege das Ziel in die Kollisionskammer, hier ist es Curium
+The Ion Injector takes the element for the beam, as an item or as a gas	Der Ioneninjektor bekommt das Element für den Strahl, als Item oder als Gas
+The heaviest atoms fall apart at once. An Empty Ion Trap keeps one of them safe	Die schwersten Atome zerfallen sofort. Eine Leere Ionenfalle bewahrt eines davon sicher auf
+Now the beam gets faster with every round	Jetzt wird der Strahl mit jeder Runde schneller
+With enough energy it hits the target. With some luck the atoms melt into a new element	Mit genug Energie trifft er das Ziel. Mit etwas Glück verschmelzen die Atome zu einem neuen Element
+You just made Nobelium, element 102	Du hast gerade Nobelium erzeugt, Element 102
+Staying Safe near Radiation	Sicher bleiben in der Nähe von Strahlung
+Running Cores give off radiation. Radioactive metals, fuel and waste do it all the time	Laufende Kerne geben Strahlung ab. Radioaktive Metalle, Brennstoff und Abfall tun das ständig
+It gets weaker with every step you take back	Mit jedem Schritt, den du zurückgehst, wird sie schwächer
+Lead Blocks and Lead Glass between you and the source stop most of it	Bleiblöcke und Bleiglas zwischen dir und der Quelle halten das meiste davon ab
+Every piece of the Hazmat Suit stops a quarter. The full suit stops everything	Jedes Teil des Schutzanzugs hält ein Viertel ab. Der vollständige Anzug hält alles ab
+A Geiger Counter clicks faster where the radiation is strong	Ein Geigerzähler klickt schneller, wo die Strahlung stark ist
+Did you get too much? Iodine Tablets cure Radiation Sickness	Zu viel abbekommen? Iodtabletten heilen die Strahlenkrankheit
+Power from Radioactive Decay	Energie aus radioaktivem Zerfall
+Radioactive elements get warm on their own. This generator turns that heat into rotation	Radioaktive Elemente werden von allein warm. Dieser Generator macht aus der Wärme Rotation
+Put in an ingot of a radioactive element. No fuel, no fire, it just runs	Lege einen Barren eines radioaktiven Elements hinein. Kein Brennstoff, kein Feuer, er läuft einfach
+Elements with a short life are strong but soon used up. Others last for many hours	Kurzlebige Elemente sind stark, aber bald verbraucht. Andere halten viele Stunden
+In the end only its daughter element is left, here it is Lead	Am Ende bleibt nur das Tochterelement übrig, hier ist es Blei
+The shaft goes through, so you can stack them	Die Welle geht ganz hindurch, du kannst also mehrere aneinanderreihen
+The samples are radioactive. Keep your distance or wear a Hazmat Suit	Die Proben sind radioaktiv. Halte Abstand oder trage einen Schutzanzug
+Building a Reactor Vessel	Einen Reaktorbehälter bauen
+For a big reactor, build a closed box of Reactor Casing. It can be up to 7 blocks long on every side	Für einen großen Reaktor baust du einen geschlossenen Kasten aus Reaktorgehäuse. Er kann auf jeder Seite bis zu 7 Blöcke lang sein
+Put Fission Cores and Graphite Moderators inside. Leave free space next to the Cores, water has to reach them	Setze Reaktorkerne und Graphitmoderatoren hinein. Lass neben den Kernen Platz frei, Wasser muss an sie herankommen
+One Reactor Controller in the wall checks the box. Lead Glass works as a window. Click it to see what is missing	Eine Reaktorsteuerung in der Wand prüft den Kasten. Bleiglas dient als Fenster. Klicke die Steuerung an, um zu sehen, was fehlt
+Reactor Ports connect it with the outside. Pump Water into one of them	Reaktoranschlüsse verbinden ihn mit der Außenwelt. Pumpe Wasser in einen davon
+The hot Cores boil the water. Another Port gives you Steam for a Steam Turbine	Die heißen Kerne bringen das Wasser zum Kochen. Ein anderer Anschluss liefert dir Dampf für eine Dampfturbine
+Ports also take Fuel Rods and give back the used ones, so belts and funnels can do the work	Anschlüsse nehmen auch Brennstäbe an und geben die abgebrannten zurück, so können Förderbänder und Schleusen die Arbeit machen
+A Redstone signal on the Controller slows all Cores down. At 1000 degrees it stops them on its own	Ein Redstone-Signal an der Steuerung bremst alle Kerne. Bei 1000 Grad stoppt sie die Kerne von allein
+Free Rotation from the Solar Array	Gratis-Rotation vom Solarmodul
+Solar Arrays turn sunlight into a little Rotational Force	Solarmodule machen aus Sonnenlicht etwas Rotationsenergie
+Their shaft is at the bottom	Ihre Welle ist unten
+They follow the sun and are strongest at noon	Sie folgen der Sonne und sind mittags am stärksten
+They need open sky above. Rain and night stop most of their work	Sie brauchen freien Himmel über sich. Bei Regen und Nacht leisten sie kaum etwas
+Cooling Spent Fuel	Abgebrannten Brennstoff kühlen
+Used Fuel Rods are still hot and radiate a lot. Store them in Spent Fuel Racks	Abgebrannte Brennstäbe sind noch heiß und strahlen stark. Lagere sie in Abklinggestellen
+They only cool down under Water. The Water also stops most of the radiation	Sie kühlen nur unter Wasser ab. Das Wasser hält auch das meiste der Strahlung ab
+After ten minutes they are cold. Now a Centrifuge can take them apart	Nach zehn Minuten sind sie kalt. Jetzt kann eine Zentrifuge sie zerlegen
+Turning Steam into Rotation	Aus Dampf wird Rotation
+A Steam Turbine turns Steam from a Reactor Vessel into a lot of Rotational Force	Eine Dampfturbine macht aus dem Dampf eines Reaktorbehälters viel Rotationsenergie
+Put up to 7 in a row. Every stage gets more out of the same Steam, and seven stages waste nothing	Setze bis zu 7 in eine Reihe. Jede Stufe holt mehr aus demselben Dampf heraus, und sieben Stufen verschwenden nichts
+Pipes fit on every side without a shaft. It always turns with 256 RPM, more Steam gives more Stress Units	Rohre passen an jede Seite ohne Welle. Sie dreht sich immer mit 256 RPM, mehr Dampf gibt mehr Belastungseinheiten
+Used Steam comes out again. Pump it into a Cooling Tower	Abdampf kommt wieder heraus. Pumpe ihn in einen Kühlturm
+There it becomes Water again for the reactor. Only a small part gets lost	Dort wird er wieder zu Wasser für den Reaktor. Nur ein kleiner Teil geht verloren
+Particle Accelerator	Teilchenbeschleuniger
+Smash atoms together to make the heaviest elements	Lass Atome zusammenstoßen, um die schwersten Elemente zu erzeugen
+Chemistry	Chemie
+Machines that turn one substance into another	Maschinen, die einen Stoff in einen anderen verwandeln
+Electronics	Elektronik
+From molten silicon to finished circuits	Vom geschmolzenen Silicium bis zum fertigen Schaltkreis
+Fusion Power	Fusionsenergie
+Everything a tokamak needs	Alles, was ein Tokamak braucht
+Gas Processing	Gasverarbeitung
+Collect gases, cool them down and split them into pure elements	Sammle Gase, kühle sie ab und zerlege sie in reine Elemente
+Laboratory	Labor
+Tools and blocks to discover and show the elements	Werkzeuge und Blöcke, um die Elemente zu entdecken und auszustellen
+Nuclear Power	Kernenergie
+Reactors, isotopes and how to stay healthy near them	Reaktoren, Isotope und wie man in ihrer Nähe gesund bleibt
+Accumulator	Rotationsspeicher
+_Charges_ from the shaft. More speed means faster charging. A full accumulator needs no stress.	_Lädt_ über die Welle. Mehr Geschwindigkeit lädt schneller. Ein voller Speicher verursacht keine Belastung.
+Turns the shaft with _64 RPM_ until it is empty. It lasts _longer_ when less stress is used.	Dreht die Welle mit _64 RPM_, bis er leer ist. Er hält _länger_, wenn weniger Belastung anliegt.
+Without a redstone signal	Ohne Redstone-Signal
+With a redstone signal	Mit Redstone-Signal
+Stores _rotation_ for later. It keeps its charge when you break it with a pickaxe.	Speichert _Rotation_ für später. Er behält seine Ladung, wenn du ihn mit einer Spitzhacke abbaust.
+Arc Furnace	Lichtbogenofen
+Lowers its electrodes and melts the items in the crucible. Some metals need a _shield gas_ such as _argon_, pipe it in from any side.	Senkt seine Elektroden ab und schmilzt die Items im Tiegel. Manche Metalle brauchen ein _Schutzgas_ wie _Argon_, leite es von einer beliebigen Seite ein.
+Takes them in. Belts, funnels and your hand work too.	Nimmt sie auf. Förderbänder, Schleusen und deine Hand gehen auch.
+When rotated from behind	Wenn von hinten angetrieben
+When items fall into the crucible	Wenn Items in den Tiegel fallen
+Melts metals that are too hard for a normal furnace with three _electric arcs_. Makes _alloys_ from up to _four_ different items.	Schmilzt mit drei _Lichtbögen_ Metalle, die für einen normalen Ofen zu hart sind. Macht _Legierungen_ aus bis zu _vier_ verschiedenen Items.
+The lamp turns _off_.	Die Lampe geht _aus_.
+When powered by Redstone	Mit Redstone-Signal
+Glows in a soft _violet_.	Leuchtet in einem sanften _Violett_.
+Atmospheric Intake	Luftansauger
+Collects _air_. More speed means more air. Pushes it through _short pipes_ without a pump.	Sammelt _Luft_. Mehr Geschwindigkeit bedeutet mehr Luft. Drückt sie ohne Pumpe durch _kurze Rohre_.
+Takes the _gas of the vent_, up to _3 blocks_ in front. The vent may lie in the ground.	Nimmt das _Gas des Schlots_ auf, bis zu _3 Blöcke_ davor. Der Schlot darf im Boden liegen.
+Pumps _water_, or _seawater_ at oceans and beaches.	Pumpt _Wasser_, oder _Meerwasser_ an Ozeanen und Stränden.
+When the front is free	Wenn die Vorderseite frei ist
+When a gas vent is close	Wenn ein Gasschlot in der Nähe ist
+When facing a water source	Wenn er auf eine Wasserquelle zeigt
+Sucks in what is _in front of the fan_ and stores it for pipes. Every _dimension_ has its own air.	Saugt ein, was _vor dem Lüfter_ ist, und speichert es für Rohre. Jede _Dimension_ hat ihre eigene Luft.
+Beam Pipe	Strahlrohr
+Changes its _shape_.	Ändert seine _Form_.
+When wrenched	Bei Verwendung eines Schraubenschlüssels
+Vacuum tube for fast particles. It connects _by itself_ and goes around corners. An accelerator ring needs at least _12 blocks_ on one level.	Vakuumröhre für schnelle Teilchen. Sie verbindet sich _von selbst_ und geht um Ecken. Ein Beschleunigerring braucht mindestens _12 Blöcke_ auf einer Ebene.
+Blue LED Panel	Blaues LED-Panel
+Breeding Blanket	Brutmantel
+It works _faster_.	Er arbeitet _schneller_.
+With more neutron flux	Bei höherem Neutronenfluss
+Makes _tritium_ and _helium_ out of _lithium dust_. Place it next to a _Fission Core_ or into the wall of a _reactor vessel_.	Macht _Tritium_ und _Helium_ aus _Lithiumstaub_. Platziere ihn neben einem _Reaktorkern_ oder in der Wand eines _Reaktorbehälters_.
+Brimstone Vent	Schwefelschlot
+Endless source of _sulfur dioxide_. Put an _Atmospheric Intake_ in front of it. Only _Silk Touch_ picks it up.	Endlose Quelle für _Schwefeldioxid_. Stelle einen _Luftansauger_ davor. Nur mit _Behutsamkeit_ kannst du ihn aufheben.
+Bunsen Burner	Bunsenbrenner
+Shows the _flame colour_ of the element. The sample is not used up. An empty hand _cleans_ the flame.	Zeigt die _Flammenfarbe_ des Elements. Die Probe wird nicht verbraucht. Eine leere Hand _reinigt_ die Flamme.
+The flame goes _out_. Water does the same.	Die Flamme geht _aus_. Wasser bewirkt dasselbe.
+Turns the gas _off_ and _on_.	Dreht das Gas _ab_ und _auf_.
+When clicked with a Sample	Wenn mit einer Probe angeklickt
+When clicked while sneaking	Wenn beim Schleichen angeklickt
+Every element _colours the flame_ in its own way. Hold a _sample_ into it and see.	Jedes Element _färbt die Flamme_ auf seine eigene Art. Halte eine _Probe_ hinein und schau zu.
+Centrifuge	Zentrifuge
+Turns one input into up to _six items_ and _two fluids_. More speed means faster work.	Macht aus einer Zutat bis zu _sechs Items_ und _zwei Flüssigkeiten_. Mehr Geschwindigkeit bedeutet schnellere Arbeit.
+When powered from below	Wenn von unten angetrieben
+Spins _items_ and _slurries_ and splits them _by weight_.	Schleudert _Items_ und _Schlämme_ und trennt sie _nach Gewicht_.
+Chemical Reactor	Chemiereaktor
+Stirs the contents. Many reactions need the heat of a _Blaze Burner_ directly below.	Rührt den Inhalt um. Viele Reaktionen brauchen die Hitze eines _Lohenbrenners_ direkt darunter.
+Starts reactions that need it. The catalyst is _not used up_, take it back with an _empty hand_ while _sneaking_.	Startet Reaktionen, die ihn brauchen. Der Katalysator wird _nicht verbraucht_, nimm ihn mit _leerer Hand_ beim _Schleichen_ zurück.
+When powered from the back	Wenn von hinten angetrieben
+With a catalyst inside	Mit einem Katalysator darin
+Turns up to _three items_ and _three fluids_ into something new.	Macht aus bis zu _drei Items_ und _drei Flüssigkeiten_ oder Gasen etwas Neues.
+Collision Chamber	Kollisionskammer
+Uses one _target_. With some luck a trap catches the _new element_, otherwise the trap stays empty and can be used again.	Verbraucht ein _Ziel_. Mit etwas Glück fängt eine Falle das _neue Element_ ein, sonst bleibt die Falle leer und kann wieder benutzt werden.
+Shows how far the beam is.	Zeigt, wie weit der Strahl ist.
+When the beam hits	Wenn der Strahl trifft
+When read by a Comparator	Wenn von einem Komparator ausgelesen
+Part of an accelerator ring where _new elements_ are made, atom by atom. Holds the _target_ and _Empty Ion Traps_.	Teil eines Beschleunigerrings, in dem _neue Elemente_ entstehen, Atom für Atom. Enthält das _Ziel_ und _Leere Ionenfallen_.
+Control Rod Drive	Steuerstabantrieb
+The stronger the _signal_, the deeper the rods. A _full signal_ stops all cores that touch it.	Je stärker das _Signal_, desto tiefer die Stäbe. Ein _volles Signal_ stoppt alle Kerne, die ihn berühren.
+With redstone	Mit Redstone
+Moves _control rods_ next to _Fission Cores_.	Bewegt _Steuerstäbe_ neben _Reaktorkernen_.
+Cooling Tower	Kühlturm
+Cools down _used steam_ until it is _water_ again. More _speed_ cools faster.	Kühlt _Abdampf_ ab, bis er wieder _Wasser_ ist. Mehr _Geschwindigkeit_ kühlt schneller.
+Cryocooler	Kryokühler
+Fills the _frosted glass_ with liquid from the _copper glass_. Colder liquids need _more speed_.	Füllt das _bereifte Glas_ mit Flüssigkeit aus dem _Kupferglas_. Kältere Flüssigkeiten brauchen _mehr Geschwindigkeit_.
+Cools _gas_ until it turns into a _cold liquid_.	Kühlt _Gas_, bis es zu einer _kalten Flüssigkeit_ wird.
+Cryogenic Tank	Kryotank
+Cold liquids slowly turn into _gas_. An empty _Fluid Tank_ next to it catches the gas.	Kalte Flüssigkeiten werden langsam zu _Gas_. Ein leerer _Flüssigkeitstank_ daneben fängt das Gas auf.
+In other tanks	In anderen Tanks
+Keeps very cold liquids without _boiling away_. Place tanks on top of each other for more room.	Lagert sehr kalte Flüssigkeiten, ohne dass sie _verdampfen_. Setze Tanks aufeinander, um mehr Platz zu haben.
+Crystal Puller	Kristallzieher
+Melts up to _three_ different items and pulls a crystal out of the melt while it turns. Most crystals grow in a _gas_, pipe it in from any side.	Schmilzt bis zu _drei_ verschiedene Items und zieht beim Drehen einen Kristall aus der Schmelze. Die meisten Kristalle wachsen in einem _Gas_, leite es von einer beliebigen Seite ein.
+Waits when there is no room for the next one. Take it with your hand or a funnel.	Wartet, wenn kein Platz für den nächsten ist. Nimm ihn mit der Hand oder einer Schleuse heraus.
+When the last crystal is not taken	Wenn der letzte Kristall nicht entnommen wurde
+Grows large _crystals_ out of a melt, slow and very pure. Needed for _wafers_ and _lenses_.	Züchtet große _Kristalle_ aus einer Schmelze, langsam und sehr rein. Gebraucht für _Wafer_ und _Linsen_.
+Dark Lab Tiles	Dunkle Laborfliesen
+Distillation Base	Destillationsbasis
+Sends every part to its own _Distillation Tray_ above. Solid leftovers stay in the base.	Schickt jeden Bestandteil in seinen eigenen _Destillationsboden_ darüber. Feste Reste bleiben in der Basis.
+Place a _Blaze Burner_ below.	Platziere einen _Lohenbrenner_ darunter.
+When a recipe needs heat	Wenn ein Rezept Hitze braucht
+Boiler of a _distillation column_. It splits a fluid into its parts.	Kessel einer _Destillationskolonne_. Er trennt eine Flüssigkeit in ihre Bestandteile.
+Distillation Tray	Destillationsboden
+The first output goes into tray _1_, the next one into tray _2_ and so on. A column has up to _6 trays_.	Das erste Produkt kommt in Boden _1_, das nächste in Boden _2_ und so weiter. Eine Kolonne hat bis zu _6 Böden_.
+When stacked on a base	Wenn auf einer Basis gestapelt
+Collects _one part_ of the fluid that is boiled in the _Distillation Base_ below.	Sammelt _einen Bestandteil_ der Flüssigkeit, die in der _Destillationsbasis_ darunter kocht.
+Electrolyzer	Elektrolyseur
+The _blue_ port on the _left_ gives the gas of the _cathode_, the _red_ port on the _right_ the gas of the _anode_. The fluid goes in on any other side.	Der _blaue_ Anschluss _links_ liefert das Gas der _Kathode_, der _rote_ Anschluss _rechts_ das Gas der _Anode_. Die Flüssigkeit kommt an jeder anderen Seite hinein.
+Splits _fluids_ into their parts with _electricity_ from its own dynamo.	Zerlegt _Flüssigkeiten_ mit _Strom_ aus dem eigenen Dynamo in ihre Bestandteile.
+Element Display	Elementvitrine
+Takes _one item_, or a _canister_ with a pure element. _Sneak_ and use it with an empty hand to get the sample back.	Nimmt _ein Item_ oder einen _Kanister_ mit einem reinen Element auf. _Schleiche_ und benutze sie mit leerer Hand, um die Probe zurückzubekommen.
+Opens the _handbook page_ of the element. A _Comparator_ reads a full signal.	Öffnet die _Handbuchseite_ des Elements. Ein _Komparator_ liest ein volles Signal aus.
+When used with an element	Wenn mit einem Element benutzt
+When used while it is lit	Wenn benutzt, während sie leuchtet
+Shows a _sample_ of one element behind glass. Hang up all _118_ in the shape of the _periodic table_ and see what happens.	Zeigt eine _Probe_ eines Elements hinter Glas. Hänge alle _118_ in der Form des _Periodensystems_ auf und schau, was passiert.
+Empty Lamp	Leere Lampe
+Glass tube without gas. Fill it to get _light_.	Glasröhre ohne Gas. Befülle sie, um _Licht_ zu bekommen.
+End Iridosmine Ore	End-Iridosmiumerz
+Fission Core	Reaktorkern
+The _neutrons_ slowly turn the sample into _another element_.	Die _Neutronen_ verwandeln die Probe langsam in _ein anderes Element_.
+At _1200 °C_ it melts down. A _working boiler_, _water_ in the core or _control rods_ keep it cool.	Bei _1200 °C_ schmilzt er durch. Ein _laufender Kessel_, _Wasser_ im Kern oder _Steuerstäbe_ halten ihn kühl.
+It _radiates_. Stay behind _lead_ or wear a _hazmat suit_.	Er _strahlt_. Bleib hinter _Blei_ oder trage einen _Schutzanzug_.
+With a sample inside	Mit einer Probe darin
+When it gets too hot	Wenn er zu heiß wird
+While it runs	Während er läuft
+Fuel channel of a reactor. _Fuel rods_ inside heat a _boiler_ on top of it. Cores that touch make each other stronger.	Brennstoffkanal eines Reaktors. _Brennstäbe_ darin heizen einen _Kessel_ obendrauf. Kerne, die sich berühren, verstärken sich gegenseitig.
+Fusion Coil	Fusionsspule
+The top of the _middle column_ gives rotation while the plasma burns.	Das obere Ende der _Mittelsäule_ liefert Rotation, solange das Plasma brennt.
+In the finished reactor	Im fertigen Reaktor
+_Magnet_ that holds the plasma of the fusion reactor.	_Magnet_, der das Plasma des Fusionsreaktors festhält.
+Fusion Controller	Fusionssteuerung
+An _empty hand_ builds the reactor. Give it fuel, _Liquid Helium_ and _128 RPM_ to heat the plasma. After the ignition the plasma burns on its own.	Eine _leere Hand_ baut den Reaktor zusammen. Gib ihr Brennstoff, _Flüssig-Helium_ und _128 RPM_, um das Plasma zu heizen. Nach der Zündung brennt das Plasma von allein.
+When the ring is complete	Wenn der Ring vollständig ist
+The heart of the _fusion reactor_. Click it with an _empty hand_ to see which blocks are missing.	Das Herz des _Fusionsreaktors_. Klicke sie mit _leerer Hand_ an, um zu sehen, welche Blöcke fehlen.
+Fusion Glass	Fusionsglas
+_Window_ of the fusion reactor. It shines with the plasma behind it.	_Fenster_ des Fusionsreaktors. Es leuchtet mit dem Plasma dahinter.
+Fusion Vessel	Fusionshülle
+Pipes can bring _fuel_ and _coolant_ to every vessel block and take the _exhaust_ out again.	Rohre können an jeder Hülle _Brennstoff_ und _Kühlmittel_ zuführen und das _Abgas_ wieder abführen.
+_Heat shield_ of the fusion reactor.	_Hitzeschild_ des Fusionsreaktors.
+Gas Turbine	Gasturbine
+Turns the shaft at the back. Some fuels leave _exhaust gas_ that pipes can take from the side ports, the rest is vented.	Dreht die Welle an der Rückseite. Manche Brennstoffe hinterlassen _Abgas_, das Rohre an den seitlichen Anschlüssen abholen können, der Rest entweicht.
+_Stops_ and saves fuel.	_Stoppt_ und spart Brennstoff.
+When supplied with fuel gas	Wenn mit Brenngas versorgt
+When powered by redstone	Mit Redstone-Signal
+Burns _gas_ such as hydrogen or methane and gives fast and strong _rotation_ at the back.	Verbrennt _Gas_ wie Wasserstoff oder Methan und liefert hinten schnelle und starke _Rotation_.
+Graphite Moderator	Graphitmoderator
+Slows down neutrons. Every _Fission Core_ that touches it gets _more flux_.	Bremst Neutronen. Jeder _Reaktorkern_, der ihn berührt, bekommt _mehr Neutronenfluss_.
+Green LED Panel	Grünes LED-Panel
+Hazard Block	Warnblock
+Glows in a warm _peach_.	Leuchtet in einem warmen _Pfirsichton_.
+Glows in a bright _pink_.	Leuchtet in einem hellen _Rosa_.
+Ion Injector	Ioneninjektor
+Builds up the _beam energy_. More _speed_, a longer _ring_ and _cold magnets_ make the beam stronger.	Baut die _Strahlenergie_ auf. Mehr _Geschwindigkeit_, ein längerer _Ring_ und _kalte Magnete_ machen den Strahl stärker.
+Shoots one _projectile_, an item or a gas, at the target in the _Collision Chamber_.	Schießt ein _Projektil_, ein Item oder ein Gas, auf das Ziel in der _Kollisionskammer_.
+When the beam is strong enough	Wenn der Strahl stark genug ist
+Start of the _particle accelerator_. Put it into a closed ring of _Beam Pipes_ together with a _Collision Chamber_.	Start des _Teilchenbeschleunigers_. Setze ihn zusammen mit einer _Kollisionskammer_ in einen geschlossenen Ring aus _Strahlrohren_.
+Glows in a pale _green_.	Leuchtet in einem blassen _Grün_.
+Lab Tiles	Laborfliesen
+Laser Etcher	Lasergravierer
+Stops items _two blocks below_ and etches them. Items that do not fit the lens pass by.	Hält Items _zwei Blöcke darunter_ an und graviert sie. Items, die nicht zur Linse passen, laufen vorbei.
+Puts in a _Ruby Lens_, _Garnet Lens_ or _Excimer Cell_. The lens decides what is made. _Sneak_ with an empty hand to take it out.	Setzt eine _Rubinlinse_, _Granatlinse_ oder _Excimer-Zelle_ ein. Die Linse bestimmt, was hergestellt wird. _Schleiche_ mit leerer Hand, um sie herauszunehmen.
+When rotated	Wenn angetrieben
+When right clicked with a lens	Bei Rechtsklick mit einer Linse
+Draws fine lines into items on _belts_ and _depots_ below, like a press but without touching them.	Zeichnet feine Linien in Items auf _Förderbändern_ und _Depots_ darunter, wie eine Presse, aber ohne sie zu berühren.
+Lead Glass	Bleiglas
+A window that stops _radiation_.	Ein Fenster, das _Strahlung_ abhält.
+Lead Lined Casing	Bleiverkleideter Rahmen
+Thick lead inside steel. It stops _radiation_.	Dickes Blei in Stahl. Es hält _Strahlung_ ab.
+Lifting Gas Valve	Traggasventil
+The stronger the _signal_, the more gas goes into the balloon.	Je stärker das _Signal_, desto mehr Gas strömt in den Ballon.
+Fills a balloon of _Create Aeronautics_ above it with _helium_ or _hydrogen_. They lift more than hot air.	Füllt einen Ballon von _Create Aeronautics_ darüber mit _Helium_ oder _Wasserstoff_. Sie tragen mehr als heiße Luft.
+Glows in a cold _blue white_.	Leuchtet in einem kalten _Blauweiß_.
+Natural Gas Vent	Erdgasschlot
+Endless source of _natural gas_. Put an _Atmospheric Intake_ in front of it. Only _Silk Touch_ picks it up.	Endlose Quelle für _Erdgas_. Stelle einen _Luftansauger_ davor. Nur mit _Behutsamkeit_ kannst du ihn aufheben.
+Glows in the _orange red_ of old shop signs.	Leuchtet im _Orangerot_ alter Ladenschilder.
+Nether Cinnabar Ore	Nether-Zinnobererz
+Nether Sulfur Ore	Nether-Schwefelerz
+Glows in a deep _purple_.	Leuchtet in einem tiefen _Lila_.
+Nuclear Thermal Engine	Nukleartriebwerk
+Starts at _400 °C_ and has full power at _1000 °C_. It also _cools_ the core.	Startet bei _400 °C_ und hat bei _1000 °C_ volle Leistung. Es _kühlt_ den Kern auch.
+The stronger the _signal_, the stronger the thrust.	Je stärker das _Signal_, desto stärker der Schub.
+With a hot Fission Core at its back	Mit einem heißen Reaktorkern dahinter
+Blows _hydrogen_ through a hot _Fission Core_ and pushes a ship of _Sable_. Needs no oxygen and very little hydrogen.	Bläst _Wasserstoff_ durch einen heißen _Reaktorkern_ und schiebt ein Schiff von _Sable_ an. Braucht keinen Sauerstoff und sehr wenig Wasserstoff.
+Radioisotope Generator	Radioisotopengenerator
+Turns the shafts on _both ends_ without a break. The isotope becomes its _daughter element_.	Dreht die Wellen an _beiden Enden_ ohne Pause. Das Isotop wird zu seinem _Tochterelement_.
+The fins are _hot_ and hurt.	Die Kühlrippen sind _heiß_ und tun weh.
+When filled with an isotope	Wenn mit einem Isotop befüllt
+When touched without shoes	Wenn ohne Schuhe berührt
+Uses the heat of _decaying isotopes_ to turn its shaft. Weak isotopes last _very long_, strong ones give more _stress capacity_.	Nutzt die Wärme _zerfallender Isotope_, um seine Welle zu drehen. Schwache Isotope halten _sehr lange_, starke liefern mehr _Belastungskapazität_.
+Glows in a poisonous _green_.	Leuchtet in einem giftigen _Grün_.
+Reactor Casing	Reaktorgehäuse
+Wall of a _reactor vessel_. Build a closed box of it around your _Fission Cores_. It also stops _radiation_.	Wand eines _Reaktorbehälters_. Baue daraus einen geschlossenen Kasten um deine _Reaktorkerne_. Es hält auch _Strahlung_ ab.
+Reactor Controller	Reaktorsteuerung
+Checks the vessel and shows _what is missing_.	Prüft den Behälter und zeigt, _was fehlt_.
+Lowers the _control rods_ inside, a _full signal_ stops the reactor.	Senkt die _Steuerstäbe_ darin ab, ein _volles Signal_ stoppt den Reaktor.
+When clicked with an empty hand	Wenn mit leerer Hand angeklickt
+Brain of a _reactor vessel_. Goes into a wall of the box, every vessel needs exactly _one_.	Gehirn eines _Reaktorbehälters_. Kommt in eine Wand des Kastens, jeder Behälter braucht genau _eine_.
+Reactor Port	Reaktoranschluss
+Takes _water_ and _fuel rods_, gives _steam_ and _spent fuel_.	Nimmt _Wasser_ und _Brennstäbe_ auf, liefert _Dampf_ und _abgebrannten Brennstoff_.
+On a complete vessel	An einem vollständigen Behälter
+Opening in the wall of a _reactor vessel_ for pipes, funnels and belts.	Öffnung in der Wand eines _Reaktorbehälters_ für Rohre, Schleusen und Förderbänder.
+Red LED Panel	Rotes LED-Panel
+Reinforced Glass	Verstärktes Glas
+Glass with a steel mesh. Even _TNT_ does not break it.	Glas mit einem Stahlgitter. Nicht einmal _TNT_ zerbricht es.
+Rocket Engine	Raketentriebwerk
+Burns _hydrogen_, _methane_ or _natural gas_ with _oxygen_ and pushes a ship of _Sable_. Liquid hydrogen and liquid oxygen last _four times_ as long.	Verbrennt _Wasserstoff_, _Methan_ oder _Erdgas_ mit _Sauerstoff_ und schiebt ein Schiff von _Sable_ an. Flüssig-Wasserstoff und Flüssig-Sauerstoff halten _viermal_ so lange.
+Server Rack	Serverschrank
+Glows in the _yellow_ of street lamps.	Leuchtet im _Gelb_ von Straßenlaternen.
+Solar Array	Solarmodul
+Turns the shaft below. It is strongest at _noon_ and weaker in _rain_.	Dreht die Welle darunter. Es ist _mittags_ am stärksten und bei _Regen_ schwächer.
+By day under open sky	Tagsüber unter freiem Himmel
+Follows the sun and gives a little _rotation_ for free. The shaft is at the _bottom_.	Folgt der Sonne und liefert gratis etwas _Rotation_. Die Welle ist _unten_.
+Spent Fuel Rack	Abklinggestell
+The rods cool down in _ten minutes_ and do _not radiate_.	Die Stäbe kühlen in _zehn Minuten_ ab und _strahlen nicht_.
+The rods stay hot and _radiate_.	Die Stäbe bleiben heiß und _strahlen_.
+With water around and above it	Mit Wasser ringsum und darüber
+Without water	Ohne Wasser
+Holds four _hot fuel rods_ while they cool down. Place it under _water_.	Hält vier _heiße Brennstäbe_, während sie abkühlen. Platziere es unter _Wasser_.
+Stainless Steel Casing	Edelstahlrahmen
+Steam Turbine	Dampfturbine
+_Used steam_ comes out on all sides without the shaft. A _Cooling Tower_ turns it back into water.	_Abdampf_ kommt an allen Seiten ohne Welle heraus. Ein _Kühlturm_ macht daraus wieder Wasser.
+The turbine _stops_.	Die Turbine _stoppt_.
+Turns _steam_ from a reactor vessel into _rotation_. Put up to _seven_ in a row, more stages get more out of the same steam.	Macht aus _Dampf_ eines Reaktorbehälters _Rotation_. Setze bis zu _sieben_ in eine Reihe, mehr Stufen holen mehr aus demselben Dampf heraus.
+Superconducting Magnet	Supraleitermagnet
+Gets _cold_ and works. It needs a little helium while the beam runs. Magnets that touch _share_ their helium.	Wird _kalt_ und arbeitet. Er braucht etwas Helium, während der Strahl läuft. Magnete, die sich berühren, _teilen_ sich ihr Helium.
+When filled with Liquid Helium	Wenn mit Flüssig-Helium gefüllt
+Straight part of an accelerator ring. Every _cold_ magnet makes the beam _a lot stronger_.	Gerades Stück eines Beschleunigerrings. Jeder _kalte_ Magnet macht den Strahl _viel stärker_.
+Titanium Casing	Titanrahmen
+Vent Grate	Lüftungsgitter
+You can walk on it, but _air_, _light_ and _water_ go through. Create fans blow through it as well.	Du kannst darauf laufen, aber _Luft_, _Licht_ und _Wasser_ gehen hindurch. Auch Lüfter aus Create blasen hindurch.
+White LED Panel	Weißes LED-Panel
+Glows in a clear _blue_.	Leuchtet in einem klaren _Blau_.
+Actinide	Actinoid
+Alkali Metal	Alkalimetall
+Alkaline Earth Metal	Erdalkalimetall
+Halogen	Halogen
+Lanthanide	Lanthanoid
+Metalloid	Halbmetall
+Noble Gas	Edelgas
+Nonmetal	Nichtmetall
+Post Transition Metal	Post-Übergangsmetall
+Transition Metal	Übergangsmetall
+Unknown Properties	Eigenschaften unbekannt
+Removed gas clouds: %s	Entfernte Gaswolken: %s
+%s: %s mB, closed room	%s: %s mB, geschlossener Raum
+Gas clouds in this dimension: %s	Gaswolken in dieser Dimension: %s
+No gas in the air	Kein Gas in der Luft
+%s: %s mB, open air	%s: %s mB, im Freien
+Gas clouds are hidden again	Gaswolken sind wieder ausgeblendet
+Gas clouds are shown to you now. Use the command again to hide them	Gaswolken werden dir jetzt angezeigt. Benutze den Befehl noch einmal, um sie auszublenden
+Create: Atomworks	Create: Atomworks
+State of machines and elements	Zustand von Maschinen und Elementen
+%1$s took a sodium bath	%1$s nahm ein Natriumbad
+%1$s took a sodium bath while fighting %2$s	%1$s nahm im Kampf gegen %2$s ein Natriumbad
+%1$s was dissolved by acid	%1$s wurde von Säure aufgelöst
+%1$s was dissolved by acid while fighting %2$s	%1$s wurde im Kampf gegen %2$s von Säure aufgelöst
+%1$s stood too close to a meltdown	%1$s stand zu nah an einer Kernschmelze
+%1$s stood too close to a meltdown while fighting %2$s	%1$s stand im Kampf gegen %2$s zu nah an einer Kernschmelze
+%1$s took in too much radiation	%1$s bekam zu viel Strahlung ab
+%1$s took in too much radiation while fighting %2$s	%1$s bekam im Kampf gegen %2$s zu viel Strahlung ab
+%1$s breathed in too much toxic gas	%1$s atmete zu viel giftiges Gas ein
+%1$s breathed in too much toxic gas while fighting %2$s	%1$s atmete im Kampf gegen %2$s zu viel giftiges Gas ein
+Radiation Sickness	Strahlenkrankheit
+Glows pale blue in the dark.	Leuchtet im Dunkeln blassblau.
+Once worth more than gold. Now we wrap food in it.	War einmal mehr wert als Gold. Heute wickeln wir Essen darin ein.
+A speck of it sits in many smoke detectors.	Ein winziges Stück davon steckt in vielen Rauchmeldern.
+Ancient eye makeup. Today it keeps plastic from burning.	Uralte Augenschminke. Heute verhindert es, dass Kunststoff brennt.
+Its name means lazy. It shields hot metal from the air.	Sein Name bedeutet träge. Es schützt heißes Metall vor der Luft.
+The favorite poison of old crime stories.	Das Lieblingsgift alter Krimis.
+The rarest natural element. All of Earth holds less than a spoon of it.	Das seltenste natürliche Element. Auf der ganzen Erde gibt es weniger als einen Löffel davon.
+Heavy stones, and the green in fireworks.	Schwere Steine und das Grün im Feuerwerk.
+Made in Berkeley, one tiny grain at a time.	In Berkeley gemacht, ein winziges Körnchen nach dem anderen.
+Light and very stiff. Its dust is bad for the lungs.	Leicht und sehr steif. Sein Staub ist schlecht für die Lunge.
+Grows rainbow stairs when it cools down.	Bildet Regenbogentreppen, wenn es abkühlt.
+Named after Niels Bohr, who put electrons on orbits.	Benannt nach Niels Bohr, der die Elektronen auf Bahnen setzte.
+Stops neutrons. Good for control rods and tough glass.	Stoppt Neutronen. Gut für Steuerstäbe und robustes Glas.
+One of two elements that are liquid at room temperature.	Eines von zwei Elementen, die bei Raumtemperatur flüssig sind.
+A bright yellow paint and a slow poison.	Eine leuchtend gelbe Farbe und ein langsames Gift.
+Bones, teeth, shells and chalk. Also a soft metal.	Knochen, Zähne, Muscheln und Kreide. Und ein weiches Metall.
+Throws out so many neutrons that it can start a reactor.	Schleudert so viele Neutronen heraus, dass es einen Reaktor starten kann.
+Soft as graphite, hard as diamond. All life is built on it.	Weich als Graphit, hart als Diamant. Alles Leben baut darauf auf.
+Makes the sparks in lighters.	Macht die Funken in Feuerzeugen.
+Explodes in water. Its atoms define the second.	Explodiert in Wasser. Seine Atome legen fest, wie lang eine Sekunde ist.
+Keeps pools clean. As a gas it is a poison.	Hält Schwimmbäder sauber. Als Gas ist es ein Gift.
+The shine on old cars and the stainless in steel.	Der Glanz alter Autos und das Edle im Edelstahl.
+Has made glass blue for thousands of years.	Färbt Glas seit Jahrtausenden blau.
+Named after Copernicus, who moved the sun to the center.	Benannt nach Kopernikus, der die Sonne in die Mitte rückte.
+Carries current and turns green with age.	Leitet Strom und wird mit dem Alter grün.
+Named after Marie and Pierre Curie.	Benannt nach Marie und Pierre Curie.
+Made in Darmstadt, one atom at a time.	In Darmstadt gemacht, ein Atom nach dem anderen.
+Named after Dubna, a town full of physicists.	Benannt nach Dubna, einer Stadt voller Physiker.
+Its name means hard to get.	Sein Name bedeutet schwer zu bekommen.
+First seen in the dust of a hydrogen bomb.	Zuerst im Staub einer Wasserstoffbombe entdeckt.
+Boosts the light in the glass cables of the internet.	Verstärkt das Licht in den Glasfaserkabeln des Internets.
+The red in old TV screens. It guards euro notes.	Das Rot in alten Fernsehern. Es schützt Euro-Scheine.
+The heaviest element that neutrons alone can build.	Das schwerste Element, das sich allein mit Neutronen aufbauen lässt.
+Named after the lab that made it.	Benannt nach dem Labor, das es hergestellt hat.
+Reacts with almost everything. Even glass is not safe.	Reagiert mit fast allem. Nicht einmal Glas ist sicher.
+Half of it is gone after 22 minutes.	Nach 22 Minuten ist die Hälfte davon weg.
+Swallows more neutrons than any other element.	Schluckt mehr Neutronen als jedes andere Element.
+Melts in your hand.	Schmilzt in deiner Hand.
+Mendeleev described it before anyone had found it.	Mendelejew beschrieb es, bevor es jemand gefunden hatte.
+Never rusts. It was made when stars crashed.	Rostet nie. Es entstand, als Sterne zusammenstießen.
+The twin of zirconium, but this one stops neutrons.	Der Zwilling von Zirconium, aber dieser hier stoppt Neutronen.
+Named after Hesse, the home of its lab.	Benannt nach Hessen, der Heimat seines Labors.
+The coldest liquid there is. It cools the strongest magnets.	Die kälteste Flüssigkeit, die es gibt. Sie kühlt die stärksten Magnete.
+Pulls magnetic fields together like nothing else.	Bündelt Magnetfelder wie nichts anderes.
+The lightest element. Most of the universe is made of it.	Das leichteste Element. Der Großteil des Universums besteht daraus.
+So soft that it writes on paper. Hides in every touch screen.	So weich, dass es auf Papier schreibt. Steckt in jedem Touchscreen.
+Turns into violet vapor. A little of it keeps you healthy.	Wird zu violettem Dampf. Ein wenig davon hält dich gesund.
+A thin layer of it marks the end of the dinosaurs.	Eine dünne Schicht davon markiert das Ende der Dinosaurier.
+The core of the planet and the start of industry.	Der Kern des Planeten und der Anfang der Industrie.
+Not a planet. A quiet gas for bright lamps.	Nicht der Planet. Ein ruhiges Gas für helle Lampen.
+The first of the rare earths, which are not that rare.	Die erste der seltenen Erden, die gar nicht so selten sind.
+The end of the actinides.	Das Ende der Actinoide.
+Heavy and soft. It blocks radiation, but do not eat it.	Schwer und weich. Es schirmt Strahlung ab, aber iss es nicht.
+The lightest metal. It floats on oil and fills batteries.	Das leichteste Metall. Es schwimmt auf Öl und steckt in Akkus.
+Named after a lab in Livermore.	Benannt nach einem Labor in Livermore.
+The last and densest of the lanthanides.	Das letzte und dichteste der Lanthanoide.
+Burns with a blinding white flame. Every green leaf has some.	Brennt mit blendend weißer Flamme. In jedem grünen Blatt steckt etwas davon.
+Lies around in lumps on the deep sea floor.	Liegt in Knollen auf dem Grund der Tiefsee herum.
+Named after Lise Meitner, who explained fission.	Benannt nach Lise Meitner, die die Kernspaltung erklärte.
+Named after the man who drew this table.	Benannt nach dem Mann, der diese Tabelle entwarf.
+The only metal that is liquid at room temperature.	Das einzige Metall, das bei Raumtemperatur flüssig ist.
+Stays strong while it glows.	Bleibt fest, auch wenn es glüht.
+Named after the region around Moscow.	Benannt nach der Region um Moskau.
+The strongest magnets need it.	Die stärksten Magnete brauchen es.
+The red orange glow of the first shop signs.	Das orangerote Leuchten der ersten Leuchtreklamen.
+The first element beyond uranium.	Das erste Element jenseits von Uran.
+Common in meteorites. Helps steel to resist rust.	Häufig in Meteoriten. Hilft Stahl gegen Rost.
+The first element found in Asia. Nihon means Japan.	Das erste in Asien entdeckte Element. Nihon heißt Japan.
+Very cold niobium carries current without any loss.	Sehr kaltes Niob leitet Strom ganz ohne Verlust.
+Most of the air. Every plant wants it as food.	Der größte Teil der Luft. Jede Pflanze braucht es als Nahrung.
+Named after Alfred Nobel. Three labs claimed it.	Benannt nach Alfred Nobel. Drei Labore beanspruchten es für sich.
+The end of the table. So far.	Das Ende der Tabelle. Bis jetzt.
+The densest of all elements.	Das dichteste aller Elemente.
+Fire needs it, and so do you.	Feuer braucht ihn, und du auch.
+Soaks up hydrogen like a sponge.	Saugt Wasserstoff auf wie ein Schwamm.
+Found by an alchemist who boiled urine to make gold.	Entdeckt von einem Alchemisten, der Urin kochte, um Gold zu machen.
+A noble metal that makes other things react.	Ein Edelmetall, das andere Stoffe reagieren lässt.
+Stays warm by itself. It powers probes in deep space.	Bleibt von selbst warm. Es versorgt Sonden im tiefen Weltall.
+Found by the Curies and named after Poland.	Von den Curies entdeckt und nach Polen benannt.
+Catches fire in water. Bananas have plenty of it.	Fängt in Wasser Feuer. In Bananen steckt viel davon.
+Colors the goggles of glass workers.	Färbt die Schutzbrillen von Glasbläsern.
+All of it decays. It once made watch hands glow.	Alles davon zerfällt. Früher ließ es Uhrzeiger leuchten.
+Rare, poisonous and radioactive.	Selten, giftig und radioaktiv.
+Once painted on clocks because it glows. A bad idea.	Wurde früher auf Uhren gemalt, weil es leuchtet. Keine gute Idee.
+A radioactive gas that creeps into cellars.	Ein radioaktives Gas, das in Keller kriecht.
+One of the last stable elements to be found.	Eines der letzten stabilen Elemente, die entdeckt wurden.
+Cleans the exhaust of cars. Often costs more than gold.	Reinigt Autoabgase. Kostet oft mehr als Gold.
+Named after the man who found X rays.	Benannt nach dem Entdecker der Röntgenstrahlen.
+Its atoms keep the time in many atomic clocks.	Seine Atome geben in vielen Atomuhren den Takt an.
+A rare and hard metal for tiny electric contacts.	Ein seltenes und hartes Metall für winzige elektrische Kontakte.
+Named after the man who found the atomic nucleus.	Benannt nach dem Entdecker des Atomkerns.
+Its magnets stay strong in the heat.	Seine Magnete bleiben auch bei Hitze stark.
+A little of it makes aluminum much stronger.	Ein wenig davon macht Aluminium viel fester.
+Named after Glenn Seaborg while he was still alive.	Benannt nach Glenn Seaborg, als er noch lebte.
+Conducts better when light shines on it.	Leitet besser, wenn Licht darauf fällt.
+Sand that learned to think. Every chip is made of it.	Sand, der denken gelernt hat. Jeder Chip besteht daraus.
+No other metal conducts better.	Kein anderes Metall leitet besser.
+Throw it in water and step back, really. With chlorine it is salt.	Wirf es ins Wasser und geh zurück, wirklich. Mit Chlor ist es Salz.
+Gives fireworks their deep red.	Gibt Feuerwerk sein tiefes Rot.
+The yellow crust near vents. The smell is free.	Die gelbe Kruste an Schloten. Der Geruch ist gratis.
+Most acids can not hurt it. Phones are full of it.	Die meisten Säuren können ihm nichts anhaben. Handys sind voll davon.
+The first element made by people. It has no stable form.	Das erste von Menschen gemachte Element. Es hat keine stabile Form.
+Touch it and you smell of garlic for weeks.	Fass es an und du riechst wochenlang nach Knoblauch.
+The last one to be found, in 2010.	Das letzte, das entdeckt wurde, im Jahr 2010.
+The green light in lamps and screens.	Das grüne Licht in Lampen und Bildschirmen.
+A poison without taste. Keep your hands off.	Ein Gift ohne Geschmack. Finger weg.
+A patient fuel. Earth has more of it than uranium.	Ein geduldiger Brennstoff. Auf der Erde gibt es mehr davon als Uran.
+The rarest of the stable rare earths.	Die seltenste der stabilen seltenen Erden.
+Cries when you bend it. With copper it started an age.	Schreit, wenn man es biegt. Mit Kupfer begründete es ein Zeitalter.
+As strong as steel with about half the weight.	So stark wie Stahl bei etwa dem halben Gewicht.
+No other metal needs more heat to melt.	Kein anderes Metall braucht mehr Hitze zum Schmelzen.
+The heaviest element that you can mine. The metal is grey, only its glass glows green under UV light.	Das schwerste Element, das du abbauen kannst. Das Metall ist grau, nur sein Glas leuchtet unter UV-Licht grün.
+A pinch of it makes steel tough.	Eine Prise davon macht Stahl zäh.
+Drives ion engines through space.	Treibt Ionentriebwerke durchs Weltall.
+Runs some of the most exact clocks ever built.	Treibt einige der genauesten Uhren an, die je gebaut wurden.
+Named after Ytterby, a village that gave its name to four elements.	Benannt nach Ytterby, einem Dorf, das vier Elementen seinen Namen gab.
+Keeps steel from rusting. With copper it becomes brass.	Schützt Stahl vor Rost. Mit Kupfer wird es zu Messing.
+Neutrons fly right through it, so fuel rods wear it.	Neutronen fliegen glatt hindurch, darum tragen Brennstäbe es als Hülle.
+Compressed Air	Druckluft
+Ammonia	Ammoniak
+Aqua Regia	Königswasser
+Bittern	Bitterlauge
+Brine	Sole
+Carbon Dioxide	Kohlendioxid
+Trichlorosilane	Trichlorsilan
+Deuterium	Deuterium
+Void Ether	Leerenäther
+Enriched Uranium Hexafluoride	Angereichertes Uranhexafluorid
+Exhaust Steam	Abdampf
+Heavy Water	Schweres Wasser
+Helium-3	Helium-3
+Hydrochloric Acid	Salzsäure
+Hydrofluoric Acid	Flusssäure
+Liquid Air	Flüssige Luft
+Methane	Methan
+Molten Salt	Salzschmelze
+Natural Gas	Erdgas
+Nether Fumes	Netherdämpfe
+Nitric Acid	Salpetersäure
+Noble Gas Mix	Edelgasgemisch
+Platinum Group Slurry	Platingruppenschlamm
+Polymer Resin	Polymerharz
+Seawater	Meerwasser
+Spent Fuel Slurry	Altbrennstoffschlamm
+Steam	Dampf
+Sulfur Dioxide	Schwefeldioxid
+Sulfuric Acid	Schwefelsäure
+Tritium	Tritium
+Uranium Hexafluoride	Uranhexafluorid
+Zinc Leachate	Zinklauge
+Charging	Lädt
+Giving rotation	Gibt Rotation ab
+Full	Voll
+Waiting for rotation	Wartet auf Rotation
+Right side: %s	Rechte Seite: %s
+Beam: %s of %s MeV	Strahl: %s von %s MeV
+Beam: %s MeV	Strahl: %s MeV
+Fits: %s	Passt: %s
+Take the result out of the collision chamber	Nimm das Ergebnis aus der Kollisionskammer
+Put a projectile into the ion injector	Lege ein Projektil in den Ioneninjektor
+Needs rotation	Braucht Rotation
+Put a target into the collision chamber	Lege ein Ziel in die Kollisionskammer
+Put an empty ion trap into the collision chamber	Lege eine Leere Ionenfalle in die Kollisionskammer
+Beam is running	Strahl läuft
+Needs more target or projectile	Braucht mehr Ziel oder Projektil
+Strongest beam of this ring: %s MeV	Stärkster Strahl dieses Rings: %s MeV
+Beam is too weak. Add cold magnets, pipes or speed	Strahl ist zu schwach. Mehr kalte Magnete, Rohre oder Geschwindigkeit helfen
+Target and projectile do not fit together	Ziel und Projektil passen nicht zusammen
+No neutrons, needs a running Fission Core	Keine Neutronen, braucht einen laufenden Reaktorkern
+Needs lithium dust	Braucht Lithiumstaub
+Catalyst: %s	Katalysator: %s
+Left side: %s	Linke Seite: %s
+Tray %s is full or holds another fluid	Boden %s ist voll oder enthält eine andere Flüssigkeit
+No distillation base below	Keine Destillationsbasis darunter
+Trays missing: %s	Fehlende Böden: %s
+Holds output %s	Enthält Produkt %s
+Trays: %s	Böden: %s
+Meltdown is close!	Kernschmelze steht bevor!
+Full of spent fuel	Voll mit abgebranntem Brennstoff
+Take out the spent fuel rods	Nimm die abgebrannten Brennstäbe heraus
+The boiler needs a steam engine	Der Kessel braucht eine Dampfmaschine
+The boiler needs water	Der Kessel braucht Wasser
+No boiler on top	Kein Kessel obendrauf
+Boiler heat: %s, more than it can use	Kesselwärme: %s, mehr als er nutzen kann
+The boiler needs four tanks or more	Der Kessel braucht mindestens vier Tanks
+Boiler heat: %s	Kesselwärme: %s
+Still makes %s heat after the stop	Erzeugt nach dem Stopp noch %s Wärme
+Neutron flux: %s	Neutronenfluss: %s
+Fuel: %s, %s left	Brennstoff: %s, noch %s
+Too hot!	Zu heiß!
+Lower control rods or add water	Senke die Steuerstäbe ab oder füge Wasser hinzu
+MELTDOWN in %s s	KERNSCHMELZE in %s s
+Cool it down now or run!	Jetzt kühlen oder weglaufen!
+From moderators: +%s	Von Moderatoren: +%s
+From other cores: +%s	Von anderen Kernen: +%s
+No fuel	Kein Brennstoff
+Ready: %s	Bereit: %s
+Stopped by control rods: %s	Von Steuerstäben gebremst: %s
+Sample: %s, %s done	Probe: %s, %s fertig
+Temperature: %s	Temperatur: %s
+Cooled by the reactor vessel	Vom Reaktorbehälter gekühlt
+Xenon poisoning: -%s	Xenonvergiftung: -%s
+Decays in %s	Zerfällt in %s
+Empty	Leer
+Empty in %s	Leer in %s
+The core is too cold	Der Kern ist zu kalt
+Needs a Fission Core at its back	Braucht einen Reaktorkern dahinter
+No hydrogen	Kein Wasserstoff
+No oxygen	Kein Sauerstoff
+Needs a redstone signal	Braucht ein Redstone-Signal
+Thrust: %s of %s	Schub: %s von %s
+Clean flame	Saubere Flamme
+No flame	Keine Flamme
+Fuel for %s	Brennstoff für %s
+Full in %s	Voll in %s
+%s blocks are in the way inside the ring	%s Blöcke sind im Inneren des Rings im Weg
+The plasma burns on its own	Das Plasma brennt von allein
+Complete, click with an empty hand to build it	Vollständig, klicke zum Bauen mit leerer Hand
+Coolant: 	Kühlmittel: 
+Plasma lost, cooling down	Plasma verloren, kühlt ab
+Exhaust: 	Abgas: 
+Fuel: 	Brennstoff: 
+Heating the plasma	Plasma wird geheizt
+%s of %s blocks are in place	%s von %s Blöcken sind an ihrem Platz
+Still missing:	Es fehlen noch:
+Needs %s to cool the magnets	Braucht %s zum Kühlen der Magnete
+Needs fuel, such as Deuterium and Tritium	Braucht Brennstoff wie Deuterium und Tritium
+Needs %s RPM to heat the plasma	Braucht %s RPM, um das Plasma zu heizen
+Middle column: %s su	Mittelsäule: %s su
+Fusion Reactor	Fusionsreaktor
+BLOCKS	BLÖCKE
+FUSION	FUSION
+STANDBY	STANDBY
+COOLDOWN	ABKÜHLEN
+HEATING	HEIZEN
+Click with an empty hand to see where	Klicke mit leerer Hand, um zu sehen, wo
+%s million °C	%s Millionen °C
+%s M°C	%s M°C
+The plasma is failing!	Das Plasma bricht zusammen!
+%s blocks are in the wrong place	%s Blöcke sind am falschen Platz
+The front is blocked	Die Vorderseite ist blockiert
+Empty the tank first	Leere zuerst den Tank
+Takes in %s	Saugt ein: %s
+%s mB per tick	%s mB pro Tick
+Pushes through up to %s pipes	Drückt durch bis zu %s Rohre
+Lens: %s	Linse: %s
+Cold, adds up to %s	Kalt, bringt bis zu %s
+Too warm, needs liquid helium	Zu warm, braucht Flüssig-Helium
+Missing catalyst: %s	Fehlender Katalysator: %s
+Needs heat from below: %s	Braucht Hitze von unten: %s
+Needs at least %s RPM	Braucht mindestens %s RPM
+Needs a lens	Braucht eine Linse
+Output is full	Ausgang ist voll
+Connected to the reactor	Mit dem Reaktor verbunden
+Not part of a complete vessel	Nicht Teil eines vollständigen Behälters
+Needs water!	Braucht Wasser!
+Needs one more block of water above it	Braucht noch einen Block Wasser darüber
+Hot rods: %s, cold rods: %s	Heiße Stäbe: %s, kalte Stäbe: %s
+Ring: %s blocks	Ring: %s Blöcke
+Cold magnets: %s of %s	Kalte Magnete: %s von %s
+Needs a collision chamber	Braucht eine Kollisionskammer
+Needs an ion injector	Braucht einen Ioneninjektor
+Ring is open at %s	Ring ist offen bei %s
+Ring is longer than %s blocks	Ring ist länger als %s Blöcke
+Ring is too short, it needs %s blocks	Ring ist zu kurz, er braucht %s Blöcke
+Only one collision chamber per ring, remove the one at %s	Nur eine Kollisionskammer pro Ring, entferne die bei %s
+Only one ion injector per ring, remove the one at %s	Nur ein Ioneninjektor pro Ring, entferne den bei %s
+The ring is not loaded at %s	Der Ring ist bei %s nicht geladen
+Control rods: %s in	Steuerstäbe: %s eingefahren
+Touching cores run freely	Angrenzende Kerne laufen ungebremst
+Touching cores get less flux	Angrenzende Kerne bekommen weniger Neutronenfluss
+Touching cores are stopped	Angrenzende Kerne sind gestoppt
+Needs open sky	Braucht freien Himmel
+Sunlight: %s	Sonnenlicht: %s
+Stopped by redstone	Von Redstone gestoppt
+Steam: %s	Dampf: %s
+No steam	Kein Dampf
+Output: %s su	Leistung: %s su
+Stages: %s, efficiency: %s	Stufen: %s, Wirkungsgrad: %s
+Used steam escapes, connect a Cooling Tower	Abdampf entweicht, schließe einen Kühlturm an
+Needs helium or hydrogen	Braucht Helium oder Wasserstoff
+Fission Cores: %s	Reaktorkerne: %s
+Hottest core: %s	Heißester Kern: %s
+No water!	Kein Wasser!
+Emergency stop! Waits until the cores are cold	Notabschaltung! Wartet, bis die Kerne kalt sind
+Heavy and radioactive. Bring a suit.	Schwer und radioaktiv. Bring einen Anzug mit.
+Soft metals that fight with water. Keep them under oil.	Weiche Metalle, die sich mit Wasser anlegen. Bewahre sie unter Öl auf.
+Light and reactive metals. You find them in bones and fireworks.	Leichte und reaktive Metalle. Du findest sie in Knochen und Feuerwerk.
+Hungry elements that turn metals into salt. Do not breathe them.	Hungrige Elemente, die aus Metallen Salze machen. Nicht einatmen.
+The rare earths. Magnets, lasers and bright colors.	Die seltenen Erden. Magnete, Laser und leuchtende Farben.
+Half metal, half not. Electronics are built on them.	Halb Metall, halb nicht. Elektronik baut auf ihnen auf.
+Quiet gases that hardly ever react. Current makes them glow.	Ruhige Gase, die kaum je reagieren. Strom bringt sie zum Leuchten.
+The building blocks of life. Gases, crystals and coal.	Die Bausteine des Lebens. Gase, Kristalle und Kohle.
+Softer metals that melt easily.	Weichere Metalle, die leicht schmelzen.
+The big middle of the table. Strong, shiny and useful.	Die große Mitte der Tabelle. Stark, glänzend und nützlich.
+Only a few atoms were ever made. Nobody knows how they behave.	Es wurden nur wenige Atome je erzeugt. Niemand weiß, wie sie sich verhalten.
+All elements	Alle Elemente
+%s mB	%s mB
+Back to the table	Zurück zur Tabelle
+Boils at	Siedepunkt
+%s, %s u	%s, %s u
+%s%% chance	%s%% Chance
+Click for recipes, right click for uses	Klick für Rezepte, Rechtsklick für Verwendungen
+Close	Schließen
+The table is complete	Die Tabelle ist vollständig
+You found all 118 elements. Now show them on a wall of element displays.	Du hast alle 118 Elemente gefunden. Zeig sie jetzt an einer Wand aus Elementvitrinen.
+Leaks hang in the air as a cloud and explode near a flame. They stay longer in closed rooms.	Lecks hängen als Wolke in der Luft und explodieren in der Nähe einer Flamme. In geschlossenen Räumen bleiben sie länger.
+Every breath of it makes you sicker. Wear a full hazmat suit.	Jeder Atemzug davon macht dich kränker. Trage einen vollständigen Schutzanzug.
+Samples	Proben
+Found	Gefunden
+%s: %s of %s	%s: %s von %s
+Group %s, Period %s	Gruppe %s, Periode %s
+Half life	Halbwertszeit
+Ore in the End	Erz im Ende
+Ore in the Nether	Erz im Nether
+On the sea floor	Auf dem Meeresgrund
+Ore in the Overworld	Erz in der Oberwelt
+Mass	Masse
+Melts at	Schmelzpunkt
+Not found yet	Noch nicht gefunden
+Next element	Nächstes Element
+No recipe makes this element.	Kein Rezept ergibt dieses Element.
+No use yet. It still looks good on a wall.	Noch keine Verwendung. An einer Wand sieht es trotzdem gut aus.
+Period %s	Periode %s
+Previous element	Vorheriges Element
+%s of %s	%s von %s
+Radiation	Strahlung
+Not radioactive	Nicht radioaktiv
+Weak radiation, safe for a while	Schwache Strahlung, eine Weile ungefährlich
+Radioactive, do not carry it for long	Radioaktiv, nicht lange bei dir tragen
+Strong radiation, wear a suit	Starke Strahlung, trage einen Anzug
+Deadly radiation, wear a full suit	Tödliche Strahlung, trage einen vollständigen Anzug
+Search	Suche
+Electrons per shell: %s	Elektronen pro Schale: %s
+Where to get it	Wo man es bekommt
+Stable	Stabil
+State	Zustand
+Facts	Fakten
+Sources	Quellen
+Uses	Verwendung
+%s billion y	%s Mrd. Jahre
+%s million y	%s Mio. Jahre
+%s days	%s Tage
+%s hours	%s Stunden
+%s years	%s Jahre
+Periodic Handbook	Periodenhandbuch
+%s new elements	%s neue Elemente
+New element	Neues Element
+Scroll or use the arrow keys to turn pages	Blättere mit dem Mausrad oder den Pfeiltasten
+Click to switch between Celsius and Kelvin	Klicke, um zwischen Celsius und Kelvin zu wechseln
+Used for	Verwendet für
+All 118 elements	Alle 118 Elemente
+Point at a tile to look at an element. Click it to open its page.	Zeige auf eine Kachel, um ein Element anzusehen. Klicke sie an, um seine Seite zu öffnen.
+Corrosive	Ätzend
+Very Cold	Sehr kalt
+Flammable	Entzündlich
+Oxidizer	Brandfördernd
+Radioactive	Radioaktiv
+Toxic	Giftig
+Heated	Erhitzt
+No Heat	Keine Hitze
+Super-Heated	Überhitzt
+Charge: %s	Ladung: %s
+Alumina	Aluminiumoxid
+Anode Sludge	Anodenschlamm
+Basic Circuit	Einfacher Schaltkreis
+Blue Phosphor	Blauer Leuchtstoff
+Canister	Kanister
+%s Canister	Kanister (%s)
+Opens the valve and _blows_ the contents out. _Toxic_ gases get worse with every breath. _Flammable_ ones collect in the air and _explode_ near a flame.	Öffnet das Ventil und _bläst_ den Inhalt heraus. _Giftige_ Gase werden mit jedem Atemzug schlimmer. _Entzündliche_ sammeln sich in der Luft und _explodieren_ in der Nähe einer Flamme.
+Takes a _source block_ like a bucket.	Nimmt einen _Quellblock_ auf wie ein Eimer.
+When used while sneaking	Wenn beim Schleichen benutzt
+When used on a liquid	Wenn auf eine Flüssigkeit angewendet
+Holds _2000 mB_ of any _liquid_ or _gas_. Works with _pipes_, _spouts_, _drains_ and all machines.	Fasst _2000 mB_ von jeder _Flüssigkeit_ oder jedem _Gas_. Funktioniert mit _Rohren_, _Ausgüssen_, _Abflüssen_ und allen Maschinen.
+Carbon Fiber	Kohlefaser
+Caustic Soda	Ätznatron
+Control Rod	Steuerstab
+Depleted Uranium	Abgereichertes Uran
+Empty Excimer Cell	Leere Excimer-Zelle
+Empty Fuel Rod	Leerer Brennstab
+Empty Ion Trap	Leere Ionenfalle
+Enriched Uranium	Angereichertes Uran
+Excimer Cell	Excimer-Zelle
+NPK Fertilizer	NPK-Dünger
+Feeds all plants in a _3 by 3_ area, _stronger_ than bone meal.	Düngt alle Pflanzen in einer Fläche von _3 mal 3_, _stärker_ als Knochenmehl.
+Gallium Arsenide Boule	Galliumarsenid-Einkristall
+Gallium Arsenide Wafer	Galliumarsenid-Wafer
+Garnet Boule	Granat-Einkristall
+Garnet Lens	Granatlinse
+Geiger Counter	Geigerzähler
+Shows the exact _dose_.	Zeigt die genaue _Dosis_.
+When used	Wenn benutzt
+_Clicks_ faster near _radiation_. Works in the hand and in the hotbar.	_Klickt_ schneller in der Nähe von _Strahlung_. Funktioniert in der Hand und in der Schnellleiste.
+Graphite Electrode	Graphitelektrode
+Green Phosphor	Grüner Leuchtstoff
+Hazmat Boots	Schutzstiefel
+Every piece stops _a quarter_ of the radiation. The full suit also keeps out _toxic_, _corrosive_ and _very cold_ gases.	Jedes Teil hält _ein Viertel_ der Strahlung ab. Der vollständige Anzug hält auch _giftige_, _ätzende_ und _sehr kalte_ Gase fern.
+Hazmat Suit	Schutzanzug
+Hazmat Mask	Schutzmaske
+The visor works like _goggles_.	Das Visier funktioniert wie eine _Ingenieursbrille_.
+When worn	Wenn getragen
+Hazmat Pants	Schutzhose
+Heavy Lanthanide Concentrate	Schwerlanthanoid-Konzentrat
+Hot Spent Fuel Rod	Heißer abgebrannter Brennstab
+Hydrogen Jetpack	Wasserstoff-Jetpack
+_Rises_ and slows down a fall.	_Steigt auf_ und bremst einen Sturz.
+_Hovers_ at the same height with half of the gas.	_Schwebt_ auf gleicher Höhe mit der Hälfte des Gases.
+When holding jump	Beim Halten der Sprungtaste
+When sneaking in the air	Beim Schleichen in der Luft
+Burns _hydrogen_ to lift you into the air. Fill it like a canister.	Verbrennt _Wasserstoff_, um dich in die Luft zu heben. Befülle ihn wie einen Kanister.
+Iodine Tablets	Iodtabletten
+Eat them to cure _radiation sickness_.	Iss sie, um die _Strahlenkrankheit_ zu heilen.
+Light Lanthanide Concentrate	Leichtlanthanoid-Konzentrat
+Lithium Cell	Lithiumzelle
+MOX Fuel Rod	MOX-Brennstab
+Neodymium Magnet	Neodymmagnet
+Everything about all _118 elements_, where to find them and what to do with them.	Alles über alle _118 Elemente_, wo du sie findest und was du mit ihnen machen kannst.
+Plasma Cutter	Plasmaschneider
+Cuts only _one block_.	Schneidet nur _einen Block_.
+Cuts _faster_ but needs a little more gas.	Schneidet _schneller_, braucht aber etwas mehr Gas.
+When sneaking	Beim Schleichen
+When filled with hydrogen	Wenn mit Wasserstoff gefüllt
+Cuts _3 by 3_ blocks of stone, ore, metal and soil. Runs on _argon_ or _hydrogen_ and never wears out.	Schneidet _3 mal 3_ Blöcke aus Stein, Erz, Metall und Erde. Läuft mit _Argon_ oder _Wasserstoff_ und nutzt sich nie ab.
+Platinum Group Residue	Platingruppenrückstand
+Polymer Sheet	Polymerfolie
+Processor	Prozessor
+Quantum Processor	Quantenprozessor
+Red Phosphor	Roter Leuchtstoff
+Ruby Boule	Rubin-Einkristall
+Ruby Lens	Rubinlinse
+Samarium Magnet	Samariummagnet
+Silicon Boule	Silicium-Einkristall
+Silicon Wafer	Silicium-Wafer
+Slag	Schlacke
+Solar Cell	Solarzelle
+Spectrometer	Spektrometer
+Lists the elements with their _share_ of the mass. Inside a cloud of _flammable gas_ it also measures the gas. _Sneak_ in front of blocks that open a menu.	Listet die Elemente mit ihrem _Anteil_ an der Masse auf. In einer Wolke aus _entzündlichem Gas_ misst es auch das Gas. _Schleiche_ vor Blöcken, die ein Menü öffnen.
+Measures _yourself_.	Misst _dich selbst_.
+When used on a block, liquid or creature	Wenn auf Block, Flüssigkeit oder Kreatur benutzt
+When used in the air while sneaking	Wenn beim Schleichen in die Luft benutzt
+Finds out which _elements_ something is made of.	Findet heraus, aus welchen _Elementen_ etwas besteht.
+Spent Fuel Rod	Abgebrannter Brennstab
+Superconducting Coil	Supraleiterspule
+Superconducting Wire	Supraleiterdraht
+Thorium Fuel Rod	Thoriumbrennstab
+Titanium Axe	Titanaxt
+Titanium Boots	Titanstiefel
+Titanium Chestplate	Titanharnisch
+Titanium Helmet	Titanhelm
+Titanium Hoe	Titanhacke
+Titanium Leggings	Titanbeinschutz
+Titanium Pickaxe	Titanspitzhacke
+Titanium Shovel	Titanschaufel
+Titanium Sword	Titanschwert
+Tungsten Carbide Axe	Wolframcarbidaxt
+Tungsten Carbide Pickaxe	Wolframcarbidspitzhacke
+Tungsten Carbide Shovel	Wolframcarbidschaufel
+Tungsten Carbide Sword	Wolframcarbidschwert
+Turbine Blade	Turbinenschaufel
+Uranium Fuel Rod	Uranbrennstab
+Yellowcake	Yellowcake
+Atomworks Elements	Atomworks: Elemente
+Atomworks Fluids	Atomworks: Flüssigkeiten
+Atomworks Machines	Atomworks: Maschinen
+Atomworks Materials	Atomworks: Materialien
+Cold and ready	Kalt und bereit
+Gives %s su at %s RPM	Liefert %s su bei %s RPM
+Input	Eingang
+No rotation	Keine Rotation
+Output	Ausgang
+Overstressed	Überbelastet
+Speed: %s RPM	Geschwindigkeit: %s RPM
+Gas off	Gas aus
+The burner is off	Der Brenner ist aus
+Gas on	Gas an
+A column has up to %s trays	Eine Kolonne hat bis zu %s Böden
+Radiation: %s 	Strahlung: %s 
+Clean	Sauber
+Deadly	Tödlich
+High	Hoch
+Low	Niedrig
+ (%s through your suit)	 (%s durch deinen Anzug)
+Flame test: %s	Flammenprobe: %s
+The gas burns in your lungs. Get out of here!	Das Gas brennt in deiner Lunge. Raus hier!
+Something is in the way inside the vessel	Im Inneren des Behälters ist etwas im Weg
+The reactor vessel is complete	Der Reaktorbehälter ist vollständig
+There is no Fission Core inside	Es ist kein Reaktorkern darin
+A vessel can only have one controller	Ein Behälter kann nur eine Steuerung haben
+The vessel is not closed or bigger than %s blocks	Der Behälter ist nicht geschlossen oder größer als %s Blöcke
+The vessel was not checked yet	Der Behälter wurde noch nicht geprüft
+A wall block is missing	Ein Wandblock fehlt
+Arc Smelting	Lichtbogenschmelzen
+Tritium Breeding	Tritium erbrüten
+Centrifuging	Zentrifugieren
+Particle Collision	Teilchenkollision
+Condensing	Kondensieren
+Crystal Growing	Kristallzucht
+Radioactive Decay	Radioaktiver Zerfall
+Distillation	Destillation
+Electrolysis	Elektrolyse
+Fission	Kernspaltung
+Fuel Cooling	Brennstoffkühlung
+Fusion	Kernfusion
+Neutron Irradiation	Neutronenbestrahlung
+Laser Etching	Lasergravur
+Liquefaction	Verflüssigung
+Chemical Reaction	Chemische Reaktion
+Turbine Fuel	Turbinenbrennstoff
+%s: %s mB, can explode!	%s: %s mB, kann explodieren!
+%s: %s mB, can burn	%s: %s mB, kann brennen
+Sea Water	Meerwasser
+Traces	Spuren
+Gas	Gasförmig
+Liquid	Flüssig
+Solid	Fest
+Unknown	Unbekannt
+Particles accelerate	Teilchen beschleunigen
+Arc crackles	Lichtbogen knistert
+Centrifuge spins	Zentrifuge dreht sich
+Particles collide	Teilchen kollidieren
+Cryocooler pumps	Kryokühler pumpt
+Crystal chimes	Kristall klingt
+Element discovered	Element entdeckt
+Electrolyzer hums	Elektrolyseur summt
+Plasma flows	Plasma strömt
+Gas hisses	Gas zischt
+Geiger counter clicks	Geigerzähler klickt
+Laser etches	Laser graviert
+Reactor alarm sounds	Reaktoralarm ertönt
+Reactor hums	Reaktor brummt
+Turbine whirs	Turbine surrt
+Carbonate Rocks	Carbonatgesteine
+Minerals	Minerale
+Radiation Protection	Strahlenschutz
+Becomes %s, half-life %s	Wird zu %s, Halbwertszeit %s
+%s h	%s h
+%s min	%s min
+%s / %s mB	%s / %s mB
+Empty, holds %s mB	Leer, fasst %s mB
+Anode	Anode
+Leaves on the right side, seen from the front	Tritt rechts aus, von vorne gesehen
+The beam needs at least %s MeV	Der Strahl braucht mindestens %s MeV
+Time to build up the beam in a ring that is just strong enough	Zeit zum Aufbau des Strahls in einem Ring, der gerade stark genug ist
+This amount burns so long	So lange brennt diese Menge
+Catalyst, is not used up	Katalysator, wird nicht verbraucht
+Cathode	Kathode
+Leaves on the left side, seen from the front	Tritt links aus, von vorne gesehen
+Chance: %s	Chance: %s
+Only used up when it catches a new atom	Wird nur verbraucht, wenn sie ein neues Atom fängt
+Time under water. The rack keeps warm rods safe	Zeit unter Wasser. Das Gestell verwahrt warme Stäbe sicher
+Time until the isotope has decayed	Zeit, bis das Isotop zerfallen ist
+Time at full neutron flux, less flux takes longer	Zeit bei vollem Neutronenfluss, mit weniger dauert es länger
+Turns with %s RPM	Dreht sich mit %s RPM
+Gives %s stress units	Liefert %s Belastungseinheiten
+Heat %s	Wärme %s
+Needs a burning Blaze Burner below	Braucht einen brennenden Lohenbrenner darunter
+Needs %s RPM until the plasma burns on its own	Braucht %s RPM, bis das Plasma von allein brennt
+Build a closed ring of at least 12 blocks on one level with one Ion Injector and one Collision Chamber. The target and empty ion traps go into the chamber, the projectile into the injector. Speed, a longer ring and magnets that are cooled with Liquid Helium make the beam stronger.	Baue einen geschlossenen Ring aus mindestens 12 Blöcken auf einer Ebene, mit einem Ioneninjektor und einer Kollisionskammer. Das Ziel und Leere Ionenfallen kommen in die Kammer, das Projektil in den Injektor. Geschwindigkeit, ein längerer Ring und mit Flüssig-Helium gekühlte Magnete machen den Strahl stärker.
+Put an Atmospheric Intake into the Overworld and keep the space in front of the fan free. More speed gives more air.	Stelle einen Luftansauger in die Oberwelt und halte den Platz vor dem Lüfter frei. Mehr Geschwindigkeit liefert mehr Luft.
+Very cold liquids slowly boil away in normal tanks and turn into gas. A Cryogenic Tank holds them without loss. Put an empty Fluid Tank next to a normal tank to catch the gas.	Sehr kalte Flüssigkeiten verdampfen in normalen Tanks langsam und werden zu Gas. Ein Kryotank lagert sie ohne Verlust. Stelle einen leeren Flüssigkeitstank neben einen normalen Tank, um das Gas aufzufangen.
+This element is not stable. In your inventory, in chests and in vaults it slowly turns into the next element. The tooltip shows how fast. It stops when there is no room for the new item. A Radioisotope Generator gets rotation out of it.	Dieses Element ist nicht stabil. In deinem Inventar, in Truhen und in Tresoren wird es langsam zum nächsten Element. Der Tooltip zeigt, wie schnell. Es hört auf, wenn kein Platz für das neue Item ist. Ein Radioisotopengenerator gewinnt daraus Rotation.
+Put an Atmospheric Intake into the End and keep the space in front of the fan free. More speed gives more air.	Stelle einen Luftansauger ins Ende und halte den Platz vor dem Lüfter frei. Mehr Geschwindigkeit liefert mehr Luft.
+Put fuel rods into a Fission Core and a boiler on top of it. Cores and Graphite Moderators that touch it raise the neutron flux, a Control Rod Drive with a redstone signal lowers it. Too much heat ends in a meltdown.	Stecke Brennstäbe in einen Reaktorkern und setze einen Kessel darauf. Kerne und Graphitmoderatoren, die ihn berühren, erhöhen den Neutronenfluss, ein Steuerstabantrieb mit Redstone-Signal senkt ihn. Zu viel Hitze endet in einer Kernschmelze.
+Place a Fusion Controller and click it with an empty hand, it shows where the other blocks go. Give it fuel and Liquid Helium and turn its shaft until the plasma burns on its own. The top of the middle column then gives rotation.	Platziere eine Fusionssteuerung und klicke sie mit leerer Hand an, sie zeigt, wo die anderen Blöcke hinkommen. Gib ihr Brennstoff und Flüssig-Helium und drehe ihre Welle, bis das Plasma von allein brennt. Das obere Ende der Mittelsäule liefert dann Rotation.
+Tritium slowly decays to it. Keep tritium in a canister, or put an empty Fluid Tank right next to a Fluid Tank with tritium to catch the helium-3.	Tritium zerfällt langsam dazu. Bewahre Tritium in einem Kanister auf oder stelle einen leeren Flüssigkeitstank direkt neben einen Flüssigkeitstank mit Tritium, um das Helium-3 aufzufangen.
+Comes from Natural Gas Vents in deserts, badlands and plains. Point an Atmospheric Intake at a vent, up to three blocks away. The vent may also be in the ground one block lower.	Kommt aus Erdgasschloten in Wüsten, Tafelbergen und Ebenen. Richte einen Luftansauger auf einen Schlot, bis zu drei Blöcke entfernt. Der Schlot darf auch einen Block tiefer im Boden liegen.
+Put an Atmospheric Intake into the Nether and keep the space in front of the fan free. More speed gives more air.	Stelle einen Luftansauger in den Nether und halte den Platz vor dem Lüfter frei. Mehr Geschwindigkeit liefert mehr Luft.
+Point an Atmospheric Intake at water in an ocean or on a beach. Water in other places stays normal water.	Richte einen Luftansauger auf Wasser in einem Ozean oder an einem Strand. An anderen Orten bleibt Wasser normales Wasser.
+Fuel rods come out of the reactor hot and stay dangerous. Put them into a Spent Fuel Rack under water for ten minutes. One more block of water above the rack stops the radiation. Cold rods can then be recycled.	Brennstäbe kommen heiß aus dem Reaktor und bleiben gefährlich. Lege sie für zehn Minuten in ein Abklinggestell unter Wasser. Noch ein Block Wasser über dem Gestell hält die Strahlung ab. Kalte Stäbe können dann wiederverwertet werden.
+Steam from a reactor vessel drives Steam Turbines. Put up to seven in a row, a longer row gets more out of the same steam. Used steam leaves the turbine, a Cooling Tower turns it back into water.	Dampf aus einem Reaktorbehälter treibt Dampfturbinen an. Setze bis zu sieben in eine Reihe, eine längere Reihe holt mehr aus demselben Dampf heraus. Abdampf verlässt die Turbine, ein Kühlturm macht daraus wieder Wasser.
+Comes from Brimstone Vents in the Nether. Point an Atmospheric Intake at a vent, up to three blocks away. The vent may also be in the ground one block lower.	Kommt aus Schwefelschloten im Nether. Richte einen Luftansauger auf einen Schlot, bis zu drei Blöcke entfernt. Der Schlot darf auch einen Block tiefer im Boden liegen.
+Build a closed box of Reactor Casing, 3 to 7 blocks on each side, with one Reactor Controller in a wall. Put Fission Cores, Graphite Moderators and Control Rod Drives inside. Walls can also be Lead Glass, Breeding Blankets and Reactor Ports. Click the controller with an empty hand, it shows what is missing. Pipe water into a port and the cores turn it into steam. The reactor stops on its own when it gets too hot.	Baue einen geschlossenen Kasten aus Reaktorgehäuse, 3 bis 7 Blöcke auf jeder Seite, mit einer Reaktorsteuerung in einer Wand. Setze Reaktorkerne, Graphitmoderatoren und Steuerstabantriebe hinein. Wände können auch aus Bleiglas, Brutmänteln und Reaktoranschlüssen bestehen. Klicke die Steuerung mit leerer Hand an, sie zeigt, was fehlt. Leite Wasser in einen Anschluss und die Kerne machen daraus Dampf. Der Reaktor stoppt von allein, wenn er zu heiß wird.
+Stays in the Distillation Base	Bleibt in der Destillationsbasis
+Time at %s RPM, more speed is faster	Zeit bei %s RPM, mehr Geschwindigkeit ist schneller
+%s MeV	%s MeV
+Projectile, goes into the Ion Injector	Projektil, kommt in den Ioneninjektor
+Heats a boiler above the core with %s levels at full neutron flux	Heizt einen Kessel über dem Kern mit %s Stufen bei vollem Neutronenfluss
+%s RPM	%s RPM
+%s s	%s s
+%s su	%s su
+Needs a Blaze Burner below that got a Blaze Cake	Braucht darunter einen Lohenbrenner, der einen Lohenkuchen bekommen hat
+Target, goes into the Collision Chamber	Ziel, kommt in die Kollisionskammer
+Leaves at tray %s, counted from the bottom	Tritt an Boden %s aus, von unten gezählt

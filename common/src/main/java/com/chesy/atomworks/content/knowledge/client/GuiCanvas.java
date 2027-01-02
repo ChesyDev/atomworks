@@ -17,6 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 
@@ -25,6 +26,9 @@ import java.util.List;
 /** Draws sprites of the handbook sheet and text in our fonts. Neighbouring calls of one kind are sent to the graphics card together. */
 public final class GuiCanvas {
     public static final int WHITE = 0xFFFFFFFF;
+    private static final String TINY_MARKS = " .,:-+%/()[]?!\u00B0'=";
+    /** Languages with other letters than the tiny font get the normal font in this size. */
+    private static final float SMALL = 0.75F;
     private static final ResourceLocation SHEET = Constants.id("textures/gui/handbook.png");
 
     public enum Face {
@@ -158,6 +162,14 @@ public final class GuiCanvas {
             flush();
         }
         writing = true;
+        if (shrunk(face, text)) {
+            graphics.pose().pushPose();
+            graphics.pose().translate(x, y, 0);
+            graphics.pose().scale(SMALL, SMALL, 1);
+            font.drawInBatch(text, 0, 0, color, shadow, graphics.pose().last().pose(), graphics.bufferSource(), Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
+            graphics.pose().popPose();
+            return;
+        }
         font.drawInBatch(face.apply(text), x, y + face.shift, color, shadow, graphics.pose().last().pose(), graphics.bufferSource(), Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
     }
 
@@ -174,8 +186,12 @@ public final class GuiCanvas {
         graphics.pose().popPose();
     }
 
+    private static boolean shrunk(Face face, String text) {
+        return face == Face.TINY && !text.chars().allMatch(c -> c < 128 && Character.isLetterOrDigit(c) || TINY_MARKS.indexOf(c) >= 0);
+    }
+
     public int width(Face face, String text) {
-        return font.width(face.apply(text));
+        return shrunk(face, text) ? Mth.ceil(font.width(text) * SMALL) : font.width(face.apply(text));
     }
 
     /** Width without the empty column behind the last letter. */

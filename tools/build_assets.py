@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import content
 from gen.generator import ROOT, Gen, write_atomic
+from gen.translations import translations
 
 CACHE = ROOT / 'tools/.cache'
 
@@ -55,6 +56,9 @@ def merge(names):
                 bucket += [v for v in values if v not in bucket]
     write_atomic(ROOT / 'common/src/generated/resources/assets/atomworks/lang/en_us.json',
                  (json.dumps(dict(sorted(lang.items())), indent=2, ensure_ascii=False) + '\n').encode())
+    for language, texts in translations(lang):
+        write_atomic(ROOT / ('common/src/generated/resources/assets/atomworks/lang/%s.json' % language),
+                     (json.dumps(texts, indent=2, ensure_ascii=False) + '\n').encode())
     for (loader, path), values in tags.items():
         write_atomic(ROOT / loader / 'src/generated/resources' / (path + '.json'),
                      (json.dumps({'replace': False, 'values': values}, indent=2) + '\n').encode())
