@@ -37,7 +37,8 @@ LIMITS = {
     'atomworks:liquefaction': (0, 1, 0, 1), 'atomworks:distillation': (0, 1, 1, 6), 'atomworks:electrolysis': (1, 1, 2, 2), 'atomworks:centrifuging': (1, 1, 6, 2),
     'atomworks:reacting': (3, 3, 2, 2), 'atomworks:arc_smelting': (4, 1, 2, 0), 'atomworks:crystal_growing': (3, 1, 1, 0), 'atomworks:laser_etching': (1, 0, 1, 0),
     'atomworks:turbine_fuel': (0, 1, 0, 1), 'atomworks:decay': (1, 0, 1, 0), 'atomworks:fission': (1, 0, 1, 0), 'atomworks:irradiation': (1, 0, 1, 0),
-    'atomworks:collision': (2, 1, 1, 0), 'atomworks:fusion': (0, 2, 0, 1),
+    'atomworks:collision': (2, 1, 1, 0), 'atomworks:fusion': (0, 2, 0, 1), 'atomworks:fuel_cooling': (1, 0, 1, 0), 'atomworks:breeding': (1, 0, 0, 2),
+    'atomworks:condensing': (0, 1, 0, 1),
     'create:crushing': (1, 0, 7, 0), 'create:milling': (1, 0, 4, 0), 'create:cutting': (1, 0, 4, 0), 'create:pressing': (1, 0, 2, 0), 'create:splashing': (1, 0, 12, 0),
     'create:haunting': (1, 0, 12, 0), 'create:deploying': (2, 0, 4, 0), 'create:item_application': (2, 0, 4, 0), 'create:sandpaper_polishing': (1, 0, 1, 0),
     'create:filling': (1, 1, 1, 0), 'create:emptying': (1, 0, 1, 1), 'create:mixing': (9, 2, 4, 2), 'create:compacting': (9, 2, 4, 2),
@@ -50,9 +51,10 @@ MACHINES = {
     'reacting': ['chemical_reactor'], 'arc_smelting': ['arc_furnace'], 'crystal_growing': ['crystal_puller'], 'laser_etching': ['laser_etcher'],
     'turbine_fuel': ['gas_turbine'], 'decay': ['radioisotope_generator'], 'fission': ['fission_core'], 'irradiation': ['fission_core', 'uranium_fuel_rod'],
     'collision': ['ion_injector', 'beam_pipe', 'superconducting_magnet', 'collision_chamber', '~atomworks:liquid_helium'],
-    'fusion': ['fusion_controller', 'fusion_vessel', 'fusion_coil', 'fusion_glass'],
+    'fusion': ['fusion_controller', 'fusion_vessel', 'fusion_coil', 'fusion_glass'], 'fuel_cooling': ['spent_fuel_rack'],
+    'breeding': ['breeding_blanket', 'fission_core', 'uranium_fuel_rod'], 'condensing': ['cooling_tower'],
 }
-TRANSMUTATION = ('fission', 'irradiation', 'decay', 'collision', 'fusion')
+TRANSMUTATION = ('fission', 'irradiation', 'decay', 'collision', 'fusion', 'breeding')
 INTAKE = {'~atomworks:' + gas: 1000 for gas in ('air', 'nether_air', 'end_air', 'seawater')}
 VENTS = {'atomworks:natural_gas_vent': '~atomworks:natural_gas', 'atomworks:brimstone_vent': '~atomworks:sulfur_dioxide'}
 UNOBTAINABLE = re.compile(
@@ -102,8 +104,8 @@ class Data:
                 base = ROOT / folder / 'src' / part / 'resources'
                 for path in base.glob('data/**/*.json'):
                     self.add(path.relative_to(base).as_posix(), path.read_bytes(), True)
-        self.known['item'] |= {rl(i) for i in [*ids.all_items(), *ids.all_blocks()]}
-        self.known['block'] |= {rl(i) for i in ids.all_blocks()}
+        self.known['item'] |= {rl(i) for i in [*ids.all_items(), *ids.all_blocks(), *ids.SHIP_MACHINES]}
+        self.known['block'] |= {rl(i) for i in [*ids.all_blocks(), *ids.SHIP_MACHINES]}
         self.known['fluid'] |= {rl(i) for i in ids.all_fluids()}
 
     def read_jar(self, path):
@@ -232,7 +234,7 @@ class Data:
     def recipes(self):
         conditions = ('neoforge:conditions', 'fabric:load_conditions', 'porting_lib:conditions')
         for id, r in self.files['recipe'].items():
-            if not any(c in r for c in conditions):
+            if id in self.own['recipe'] or not any(c in r for c in conditions):
                 recipe = self.parse(id, r, id in self.own['recipe'])
                 if recipe:
                     yield recipe
@@ -284,11 +286,6 @@ def check_limits(data):
                 data.problem('recipe %s has no energy' % id)
             if any(not 0 < e.get('count', 1) <= 64 or not 0 < e.get('chance', 1) <= 1 for e in [*entries, *results]) and step is r:
                 data.problem('recipe %s has a bad count or chance' % id)
-    if data.loader == 'neoforge':
-        folders = [{p.relative_to(ROOT / loader).as_posix() for p in (ROOT / loader / 'src/generated/resources/data/atomworks/recipe').rglob('*.json')}
-                   for loader in ('fabric', 'neoforge')]
-        for path in sorted(folders[0] ^ folders[1]):
-            data.problem('%s exists for one loader only' % path)
 
 
 def check_conflicts(data, recipes):
@@ -350,6 +347,10 @@ def reach(recipes, start, blocks):
     intake = frozenset(['atomworks:atmospheric_intake'])
     sources = [Recipe('atmospheric intake', 'world', (), (intake,), INTAKE, False)]
     sources += [Recipe(vent, 'world', (), (intake,), {gas: 1000}, False) for vent, gas in VENTS.items() if vent in blocks]
+    reactor = tuple(frozenset(['atomworks:' + id]) for id in ('fission_core', 'uranium_fuel_rod', 'reactor_controller', 'reactor_port'))
+    sources += [Recipe('reactor vessel', 'world', ((frozenset(['~minecraft:water']), 1),), reactor, {'~atomworks:steam': 5}, False),
+                Recipe('steam turbine', 'world', ((frozenset(['~atomworks:steam']), 1),), (frozenset(['atomworks:steam_turbine']),), {'~atomworks:exhaust_steam': 1}, False),
+                Recipe('decay of tritium', 'world', ((frozenset(['~atomworks:tritium']), 1),), (), {'~atomworks:helium_3': 1}, False)]
     found = dict.fromkeys(sorted(start))
     pending = [*sources, *recipes]
     while True:
@@ -374,7 +375,7 @@ def check_uses(data, recipes):
         samples[e['id']] = {'~' + rl(f['id']) for f in FLUIDS if f['element'] == e['id']} | data.members('item', 'atomworks:elements/' + e['id'])
     materials = {rl(id) for id in ids.COMPONENTS if id not in ('fertilizer', 'iodine_tablets')} | {'~' + rl(f['id']) for f in FLUIDS}
     materials |= {rl(a['id'] + '_ingot') for a in ALLOYS} | {rl(id) for id in ids.mineral_items()}
-    used, unused = set(), dict(samples)
+    used, unused = {'~atomworks:steam'}, dict(samples)
     for r in recipes:
         if r.own:
             inputs = [options for options, _ in r.needs] + list(r.tools)
@@ -505,7 +506,7 @@ def check(loader, target=None):
     blocks, drops = world_drops(data)
     start = {i for i in data.known['item'] if not i.startswith('atomworks:') and not UNOBTAINABLE.fullmatch(i)} | {'~minecraft:water', '~minecraft:lava'} | drops
     found = reach(recipes, start, blocks)
-    wanted = [rl(i) for i in [*ids.all_items(), *ids.all_blocks()]] + ['~' + rl(i) for i in ids.all_fluids()]
+    wanted = [rl(i) for i in [*ids.all_items(), *ids.all_blocks(), *ids.SHIP_MACHINES]] + ['~' + rl(i) for i in ids.all_fluids()]
     missing = [key.lstrip('~') for key in wanted if key not in found and key not in blocks]
     if missing:
         data.problem('%d things can not be made: %s' % (len(missing), ', '.join(missing)))
@@ -521,7 +522,7 @@ def check(loader, target=None):
 
 def main():
     problems = {}
-    for loader in ('neoforge', 'fabric'):
+    for loader in ('neoforge',):
         for problem in check(loader, sys.argv[1] if len(sys.argv) > 1 and loader == 'neoforge' else None):
             problems.setdefault(problem, []).append(loader)
     for problem, loaders in problems.items():

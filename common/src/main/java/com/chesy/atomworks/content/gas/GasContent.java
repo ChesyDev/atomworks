@@ -40,6 +40,11 @@ public final class GasContent {
     public static final RegistryHandler<BlockEntityType<DistillationTrayBlockEntity>> DISTILLATION_TRAY_ENTITY =
         ModBlocks.storageBlockEntity("distillation_tray", DistillationTrayBlockEntity::new, DISTILLATION_TRAY);
 
+    public static final RegistryHandler<CryogenicTankBlock> CRYOGENIC_TANK = ModBlocks.register("cryogenic_tank",
+        () -> new CryogenicTankBlock(ModBlocks.machine()), Tab.MACHINES);
+    public static final RegistryHandler<BlockEntityType<CryogenicTankBlockEntity>> CRYOGENIC_TANK_ENTITY =
+        ModBlocks.storageBlockEntity("cryogenic_tank", CryogenicTankBlockEntity::new, CRYOGENIC_TANK);
+
     public static final RegistryHandler<GasVentBlock> NATURAL_GAS_VENT = ModBlocks.register("natural_gas_vent",
         () -> new GasVentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(2.5f, 6).noOcclusion(), "natural_gas", false), Tab.MATERIALS);
     public static final RegistryHandler<GasVentBlock> BRIMSTONE_VENT = ModBlocks.register("brimstone_vent",

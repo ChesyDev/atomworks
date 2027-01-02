@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sable"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "STS",
+    "PCP",
+    "WTW"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "P": {
+      "item": "create:mechanical_pump"
+    },
+    "C": {
+      "item": "atomworks:stainless_steel_casing"
+    },
+    "W": {
+      "tag": "c:plates/tungsten"
+    }
+  },
+  "result": {
+    "id": "atomworks:rocket_engine",
+    "count": 1
+  }
+}

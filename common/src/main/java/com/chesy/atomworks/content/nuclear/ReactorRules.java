@@ -19,6 +19,9 @@ final class ReactorRules {
     static final float MAX_FLUX = 2;
     /** Water used up for one level of heat. */
     static final int WATER_PER_HEAT = 20;
+    static final int STEAM_PER_WATER = 5;
+    /** Part of the heat that the fresh waste goes on to give after the reaction has stopped. */
+    static final float DECAY_HEAT = 0.2f;
 
     private static final float PER_CORE = 0.2f;
     private static final float PER_MODERATOR = 0.08f;
@@ -28,6 +31,15 @@ final class ReactorRules {
     private static final float SALT_COOLING = 0.01f;
     private static final float COOLANT_START = 500;
     private static final float DEGREES_PER_HEAT = 4.5f;
+    private static final float VESSEL_AIR_COOLING = 0.001f;
+    private static final float VESSEL_COOLING = 0.009f;
+    static final float VESSEL_START = 300;
+    private static final float WASTE_RATE = 0.006f;
+    private static final float IODINE_RATE = 0.01f;
+    private static final float XENON_RATE = 0.005f;
+    private static final float XENON_BURN = 0.05f;
+    private static final float XENON_FREE = 0.2f;
+    private static final float XENON_EFFECT = 3;
     /** A cold core reacts faster, so it starts within seconds while a meltdown still leaves time to act. */
     private static final float COLD_BOOST = 2.5f;
     private static final float WARM = 300;
@@ -75,13 +87,40 @@ final class ReactorRules {
         return Math.abs(target - next) < 0.003f ? target : next;
     }
 
+    /** Follows the heat of the reaction slowly, so a core that ran only for a moment is cold right away. */
+    static float nextWaste(float waste, float heat) {
+        float next = Mth.lerp(WASTE_RATE, waste, heat);
+        return next < 0.01f && heat == 0 ? 0 : next;
+    }
+
+    static float nextIodine(float iodine, float flux) {
+        float next = iodine + (flux - iodine) * IODINE_RATE;
+        return next < 0.001f && flux == 0 ? 0 : next;
+    }
+
+    /** The reaction burns xenon away. After a stop only time helps while iodine still turns into more of it. */
+    static float nextXenon(float xenon, float iodine, float flux) {
+        float next = Math.max(0, xenon + iodine * IODINE_RATE - xenon * (XENON_RATE + XENON_BURN * flux));
+        return next < 0.001f && iodine == 0 ? 0 : next;
+    }
+
+    /** Part of the flux that xenon swallows, from 0 to 1. A steady reaction never has enough of it to matter. */
+    static float poison(float xenon) {
+        return Mth.clamp((xenon - XENON_FREE) * XENON_EFFECT, 0, 1);
+    }
+
+    /** Heat that boiling water takes from a core inside a vessel. Only free sides touch the water. */
+    static float vesselLoss(float temperature, int freeSides) {
+        return VESSEL_COOLING * freeSides * Math.max(0, temperature - VESSEL_START);
+    }
+
     static float coolantLoss(float temperature, boolean water) {
         return (water ? WATER_COOLING : SALT_COOLING) * Math.max(0, temperature - COOLANT_START);
     }
 
     /** The boiler share is the part of the offered heat that the boiler really takes. */
-    static float nextTemperature(float temperature, float heat, float boilerShare, float coolantLoss) {
-        float loss = AIR_COOLING * (temperature - AMBIENT) + BOILER_COOLING * boilerShare * Math.max(0, temperature - 100) + coolantLoss;
+    static float nextTemperature(float temperature, float heat, float boilerShare, float coolantLoss, boolean vessel) {
+        float loss = (vessel ? VESSEL_AIR_COOLING : AIR_COOLING) * (temperature - AMBIENT) + BOILER_COOLING * boilerShare * Math.max(0, temperature - 100) + coolantLoss;
         float next = temperature + (heat - loss) * DEGREES_PER_HEAT * (temperature < WARM ? COLD_BOOST : 1);
         return Math.abs(next - AMBIENT) < 0.5f && heat == 0 ? AMBIENT : Math.max(AMBIENT, next);
     }

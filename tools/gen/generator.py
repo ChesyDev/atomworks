@@ -36,6 +36,7 @@ class Gen:
         self.files = {}
         self.langs = {}
         self.tags = {}
+        self.needs = None
 
     def _put(self, loader, path, payload):
         key = loader + '/src/generated/resources/' + path
@@ -50,6 +51,8 @@ class Gen:
         self.json('assets/%s/%s.json' % (NS, path), obj)
 
     def data(self, path, obj, ns=NS, loader='common'):
+        if self.needs:
+            obj, loader = {'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': self.needs}], **obj}, 'neoforge'
         self.json('data/%s/%s.json' % (ns, path), obj, loader)
 
     def binary(self, path, payload, loader='common'):

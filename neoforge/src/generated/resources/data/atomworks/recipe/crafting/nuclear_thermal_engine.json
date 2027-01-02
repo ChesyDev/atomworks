@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sable"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LCL",
+    "PSP",
+    "WTW"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:plates/lead"
+    },
+    "C": {
+      "item": "atomworks:lead_lined_casing"
+    },
+    "P": {
+      "item": "create:mechanical_pump"
+    },
+    "S": {
+      "tag": "c:plates/superalloy"
+    },
+    "W": {
+      "tag": "c:plates/tungsten"
+    },
+    "T": {
+      "tag": "c:plates/titanium"
+    }
+  },
+  "result": {
+    "id": "atomworks:nuclear_thermal_engine",
+    "count": 1
+  }
+}

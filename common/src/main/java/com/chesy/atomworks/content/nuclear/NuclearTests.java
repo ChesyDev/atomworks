@@ -105,7 +105,7 @@ final class NuclearTests {
         core.inventory().setItem(FissionCoreBlockEntity.SAMPLE, ModItems.stack("thorium_ingot"));
         core.setProgress(0.9999f, 0.9999f);
         helper.succeedWhen(() -> {
-            helper.assertTrue(core.inventory().getItem(FissionCoreBlockEntity.SPENT).is(ModItems.get("spent_fuel_rod")), "No spent fuel");
+            helper.assertTrue(core.inventory().getItem(FissionCoreBlockEntity.SPENT).is(ModItems.get("hot_spent_fuel_rod")), "No spent fuel");
             helper.assertTrue(core.inventory().getItem(FissionCoreBlockEntity.PRODUCT).is(ModItems.get("protactinium_ingot")), "No irradiated item");
             helper.assertTrue(core.inventory().getItem(FissionCoreBlockEntity.FUEL).getCount() == 1, "The next rod is missing");
         });

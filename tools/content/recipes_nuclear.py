@@ -61,7 +61,13 @@ def fuel(g):
     g.shapeless('mox_fuel_rod', ['empty_fuel_rod', '#c:dusts/plutonium', *['depleted_uranium'] * 3], 'mox_fuel_rod')
     g.shapeless('thorium_fuel_rod', ['empty_fuel_rod', 'enriched_uranium', *['#c:dusts/thorium'] * 3], 'thorium_fuel_rod')
     for id, (duration, heat) in RODS.items():
-        g.machine_recipe(id + '_fuel_rod', 'fission', items=[id + '_fuel_rod'], out=['spent_fuel_rod'], duration=duration, energy=heat)
+        g.machine_recipe(id + '_fuel_rod', 'fission', items=[id + '_fuel_rod'], out=['hot_spent_fuel_rod'], duration=duration, energy=heat)
+
+
+def cooling_and_breeding(g):
+    g.machine_recipe('spent_fuel_rod', 'fuel_cooling', items=['hot_spent_fuel_rod'], out=['spent_fuel_rod'], duration=12000)
+    g.machine_recipe('tritium', 'breeding', items=['#c:dusts/lithium'], fluids_out=[('tritium', 250), ('helium', 250)], duration=1200)
+    g.machine_recipe('water', 'condensing', fluids=[('exhaust_steam', 1000)], fluids_out=[('minecraft:water', 190)], duration=100)
 
 
 def reprocessing(g):
@@ -119,6 +125,7 @@ def fusion(g):
 def build(g):
     enrichment(g)
     fuel(g)
+    cooling_and_breeding(g)
     reprocessing(g)
     isotopes(g)
     accelerator(g)

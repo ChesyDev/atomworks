@@ -3,6 +3,7 @@ package com.chesy.atomworks.content.power;
 import com.chesy.atomworks.client.MachineSounds;
 import com.chesy.atomworks.registry.ModSounds;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
@@ -36,6 +37,33 @@ final class PowerEffects {
         }
         if (random.nextInt(4) == 0) {
             HeatParticle.haze(level, center.add(along.scale(1.05)).add(ring.scale(0.18)), along.scale(0.07).add(0, 0.012, 0), 0xFFE6C8, 0xD8DCE4, 0.13f, 0.26f, 18 + random.nextInt(10));
+        }
+    }
+
+    static void tick(SteamTurbineBlockEntity stage) {
+        SteamTurbineBlockEntity turbine = stage.first();
+        if (turbine.output() <= 0) {
+            return;
+        }
+        if (turbine == stage) {
+            MachineSounds.loop(turbine, ModSounds.TURBINE_LOOP, 0.5f, 0.5f);
+        }
+        if (turbine.isVenting() && stage.getLevel().random.nextInt(3) == 0) {
+            RandomSource random = stage.getLevel().random;
+            Vec3 top = Vec3.atCenterOf(stage.getBlockPos()).add(random.nextDouble() * 0.5 - 0.25, 0.55, random.nextDouble() * 0.5 - 0.25);
+            stage.getLevel().addParticle(ParticleTypes.CLOUD, top.x, top.y, top.z, 0, 0.12, 0);
+        }
+    }
+
+    /** The white plume above a cooling tower. */
+    static void tick(CoolingTowerBlockEntity tower) {
+        if (!tower.isRunning() || !tower.getLevel().isEmptyBlock(tower.getBlockPos().above())) {
+            return;
+        }
+        RandomSource random = tower.getLevel().random;
+        if (random.nextInt(3) == 0) {
+            Vec3 top = Vec3.atCenterOf(tower.getBlockPos()).add(random.nextDouble() * 0.5 - 0.25, 0.6, random.nextDouble() * 0.5 - 0.25);
+            HeatParticle.haze(tower.getLevel(), top, new Vec3(0, 0.05 + random.nextFloat() * 0.03, 0), 0xF2F6F8, 0xFFFFFF, 0.25f, 0.9f, 50 + random.nextInt(30));
         }
     }
 

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VFV",
+    "P P",
+    "SCS"
+  ],
+  "key": {
+    "V": {
+      "item": "atomworks:vent_grate"
+    },
+    "F": {
+      "item": "create:propeller"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "C": {
+      "item": "atomworks:stainless_steel_casing"
+    }
+  },
+  "result": {
+    "id": "atomworks:cooling_tower",
+    "count": 1
+  }
+}

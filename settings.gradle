@@ -24,5 +24,6 @@ plugins {
 rootProject.name = 'create-atomworks'
 includeBuild('build-logic')
 include('common')
-include('fabric')
+// Since 1.2.0 the mod is for NeoForge only
+// include('fabric')
 include('neoforge')

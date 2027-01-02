@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:reactor_casing",
+    "atomworks:reactor_controller",
+    "atomworks:reactor_port",
+    "atomworks:breeding_blanket",
+    "atomworks:fission_core",
+    "atomworks:lead_lined_casing",
+    "atomworks:graphite_moderator",
+    "atomworks:control_rod_drive",
+    {
+      "id": "atomworks:rocket_engine",
+      "required": false
+    },
+    {
+      "id": "atomworks:nuclear_thermal_engine",
+      "required": false
+    }
+  ]
+}

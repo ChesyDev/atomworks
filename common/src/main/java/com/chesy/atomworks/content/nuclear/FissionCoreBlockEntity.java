@@ -96,6 +96,9 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
     private float temperature = ReactorRules.AMBIENT;
     private float burned;
     private float irradiated;
+    private float waste;
+    private float iodine;
+    private float xenon;
     private float boilerHeat = BoilerHeater.NO_HEAT;
     private Boiler boiler = Boiler.NONE;
     private boolean boiling;
@@ -104,6 +107,10 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
     private int syncCooldown;
     private boolean syncQueued;
     private int synced;
+    @Nullable
+    private ReactorControllerBlockEntity vessel;
+    private long vesselTime;
+    private boolean enclosed;
 
     public FissionCoreBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -155,7 +162,12 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
         MachineRecipe fuel = recipe(MachineRecipeType.FISSION, FUEL);
         MachineRecipe sample = recipe(MachineRecipeType.IRRADIATION, SAMPLE);
         boolean burning = fuel != null && hasRoom(SPENT, fuel);
-        flux = ReactorRules.nextFlux(flux, Surroundings.of(level, worldPosition).flux(burning ? ReactorRules.fuelFlux(fuel) : 0));
+        ReactorControllerBlockEntity vessel = vessel();
+        enclosed = vessel != null;
+        iodine = ReactorRules.nextIodine(iodine, flux);
+        xenon = ReactorRules.nextXenon(xenon, iodine, flux);
+        float free = (1 - ReactorRules.poison(xenon)) * (enclosed ? 1 - vessel.rods() : 1);
+        flux = ReactorRules.nextFlux(flux, Surroundings.of(level, worldPosition).flux(burning ? ReactorRules.fuelFlux(fuel) : 0) * free);
         if (burning) {
             burned += flux * STEP / fuel.duration();
             if (burned >= 1) {
@@ -173,8 +185,11 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
             }
         }
         float heat = burning ? flux * fuel.energy() : 0;
+        waste = inventory.getItem(FUEL).isEmpty() && inventory.getItem(SPENT).isEmpty() ? 0 : ReactorRules.nextWaste(waste, heat);
+        heat = Math.max(heat, decayHeat());
         FluidTankBlockEntity tank = level.getBlockEntity(worldPosition.above()) instanceof FluidTankBlockEntity found ? found : null;
-        temperature = ReactorRules.nextTemperature(temperature, heat, boilerShare(tank), cool());
+        temperature = ReactorRules.nextTemperature(temperature, heat, boilerShare(tank), enclosed ? vessel.cool(temperature, freeSides()) : cool(), enclosed);
+        boiling &= !enclosed;
         heatBoiler(tank, heat);
         if (flux > 0.01f) {
             Radiation.emit(server, worldPosition, flux * DOSE_AT_FULL_FLUX);
@@ -188,11 +203,42 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
             Meltdown.start(server, this);
             return;
         }
-        int state = Objects.hash(Math.round(flux * 200), Math.round(temperature), Math.round(burned * 500), Math.round(irradiated * 500), boilerHeat, boiler, boiling, countdown);
+        int state = Objects.hash(Math.round(flux * 200), Math.round(temperature), Math.round(burned * 500), Math.round(irradiated * 500), boilerHeat, boiler, boiling, countdown, enclosed,
+            Math.round(ReactorRules.poison(xenon) * 100), Math.round(decayHeat() * 10));
         if (state != synced) {
             synced = state;
             contentsChanged();
         }
+    }
+
+    /** The controller calls it every second while the vessel around this core is complete. */
+    void enclose(ReactorControllerBlockEntity controller) {
+        vessel = controller;
+        vesselTime = level.getGameTime();
+    }
+
+    @Nullable
+    private ReactorControllerBlockEntity vessel() {
+        return vessel == null || vessel.isRemoved() || level.getGameTime() - vesselTime > 2 * STEP ? null : vessel;
+    }
+
+    private int freeSides() {
+        int free = 0;
+        for (Direction direction : Direction.values()) {
+            BlockPos side = worldPosition.relative(direction);
+            if (level.getBlockState(side).getCollisionShape(level, side).isEmpty()) {
+                free++;
+            }
+        }
+        return free;
+    }
+
+    float decayHeat() {
+        return waste * ReactorRules.DECAY_HEAT;
+    }
+
+    float xenon() {
+        return xenon;
     }
 
     @Nullable
@@ -295,6 +341,9 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
         flux = 0;
         burned = 0;
         irradiated = 0;
+        waste = 0;
+        iodine = 0;
+        xenon = 0;
         countdown = 0;
         temperature = ReactorRules.HOT * 0.8f;
         contentsChanged();
@@ -380,8 +429,22 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
     }
 
     /** For tests. */
+    /** Takes heat out of the core for an engine and returns how hot it was. */
+    public float cool(float degrees) {
+        float before = temperature;
+        temperature = Math.max(ReactorRules.AMBIENT, temperature - degrees);
+        return before;
+    }
+
     void setTemperature(float temperature) {
         this.temperature = temperature;
+    }
+
+    /** For tests. */
+    void setHistory(float waste, float iodine, float xenon) {
+        this.waste = waste;
+        this.iodine = iodine;
+        this.xenon = xenon;
     }
 
     /** For tests. */
@@ -415,12 +478,16 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
         tag.putFloat("Temperature", temperature);
         tag.putFloat("Burned", burned);
         tag.putFloat("Irradiated", irradiated);
+        tag.putFloat("Waste", waste);
+        tag.putFloat("Iodine", iodine);
+        tag.putFloat("Xenon", xenon);
         tag.putFloat("BoilerHeat", boilerHeat);
         tag.putInt("Countdown", countdown);
         tag.putInt("Comparator", comparator);
         if (clientPacket) {
             tag.putInt("Boiler", boiler.ordinal());
             tag.putBoolean("Boiling", boiling);
+            tag.putBoolean("Enclosed", enclosed);
         }
     }
 
@@ -433,12 +500,16 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
         temperature = Math.max(ReactorRules.AMBIENT, tag.getFloat("Temperature"));
         burned = tag.getFloat("Burned");
         irradiated = tag.getFloat("Irradiated");
+        waste = tag.getFloat("Waste");
+        iodine = tag.getFloat("Iodine");
+        xenon = tag.getFloat("Xenon");
         boilerHeat = tag.contains("BoilerHeat") ? tag.getFloat("BoilerHeat") : BoilerHeater.NO_HEAT;
         countdown = tag.getInt("Countdown");
         comparator = tag.getInt("Comparator");
         if (clientPacket) {
             boiler = Boiler.values()[Mth.clamp(tag.getInt("Boiler"), 0, Boiler.values().length - 1)];
             boiling = tag.getBoolean("Boiling");
+            enclosed = tag.getBoolean("Enclosed");
         }
     }
 
@@ -447,7 +518,16 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
         GoggleText.header(tooltip, getBlockState().getBlock().getName());
         GoggleText.line(tooltip, "core_flux", ChatFormatting.GRAY, percent(flux).withStyle(ChatFormatting.AQUA));
         GoggleText.line(tooltip, "core_temperature", ChatFormatting.GRAY, Component.literal(Math.round(temperature) + " °C").withStyle(temperatureColor()));
-        if (flux > 0) {
+        float poison = ReactorRules.poison(xenon);
+        if (poison >= 0.01f) {
+            GoggleText.line(tooltip, "core_xenon", ChatFormatting.LIGHT_PURPLE, percent(poison));
+        }
+        if (flux < 0.05f && decayHeat() >= 0.05f) {
+            GoggleText.line(tooltip, "core_decay_heat", ChatFormatting.GOLD, String.format("%.1f", decayHeat()));
+        }
+        if (enclosed) {
+            GoggleText.line(tooltip, "core_vessel", ChatFormatting.GRAY);
+        } else if (flux > 0) {
             boolean good = boiler == Boiler.WORKING;
             GoggleText.line(tooltip, "core_boiler_" + boiler.name().toLowerCase(Locale.ROOT), good ? ChatFormatting.GRAY : ChatFormatting.GOLD,
                 Component.literal(String.valueOf(Math.max(0, Math.round(boilerHeat)))).withStyle(ChatFormatting.GREEN));

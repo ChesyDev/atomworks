@@ -70,6 +70,34 @@
       "required": false
     },
     {
+      "id": "atomworks:reactor_controller",
+      "required": false
+    },
+    {
+      "id": "atomworks:reactor_port",
+      "required": false
+    },
+    {
+      "id": "atomworks:spent_fuel_rack",
+      "required": false
+    },
+    {
+      "id": "atomworks:breeding_blanket",
+      "required": false
+    },
+    {
+      "id": "atomworks:steam_turbine",
+      "required": false
+    },
+    {
+      "id": "atomworks:cooling_tower",
+      "required": false
+    },
+    {
+      "id": "atomworks:cryogenic_tank",
+      "required": false
+    },
+    {
       "id": "atomworks:ion_injector",
       "required": false
     },
@@ -107,6 +135,18 @@
     },
     {
       "id": "atomworks:bunsen_burner",
+      "required": false
+    },
+    {
+      "id": "atomworks:rocket_engine",
+      "required": false
+    },
+    {
+      "id": "atomworks:nuclear_thermal_engine",
+      "required": false
+    },
+    {
+      "id": "atomworks:lifting_gas_valve",
       "required": false
     },
     {

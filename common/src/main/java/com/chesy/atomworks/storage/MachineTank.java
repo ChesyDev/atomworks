@@ -150,4 +150,9 @@ public class MachineTank {
         fluid = id == null ? Fluids.EMPTY : BuiltInRegistries.FLUID.get(id);
         amount = fluid == Fluids.EMPTY ? 0 : Math.min(tag.getInt("Amount"), capacity);
     }
+
+    /** Redstone signal of something that is filled from 0 to 1. */
+    public static int comparator(float fill) {
+        return fill <= 0 ? 0 : 1 + (int) (14 * Math.min(1, fill));
+    }
 }

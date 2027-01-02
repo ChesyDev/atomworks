@@ -41,6 +41,9 @@ public final class MachineCategories {
             case TURBINE_FUEL -> new String[]{"gas_turbine"};
             case DECAY -> new String[]{"radioisotope_generator"};
             case FISSION, IRRADIATION -> new String[]{"fission_core"};
+            case FUEL_COOLING -> new String[]{"spent_fuel_rack"};
+            case BREEDING -> new String[]{"breeding_blanket", "fission_core"};
+            case CONDENSING -> new String[]{"cooling_tower"};
             case COLLISION -> new String[]{"collision_chamber", "ion_injector", "beam_pipe", "superconducting_magnet"};
             case FUSION -> new String[]{"fusion_controller", "fusion_vessel", "fusion_coil", "fusion_glass"};
         };

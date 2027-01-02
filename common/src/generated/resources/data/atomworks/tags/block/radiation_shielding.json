@@ -3,6 +3,10 @@
   "values": [
     "atomworks:lead_lined_casing",
     "atomworks:lead_glass",
-    "atomworks:lead_block"
+    "atomworks:lead_block",
+    "atomworks:reactor_casing",
+    "atomworks:reactor_controller",
+    "atomworks:reactor_port",
+    "atomworks:breeding_blanket"
   ]
 }

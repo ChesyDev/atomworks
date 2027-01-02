@@ -1,5 +1,6 @@
 package com.chesy.atomworks.content.nuclear;
 
+import com.chesy.atomworks.content.equipment.FluidRelease;
 import com.chesy.atomworks.event.CommonEvents;
 import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.mixin.nuclear.ChunkMapAccessor;
@@ -19,6 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +28,7 @@ import java.util.List;
 /** Lets things decay in players, containers and tanks. Every chunk gets its turn once in ten seconds. */
 final class DecayTicker {
     static final int INTERVAL = 200;
+    private static final int MAX_PUFF = 250;
 
     private record ContainerSlots(Container container) implements Decay.Slots {
         @Override
@@ -108,7 +111,7 @@ final class DecayTicker {
     }
 
     private static void tick(MinecraftServer server) {
-        if (!Decay.enabled()) {
+        if (!Decay.enabled() && !BoilOff.enabled()) {
             return;
         }
         for (ServerLevel level : server.getAllLevels()) {
@@ -150,7 +153,7 @@ final class DecayTicker {
             }
             return;
         }
-        Decay.Slots slots = slots(entity);
+        Decay.Slots slots = Decay.enabled() ? slots(entity) : null;
         if (slots != null && Decay.decay(slots, ticks, level.random)) {
             entity.setChanged();
         }
@@ -167,7 +170,11 @@ final class DecayTicker {
     /** A tank can not hold two gases, so the product goes into a tank or chest that touches it. Without one it escapes. */
     private static void tank(ServerLevel level, FluidTankBlockEntity tank, double ticks) {
         FluidAmount contents = Services.STORAGE.tankContents(level, tank.getBlockPos());
-        int halfLife = contents.isEmpty() ? 0 : Decay.halfLife(contents.fluid());
+        if (BoilOff.enabled() && !contents.isEmpty() && BoilOff.minutes(contents.fluid()) > 0) {
+            boil(level, tank, contents, ticks);
+            return;
+        }
+        int halfLife = contents.isEmpty() || !Decay.enabled() ? 0 : Decay.halfLife(contents.fluid());
         int decayed = halfLife == 0 ? 0 : Decay.sample(contents.amount(), halfLife, ticks, level.random);
         if (decayed == 0) {
             return;
@@ -181,12 +188,28 @@ final class DecayTicker {
         }
     }
 
-    private static void catchGas(ServerLevel level, FluidTankBlockEntity tank, Fluid gas, int amount) {
+    /** Gas needs more room than the liquid. What finds no tank next to it blows off at the top. */
+    private static void boil(ServerLevel level, FluidTankBlockEntity tank, FluidAmount contents, double ticks) {
+        int boiled = Decay.sample(contents.amount(), BoilOff.halfLife(contents.fluid(), tank.getWidth(), tank.getHeight()), ticks, level.random);
+        if (boiled == 0) {
+            return;
+        }
+        Fluid gas = BoilOff.gas(contents.fluid());
+        int rest = catchGas(level, tank, gas, BoilOff.GAS_PER_LIQUID * Services.STORAGE.drainTank(level, tank.getBlockPos(), contents.fluid(), boiled));
+        if (rest > 0) {
+            Vec3 top = Vec3.atLowerCornerOf(tank.getBlockPos()).add(tank.getWidth() / 2.0, tank.getHeight() + 0.1, tank.getWidth() / 2.0);
+            FluidRelease.puff(level, top, new Vec3(0, 1, 0), gas, Math.min(rest, MAX_PUFF));
+        }
+    }
+
+    /** Returns what found no room. */
+    private static int catchGas(ServerLevel level, FluidTankBlockEntity tank, Fluid gas, int amount) {
         for (BlockPos pos : around(tank)) {
             if (amount > 0 && level.isLoaded(pos) && level.getBlockEntity(pos) instanceof FluidTankBlockEntity) {
                 amount -= Services.STORAGE.fillTank(level, pos, gas, amount);
             }
         }
+        return amount;
     }
 
     private static void catchLead(ServerLevel level, FluidTankBlockEntity tank, ItemStack lead) {

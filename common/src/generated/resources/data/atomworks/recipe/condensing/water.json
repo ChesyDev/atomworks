@@ -1,0 +1,16 @@
+{
+  "type": "atomworks:condensing",
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:exhaust_steam",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "minecraft:water",
+      "amount": 190
+    }
+  ],
+  "duration": 100
+}

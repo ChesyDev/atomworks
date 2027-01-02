@@ -102,7 +102,7 @@ def ore_tags(g):
 
 
 def block_tags(g):
-    shared(g, 'block', 'minecraft:mineable/pickaxe', *ids.all_blocks())
+    shared(g, 'block', 'minecraft:mineable/pickaxe', *ids.all_blocks(), *ids.SHIP_MACHINES)
     for id in [e['id'] for e in ELEMENTS] + [a['id'] for a in ALLOYS]:
         id = ids.CRYSTAL_ITEM.get(id, id)
         if id + '_block' in ids.all_blocks():
@@ -111,11 +111,11 @@ def block_tags(g):
     shared(g, 'block', 'minecraft:infiniburn_overworld', 'sulfur_block', 'phosphorus_block')
     for registry in ('item', 'block'):
         shared(g, registry, 'c:glass_blocks', *GLASS)
-        shared(g, registry, 'create:casing', 'stainless_steel_casing', 'titanium_casing', 'lead_lined_casing')
+        shared(g, registry, 'create:casing', 'stainless_steel_casing', 'titanium_casing', 'lead_lined_casing', 'reactor_casing')
     shared(g, 'block', 'minecraft:impermeable', *GLASS)
     shared(g, 'block', 'create:fan_transparent', 'vent_grate')
     movable = [id for id in ids.MACHINES if not id.endswith('_vent')]
-    shared(g, 'block', 'create:wrench_pickup', *movable, *ids.LAMPS, *(id for id in ids.DECOR if id.endswith(('_panel', '_grate', '_rack'))))
+    shared(g, 'block', 'create:wrench_pickup', *movable, *ids.SHIP_MACHINES, *ids.LAMPS, *(id for id in ids.DECOR if id.endswith(('_panel', '_grate', '_rack'))))
 
 
 def equipment_tags(g):

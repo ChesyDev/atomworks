@@ -40,6 +40,10 @@ public final class InfoPages {
             page("decay", Decay.items(), "tritium", "radon"),
             page("accelerator", List.of("ion_injector", "beam_pipe", "superconducting_magnet", "collision_chamber")),
             page("fission", List.of("fission_core", "graphite_moderator", "control_rod_drive")),
+            page("vessel", List.of("reactor_casing", "reactor_controller", "reactor_port")),
+            page("spent_fuel", List.of("spent_fuel_rack", "hot_spent_fuel_rod")),
+            page("steam", List.of("steam_turbine", "cooling_tower"), "steam", "exhaust_steam"),
+            page("cryogenic", List.of("cryogenic_tank"), "liquid_air", "liquid_nitrogen", "liquid_oxygen", "liquid_hydrogen", "liquid_helium"),
             page("fusion", List.of("fusion_controller", "fusion_vessel", "fusion_coil", "fusion_glass")));
     }
 

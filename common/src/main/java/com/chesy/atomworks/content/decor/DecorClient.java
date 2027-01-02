@@ -2,6 +2,7 @@ package com.chesy.atomworks.content.decor;
 
 import com.chesy.atomworks.Constants;
 import com.chesy.atomworks.client.MachineTooltips;
+import com.chesy.atomworks.content.nuclear.NuclearContent;
 import com.chesy.atomworks.event.ClientEvents;
 import com.chesy.atomworks.platform.ClientServices;
 import com.chesy.atomworks.registry.RegistryHandler;
@@ -32,6 +33,7 @@ public final class DecorClient {
         connect(DecorContent.STAINLESS_STEEL_CASING);
         connect(DecorContent.TITANIUM_CASING);
         connect(DecorContent.LEAD_LINED_CASING);
+        connect(NuclearContent.REACTOR_CASING);
         connect(DecorContent.REINFORCED_GLASS);
         connect(DecorContent.LEAD_GLASS);
         ClientEvents.SETUP.add(() -> DecorContent.ALL.forEach(block -> MachineTooltips.register(block.get())));

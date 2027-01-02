@@ -8,6 +8,7 @@ import com.chesy.atomworks.registry.ModBlocks;
 import com.chesy.atomworks.registry.RegistryHandler;
 import com.chesy.atomworks.registry.Tab;
 import com.simibubi.create.api.boiler.BoilerHeater;
+import com.simibubi.create.content.decoration.encasing.CasingBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
@@ -20,6 +21,9 @@ public final class NuclearContent {
     /** Blocks that raise the flux of touching cores. */
     public static final TagKey<Block> MODERATORS = TagKey.create(Registries.BLOCK, Constants.id("moderators"));
 
+    /** Everything that closes a reactor vessel. */
+    public static final TagKey<Block> VESSEL_WALLS = TagKey.create(Registries.BLOCK, Constants.id("reactor_walls"));
+
     public static final RegistryHandler<FissionCoreBlock> FISSION_CORE = ModBlocks.register("fission_core",
         () -> new FissionCoreBlock(ModBlocks.machine().strength(5, 9).lightLevel(FissionCoreBlock::light)), Tab.MACHINES);
     public static final RegistryHandler<BlockEntityType<FissionCoreBlockEntity>> FISSION_CORE_ENTITY = ModBlocks.storageBlockEntity("fission_core", FissionCoreBlockEntity::new, FISSION_CORE);
@@ -28,6 +32,21 @@ public final class NuclearContent {
     public static final RegistryHandler<ControlRodDriveBlock> CONTROL_ROD_DRIVE = ModBlocks.register("control_rod_drive",
         () -> new ControlRodDriveBlock(ModBlocks.machine()), Tab.MACHINES);
     public static final RegistryHandler<BlockEntityType<ControlRodDriveBlockEntity>> CONTROL_ROD_DRIVE_ENTITY = ModBlocks.blockEntity("control_rod_drive", ControlRodDriveBlockEntity::new, CONTROL_ROD_DRIVE);
+
+    public static final RegistryHandler<SpentFuelRackBlock> SPENT_FUEL_RACK = ModBlocks.register("spent_fuel_rack",
+        () -> new SpentFuelRackBlock(ModBlocks.machine().lightLevel(SpentFuelRackBlock::light)), Tab.MACHINES);
+    public static final RegistryHandler<BlockEntityType<SpentFuelRackBlockEntity>> SPENT_FUEL_RACK_ENTITY = ModBlocks.storageBlockEntity("spent_fuel_rack", SpentFuelRackBlockEntity::new, SPENT_FUEL_RACK);
+    public static final RegistryHandler<BreedingBlanketBlock> BREEDING_BLANKET = ModBlocks.register("breeding_blanket",
+        () -> new BreedingBlanketBlock(ModBlocks.machine().strength(5, 30)), Tab.MACHINES);
+    public static final RegistryHandler<BlockEntityType<BreedingBlanketBlockEntity>> BREEDING_BLANKET_ENTITY = ModBlocks.storageBlockEntity("breeding_blanket", BreedingBlanketBlockEntity::new, BREEDING_BLANKET);
+    public static final RegistryHandler<CasingBlock> REACTOR_CASING = ModBlocks.register("reactor_casing",
+        () -> new CasingBlock(ModBlocks.metal().mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).strength(5, 30).sound(SoundType.NETHERITE_BLOCK)), Tab.MACHINES);
+    public static final RegistryHandler<ReactorControllerBlock> REACTOR_CONTROLLER = ModBlocks.register("reactor_controller",
+        () -> new ReactorControllerBlock(ModBlocks.machine().strength(5, 30).lightLevel(state -> state.getValue(ReactorControllerBlock.FORMED) ? 7 : 0)), Tab.MACHINES);
+    public static final RegistryHandler<BlockEntityType<ReactorControllerBlockEntity>> REACTOR_CONTROLLER_ENTITY = ModBlocks.blockEntity("reactor_controller", ReactorControllerBlockEntity::new, REACTOR_CONTROLLER);
+    public static final RegistryHandler<ReactorPortBlock> REACTOR_PORT = ModBlocks.register("reactor_port",
+        () -> new ReactorPortBlock(ModBlocks.machine().strength(5, 30)), Tab.MACHINES);
+    public static final RegistryHandler<BlockEntityType<ReactorPortBlockEntity>> REACTOR_PORT_ENTITY = ModBlocks.storageBlockEntity("reactor_port", ReactorPortBlockEntity::new, REACTOR_PORT);
 
     public static final RegistryHandler<MobEffect> RADIATION_SICKNESS = Services.REGISTRY.<MobEffect, MobEffect>register(Registries.MOB_EFFECT, "radiation_sickness", RadiationSickness::new);
 
@@ -42,5 +61,6 @@ public final class NuclearContent {
             (level, pos, state) -> level.getBlockEntity(pos) instanceof FissionCoreBlockEntity core ? core.boilerHeat() : BoilerHeater.NO_HEAT));
         NuclearTests.init();
         DecayTests.init();
+        VesselTests.init();
     }
 }

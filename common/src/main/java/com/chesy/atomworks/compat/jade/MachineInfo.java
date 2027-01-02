@@ -12,11 +12,16 @@ import com.chesy.atomworks.content.fusion.FusionPart;
 import com.chesy.atomworks.content.gas.AtmosphericIntakeBlockEntity;
 import com.chesy.atomworks.content.gas.DistillationTrayBlockEntity;
 import com.chesy.atomworks.content.knowledge.ElementDisplayBlockEntity;
+import com.chesy.atomworks.content.nuclear.BreedingBlanketBlockEntity;
 import com.chesy.atomworks.content.nuclear.ControlRodDriveBlockEntity;
 import com.chesy.atomworks.content.nuclear.FissionCoreBlockEntity;
+import com.chesy.atomworks.content.nuclear.ReactorControllerBlockEntity;
+import com.chesy.atomworks.content.nuclear.ReactorPortBlockEntity;
+import com.chesy.atomworks.content.nuclear.SpentFuelRackBlockEntity;
 import com.chesy.atomworks.content.power.AccumulatorBlockEntity;
 import com.chesy.atomworks.content.power.RecipeGeneratorBlockEntity;
 import com.chesy.atomworks.content.power.SolarArrayBlockEntity;
+import com.chesy.atomworks.content.power.SteamTurbineBlockEntity;
 import com.chesy.atomworks.element.Element;
 import com.chesy.atomworks.element.ElementHolder;
 import com.chesy.atomworks.element.ElementItem;
@@ -75,6 +80,9 @@ enum MachineInfo implements IBlockComponentProvider {
             machine.waitReasons().forEach(tooltip::add);
         } else if (entity instanceof FissionCoreBlockEntity core) {
             core(tooltip, core);
+        } else if (entity instanceof ReactorControllerBlockEntity || entity instanceof SpentFuelRackBlockEntity || entity instanceof BreedingBlanketBlockEntity || entity instanceof SteamTurbineBlockEntity) {
+            goggleLine(tooltip, (IHaveGoggleInformation) entity, 1);
+            goggleLine(tooltip, (IHaveGoggleInformation) entity, 2);
         } else if (entity instanceof AccumulatorBlockEntity accumulator) {
             bar(tooltip, accumulator.fill(), CHARGE, null);
             goggleLine(tooltip, accumulator, 2);
@@ -85,7 +93,7 @@ enum MachineInfo implements IBlockComponentProvider {
             tooltip.add(element.displayName().withColor(element.category.color));
             tooltip.add(ElementItem.describe(element));
         } else if (entity instanceof AtmosphericIntakeBlockEntity || entity instanceof DistillationTrayBlockEntity || entity instanceof ControlRodDriveBlockEntity
-            || entity instanceof SolarArrayBlockEntity || entity instanceof BunsenBurnerBlockEntity) {
+            || entity instanceof ReactorPortBlockEntity || entity instanceof SolarArrayBlockEntity || entity instanceof BunsenBurnerBlockEntity) {
             goggleLine(tooltip, (IHaveGoggleInformation) entity, 1);
         }
         if (entity instanceof KineticBlockEntity kinetic && isOurs(accessor)) {
@@ -101,6 +109,7 @@ enum MachineInfo implements IBlockComponentProvider {
     private static void rotation(ITooltip tooltip, KineticBlockEntity kinetic) {
         float speed = Math.abs(kinetic.getSpeed());
         float output = kinetic instanceof RecipeGeneratorBlockEntity generator ? generator.output() : kinetic instanceof FusionOutputBlockEntity column ? column.output()
+            : kinetic instanceof SteamTurbineBlockEntity turbine ? turbine.first().output()
             : kinetic instanceof SolarArrayBlockEntity solar ? solar.step() * SolarArrayBlockEntity.STEP_OUTPUT : 0;
         if (kinetic.isOverStressed()) {
             tooltip.add(text("overstressed").withStyle(ChatFormatting.RED));

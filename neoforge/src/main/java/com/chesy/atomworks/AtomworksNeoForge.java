@@ -1,5 +1,6 @@
 package com.chesy.atomworks;
 
+import com.chesy.atomworks.compat.sable.SableContent;
 import com.chesy.atomworks.event.CommonEvents;
 import com.chesy.atomworks.gametest.ModGameTests;
 import com.chesy.atomworks.platform.NeoForgeNetworkHelper;
@@ -8,6 +9,7 @@ import com.chesy.atomworks.platform.NeoForgeStorageHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -22,6 +24,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public class AtomworksNeoForge {
     public AtomworksNeoForge(IEventBus modBus, Dist dist) {
         Atomworks.init();
+        if (ModList.get().isLoaded("sable")) {
+            SableContent.init(modBus);
+        }
         NeoForgeRegistryHelper.attach(modBus);
         modBus.addListener(NeoForgeStorageHelper::onRegister);
         modBus.addListener(NeoForgeNetworkHelper::onRegister);

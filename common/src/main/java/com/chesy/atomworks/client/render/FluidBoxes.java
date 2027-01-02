@@ -45,6 +45,33 @@ public final class FluidBoxes {
         }
     }
 
+    /** Larger box that is drawn from pieces of one block. */
+    public static void pool(Fluid fluid, float x0, float y0, float z0, float x1, float y1, float z1, PoseStack pose, MultiBufferSource buffers, int light) {
+        TextureAtlasSprite sprite = ClientServices.CLIENT.fluidSprite(fluid, false);
+        int color = ClientServices.CLIENT.fluidColor(fluid);
+        VertexConsumer consumer = buffers.getBuffer(RenderType.translucentMovingBlock());
+        for (float x = x0; x < x1; x++) {
+            for (float y = y0; y < y1; y++) {
+                for (float z = z0; z < z1; z++) {
+                    float right = Math.min(x + 1, x1), top = Math.min(y + 1, y1), back = Math.min(z + 1, z1);
+                    for (Direction side : Direction.values()) {
+                        boolean outside = switch (side) {
+                            case DOWN -> y == y0;
+                            case UP -> top == y1;
+                            case NORTH -> z == z0;
+                            case SOUTH -> back == z1;
+                            case WEST -> x == x0;
+                            case EAST -> right == x1;
+                        };
+                        if (outside) {
+                            face(consumer, pose, sprite, side, x, y, z, right, top, back, color, light);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     private static void face(VertexConsumer consumer, PoseStack pose, TextureAtlasSprite sprite, Direction side, float x0, float y0, float z0, float x1, float y1, float z1, int color, int light) {
         float width = side.getAxis() == Direction.Axis.X ? z1 - z0 : x1 - x0;
         float height = side.getAxis() == Direction.Axis.Y ? z1 - z0 : y1 - y0;

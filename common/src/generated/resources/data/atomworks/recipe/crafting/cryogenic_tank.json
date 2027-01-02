@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "APA",
+    "WTW",
+    "APA"
+  ],
+  "key": {
+    "A": {
+      "tag": "c:plates/aluminum"
+    },
+    "P": {
+      "tag": "c:plates/stainless_steel"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "result": {
+    "id": "atomworks:cryogenic_tank",
+    "count": 1
+  }
+}

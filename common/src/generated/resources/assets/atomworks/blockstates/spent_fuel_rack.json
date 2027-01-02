@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "atomworks:block/spent_fuel_rack/block"
+    }
+  }
+}

@@ -1,5 +1,6 @@
 package com.chesy.atomworks;
 
+import com.chesy.atomworks.compat.sable.SableClient;
 import com.chesy.atomworks.event.ClientEvents;
 import com.chesy.atomworks.fluid.FluidDefinition;
 import com.chesy.atomworks.platform.NeoForgeClientHelper;
@@ -7,6 +8,7 @@ import com.chesy.atomworks.registry.ModFluids;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -22,6 +24,9 @@ public final class AtomworksNeoForgeClient {
 
     public static void init(IEventBus modBus) {
         AtomworksClient.init();
+        if (ModList.get().isLoaded("sable")) {
+            SableClient.init();
+        }
         modBus.addListener(NeoForgeClientHelper::onRegisterRenderers);
         modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> {
             NeoForgeClientHelper.onSetup();

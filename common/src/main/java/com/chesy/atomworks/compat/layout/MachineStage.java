@@ -112,6 +112,8 @@ final class MachineStage extends SchematicLevel {
             case DISTILLATION -> buildColumn();
             case LASER_ETCHING -> buildEtcher();
             case FISSION, IRRADIATION -> buildCore();
+            case FUEL_COOLING -> buildRack();
+            case BREEDING -> buildBlanket();
             case COLLISION -> buildRing();
             case FUSION -> buildReactor();
             default -> buildMachine();
@@ -176,6 +178,20 @@ final class MachineStage extends SchematicLevel {
             tag.putFloat("Flux", 1);
             tag.putFloat("Temperature", 400);
         });
+    }
+
+    private void buildRack() {
+        if (place(ORIGIN, with(machineState(), "waterlogged", "false")) instanceof MachineStorage rack && rack.getItems(null) instanceof MachineInventory slots && !recipe.items().isEmpty()) {
+            slots.setItem(0, first(recipe.items().get(0)).copyWithCount(4));
+        }
+    }
+
+    private void buildBlanket() {
+        BlockEntity blanket = place(ORIGIN, machineState());
+        if (blanket instanceof MachineStorage storage && storage.getItems(null) instanceof MachineInventory slots && !recipe.items().isEmpty()) {
+            slots.setItem(0, first(recipe.items().get(0)));
+        }
+        change(blanket, tag -> tag.putFloat("Flux", 1));
     }
 
     /** A small ring with everything it needs, the injector is on the left and the chamber on the right of the front side. */

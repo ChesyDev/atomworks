@@ -20,6 +20,7 @@ VIEWER = {
     'burn_time': 'This amount burns so long',
     'decay_time': 'Time until the isotope has decayed',
     'reactor_heat': 'Heats a boiler above the core with %s levels at full neutron flux',
+    'cooling_time': 'Time under water. The rack keeps warm rods safe',
     'flux_time': 'Time at full neutron flux, less flux takes longer',
     'beam_energy': 'The beam needs at least %s MeV',
     'beam_time': 'Time to build up the beam in a ring that is just strong enough',
@@ -36,6 +37,13 @@ INFO = {
                    'Speed, a longer ring and magnets that are cooled with Liquid Helium make the beam stronger.',
     'fission': 'Put fuel rods into a Fission Core and a boiler on top of it. Cores and Graphite Moderators that touch it raise the neutron flux, a Control Rod Drive with a redstone signal lowers it. '
                'Too much heat ends in a meltdown.',
+    'vessel': 'Build a closed box of Reactor Casing, 3 to 7 blocks on each side, with one Reactor Controller in a wall. Put Fission Cores, Graphite Moderators and Control Rod Drives inside. '
+              'Walls can also be Lead Glass, Breeding Blankets and Reactor Ports. Click the controller with an empty hand, it shows what is missing. '
+              'Pipe water into a port and the cores turn it into steam. The reactor stops on its own when it gets too hot.',
+    'spent_fuel': 'Fuel rods come out of the reactor hot and stay dangerous. Put them into a Spent Fuel Rack under water for ten minutes. One more block of water above the rack stops the radiation. '
+                  'Cold rods can then be recycled.',
+    'steam': 'Steam from a reactor vessel drives Steam Turbines. Put up to seven in a row, a longer row gets more out of the same steam. Used steam leaves the turbine, a Cooling Tower turns it back into water.',
+    'cryogenic': 'Very cold liquids slowly boil away in normal tanks and turn into gas. A Cryogenic Tank holds them without loss. Put an empty Fluid Tank next to a normal tank to catch the gas.',
     'helium_3': 'Tritium slowly decays to it. Keep tritium in a canister, or put an empty Fluid Tank right next to a Fluid Tank with tritium to catch the helium-3.',
     'decay': 'This element is not stable. In your inventory, in chests and in vaults it slowly turns into the next element. The tooltip shows how fast. '
              'It stops when there is no room for the new item. A Radioisotope Generator gets rotation out of it.',

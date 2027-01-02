@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "connected=false": {
+      "model": "atomworks:block/reactor_port/block"
+    },
+    "connected=true": {
+      "model": "atomworks:block/reactor_port/connected"
+    }
+  }
+}

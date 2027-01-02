@@ -64,6 +64,17 @@ dependencies {
     compileOnly("me.shedaniel.cloth:cloth-config-neoforge:${cloth_config_version}")
     compileOnly("dev.architectury:architectury-neoforge:${architectury_version}")
 
+    compileOnly("dev.ryanhcode.sable:sable-neoforge-${minecraft_version}:${sable_version}") { transitive = false }
+    compileOnly("dev.ryanhcode.sable-companion:sable-companion-common-${minecraft_version}:${sable_companion_version}") {
+        transitive = false
+        attributes { attribute(Attribute.of('io.github.mcgradleconventions.loader', String), 'common') }
+    }
+    compileOnly("dev.eriksonn.aeronautics:aeronautics-neoforge-${minecraft_version}:${aeronautics_version}") { transitive = false }
+    if (project.hasProperty('ships')) {
+        localRuntime("maven.modrinth:sable:${sable_file}")
+        localRuntime("maven.modrinth:create-aeronautics:${aeronautics_file}")
+    }
+
     // Pick the recipe viewer of the dev client with -Pviewer=jei, emi or rei
     localRuntime("maven.modrinth:jade:${jade_version}+neoforge")
     def viewer = project.findProperty('viewer') ?: 'jei'

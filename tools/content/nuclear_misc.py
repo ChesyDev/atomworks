@@ -61,6 +61,30 @@ TOOLTIPS = {
         'condition1': 'With redstone',
         'behaviour1': 'The stronger the _signal_, the deeper the rods. A _full signal_ stops all cores that touch it.',
     },
+    'reactor_controller': {
+        'summary': 'Brain of a _reactor vessel_. Goes into a wall of the box, every vessel needs exactly _one_.',
+        'condition1': 'When clicked with an empty hand',
+        'behaviour1': 'Checks the vessel and shows _what is missing_.',
+        'condition2': 'With redstone',
+        'behaviour2': 'Lowers the _control rods_ inside, a _full signal_ stops the reactor.',
+    },
+    'reactor_port': {
+        'summary': 'Opening in the wall of a _reactor vessel_ for pipes, funnels and belts.',
+        'condition1': 'On a complete vessel',
+        'behaviour1': 'Takes _water_ and _fuel rods_, gives _steam_ and _spent fuel_.',
+    },
+    'spent_fuel_rack': {
+        'summary': 'Holds four _hot fuel rods_ while they cool down. Place it under _water_.',
+        'condition1': 'With water around and above it',
+        'behaviour1': 'The rods cool down in _ten minutes_ and do _not radiate_.',
+        'condition2': 'Without water',
+        'behaviour2': 'The rods stay hot and _radiate_.',
+    },
+    'breeding_blanket': {
+        'summary': 'Makes _tritium_ and _helium_ out of _lithium dust_. Place it next to a _Fission Core_ or into the wall of a _reactor vessel_.',
+        'condition1': 'With more neutron flux',
+        'behaviour1': 'It works _faster_.',
+    },
 }
 
 GOGGLES = {
@@ -72,12 +96,31 @@ GOGGLES = {
     'core_neighbours': 'From other cores: +%s', 'core_moderators': 'From moderators: +%s', 'core_rods': 'Stopped by control rods: %s',
     'core_hot': 'Too hot!', 'core_alarm': 'Meltdown is close!', 'core_hot_hint': 'Lower control rods or add water',
     'core_meltdown': 'MELTDOWN in %s s', 'core_meltdown_hint': 'Cool it down now or run!',
+    'core_xenon': 'Xenon poisoning: -%s', 'core_decay_heat': 'Still makes %s heat after the stop', 'core_vessel': 'Cooled by the reactor vessel',
+    'vessel_cores': 'Fission Cores: %s', 'vessel_hottest': 'Hottest core: %s', 'vessel_rods': 'Control rods: %s in', 'vessel_steam_rate': 'Steam: %s',
+    'vessel_scram': 'Emergency stop! Waits until the cores are cold', 'vessel_no_water': 'No water!',
+    'port_connected': 'Connected to the reactor', 'port_loose': 'Not part of a complete vessel',
+    'rack_dry': 'Needs water!', 'rack_rods': 'Hot rods: %s, cold rods: %s', 'rack_open': 'Needs one more block of water above it',
+    'blanket_no_flux': 'No neutrons, needs a running Fission Core', 'blanket_no_lithium': 'Needs lithium dust',
+    'turbine_stages': 'Stages: %s, efficiency: %s', 'turbine_flow': 'Steam: %s', 'turbine_output': 'Output: %s su', 'turbine_no_steam': 'No steam',
+    'turbine_venting': 'Used steam escapes, connect a Cooling Tower',
+    'engine_thrust': 'Thrust: %s of %s', 'engine_no_signal': 'Needs a redstone signal', 'engine_no_fuel': 'No fuel', 'engine_no_oxygen': 'No oxygen',
+    'engine_no_core': 'Needs a Fission Core at its back', 'engine_cold_core': 'The core is too cold', 'engine_no_hydrogen': 'No hydrogen',
+    'valve_no_gas': 'Needs helium or hydrogen', 'valve_no_signal': 'Needs a redstone signal',
     'core_blocked': 'Full of spent fuel', 'core_blocked_hint': 'Take out the spent fuel rods',
     'rod_depth': 'Control rods: %s in', 'rod_out': 'Touching cores run freely', 'rod_partly': 'Touching cores get less flux', 'rod_stopped': 'Touching cores are stopped',
 }
 
 
+MESSAGES = {
+    'unchecked': 'The vessel was not checked yet', 'blocked': 'Something is in the way inside the vessel', 'too_big': 'The vessel is not closed or bigger than %s blocks',
+    'wall_missing': 'A wall block is missing', 'second_controller': 'A vessel can only have one controller', 'no_cores': 'There is no Fission Core inside', 'complete': 'The reactor vessel is complete',
+}
+
+
 def build(g):
+    for key, text in MESSAGES.items():
+        g.lang('message.atomworks.vessel_' + key, text)
     g.texture('mob_effect/radiation_sickness', effect_icon())
     g.name('effect', 'radiation_sickness', 'Radiation Sickness')
     for block, lines in TOOLTIPS.items():
@@ -96,5 +139,6 @@ def build(g):
         g.tag('damage_type', 'minecraft:' + tag, 'radiation')
     g.tag('damage_type', 'minecraft:is_explosion', 'meltdown')
 
-    g.tag('block', 'radiation_shielding', 'lead_lined_casing', 'lead_glass', 'lead_block')
+    g.tag('block', 'radiation_shielding', 'lead_lined_casing', 'lead_glass', 'lead_block', 'reactor_casing', 'reactor_controller', 'reactor_port', 'breeding_blanket')
+    g.tag('block', 'reactor_walls', 'reactor_casing', 'lead_glass', 'breeding_blanket', 'control_rod_drive', 'reactor_controller', 'reactor_port')
     g.tag('block', 'moderators', 'graphite_moderator')

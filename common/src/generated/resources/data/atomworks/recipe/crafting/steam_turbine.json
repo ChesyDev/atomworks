@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BPB",
+    "BHB",
+    "SCS"
+  ],
+  "key": {
+    "B": {
+      "item": "atomworks:turbine_blade"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "C": {
+      "item": "atomworks:stainless_steel_casing"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "H": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "atomworks:steam_turbine",
+    "count": 1
+  }
+}

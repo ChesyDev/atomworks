@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "HCH",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "C": {
+      "item": "atomworks:reactor_casing"
+    }
+  },
+  "result": {
+    "id": "atomworks:reactor_port",
+    "count": 1
+  }
+}

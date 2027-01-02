@@ -1,5 +1,4 @@
 plugins {
-    id 'net.fabricmc.fabric-loom-remap' version '1.14-SNAPSHOT' apply false
     id 'net.neoforged.moddev' version '2.0.147' apply false
     id 'me.modmuss50.mod-publish-plugin' version '2.2.1'
 }
@@ -30,18 +29,10 @@ publishMods {
         requires('create')
         optional('jei', 'emi', 'roughly-enough-items', 'jade')
     }
-    curseforge('curseforgeFabric') {
-        from common
-        file = project(':fabric').layout.buildDirectory.file("libs/${mod_id}-fabric-${minecraft_version}-${modVersion}.jar")
-        displayName = "${mod_name} ${modVersion} (Fabric)"
-        modLoaders.add('fabric')
-        requires('fabric-api')
-        optional('jei', 'emi', 'roughly-enough-items', 'jade')
-    }
 }
 
 tasks.withType(me.modmuss50.mpp.PublishModTask).configureEach {
-    dependsOn(':neoforge:build', ':fabric:build')
+    dependsOn(':neoforge:build')
     doFirst {
         if (!notes) {
             throw new GradleException("CHANGELOG.md has no section '## ${modVersion}'")

@@ -1,6 +1,7 @@
 package com.chesy.atomworks.content.nuclear;
 
 import com.chesy.atomworks.Constants;
+import com.chesy.atomworks.compat.Ships;
 import com.chesy.atomworks.element.Element;
 import com.chesy.atomworks.fluid.ChemicalFluid;
 import com.chesy.atomworks.fluid.FluidAmount;
@@ -53,6 +54,7 @@ final class RadiationSources {
     /** Dose of one ingot by the radioactivity of its element. */
     private static final float[] INGOT = {0, 0.01f, 0.04f, 0.15f, 0.6f};
     private static final Map<String, Float> COMPOUNDS = Map.of(
+        "hot_spent_fuel_rod", 4f,
         "pitchblende", 0.005f, "yellowcake", 0.01f, "enriched_uranium", 0.03f, "depleted_uranium", 0.005f,
         "uranium_fuel_rod", 0.05f, "mox_fuel_rod", 0.4f, "thorium_fuel_rod", 0.04f, "spent_fuel_rod", 2f);
     private static final TagKey<Item> NUGGETS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "nuggets"));
@@ -141,8 +143,11 @@ final class RadiationSources {
         for (ItemEntity drop : level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(DROP_RANGE))) {
             dose += ofStack(drop.getItem()) * falloff(drop.position().distanceToSqr(body));
         }
-        dose += blocks(level, player, body);
-        dose += containers(level, player, body);
+        for (Vec3 place : Ships.instance.around(level, body, BLOCK_RANGE + 1)) {
+            BlockPos center = BlockPos.containing(place);
+            dose += blocks(level, center, body);
+            dose += containers(level, center, body);
+        }
         dose += emitters(level, body);
         return dose + RadiationData.of(level).strengthAt(level, body);
     }
@@ -156,8 +161,7 @@ final class RadiationSources {
     }
 
     /** Placed blocks. Chunk sections know which blocks they hold, so almost all of them are skipped right away. */
-    private static float blocks(ServerLevel level, ServerPlayer player, Vec3 body) {
-        BlockPos center = player.blockPosition();
+    private static float blocks(ServerLevel level, BlockPos center, Vec3 body) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         float dose = 0;
         for (int chunkX = SectionPos.blockToSectionCoord(center.getX() - BLOCK_RANGE); chunkX <= SectionPos.blockToSectionCoord(center.getX() + BLOCK_RANGE); chunkX++) {
@@ -193,8 +197,7 @@ final class RadiationSources {
     }
 
     /** Chests, barrels, hoppers and vaults do not stop radiation. */
-    private static float containers(ServerLevel level, ServerPlayer player, Vec3 body) {
-        BlockPos center = player.blockPosition();
+    private static float containers(ServerLevel level, BlockPos center, Vec3 body) {
         float dose = 0;
         for (int chunkX = SectionPos.blockToSectionCoord(center.getX() - BLOCK_RANGE); chunkX <= SectionPos.blockToSectionCoord(center.getX() + BLOCK_RANGE); chunkX++) {
             for (int chunkZ = SectionPos.blockToSectionCoord(center.getZ() - BLOCK_RANGE); chunkZ <= SectionPos.blockToSectionCoord(center.getZ() + BLOCK_RANGE); chunkZ++) {
@@ -267,7 +270,8 @@ final class RadiationSources {
     }
 
     /** Share of a source that arrives at a point, after distance and lead. */
-    static float reaching(Level level, BlockPos source, float strength, Vec3 target) {
+    static float reaching(Level level, BlockPos source, float strength, Vec3 body) {
+        Vec3 target = Ships.instance.toShip(level, source, body);
         double distance = target.distanceToSqr(source.getX() + 0.5, source.getY() + 0.5, source.getZ() + 0.5);
         float dose = strength * falloff(distance);
         return distance > RANGE * RANGE || dose < 0.001f ? 0 : dose * shielding(level, source, target);

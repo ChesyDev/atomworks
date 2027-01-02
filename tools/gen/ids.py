@@ -83,7 +83,7 @@ COMPONENTS = {
     'neodymium_magnet': 'Neodymium Magnet', 'samarium_magnet': 'Samarium Magnet', 'superconducting_wire': 'Superconducting Wire',
     'superconducting_coil': 'Superconducting Coil', 'turbine_blade': 'Turbine Blade', 'empty_fuel_rod': 'Empty Fuel Rod',
     'uranium_fuel_rod': 'Uranium Fuel Rod', 'mox_fuel_rod': 'MOX Fuel Rod', 'thorium_fuel_rod': 'Thorium Fuel Rod',
-    'spent_fuel_rod': 'Spent Fuel Rod', 'control_rod': 'Control Rod', 'empty_ion_trap': 'Empty Ion Trap',
+    'hot_spent_fuel_rod': 'Hot Spent Fuel Rod', 'spent_fuel_rod': 'Spent Fuel Rod', 'control_rod': 'Control Rod', 'empty_ion_trap': 'Empty Ion Trap',
     'red_phosphor': 'Red Phosphor', 'green_phosphor': 'Green Phosphor', 'blue_phosphor': 'Blue Phosphor',
     'fertilizer': 'NPK Fertilizer', 'iodine_tablets': 'Iodine Tablets',
 }
@@ -105,15 +105,21 @@ MACHINES = {
     'chemical_reactor': 'Chemical Reactor', 'arc_furnace': 'Arc Furnace', 'crystal_puller': 'Crystal Puller',
     'laser_etcher': 'Laser Etcher', 'gas_turbine': 'Gas Turbine', 'accumulator': 'Accumulator', 'solar_array': 'Solar Array',
     'radioisotope_generator': 'Radioisotope Generator', 'fission_core': 'Fission Core', 'graphite_moderator': 'Graphite Moderator',
-    'control_rod_drive': 'Control Rod Drive', 'ion_injector': 'Ion Injector', 'beam_pipe': 'Beam Pipe',
+    'control_rod_drive': 'Control Rod Drive', 'reactor_controller': 'Reactor Controller', 'reactor_port': 'Reactor Port',
+    'spent_fuel_rack': 'Spent Fuel Rack', 'breeding_blanket': 'Breeding Blanket', 'steam_turbine': 'Steam Turbine',
+    'cooling_tower': 'Cooling Tower', 'cryogenic_tank': 'Cryogenic Tank', 'ion_injector': 'Ion Injector', 'beam_pipe': 'Beam Pipe',
     'superconducting_magnet': 'Superconducting Magnet', 'collision_chamber': 'Collision Chamber',
     'fusion_controller': 'Fusion Controller', 'fusion_vessel': 'Fusion Vessel', 'fusion_coil': 'Fusion Coil', 'fusion_glass': 'Fusion Glass',
     'element_display': 'Element Display', 'bunsen_burner': 'Bunsen Burner',
     'natural_gas_vent': 'Natural Gas Vent', 'brimstone_vent': 'Brimstone Vent',
 }
 
+# Only exist together with the mods for ships.
+SHIP_MACHINES = {'rocket_engine': 'Rocket Engine', 'nuclear_thermal_engine': 'Nuclear Thermal Engine', 'lifting_gas_valve': 'Lifting Gas Valve'}
+
 DECOR = {
     'stainless_steel_casing': 'Stainless Steel Casing', 'titanium_casing': 'Titanium Casing', 'lead_lined_casing': 'Lead Lined Casing',
+    'reactor_casing': 'Reactor Casing',
     'lab_tiles': 'Lab Tiles', 'dark_lab_tiles': 'Dark Lab Tiles', 'hazard_block': 'Hazard Block', 'reinforced_glass': 'Reinforced Glass',
     'lead_glass': 'Lead Glass', 'server_rack': 'Server Rack', 'vent_grate': 'Vent Grate', 'red_led_panel': 'Red LED Panel',
     'green_led_panel': 'Green LED Panel', 'blue_led_panel': 'Blue LED Panel', 'white_led_panel': 'White LED Panel',

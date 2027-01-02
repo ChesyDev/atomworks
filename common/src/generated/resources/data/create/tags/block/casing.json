@@ -12,6 +12,10 @@
     {
       "id": "atomworks:lead_lined_casing",
       "required": false
+    },
+    {
+      "id": "atomworks:reactor_casing",
+      "required": false
     }
   ]
 }

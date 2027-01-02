@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "GCG",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/stainless_steel"
+    },
+    "B": {
+      "tag": "c:nuggets/beryllium"
+    },
+    "G": {
+      "item": "create:fluid_pipe"
+    },
+    "C": {
+      "item": "atomworks:reactor_casing"
+    }
+  },
+  "result": {
+    "id": "atomworks:breeding_blanket",
+    "count": 1
+  }
+}

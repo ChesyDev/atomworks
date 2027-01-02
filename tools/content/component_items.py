@@ -2,7 +2,7 @@
 from art.parts import COMPONENTS
 from gen import ids
 
-RODS = ('graphite_electrode', 'empty_fuel_rod', 'uranium_fuel_rod', 'mox_fuel_rod', 'thorium_fuel_rod', 'spent_fuel_rod')
+RODS = ('graphite_electrode', 'empty_fuel_rod', 'uranium_fuel_rod', 'mox_fuel_rod', 'thorium_fuel_rod', 'hot_spent_fuel_rod', 'spent_fuel_rod')
 
 
 def build(g):

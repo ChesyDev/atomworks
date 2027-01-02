@@ -59,6 +59,18 @@ repositories {
     exclusiveContent {
         forRepository {
             maven {
+                name = 'Sable and Aeronautics'
+                url = 'https://maven.ryanhcode.dev/releases'
+            }
+        }
+        filter {
+            includeGroupAndSubgroups('dev.ryanhcode')
+            includeGroupAndSubgroups('dev.eriksonn')
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
                 name = 'Registrate'
                 url = 'https://maven.ithundxr.dev/snapshots'
             }

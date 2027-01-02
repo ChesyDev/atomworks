@@ -1,0 +1,14 @@
+{
+  "type": "atomworks:fuel_cooling",
+  "ingredients": [
+    {
+      "item": "atomworks:hot_spent_fuel_rod"
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:spent_fuel_rod"
+    }
+  ],
+  "duration": 12000
+}

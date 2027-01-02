@@ -456,6 +456,10 @@ def thorium_fuel_rod():
     return rod('#5cc4a4')
 
 
+def hot_spent_fuel_rod():
+    return rod('#e0602c', tip='#7d8290')
+
+
 def spent_fuel_rod():
     return rod('#6e4a38', tip='#7d8290')
 

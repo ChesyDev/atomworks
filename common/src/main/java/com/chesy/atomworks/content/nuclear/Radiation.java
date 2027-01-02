@@ -1,6 +1,7 @@
 package com.chesy.atomworks.content.nuclear;
 
 import com.chesy.atomworks.Constants;
+import com.chesy.atomworks.compat.Ships;
 import com.chesy.atomworks.config.ModConfig;
 import com.chesy.atomworks.event.CommonEvents;
 import com.chesy.atomworks.platform.Services;
@@ -90,7 +91,7 @@ public final class Radiation {
 
     /** Leaves a contaminated spot that fades over the given ticks. */
     public static void contaminate(ServerLevel level, BlockPos pos, float strength, int ticks) {
-        RadiationData.of(level).contaminate(level.getGameTime(), pos, strength, ticks);
+        RadiationData.of(level).contaminate(level.getGameTime(), Ships.instance.toWorld(level, pos), strength, ticks);
     }
 
     /** Lets a machine radiate for the next two seconds. The strength is the dose right next to it. */

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SLS",
+    "LCL",
+    "SLS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "L": {
+      "tag": "c:plates/lead"
+    },
+    "C": {
+      "item": "atomworks:lead_lined_casing"
+    }
+  },
+  "result": {
+    "id": "atomworks:reactor_casing",
+    "count": 8
+  }
+}

@@ -6,6 +6,7 @@ GLOW = {
 SUMMARY = {
     'empty_lamp': 'Glass tube without gas. Fill it to get _light_.',
     'lead_lined_casing': 'Thick lead inside steel. It stops _radiation_.',
+    'reactor_casing': 'Wall of a _reactor vessel_. Build a closed box of it around your _Fission Cores_. It also stops _radiation_.',
     'lead_glass': 'A window that stops _radiation_.',
     'reinforced_glass': 'Glass with a steel mesh. Even _TNT_ does not break it.',
     'vent_grate': 'You can walk on it, but _air_, _light_ and _water_ go through. Create fans blow through it as well.',

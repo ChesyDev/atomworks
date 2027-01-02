@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "atomworks:block/lifting_gas_valve/block"
+    }
+  }
+}

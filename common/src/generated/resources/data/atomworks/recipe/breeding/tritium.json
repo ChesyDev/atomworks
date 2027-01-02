@@ -1,0 +1,19 @@
+{
+  "type": "atomworks:breeding",
+  "ingredients": [
+    {
+      "tag": "c:dusts/lithium"
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "atomworks:tritium",
+      "amount": 250
+    },
+    {
+      "id": "atomworks:helium",
+      "amount": 250
+    }
+  ],
+  "duration": 1200
+}

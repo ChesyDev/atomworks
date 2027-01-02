@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:reactor_casing",
+    "atomworks:lead_glass",
+    "atomworks:breeding_blanket",
+    "atomworks:control_rod_drive",
+    "atomworks:reactor_controller",
+    "atomworks:reactor_port"
+  ]
+}

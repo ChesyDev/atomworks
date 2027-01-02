@@ -37,6 +37,12 @@ def cryogenic_machines(g):
         'E': 'graphite_electrode', 'S': '#c:plates/steel', 'C': CASING, 'M': '#c:ingots/magnesium', 'B': 'create:basin'}, 'arc_furnace')
     g.shaped('gas_turbine', ['BBB', 'SCS', 'PHP'], {
         'B': 'turbine_blade', 'S': STAINLESS, 'C': CASING, 'P': 'create:fluid_pipe', 'H': 'create:shaft'}, 'gas_turbine')
+    g.shaped('steam_turbine', ['BPB', 'BHB', 'SCS'], {
+        'B': 'turbine_blade', 'S': '#c:plates/steel', 'C': CASING, 'P': 'create:fluid_pipe', 'H': 'create:shaft'}, 'steam_turbine')
+    g.shaped('cooling_tower', ['VFV', 'P P', 'SCS'], {
+        'V': 'vent_grate', 'F': 'create:propeller', 'P': 'create:fluid_pipe', 'S': '#c:plates/steel', 'C': CASING}, 'cooling_tower')
+    g.shaped('cryogenic_tank', ['APA', 'WTW', 'APA'], {
+        'A': '#c:plates/aluminum', 'P': STAINLESS, 'W': '#minecraft:wool', 'T': 'create:fluid_tank'}, 'cryogenic_tank')
 
 
 def electronic_machines(g):
@@ -63,6 +69,25 @@ def nuclear_machines(g):
     g.shaped('control_rod_drive', ['BKB', 'NCN', 'PRP'], {
         'B': 'basic_circuit', 'K': 'create:mechanical_piston', 'N': 'neodymium_magnet', 'C': 'lead_lined_casing', 'P': '#c:plates/steel', 'R': 'control_rod'},
              'control_rod_drive')
+    g.shaped('reactor_casing', ['SLS', 'LCL', 'SLS'], {'S': '#c:plates/steel', 'L': '#c:plates/lead', 'C': 'lead_lined_casing'}, 'reactor_casing', 8)
+    g.shaped('reactor_controller', ['BPB', 'GCG', 'BRB'], {
+        'B': 'basic_circuit', 'P': 'processor', 'G': PANE, 'C': 'reactor_casing', 'R': 'minecraft:redstone_block'}, 'reactor_controller')
+    g.shaped('reactor_port', [' P ', 'HCH', ' P '], {'P': 'create:fluid_pipe', 'H': 'minecraft:hopper', 'C': 'reactor_casing'}, 'reactor_port')
+    g.shaped('spent_fuel_rack', ['S S', 'BZB', 'SBS'], {'S': STAINLESS, 'B': 'boron', 'Z': '#c:plates/zirconium'}, 'spent_fuel_rack', 2)
+    g.shaped('breeding_blanket', ['SBS', 'GCG', 'SBS'], {'S': STAINLESS, 'B': '#c:nuggets/beryllium', 'G': 'create:fluid_pipe', 'C': 'reactor_casing'}, 'breeding_blanket')
+
+
+def ship_machines(g):
+    g.needs = 'sable'
+    g.shaped('rocket_engine', ['STS', 'PCP', 'WTW'], {
+        'S': '#c:plates/steel', 'T': '#c:plates/titanium', 'P': 'create:mechanical_pump', 'C': CASING, 'W': '#c:plates/tungsten'}, 'rocket_engine')
+    g.shaped('nuclear_thermal_engine', ['LCL', 'PSP', 'WTW'], {
+        'L': '#c:plates/lead', 'C': 'lead_lined_casing', 'P': 'create:mechanical_pump', 'S': '#c:plates/superalloy', 'W': '#c:plates/tungsten',
+        'T': '#c:plates/titanium'}, 'nuclear_thermal_engine')
+    g.needs = 'aeronautics'
+    g.shaped('lifting_gas_valve', [' B ', 'PCP', ' S '], {
+        'B': '#c:plates/brass', 'P': 'create:fluid_pipe', 'C': 'create:copper_casing', 'S': '#c:plates/steel'}, 'lifting_gas_valve')
+    g.needs = None
 
 
 def high_energy_machines(g):
@@ -149,6 +174,7 @@ def build(g):
     cryogenic_machines(g)
     electronic_machines(g)
     nuclear_machines(g)
+    ship_machines(g)
     high_energy_machines(g)
     decoration(g)
     lamps(g)

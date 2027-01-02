@@ -282,6 +282,27 @@ def lead_lined_casing(x, y, ring, side, c):
     return worn(LEAD_BRICKS, i, x, y, SPOTTED) if i > 1 else LEAD_BRICKS[i]
 
 
+PRESSURE = ['#33363d', '#3d4149', '#474c55', '#525862', '#5f6670']
+
+
+def reactor_casing(x, y, ring, side, c):
+    """Thick welded plates with a brass bolt in every corner of the frame."""
+    corner = {x, y} <= {2, 13}
+    if corner and all(not c[k] for k in ('up' if y == 2 else 'down', 'left' if x == 2 else 'right')):
+        return brass.shade(1 if x == 2 and y == 2 else 0)
+    if ring < 2:
+        return edge(dark_steel.ramp, ({'u': 7, 'l': 7, 'ul': 7, 'd': 3, 'r': 3, 'dr': 2} if ring == 0 else {'d': 6, 'dr': 6}).get(side, 5), x, y, side)
+    if ring == 2:
+        return PRESSURE[0 if side in LIT else 3]
+    if x in (7, 8) and y in (7, 8):
+        return worn(PRESSURE, 2, x, y, SPOTTED)
+    if x == 8 or y == 8:
+        return PRESSURE[1]
+    if x == 9 and y != 8 or y == 9 and x != 8:
+        return PRESSURE[3]
+    return worn(PRESSURE, 2, x, y, SPOTTED)
+
+
 def reinforced_glass(x, y, ring, side, c):
     s = steel.ramp
     if ring < 1:
@@ -318,6 +339,7 @@ def lead_glass(x, y, ring, side, c):
 
 
 CONNECTED = {'stainless_steel_casing': stainless_steel_casing, 'titanium_casing': titanium_casing, 'lead_lined_casing': lead_lined_casing,
+             'reactor_casing': reactor_casing,
              'reinforced_glass': reinforced_glass, 'lead_glass': lead_glass}
 
 

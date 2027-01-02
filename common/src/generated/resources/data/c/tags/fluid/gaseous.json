@@ -3,6 +3,8 @@
   "values": [
     "atomworks:hydrogen",
     "atomworks:helium",
+    "atomworks:steam",
+    "atomworks:exhaust_steam",
     "atomworks:helium_3",
     "atomworks:nitrogen",
     "atomworks:oxygen",

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,formed=false": {
+      "model": "atomworks:block/reactor_controller/block"
+    },
+    "facing=north,formed=true": {
+      "model": "atomworks:block/reactor_controller/formed"
+    },
+    "facing=east,formed=false": {
+      "model": "atomworks:block/reactor_controller/block",
+      "y": 90
+    },
+    "facing=east,formed=true": {
+      "model": "atomworks:block/reactor_controller/formed",
+      "y": 90
+    },
+    "facing=south,formed=false": {
+      "model": "atomworks:block/reactor_controller/block",
+      "y": 180
+    },
+    "facing=south,formed=true": {
+      "model": "atomworks:block/reactor_controller/formed",
+      "y": 180
+    },
+    "facing=west,formed=false": {
+      "model": "atomworks:block/reactor_controller/block",
+      "y": 270
+    },
+    "facing=west,formed=true": {
+      "model": "atomworks:block/reactor_controller/formed",
+      "y": 270
+    }
+  }
+}

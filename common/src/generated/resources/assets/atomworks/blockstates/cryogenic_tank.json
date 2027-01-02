@@ -1,0 +1,41 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "atomworks:block/cryogenic_tank/block"
+      }
+    },
+    {
+      "when": {
+        "top": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/cryogenic_tank/top"
+      }
+    },
+    {
+      "when": {
+        "top": "false"
+      },
+      "apply": {
+        "model": "atomworks:block/cryogenic_tank/join_top"
+      }
+    },
+    {
+      "when": {
+        "bottom": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/cryogenic_tank/bottom"
+      }
+    },
+    {
+      "when": {
+        "bottom": "false"
+      },
+      "apply": {
+        "model": "atomworks:block/cryogenic_tank/join_bottom"
+      }
+    }
+  ]
+}

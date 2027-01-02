@@ -90,7 +90,7 @@ public final class RecipeLayout {
             case ELECTROLYSIS -> cell();
             case COLLISION -> ring();
             case FUSION -> reactor();
-            case LIQUEFACTION, LASER_ETCHING, TURBINE_FUEL, DECAY, FISSION, IRRADIATION -> line();
+            case LIQUEFACTION, LASER_ETCHING, TURBINE_FUEL, DECAY, FISSION, IRRADIATION, FUEL_COOLING, BREEDING, CONDENSING -> line();
             default -> blocks();
         }
         addStats();
@@ -400,6 +400,8 @@ public final class RecipeLayout {
                 stats.add(new Stat(Stat.Icon.HEAT, ViewerText.of("heat_levels", recipe.energy()), lines("reactor_heat", recipe.energy())));
                 stats.add(new Stat(Stat.Icon.FLUX, ViewerText.time(recipe.duration()), lines("flux_time")));
             }
+            case FUEL_COOLING -> stats.add(new Stat(Stat.Icon.TIME, ViewerText.time(recipe.duration()), lines("cooling_time")));
+            case BREEDING -> stats.add(new Stat(Stat.Icon.FLUX, ViewerText.time(recipe.duration()), lines("flux_time")));
             case IRRADIATION -> stats.add(new Stat(Stat.Icon.FLUX, ViewerText.time(recipe.duration()), lines("flux_time")));
             case COLLISION -> {
                 stats.add(new Stat(Stat.Icon.BEAM, ViewerText.of("mev", recipe.energy()), lines("beam_energy", recipe.energy())));

@@ -1,5 +1,6 @@
 package com.chesy.atomworks.content.equipment;
 
+import com.chesy.atomworks.compat.Ships;
 import com.chesy.atomworks.content.reaction.GasExposure;
 import com.chesy.atomworks.content.reaction.GasClouds;
 import com.chesy.atomworks.content.reaction.Blasts;
@@ -59,7 +60,8 @@ public final class FluidRelease {
     }
 
     /** Applies the hazards and benefits of the fluid to everything in the area. Small amounts work too, only weaker. */
-    public static void effects(ServerLevel level, AABB area, Fluid fluid, int amount) {
+    public static void effects(ServerLevel level, AABB place, Fluid fluid, int amount) {
+        AABB area = Ships.instance.toWorld(level, place);
         FluidDefinition definition = ChemicalFluid.definitionOf(fluid);
         List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, area, entity -> entity.isAlive() && !entity.isInvulnerable() && !entity.isSpectator());
         if (definition == null) {
