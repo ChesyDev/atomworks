@@ -1,0 +1,17 @@
+{
+  "parent": "atomworks:block/lithium_battery/item",
+  "overrides": [
+    {
+      "predicate": {
+        "atomworks:charge": 0.05
+      },
+      "model": "atomworks:block/lithium_battery/item_half"
+    },
+    {
+      "predicate": {
+        "atomworks:charge": 0.55
+      },
+      "model": "atomworks:block/lithium_battery/item_full"
+    }
+  ]
+}

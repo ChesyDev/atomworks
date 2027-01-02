@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "atomworks:lithium_battery",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "source": "block_entity",
+              "include": [
+                "atomworks:stored_energy"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "atomworks:blocks/lithium_battery"
+}

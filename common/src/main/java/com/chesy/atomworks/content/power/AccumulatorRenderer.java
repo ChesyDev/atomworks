@@ -2,8 +2,6 @@ package com.chesy.atomworks.content.power;
 
 import com.chesy.atomworks.client.render.MachineRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.createmod.catnip.render.SuperByteBuffer;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -53,13 +51,5 @@ public class AccumulatorRenderer extends MachineRenderer<AccumulatorBlockEntity>
                 glow(partial(PowerClient.ACCUMULATOR_LAMP, state).rotateYCenteredDegrees(turn), charging ? GREEN : ORANGE, pulse, pose, buffers);
             }
         }
-    }
-
-    /** Draws a white part in a colour that ignores the light of the world. */
-    static void glow(SuperByteBuffer buffer, int color, float shine, PoseStack pose, MultiBufferSource buffers) {
-        int red = (int) ((color >> 16 & 255) * shine);
-        int green = (int) ((color >> 8 & 255) * shine);
-        int blue = (int) ((color & 255) * shine);
-        draw(buffer.color(red, green, blue, 255).disableDiffuse(), pose, buffers, RenderType.solid(), LightTexture.FULL_BRIGHT);
     }
 }

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "atomworks:block/electric_motor/block"
+    },
+    "facing=east": {
+      "model": "atomworks:block/electric_motor/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "atomworks:block/electric_motor/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "atomworks:block/electric_motor/block",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "atomworks:block/electric_motor/block",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "atomworks:block/electric_motor/block",
+      "x": 90
+    }
+  }
+}

@@ -10,6 +10,7 @@ import com.chesy.atomworks.content.gas.GasContent;
 import com.chesy.atomworks.content.heat.HeatContent;
 import com.chesy.atomworks.content.knowledge.KnowledgeContent;
 import com.chesy.atomworks.content.nuclear.NuclearContent;
+import com.chesy.atomworks.content.electric.ElectricContent;
 import com.chesy.atomworks.content.power.PowerContent;
 import com.chesy.atomworks.gametest.WorldgenTests;
 import com.chesy.atomworks.machine.UpperHalfBlockEntity;
@@ -26,6 +27,7 @@ public final class Atomworks {
         ChemistryContent.init();
         HeatContent.init();
         PowerContent.init();
+        ElectricContent.init();
         NuclearContent.init();
         AcceleratorContent.init();
         FusionContent.init();

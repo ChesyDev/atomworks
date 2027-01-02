@@ -3,7 +3,14 @@ package com.chesy.atomworks.platform;
 import org.jetbrains.annotations.Nullable;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
+import com.chesy.atomworks.content.electric.CableBlock;
+import com.chesy.atomworks.content.electric.CableNetwork;
+import com.chesy.atomworks.content.electric.EnergyHolder;
+import com.chesy.atomworks.content.electric.EnergyPort;
 import com.chesy.atomworks.fluid.FluidAmount;
+import com.chesy.atomworks.platform.storage.EnergyAdapter;
+import com.chesy.atomworks.platform.storage.ForeignEnergy;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
 import net.minecraft.world.item.ItemStack;
 import com.chesy.atomworks.platform.services.IStorageHelper;
@@ -110,5 +117,25 @@ public class NeoForgeStorageHelper implements IStorageHelper {
     @Override
     public boolean isFluidContainer(Player player, InteractionHand hand) {
         return FluidUtil.getFluidHandler(player.getItemInHand(hand).copyWithCount(1)).isPresent();
+    }
+
+    @Override
+    public <T extends BlockEntity & EnergyHolder> void registerEnergy(Supplier<BlockEntityType<T>> type) {
+        PENDING.add(event -> event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type.get(), (holder, side) -> {
+            EnergyPort port = holder.energy(side);
+            return port == null ? null : new EnergyAdapter(port);
+        }));
+    }
+
+    @Override
+    public void registerCables(List<? extends Supplier<CableBlock>> cables) {
+        PENDING.add(event -> cables.forEach(cable -> event.registerBlock(Capabilities.EnergyStorage.BLOCK,
+            (level, pos, state, entity, side) -> new EnergyAdapter(CableNetwork.port(level, pos, side)), cable.get())));
+    }
+
+    @Override
+    public @Nullable EnergyPort energy(Level level, BlockPos pos, Direction side) {
+        IEnergyStorage storage = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, side);
+        return storage == null ? null : storage instanceof EnergyAdapter adapter ? adapter.port() : new ForeignEnergy(storage);
     }
 }

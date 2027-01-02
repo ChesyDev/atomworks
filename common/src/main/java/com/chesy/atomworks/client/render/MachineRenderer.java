@@ -8,6 +8,7 @@ import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.render.CachedBuffers;
 import net.createmod.catnip.render.SuperByteBuffer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -58,5 +59,13 @@ public abstract class MachineRenderer<T extends KineticBlockEntity> extends Kine
     /** Angle in radians that follows the rotation speed of the machine. */
     protected static float angle(KineticBlockEntity entity, float factor) {
         return (float) Math.toRadians(time(entity) * entity.getSpeed() * 0.3f * factor % 360);
+    }
+
+    /** Draws a white part in a colour that ignores the light of the world. */
+    public static void glow(SuperByteBuffer buffer, int color, float shine, PoseStack pose, MultiBufferSource buffers) {
+        int red = (int) ((color >> 16 & 255) * shine);
+        int green = (int) ((color >> 8 & 255) * shine);
+        int blue = (int) ((color & 255) * shine);
+        draw(buffer.color(red, green, blue, 255).disableDiffuse(), pose, buffers, RenderType.solid(), LightTexture.FULL_BRIGHT);
     }
 }

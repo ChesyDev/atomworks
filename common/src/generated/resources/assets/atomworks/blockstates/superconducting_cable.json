@@ -1,0 +1,256 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "cold": "false"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/core"
+      }
+    },
+    {
+      "when": {
+        "cold": "false",
+        "north": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/arm"
+      }
+    },
+    {
+      "when": {
+        "cold": "false",
+        "north": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/plug"
+      }
+    },
+    {
+      "when": {
+        "cold": "false",
+        "east": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "cold": "false",
+        "east": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/plug",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "cold": "false",
+        "south": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "cold": "false",
+        "south": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/plug",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "cold": "false",
+        "west": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "cold": "false",
+        "west": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/plug",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "cold": "false",
+        "up": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "cold": "false",
+        "up": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/plug",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "cold": "false",
+        "down": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "cold": "false",
+        "down": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/plug",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "cold": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/cold_core"
+      }
+    },
+    {
+      "when": {
+        "cold": "true",
+        "north": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/cold_arm"
+      }
+    },
+    {
+      "when": {
+        "cold": "true",
+        "north": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/cold_plug"
+      }
+    },
+    {
+      "when": {
+        "cold": "true",
+        "east": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/cold_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "cold": "true",
+        "east": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/cold_plug",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "cold": "true",
+        "south": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/cold_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "cold": "true",
+        "south": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/cold_plug",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "cold": "true",
+        "west": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/cold_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "cold": "true",
+        "west": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/cold_plug",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "cold": "true",
+        "up": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/cold_arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "cold": "true",
+        "up": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/cold_plug",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "cold": "true",
+        "down": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/cold_arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "cold": "true",
+        "down": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/superconducting_cable/cold_plug",
+        "x": 90
+      }
+    }
+  ]
+}

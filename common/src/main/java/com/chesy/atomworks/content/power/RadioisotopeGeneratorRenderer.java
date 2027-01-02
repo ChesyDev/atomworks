@@ -26,7 +26,7 @@ public class RadioisotopeGeneratorRenderer extends MachineRenderer<RadioisotopeG
         float glow = entity.glow(partialTicks);
         if (glow > 0.02f) {
             float wave = Mth.sin(time(entity) * 0.09f);
-            AccumulatorRenderer.glow(partial(PowerClient.GENERATOR_CORE, state), vivid(entity.glowColor()), Mth.clamp(glow * (1 + 0.06f * wave), 0, 1), pose, buffers);
+            glow(partial(PowerClient.GENERATOR_CORE, state), vivid(entity.glowColor()), Mth.clamp(glow * (1 + 0.06f * wave), 0, 1), pose, buffers);
             draw(partial(PowerClient.GENERATOR_EMBERS, state).color(255, 255, 255, (int) (glow * (170 + 60 * wave))).disableDiffuse(), pose, buffers, RenderType.translucent(), LightTexture.FULL_BRIGHT);
         }
         draw(partial(PowerClient.GENERATOR_WINDOW, state), pose, buffers, RenderType.translucent(), light);

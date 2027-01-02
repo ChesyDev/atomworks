@@ -59,6 +59,18 @@ def electronic_machines(g):
              'solar_array', 4)
 
 
+def electric_machines(g):
+    g.shaped('copper_cable', ['KKK', 'CCC', 'KKK'], {'K': 'minecraft:dried_kelp', 'C': '#c:plates/copper'}, 'copper_cable', 6)
+    g.shaped('aluminum_cable', ['APA', 'APA', 'APA'], {'A': '#c:plates/aluminum', 'P': 'polymer_sheet'}, 'aluminum_cable', 6)
+    g.shaped('superconducting_cable', ['TAT', 'WWW', 'TAT'], {'T': '#c:plates/titanium', 'A': 'alumina', 'W': 'superconducting_wire'}, 'superconducting_cable', 6)
+    g.shaped('electric_generator', ['WIW', 'WCW', 'SHS'], {
+        'W': 'copper_cable', 'I': '#c:storage_blocks/iron', 'C': 'create:brass_casing', 'S': '#c:plates/steel', 'H': 'create:shaft'}, 'electric_generator')
+    g.shaped('electric_motor', ['WEW', 'WCW', 'SHS'], {
+        'W': 'copper_cable', 'E': 'create:electron_tube', 'C': 'create:brass_casing', 'S': '#c:plates/steel', 'H': 'create:shaft'}, 'electric_motor')
+    g.shaped('lithium_battery', ['LWL', 'BCB', 'LLL'], {
+        'L': 'lithium_cell', 'W': 'copper_cable', 'B': 'basic_circuit', 'C': CASING}, 'lithium_battery')
+
+
 def nuclear_machines(g):
     g.shaped('radioisotope_generator', ['TIT', 'NCN', 'PHP'], {
         'T': 'tellurium', 'I': '#c:ingots/iridium', 'N': 'neodymium_magnet', 'C': 'lead_lined_casing', 'P': '#c:plates/copper', 'H': 'create:shaft'},
@@ -173,6 +185,7 @@ def build(g):
     early_machines(g)
     cryogenic_machines(g)
     electronic_machines(g)
+    electric_machines(g)
     nuclear_machines(g)
     ship_machines(g)
     high_energy_machines(g)

@@ -1,5 +1,8 @@
 package com.chesy.atomworks.platform.services;
 
+import com.chesy.atomworks.content.electric.CableBlock;
+import com.chesy.atomworks.content.electric.EnergyHolder;
+import com.chesy.atomworks.content.electric.EnergyPort;
 import com.chesy.atomworks.fluid.FluidAmount;
 import com.chesy.atomworks.machine.UpperHalfBlockEntity;
 import com.chesy.atomworks.storage.MachineStorage;
@@ -14,6 +17,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.Fluid;
+
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.function.Predicate;
@@ -58,4 +63,13 @@ public interface IStorageHelper {
 
     /** True if the held item can hold fluids. */
     boolean isFluidContainer(Player player, InteractionHand hand);
+
+    /** Opens the energy of the block entity for the cables of all mods. */
+    <T extends BlockEntity & EnergyHolder> void registerEnergy(Supplier<BlockEntityType<T>> type);
+
+    void registerCables(List<? extends Supplier<CableBlock>> cables);
+
+    /** The energy a block of any mod offers on one side. */
+    @Nullable
+    EnergyPort energy(Level level, BlockPos pos, Direction side);
 }

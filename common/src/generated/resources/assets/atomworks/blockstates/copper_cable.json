@@ -1,0 +1,115 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "atomworks:block/copper_cable/core"
+      }
+    },
+    {
+      "when": {
+        "north": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/copper_cable/arm"
+      }
+    },
+    {
+      "when": {
+        "north": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/copper_cable/plug"
+      }
+    },
+    {
+      "when": {
+        "east": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/copper_cable/arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/copper_cable/plug",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/copper_cable/arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/copper_cable/plug",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/copper_cable/arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/copper_cable/plug",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/copper_cable/arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/copper_cable/plug",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "cable"
+      },
+      "apply": {
+        "model": "atomworks:block/copper_cable/arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "plug"
+      },
+      "apply": {
+        "model": "atomworks:block/copper_cable/plug",
+        "x": 90
+      }
+    }
+  ]
+}

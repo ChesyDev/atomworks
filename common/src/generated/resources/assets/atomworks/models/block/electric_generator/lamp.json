@@ -1,0 +1,155 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "atomworks:block/electric_generator_particle",
+    "0": "atomworks:block/electric_generator"
+  },
+  "elements": [
+    {
+      "from": [
+        4.3,
+        13,
+        6.5
+      ],
+      "to": [
+        4.55,
+        13.9,
+        9.5
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "down": {
+          "uv": [
+            7.3438,
+            7.75,
+            7.4062,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            7.3438,
+            7.75,
+            7.4062,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            10.0938,
+            8.5125,
+            10.1562,
+            8.7375
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10.0938,
+            8.5125,
+            10.1562,
+            8.7375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            4.2625,
+            13.25,
+            4.4875
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            4.2625,
+            13.25,
+            4.4875
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        11.45,
+        13,
+        6.5
+      ],
+      "to": [
+        11.7,
+        13.9,
+        9.5
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "down": {
+          "uv": [
+            7.3438,
+            7.75,
+            7.4062,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            7.3438,
+            7.75,
+            7.4062,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            10.0938,
+            8.5125,
+            10.1562,
+            8.7375
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10.0938,
+            8.5125,
+            10.1562,
+            8.7375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            4.2625,
+            13.25,
+            4.4875
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            4.2625,
+            13.25,
+            4.4875
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

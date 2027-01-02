@@ -9,6 +9,7 @@ import com.chesy.atomworks.content.gas.GasClient;
 import com.chesy.atomworks.content.heat.HeatClient;
 import com.chesy.atomworks.content.knowledge.KnowledgeClient;
 import com.chesy.atomworks.content.nuclear.NuclearClient;
+import com.chesy.atomworks.content.electric.ElectricClient;
 import com.chesy.atomworks.content.power.PowerClient;
 import com.chesy.atomworks.event.ClientEvents;
 import com.chesy.atomworks.platform.ClientServices;
@@ -27,6 +28,7 @@ public final class AtomworksClient {
         ChemistryClient.init();
         HeatClient.init();
         PowerClient.init();
+        ElectricClient.init();
         NuclearClient.init();
         AcceleratorClient.init();
         FusionClient.init();

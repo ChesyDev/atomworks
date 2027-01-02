@@ -111,6 +111,8 @@ MACHINES = {
     'superconducting_magnet': 'Superconducting Magnet', 'collision_chamber': 'Collision Chamber',
     'fusion_controller': 'Fusion Controller', 'fusion_vessel': 'Fusion Vessel', 'fusion_coil': 'Fusion Coil', 'fusion_glass': 'Fusion Glass',
     'element_display': 'Element Display', 'bunsen_burner': 'Bunsen Burner',
+    'electric_generator': 'Electric Generator', 'electric_motor': 'Electric Motor', 'copper_cable': 'Copper Cable', 'aluminum_cable': 'Aluminum Cable',
+    'superconducting_cable': 'Superconducting Cable', 'lithium_battery': 'Lithium Battery',
     'natural_gas_vent': 'Natural Gas Vent', 'brimstone_vent': 'Brimstone Vent',
 }
 

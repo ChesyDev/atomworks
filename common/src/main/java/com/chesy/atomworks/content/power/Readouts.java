@@ -1,5 +1,10 @@
 package com.chesy.atomworks.content.power;
 
+import com.chesy.atomworks.content.electric.BatteryBlockEntity;
+import com.chesy.atomworks.content.electric.ElectricContent;
+import com.chesy.atomworks.content.electric.Electricity;
+import com.chesy.atomworks.content.electric.GeneratorBlockEntity;
+import com.chesy.atomworks.content.electric.MotorBlockEntity;
 import com.chesy.atomworks.content.nuclear.FissionCoreBlockEntity;
 import com.chesy.atomworks.content.nuclear.NuclearContent;
 import com.chesy.atomworks.content.nuclear.ReactorControllerBlockEntity;
@@ -32,6 +37,9 @@ public final class Readouts {
         source("vessel_water", () -> NuclearContent.REACTOR_CONTROLLER_ENTITY.get(), ReactorControllerBlockEntity.class, vessel -> Math.round(vessel.water().fill() * 100) + "%");
         source("turbine_output", () -> PowerContent.STEAM_TURBINE_ENTITY.get(), SteamTurbineBlockEntity.class, turbine -> String.format("%,d su", Math.round(turbine.first().output())));
         source("turbine_flow", () -> PowerContent.STEAM_TURBINE_ENTITY.get(), SteamTurbineBlockEntity.class, turbine -> Math.round(turbine.first().flow()) + " mB/s");
+        source("generator_output", () -> ElectricContent.GENERATOR_ENTITY.get(), GeneratorBlockEntity.class, generator -> Electricity.rate(generator.output()));
+        source("motor_use", () -> ElectricContent.MOTOR_ENTITY.get(), MotorBlockEntity.class, motor -> Electricity.rate(motor.use()));
+        source("battery_charge", () -> ElectricContent.BATTERY_ENTITY.get(), BatteryBlockEntity.class, battery -> Math.round(battery.fill() * 100) + "%");
     }
 
     private static <T extends BlockEntity> void source(String id, Supplier<BlockEntityType<?>> type, Class<T> machine, Function<T, String> value) {
