@@ -601,6 +601,10 @@ class Part:
                 face.cull = name
         if isinstance(paint, Ref):
             return face
+        if paint.picture is not None:
+            face.canvas = paint.picture
+            face.offset = (0, 0, paint.picture.w, paint.picture.h)
+            return face
         face.offset = (ox, oy, w, h)
         solid = [o for o in near if o.solid]
         edges = Edges(cw, ch, 'tblr' if box.edges is None else box.edges)

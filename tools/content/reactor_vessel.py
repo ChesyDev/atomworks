@@ -151,22 +151,45 @@ def blanket(g):
     g.drop_self('breeding_blanket')
 
 
+WASTE_GLASS = Material('waste_glass', ['#0b3a20', '#0f4d2a', '#166335', '#227a41', '#378f50', '#55a467', '#82bd88', '#b4dcb2'], 4, 'h', 0.3, 0.8, 0.2)
+
+TREFOIL_ART = [
+    '3333333333333332',
+    '3..............1',
+    '3..kk......kk..1',
+    '3.kkkk....kkkk.1',
+    '3.kkkk....kkkk.1',
+    '3kkkkk....kkkkk1',
+    '3kkkkkk..kkkkkk1',
+    '3kkkkk.kk.kkkkk1',
+    '3......kk......1',
+    '3..............1',
+    '3......kk......1',
+    '3.....kkkk.....1',
+    '3....kkkkkk....1',
+    '3....kkkkkk....1',
+    '3.....kkkk.....1',
+    '2111111111111111',
+]
+TREFOIL = Paint('trefoil', None, ao=False)
+TREFOIL.picture = Canvas(16, 16, YELLOW[2]).stamp(TREFOIL_ART, 0, 0, {'1': YELLOW[1], '2': YELLOW[2], '3': YELLOW[3], 'k': BLACK[1]})
+
+
 def cask(g):
-    """Thick barrel with cooling ribs. The open one shows the can inside, the sealed one has a bolted lid."""
+    """Thick barrel with cooling ribs. The open one shows the glass inside, the sealed one has a bolted lid."""
     m = Machine(g, 'waste_cask', particle=steel)
     b = m.part('block', moving=False)
     b.octagon(14, 0, 2, dark_steel.facet(1), ends=dark_steel.lid())
     b.ring(13, 2.5, 2, 13, steel.facet(1), inner=lead.dark(-1), close=(False, False))
     for y in (3.5, 6, 8.5, 11):
         b.ring(14, 0.5, y, y + 0.8, steel.facet(0), close=(True, True), inner=steel)
-    b.around(lambda p: p.box((5.5, 4, 0.7), (10.5, 9.5, 1.6), YELLOW_PLATE, north=YELLOW_PLATE + sign(None, None, 'nuclear')), 2)
+    b.around(lambda p: p.box((4.5, 4.2, 0.6), (11.5, 11.2, 2.2), YELLOW_PLATE, north=TREFOIL, ao=False), 2)
     for x in (0.4, 13.6):
         b.rod('x', (9, 8), 2.5, x, x + 2, brass.round(), ends=brass.lathe(1))
     b.ring(14, 3, 13, 14, dark_steel.facet(1), inner=lead.dark())
     b.disc(8, 2.2, lead.dark(-2))
     can = m.part('can', moving=False)
-    can.octagon(7, 2.2, 11.5, steel.facet(1), ends=steel.lid())
-    can.disc(5, 11.55, glow('green'), rim=1)
+    can.octagon(7, 2.2, 11.5, WASTE_GLASS.facet(1), ends=WASTE_GLASS.lid())
     lid = m.part('lid', moving=False)
     lid.octagon(14, 14, 15.2, lead.facet(1), ends=lead.lid())
     lid.octagon(7, 15.2, 16, dark_steel.facet(0), ends=dark_steel.lid())

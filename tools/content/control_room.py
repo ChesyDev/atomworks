@@ -14,15 +14,21 @@ def states(g, m, id, active='block', turns=TURNS):
     g.drop_self(id)
 
 
+ARC = [
+    '............',
+    '...kkkkkk...',
+    '..kk....kk..',
+    '.kk......kk.',
+    '.k........k.',
+    '............',
+    '............',
+]
+
+
 def dial(w, h, rnd, edges):
-    """Cream scale with a red end, the needle turns around the middle of the lower edge."""
+    """Cream scale with an arc around the middle of the lower edge."""
     c = Canvas(w, h, '#e8e0c8').stamp(['1' * w] + ['.' * w] * (h - 1), 0, 0, {'1': '#cfc6aa'})
-    for i in range(7):
-        a = math.radians(-62 + i * 62 / 3)
-        # Seen from the front the texture of the north side already runs from left to right.
-        x, y = w / 2 + 5.3 * math.sin(a), h - 0.5 - 5.6 * math.cos(a)
-        c = c.stamp(['1'], int(min(w - 1, max(0, x))), int(max(0, y)), {'1': '#c8331f' if i >= 5 else '#3a3840'})
-    return c
+    return c.stamp(ARC, 0, 0, {'k': '#4a4750'})
 
 
 def border(b, y0, y1, paint):
@@ -42,8 +48,8 @@ def gauge(g):
     b.box((2, 2, 12.3), (14, 5, 12.6), DARK, ao=False)
     b.box((7, 7, 11.7), (9, 8.4, 12.6), brass.plate(1))
     needle = m.part('needle', moving=True)
-    needle.box((7.7, 7.5, 12.05), (8.3, 13.2, 12.2), NEEDLE, ao=False)
-    m.item('block', 'needle')
+    needle.box((7.6, 7.5, 12.05), (8.4, 12, 12.2), NEEDLE, ao=False)
+    m.item(('block', (0, 0, -6)), ('needle', (0, 0, -6)))
     m.save()
     states(g, m, 'control_gauge', turns=WALLS)
 

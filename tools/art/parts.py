@@ -470,22 +470,22 @@ def nuclear_waste():
 
 
 def vitrified_waste():
-    """Steel can with a window of dark green glass."""
+    """Poured block of dark green glass with waste trapped inside."""
     return pic([
-        '...7665...',
-        '.87766654.',
-        '8887776654',
-        '7665554433',
-        '87mmmmmm54',
-        '87rqponn54',
-        '86qponnm44',
-        '86ponnmm44',
-        '86onnmmp44',
-        '86mmmmmm43',
-        '8776665544',
-        '7665554433',
-        '.55444333.',
-    ], 3, 2, STEEL, BRASS, '#5f9a3a')
+        '...766667...',
+        '.7665555667.',
+        '766555555566',
+        '876655556654',
+        '488766667543',
+        '374444443332',
+        '3734a4433322',
+        '374444ba4322',
+        '373444444332',
+        '36ab44443322',
+        '364a444a3322',
+        '.3344443322.',
+        '...333322...',
+    ], 2, 2, '#4f9a58', '#7a5a34')
 
 
 def control_rod():

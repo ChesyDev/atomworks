@@ -65,6 +65,9 @@ class Edges:
 class Paint:
     """Base painter plus decorations. The painter is fn(w, h, rnd, edges) and returns a Canvas."""
 
+    # A finished canvas that is stretched over the face, for signs that need finer pixels.
+    picture = None
+
     def __init__(self, name, fn, decos=(), clear=False, glow=False, ao=True, material=None):
         self.name, self.fn, self.decos = name, fn, tuple(decos)
         self.clear, self.glow, self.ao, self.material = clear, glow, ao, material
@@ -947,7 +950,7 @@ SIGNS = {
     'warning': ['...3...', '..343..', '..3k3..', '.33k33.', '.33333.', '333k333', '2222222'],
     'small': ['..3..', '.3k3.', '.3k3.', '33333', '32k22'],
     'bolt': ['...3...', '..34k..', '..3k3..', '.3kkk3.', '.33k33.', '33k3333', '2222222'],
-    'nuclear': ['.33333.', '3kk3kk3', '3kk3kk3', '333k333', '3333333', '33kkk32', '.2kkk2.'],
+    'nuclear': ['.kk.kk.', 'kkk.kkk', 'kk...kk', '...k...', '.......', '..kkk..', '.kkkkk.'],
     'cold': ['...w...', '.w.w.w.', '..www..', 'wwwbwww', '..www..', '.w.w.w.', '...w...'],
     'heat': ['...r...', '..rr.r.', '.rror..', '.roorr.', 'rooyor.', 'royyor.', '.ryyr..'],
     'magnet': ['ww...ww', 'ww...ww', 'rr...rr', 'rr...rr', 'rrr.rrr', '.rrrrr.', '..rrr..'],
