@@ -1,0 +1,28 @@
+{
+  "parent": "atomworks:electrolyzer",
+  "display": {
+    "icon": {
+      "id": "atomworks:electric_generator"
+    },
+    "title": {
+      "translate": "advancement.atomworks.electric_generator"
+    },
+    "description": {
+      "translate": "advancement.atomworks.electric_generator.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:electric_generator"
+          }
+        ]
+      }
+    }
+  }
+}

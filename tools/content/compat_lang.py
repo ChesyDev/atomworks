@@ -47,6 +47,11 @@ INFO = {
     'helium_3': 'Tritium slowly decays to it. Keep tritium in a canister, or put an empty Fluid Tank right next to a Fluid Tank with tritium to catch the helium-3.',
     'decay': 'This element is not stable. In your inventory, in chests and in vaults it slowly turns into the next element. The tooltip shows how fast. '
              'It stops when there is no room for the new item. A Radioisotope Generator gets rotation out of it.',
+    'waste': 'Recycled fuel leaves Nuclear Waste. Mix it with Molten Glass to get Vitrified Waste, put that into a Waste Cask and close it with a Lead Plate. Then it does not radiate any more.',
+    'electricity': 'An Electric Generator makes energy (FE) from rotation, an Electric Motor makes rotation from it. Cables connect them with machines of all mods that use FE. '
+                   'A line is as strong as its weakest cable. Superconducting Cables need a Cryogenic Tank with Liquid Nitrogen or Helium next to them.',
+    'control_room': 'Click a reactor, turbine, battery, motor or generator with it, then place it up to 64 blocks away. Gauges show values, lights and sirens warn you, the Emergency Button stops the machine.',
+    'bomb': 'Sneak and click with an empty hand to start the countdown of 60 seconds, do it again to stop it. Everything close to it is destroyed, and the crater stays radioactive.',
     'fusion': 'Place a Fusion Controller and click it with an empty hand, it shows where the other blocks go. Give it fuel and Liquid Helium and turn its shaft until the plasma burns on its own. '
               'The top of the middle column then gives rotation.',
 }

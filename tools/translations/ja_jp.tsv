@@ -1284,3 +1284,140 @@ Heats a boiler above the core with %s levels at full neutron flux	中性子束�
 Needs a Blaze Burner below that got a Blaze Cake	下にブレイズケーキを与えたブレイズバーナーが必要です
 Target, goes into the Collision Chamber	標的、衝突チャンバーに入れます
 Leaves at tray %s, counted from the bottom	下から%s段目のトレイから出ます
+%1$s was too close to a nuclear bomb	%1$sは核爆弾に近づきすぎた
+%1$s was too close to a nuclear bomb while fighting %2$s	%1$sは%2$sと戦いながら核爆弾に近づきすぎた
+%s selected. Now place the block.	%sを選びました。次にブロックを設置してください。
+A Lithium Battery stores what is left over. It gives energy at the front and takes it on all other sides	リチウムバッテリーは余ったエネルギーを蓄えます。正面から出力し、ほかの面から受け取ります
+Alarm Siren	警報サイレン
+Alarm!	警報！
+All control rods drop in and the machine stays _off_ until you pull the button out again. It also gives a _redstone signal_.	すべての制御棒が下り、ボタンを引き戻すまで機械は_停止_したままです。_レッドストーン信号_も出します。
+Aluminum Cable	アルミニウムケーブル
+An Electric Generator makes energy (FE) from rotation, an Electric Motor makes rotation from it. Cables connect them with machines of all mods that use FE. A line is as strong as its weakest cable. Superconducting Cables need a Cryogenic Tank with Liquid Nitrogen or Helium next to them.	発電機は回転からエネルギー（FE）を作り、電動機はそれを回転に戻します。ケーブルは、FEを使うすべてのModの機械につながります。回線の強さは一番弱いケーブルで決まります。超伝導ケーブルのとなりには、液体窒素か液体ヘリウムの入った極低温タンクが必要です。
+An Electric Generator turns Rotational Force into electricity (FE). Many other mods use the same energy	発電機は回転力を電気（FE）に変えます。ほかの多くのModも同じエネルギーを使います
+Armed! %s left	起動中！残り %s
+Battery Charge	バッテリー残量
+Brings electricity to machines of all mods that use FE. Carries up to _1,024 FE/t_.	FEを使うすべてのModの機械に電気を届けます。最大 _1,024 FE/t_ を送れます。
+Building a Control Room	制御室を作る
+Cables bring it to an Electric Motor, which turns it into rotation again. A part of the energy gets lost	ケーブルで電動機まで送ると、また回転に変わります。エネルギーの一部は失われます
+Carries up to _262,144 FE/t_, but only while it is very cold.	最大 _262,144 FE/t_ を送れますが、とても冷たい間だけです。
+Charge	残量
+Charging: %s	充電中: %s
+Click a reactor, turbine or battery with a Control Gauge, then place the gauge up to 64 blocks away	制御計器で原子炉、タービン、バッテリーのどれかをクリックし、64ブロック以内に設置します
+Click a reactor, turbine, battery, motor or generator with it, then place it up to 64 blocks away. Gauges show values, lights and sirens warn you, the Emergency Button stops the machine.	これで原子炉、タービン、バッテリー、電動機、発電機のどれかをクリックし、64ブロック以内に設置します。計器は値を表示し、警告灯とサイレンは危険を知らせ、緊急ボタンは機械を止めます。
+Close it with a Lead Plate. A closed cask does not radiate, and you can carry it away	鉛の板で閉じます。閉じた容器は放射線を出さず、持ち運べます
+Connected to %s	接続先: %s
+Connected to the machine at %s	%s の機械に接続しました
+Connection removed	接続を解除しました
+Control Gauge	制御計器
+Control Rods	制御棒
+Cool Cable	クールなケーブル
+Coolant	冷却材
+Copper Cable	銅ケーブル
+Destroys _everything_ around it and leaves a deep crater full of _radiation_. Servers can turn it off in the config.	周囲の_すべて_を破壊し、_放射線_に満ちた深いクレーターを残します。サーバーの設定でオフにできます。
+Electric Generator	発電機
+Electric Motor	電動機
+Electricity	電気
+Emergency Button	緊急ボタン
+Emergency stop released	緊急停止を解除しました
+Emergency stop!	緊急停止！
+Energy Flow	エネルギーの流れ
+Energy Use	エネルギー消費量
+Energy flow: %s of %s	エネルギーの流れ: %s / %s
+Everything Is Under Control	すべて制御下にある
+Everything is fine	異常なし
+Fuel Left	燃料の残り
+Fully Charged	フル充電
+Generator Output	発電機の出力
+Gives a signal as strong as the _needle_.	_針_の位置と同じ強さの信号を出します。
+Giving: %s	出力中: %s
+Held back by redstone	レッドストーン信号で出力停止中
+Holds _16_ pieces of _Vitrified Waste_ or _Spent Fuel Rods_.	_ガラス固化体_か_使用済み燃料棒_を _16_ 個まで入れられます。
+It leaves a huge crater that stays radioactive for a long time. Server owners can turn the bomb off in the config	長い間放射能が残る巨大なクレーターができます。サーバー管理者は設定で爆弾をオフにできます
+It shows one value of the machine. Click it to see the next value	機械の値をひとつ表示します。クリックすると次の値になります
+Lithium Battery	リチウムバッテリー
+Loud alarm while a machine is in _danger_. You hear it from far away. First click a _reactor_, _turbine_ or _battery_, then place it up to _64_ blocks away.	機械が_危険_な間、大きな警報を鳴らします。遠くからでも聞こえます。まず_原子炉_、_タービン_、_バッテリー_のどれかをクリックし、_64_ ブロック以内に設置します。
+Makes more _FE_ with more _speed_. It rests while nobody needs energy.	_速く_回すほど多くの _FE_ を作ります。エネルギーが必要ない間は休みます。
+Molten Glass	溶融ガラス
+Moving Power with Electricity	電気で動力を送る
+Next to a Cryogenic Tank with liquid nitrogen or helium	液体窒素か液体ヘリウムの入った極低温タンクのとなり
+No signal from %s	%sから信号がありません
+No value	値なし
+Not My Problem Anymore	もう私の問題ではない
+Not connected to a machine	機械に接続されていません
+Not enough energy	エネルギー不足
+Now I Am Become Death	今、我は死となれり
+Nuclear Bomb	核爆弾
+Nuclear Waste	核廃棄物
+Nuclear bomb explodes	核爆弾が爆発する
+Nuclear bomb explodes in %s. Run!	核爆弾の爆発まで %s。逃げろ！
+Nuclear bombs are turned off in the config	核爆弾は設定でオフになっています
+Only uses as much energy as the _stress_ on the shaft needs. A part of the energy is always _lost_.	シャフトの_応力_に必要な分だけエネルギーを使います。一部は必ず_失われ_ます。
+Open. Close it with a lead plate.	開いています。鉛の板で閉じてください。
+Output: %s	出力: %s
+Place a control gauge	制御計器を設置する
+Place a lithium battery	リチウムバッテリーを設置する
+Place a nuclear bomb. Please do not click it.	核爆弾を設置する。クリックはしないでください。
+Place a superconducting cable and keep it cold	超伝導ケーブルを設置して冷たく保つ
+Place a waste cask. Your grandchildren will thank you.	廃棄物容器を設置する。孫たちが感謝するでしょう。
+Place an electric generator	発電機を設置する
+Plasma Heat	プラズマの熱
+Pressed, the machine has to stop	押されています。機械は停止します
+Recycled fuel leaves Nuclear Waste. Melt it into glass and put up to 16 pieces into a Waste Cask	燃料を再処理すると核廃棄物が残ります。ガラスに溶かし込み、廃棄物容器に16個まで入れます
+Recycled fuel leaves Nuclear Waste. Mix it with Molten Glass to get Vitrified Waste, put that into a Waste Cask and close it with a Lead Plate. Then it does not radiate any more.	燃料を再処理すると核廃棄物が残ります。溶融ガラスと混ぜてガラス固化体にし、廃棄物容器に入れて鉛の板で閉じます。これで放射線は出なくなります。
+Resting, nobody needs energy	休止中、エネルギーは必要ありません
+Safe	安全
+Sealed, no radiation	密封済み、放射線なし
+Sealed: %s x%s	密封: %s x%s
+Send power over long distances and into machines of other mods	動力を遠くへ、そしてほかのModの機械へ送ります
+Set the speed of the motor on its sides	電動機の速度は側面で設定します
+Shows a value of a machine that is far away. First click a _reactor_, _turbine_ or _battery_, then place it up to _64_ blocks away.	遠くの機械の値を表示します。まず_原子炉_、_タービン_、_バッテリー_のどれかをクリックし、_64_ ブロック以内に設置します。
+Shows how much _energy_ goes through.	流れている_エネルギー_の量を表示します。
+Shows the _next value_.	_次の値_を表示します。
+Siren wails	サイレンが鳴る
+Sneak and click the Nuclear Bomb with an empty hand to start the countdown. Redstone starts it too	素手でスニークしながら核爆弾をクリックすると、カウントダウンが始まります。レッドストーン信号でも始まります
+Sneak and click to start the countdown	スニークしながらクリックでカウントダウン開始
+Sneak and click to stop the countdown	スニークしながらクリックでカウントダウン停止
+Sneak and click with an empty hand to start the countdown of 60 seconds, do it again to stop it. Everything close to it is destroyed, and the crater stays radioactive.	素手でスニークしながらクリックすると60秒のカウントダウンが始まり、もう一度で止まります。近くのものはすべて破壊され、クレーターには放射能が残ります。
+Sounds without a machine too.	機械がなくても鳴ります。
+Speed	速度
+Starts a countdown of _60 seconds_. Do it again to _stop_ it.	_60秒_のカウントダウンを始めます。もう一度行うと_止まり_ます。
+Starts the countdown. Taking the signal away does _not_ stop it.	カウントダウンを始めます。信号を切っても_止まりません_。
+Stops a machine at once, even through walls. First click a _reactor_ or _turbine_, then place it up to _64_ blocks away.	壁越しでも機械をすぐに止めます。まず_原子炉_か_タービン_をクリックし、_64_ ブロック以内に設置します。
+Store your casks deep below the ground. A Wrench opens them again	容器は地下深くに保管しましょう。レンチでまた開けられます
+Stores _4,000,000 FE_ and keeps it when you break the block. Gives energy at the _front_ and takes it on all other sides.	_4,000,000 FE_ を蓄え、ブロックを壊しても残ります。_正面_から出力し、ほかの面から受け取ります。
+Storing Nuclear Waste	核廃棄物の保管
+Superconducting Cable	超伝導ケーブル
+Superconducting Cables carry far more, but only next to a Cryogenic Tank with Liquid Nitrogen or Helium	超伝導ケーブルははるかに多く送れますが、液体窒素か液体ヘリウムの入った極低温タンクのとなりだけです
+Temperature	温度
+The Emergency Button stops the machine until you click it again	緊急ボタンは、もう一度クリックするまで機械を止めます
+The battery _keeps_ its energy.	バッテリーはエネルギーを_保ち_ます。
+The bomb is safe again	爆弾は安全になりました
+The generator _stops_.	発電機が_止まり_ます。
+The machine is gone	機械がなくなりました
+The motor _stops_.	電動機が_止まり_ます。
+The whole line gets _cold_ and slowly uses up the liquid. Warm, it is as weak as a _Copper Cable_.	回線全体が_冷え_、液体を少しずつ使います。温かいと_銅ケーブル_と同じ弱さです。
+Thick cable for more power. Carries up to _8,192 FE/t_. The _weakest_ cable of a line sets the limit.	より大きな電力用の太いケーブル。最大 _8,192 FE/t_ を送れます。回線の上限は一番_弱い_ケーブルで決まります。
+This gauge is not connected to a machine	この計器は機械に接続されていません
+This machine has no emergency stop	この機械には緊急停止がありません
+Too far away, at most %s blocks are possible	遠すぎます。最大 %s ブロックです
+Too warm. Put a Cryogenic Tank with liquid nitrogen or helium next to the line.	温かすぎます。液体窒素か液体ヘリウムの入った極低温タンクを回線のとなりに置いてください。
+Turns _electricity_ (FE) into _rotation_. Set the _speed_ on its sides.	_電気_（FE）を_回転_に変えます。_速度_は側面で設定します。
+Turns _rotation_ into _electricity_ (FE). It fills cables and machines of all mods that use FE.	_回転_を_電気_（FE）に変えます。FEを使うすべてのModのケーブルと機械に送ります。
+Turns while a machine is in _danger_. First click a _reactor_, _turbine_ or _battery_, then place it up to _64_ blocks away.	機械が_危険_な間、回ります。まず_原子炉_、_タービン_、_バッテリー_のどれかをクリックし、_64_ ブロック以内に設置します。
+Turns without a machine too.	機械がなくても回ります。
+Used Steam	使用済みの蒸気
+Uses: %s	消費: %s
+Using the Nuclear Bomb	核爆弾の使い方
+Vitrified Waste	ガラス固化体
+Warning Light	警告灯
+Warning Lights and Alarm Sirens connect the same way. They start when the machine is in danger, or with Redstone	警告灯と警報サイレンも同じ方法で接続します。機械が危険なとき、またはレッドストーン信号で作動します
+Waste Cask	廃棄物容器
+Water	水
+Watt Is This	ワットのことだ
+When clicked with a lead plate	鉛の板でクリックしたとき
+When pressed	押したとき
+When sneaking and clicking with an empty hand	素手でスニークしながらクリックしたとき
+With a comparator	コンパレーターを使うとき
+You have 60 seconds. Sneak and click again to stop it, or run very far away	残り60秒です。もう一度スニークしながらクリックして止めるか、できるだけ遠くへ逃げてください
+_Opens_ the cask again.	容器をまた_開け_ます。
+_Seals_ the cask. Nothing _radiates_ out of it any more and you can carry it with everything inside.	容器を_密封_します。_放射線_はもう漏れず、中身ごと持ち運べます。

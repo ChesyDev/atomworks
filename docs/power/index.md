@@ -11,6 +11,8 @@ All generators of Atomworks give Create rotation. Pick one that fits your stage.
 | [Reactor vessel](./reactor-vessel) and [Steam Turbine](./steam) | Up to 672,000 su per turbine | Fuel rods and water |
 | [Fusion reactor](./fusion) | 262,144 to 2,097,152 su | Deuterium and more |
 
+To move power over long distances, or to use it in other mods, turn it into [electricity](./electricity).
+
 ## Solar Array
 
 <MachineCard id="solar_array" :facts="['Up to 32 su at 16 RPM']" />

@@ -44,6 +44,10 @@ public final class InfoPages {
             page("spent_fuel", List.of("spent_fuel_rack", "hot_spent_fuel_rod")),
             page("steam", List.of("steam_turbine", "cooling_tower"), "steam", "exhaust_steam"),
             page("cryogenic", List.of("cryogenic_tank"), "liquid_air", "liquid_nitrogen", "liquid_oxygen", "liquid_hydrogen", "liquid_helium"),
+            page("waste", List.of("nuclear_waste", "vitrified_waste", "waste_cask")),
+            page("electricity", List.of("electric_generator", "electric_motor", "copper_cable", "aluminum_cable", "superconducting_cable", "lithium_battery")),
+            page("control_room", List.of("control_gauge", "warning_light", "alarm_siren", "emergency_button")),
+            page("bomb", List.of("nuclear_bomb")),
             page("fusion", List.of("fusion_controller", "fusion_vessel", "fusion_coil", "fusion_glass")));
     }
 

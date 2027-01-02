@@ -120,6 +120,9 @@ READOUTS = {
     'vessel_water': 'Water Level',
     'turbine_output': 'Turbine Output',
     'turbine_flow': 'Steam Use',
+    'generator_output': 'Generator Output',
+    'motor_use': 'Energy Use',
+    'battery_charge': 'Battery Charge',
 }
 MESSAGES = {
     'unchecked': 'The vessel was not checked yet', 'blocked': 'Something is in the way inside the vessel', 'too_big': 'The vessel is not closed or bigger than %s blocks',

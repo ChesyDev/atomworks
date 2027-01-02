@@ -1288,3 +1288,140 @@ Liquid Hydrogen	Жидкий водород
 Liquid Helium	Жидкий гелий
 Liquid Nitrogen	Жидкий азот
 Liquid Oxygen	Жидкий кислород
+%1$s was too close to a nuclear bomb	%1$s оказывается слишком близко к ядерной бомбе
+%1$s was too close to a nuclear bomb while fighting %2$s	%1$s оказывается слишком близко к ядерной бомбе, сражаясь с %2$s
+%s selected. Now place the block.	Выбрано: %s. Теперь поставьте блок.
+A Lithium Battery stores what is left over. It gives energy at the front and takes it on all other sides	Литиевая батарея запасает излишки. Она отдаёт энергию спереди и принимает её со всех остальных сторон
+Alarm Siren	Сирена тревоги
+Alarm!	Тревога!
+All control rods drop in and the machine stays _off_ until you pull the button out again. It also gives a _redstone signal_.	Все управляющие стержни падают вниз, и машина остаётся _выключенной_, пока вы не вытянете кнопку обратно. Ещё она даёт _редстоун-сигнал_.
+Aluminum Cable	Алюминиевый кабель
+An Electric Generator makes energy (FE) from rotation, an Electric Motor makes rotation from it. Cables connect them with machines of all mods that use FE. A line is as strong as its weakest cable. Superconducting Cables need a Cryogenic Tank with Liquid Nitrogen or Helium next to them.	Электрогенератор делает из вращения энергию (FE), а электромотор делает из неё вращение. Кабели соединяют их с машинами всех модов, которые используют FE. Линия сильна настолько, насколько силён её самый слабый кабель. Сверхпроводящим кабелям нужен рядом криогенный бак с жидким азотом или жидким гелием.
+An Electric Generator turns Rotational Force into electricity (FE). Many other mods use the same energy	Электрогенератор превращает вращение в электричество (FE). Многие другие моды используют ту же энергию
+Armed! %s left	Взведена! Осталось %s
+Battery Charge	Заряд батареи
+Brings electricity to machines of all mods that use FE. Carries up to _1,024 FE/t_.	Подводит электричество к машинам всех модов, которые используют FE. Передаёт до _1024 FE/t_.
+Building a Control Room	Строим пульт управления
+Cables bring it to an Electric Motor, which turns it into rotation again. A part of the energy gets lost	Кабели ведут его к электромотору, который снова превращает его во вращение. Часть энергии теряется
+Carries up to _262,144 FE/t_, but only while it is very cold.	Передаёт до _262 144 FE/t_, но только пока он очень холодный.
+Charge	Заряд
+Charging: %s	Заряжается: %s
+Click a reactor, turbine or battery with a Control Gauge, then place the gauge up to 64 blocks away	Кликните контрольным прибором по реактору, турбине или батарее, затем поставьте прибор не дальше 64 блоков
+Click a reactor, turbine, battery, motor or generator with it, then place it up to 64 blocks away. Gauges show values, lights and sirens warn you, the Emergency Button stops the machine.	Кликните им по реактору, турбине, батарее, мотору или генератору, затем поставьте не дальше 64 блоков. Приборы показывают значения, лампы и сирены предупреждают вас, аварийная кнопка останавливает машину.
+Close it with a Lead Plate. A closed cask does not radiate, and you can carry it away	Закройте его пластиной свинца. Закрытый контейнер не излучает, и его можно унести
+Connected to %s	Подключено: %s
+Connected to the machine at %s	Подключено к машине на %s
+Connection removed	Связь удалена
+Control Gauge	Контрольный прибор
+Control Rods	Управляющие стержни
+Cool Cable	Крутой холодный кабель
+Coolant	Охладитель
+Copper Cable	Медный кабель
+Destroys _everything_ around it and leaves a deep crater full of _radiation_. Servers can turn it off in the config.	Уничтожает _всё_ вокруг и оставляет глубокий кратер, полный _радиации_. На серверах её можно отключить в настройках.
+Electric Generator	Электрогенератор
+Electric Motor	Электромотор
+Electricity	Электричество
+Emergency Button	Аварийная кнопка
+Emergency stop released	Аварийная остановка снята
+Emergency stop!	Аварийная остановка!
+Energy Flow	Поток энергии
+Energy Use	Расход энергии
+Energy flow: %s of %s	Поток энергии: %s из %s
+Everything Is Under Control	Всё под контролем
+Everything is fine	Всё в порядке
+Fuel Left	Остаток топлива
+Fully Charged	Полный заряд
+Generator Output	Мощность генератора
+Gives a signal as strong as the _needle_.	Даёт тем более сильный сигнал, чем выше _стрелка_.
+Giving: %s	Отдаёт: %s
+Held back by redstone	Удерживается редстоуном
+Holds _16_ pieces of _Vitrified Waste_ or _Spent Fuel Rods_.	Вмещает _16_ штук _остеклованных отходов_ или _отработанных топливных стержней_.
+It leaves a huge crater that stays radioactive for a long time. Server owners can turn the bomb off in the config	Она оставляет огромный кратер, который долго остаётся радиоактивным. Владельцы серверов могут отключить бомбу в настройках
+It shows one value of the machine. Click it to see the next value	Он показывает одно значение машины. Кликните по нему, чтобы увидеть следующее
+Lithium Battery	Литиевая батарея
+Loud alarm while a machine is in _danger_. You hear it from far away. First click a _reactor_, _turbine_ or _battery_, then place it up to _64_ blocks away.	Громкая тревога, пока машина в _опасности_. Её слышно издалека. Сначала кликните по _реактору_, _турбине_ или _батарее_, затем поставьте не дальше _64_ блоков.
+Makes more _FE_ with more _speed_. It rests while nobody needs energy.	Чем выше _скорость_, тем больше _FE_. Отдыхает, пока энергия никому не нужна.
+Molten Glass	Расплавленное стекло
+Moving Power with Electricity	Передача мощности электричеством
+Next to a Cryogenic Tank with liquid nitrogen or helium	Рядом с криогенным баком с жидким азотом или гелием
+No signal from %s	Нет сигнала: %s
+No value	Нет значения
+Not My Problem Anymore	Больше не моя проблема
+Not connected to a machine	Не подключено к машине
+Not enough energy	Не хватает энергии
+Now I Am Become Death	Теперь я стал смертью
+Nuclear Bomb	Ядерная бомба
+Nuclear Waste	Ядерные отходы
+Nuclear bomb explodes	Взрывается ядерная бомба
+Nuclear bomb explodes in %s. Run!	Ядерная бомба взорвётся через %s. Бегите!
+Nuclear bombs are turned off in the config	Ядерные бомбы отключены в настройках
+Only uses as much energy as the _stress_ on the shaft needs. A part of the energy is always _lost_.	Тратит ровно столько энергии, сколько требует _нагрузка_ на валу. Часть энергии всегда _теряется_.
+Open. Close it with a lead plate.	Открыт. Закройте его пластиной свинца.
+Output: %s	Мощность: %s
+Place a control gauge	Поставьте контрольный прибор
+Place a lithium battery	Поставьте литиевую батарею
+Place a nuclear bomb. Please do not click it.	Поставьте ядерную бомбу. Пожалуйста, не кликайте по ней.
+Place a superconducting cable and keep it cold	Поставьте сверхпроводящий кабель и держите его в холоде
+Place a waste cask. Your grandchildren will thank you.	Поставьте контейнер для отходов. Внуки скажут вам спасибо.
+Place an electric generator	Поставьте электрогенератор
+Plasma Heat	Нагрев плазмы
+Pressed, the machine has to stop	Нажата, машина должна остановиться
+Recycled fuel leaves Nuclear Waste. Melt it into glass and put up to 16 pieces into a Waste Cask	После переработки топлива остаются ядерные отходы. Вплавьте их в стекло и положите до 16 штук в контейнер для отходов
+Recycled fuel leaves Nuclear Waste. Mix it with Molten Glass to get Vitrified Waste, put that into a Waste Cask and close it with a Lead Plate. Then it does not radiate any more.	После переработки топлива остаются ядерные отходы. Смешайте их с расплавленным стеклом, чтобы получить остеклованные отходы, положите их в контейнер для отходов и закройте его пластиной свинца. Тогда он больше не излучает.
+Resting, nobody needs energy	Отдыхает, энергия никому не нужна
+Safe	Безопасна
+Sealed, no radiation	Запечатан, излучения нет
+Sealed: %s x%s	Запечатано: %s x%s
+Send power over long distances and into machines of other mods	Передавайте мощность на большие расстояния и в машины других модов
+Set the speed of the motor on its sides	Скорость мотора задаётся на его боках
+Shows a value of a machine that is far away. First click a _reactor_, _turbine_ or _battery_, then place it up to _64_ blocks away.	Показывает значение далёкой машины. Сначала кликните по _реактору_, _турбине_ или _батарее_, затем поставьте не дальше _64_ блоков.
+Shows how much _energy_ goes through.	Показывает, сколько _энергии_ проходит по кабелю.
+Shows the _next value_.	Показывает _следующее значение_.
+Siren wails	Воет сирена
+Sneak and click the Nuclear Bomb with an empty hand to start the countdown. Redstone starts it too	Кликните по ядерной бомбе крадучись пустой рукой, чтобы начать обратный отсчёт. Редстоун тоже его запускает
+Sneak and click to start the countdown	Кликните крадучись, чтобы начать обратный отсчёт
+Sneak and click to stop the countdown	Кликните крадучись, чтобы остановить обратный отсчёт
+Sneak and click with an empty hand to start the countdown of 60 seconds, do it again to stop it. Everything close to it is destroyed, and the crater stays radioactive.	Кликните крадучись пустой рукой, чтобы начать обратный отсчёт в 60 секунд, и ещё раз, чтобы остановить его. Всё поблизости будет уничтожено, а кратер останется радиоактивным.
+Sounds without a machine too.	Звучит и без машины.
+Speed	Скорость
+Starts a countdown of _60 seconds_. Do it again to _stop_ it.	Начинает обратный отсчёт в _60 секунд_. Повторите, чтобы _остановить_ его.
+Starts the countdown. Taking the signal away does _not_ stop it.	Начинает обратный отсчёт. Если убрать сигнал, он _не_ остановится.
+Stops a machine at once, even through walls. First click a _reactor_ or _turbine_, then place it up to _64_ blocks away.	Сразу останавливает машину, даже сквозь стены. Сначала кликните по _реактору_ или _турбине_, затем поставьте не дальше _64_ блоков.
+Store your casks deep below the ground. A Wrench opens them again	Храните контейнеры глубоко под землёй. Гаечный ключ снова их открывает
+Stores _4,000,000 FE_ and keeps it when you break the block. Gives energy at the _front_ and takes it on all other sides.	Запасает _4 000 000 FE_ и хранит их, если сломать блок. Отдаёт энергию _спереди_ и принимает её со всех остальных сторон.
+Storing Nuclear Waste	Хранение ядерных отходов
+Superconducting Cable	Сверхпроводящий кабель
+Superconducting Cables carry far more, but only next to a Cryogenic Tank with Liquid Nitrogen or Helium	Сверхпроводящие кабели передают намного больше, но только рядом с криогенным баком с жидким азотом или гелием
+Temperature	Температура
+The Emergency Button stops the machine until you click it again	Аварийная кнопка останавливает машину, пока вы не кликнете по ней ещё раз
+The battery _keeps_ its energy.	Батарея _хранит_ свою энергию.
+The bomb is safe again	Бомба снова безопасна
+The generator _stops_.	Генератор _останавливается_.
+The machine is gone	Машины больше нет
+The motor _stops_.	Мотор _останавливается_.
+The whole line gets _cold_ and slowly uses up the liquid. Warm, it is as weak as a _Copper Cable_.	Вся линия становится _холодной_ и медленно расходует жидкость. Тёплая она так же слаба, как _медный кабель_.
+Thick cable for more power. Carries up to _8,192 FE/t_. The _weakest_ cable of a line sets the limit.	Толстый кабель для большей мощности. Передаёт до _8192 FE/t_. Предел задаёт самый _слабый_ кабель линии.
+This gauge is not connected to a machine	Этот прибор не подключён к машине
+This machine has no emergency stop	У этой машины нет аварийной остановки
+Too far away, at most %s blocks are possible	Слишком далеко, можно не дальше %s блоков
+Too warm. Put a Cryogenic Tank with liquid nitrogen or helium next to the line.	Слишком тепло. Поставьте рядом с линией криогенный бак с жидким азотом или гелием.
+Turns _electricity_ (FE) into _rotation_. Set the _speed_ on its sides.	Превращает _электричество_ (FE) во _вращение_. _Скорость_ задаётся на его боках.
+Turns _rotation_ into _electricity_ (FE). It fills cables and machines of all mods that use FE.	Превращает _вращение_ в _электричество_ (FE). Заполняет кабели и машины всех модов, которые используют FE.
+Turns while a machine is in _danger_. First click a _reactor_, _turbine_ or _battery_, then place it up to _64_ blocks away.	Вращается, пока машина в _опасности_. Сначала кликните по _реактору_, _турбине_ или _батарее_, затем поставьте не дальше _64_ блоков.
+Turns without a machine too.	Вращается и без машины.
+Used Steam	Отработанный пар
+Uses: %s	Тратит: %s
+Using the Nuclear Bomb	Как пользоваться ядерной бомбой
+Vitrified Waste	Остеклованные отходы
+Warning Light	Сигнальная лампа
+Warning Lights and Alarm Sirens connect the same way. They start when the machine is in danger, or with Redstone	Сигнальные лампы и сирены тревоги подключаются так же. Они включаются, когда машина в опасности, или от редстоуна
+Waste Cask	Контейнер для отходов
+Water	Вода
+Watt Is This	Ватт это да
+When clicked with a lead plate	При клике пластиной свинца
+When pressed	При нажатии
+When sneaking and clicking with an empty hand	При клике крадучись пустой рукой
+With a comparator	С компаратором
+You have 60 seconds. Sneak and click again to stop it, or run very far away	У вас 60 секунд. Кликните крадучись ещё раз, чтобы остановить её, или бегите очень далеко
+_Opens_ the cask again.	Снова _открывает_ контейнер.
+_Seals_ the cask. Nothing _radiates_ out of it any more and you can carry it with everything inside.	_Запечатывает_ контейнер. Из него больше ничего не _излучает_, и его можно носить со всем содержимым.

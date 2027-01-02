@@ -66,9 +66,9 @@ const stress = {}
 for (const file of readdirSync(join(java, 'content'), { recursive: true }).map(String).filter((f) => f.endsWith('Content.java'))) {
   const source = readText(join(java, 'content', file))
   for (const [, block, value] of source.matchAll(/IMPACTS\.register\((\w+)\.get\(\), \(\) -> ([\w.]+)\)/g)) {
-    const id = block === 'CONTROLLER' ? 'fusion_controller' : block.toLowerCase()
+    const id = block === 'CONTROLLER' ? 'fusion_controller' : block === 'GENERATOR' ? 'electric_generator' : block.toLowerCase()
     stress[id] = Number.isNaN(Number(value))
-      ? constant(value.includes('Accumulator') ? 'content/power/AccumulatorBlockEntity.java' : join('content', file), value.split('.').pop())
+      ? constant(value.includes('Accumulator') ? 'content/power/AccumulatorBlockEntity.java' : value.includes('Electricity') ? 'content/electric/Electricity.java' : join('content', file), value.split('.').pop())
       : Number(value)
   }
 }
@@ -96,6 +96,7 @@ const tags = {
   '#minecraft:wool': ['minecraft:white_wool'],
   '#minecraft:sand': ['minecraft:sand', 'minecraft:red_sand'],
   '#c:stripped_logs': ['minecraft:stripped_oak_log'],
+  '#c:storage_blocks/iron': ['minecraft:iron_block'],
   '#c:stripped_woods': ['minecraft:stripped_oak_wood'],
   '#c:gems/emerald': ['minecraft:emerald'],
   '#c:gems/quartz': ['minecraft:quartz'],

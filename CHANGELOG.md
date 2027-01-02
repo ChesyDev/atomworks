@@ -25,6 +25,20 @@ The reactor update. From now on new versions are only for NeoForge 1.21.1, so At
 - Very unstable elements slowly turn into the next one in inventories, chests, item vaults, canisters and tanks. Examples: polonium becomes lead, tritium becomes helium-3. The tooltip shows the time and the result. Uranium, thorium and plutonium stay as they are
 - New gas: Helium-3. Put an empty Fluid Tank next to your tritium tank to catch it. It is a strong fuel for the fusion reactor
 
+**Electricity**
+
+- New Electric Generator, Electric Motor, cables and Lithium Battery. They use FE, so they work with many other mods
+- Superconducting Cables carry 256 times as much as copper, but they need liquid nitrogen or helium
+
+**Control room**
+
+- Control Gauge, Warning Light, Alarm Siren and Emergency Button. Click a machine with them, then place them up to 64 blocks away
+
+**Nuclear waste and the bomb**
+
+- Recycled fuel leaves Nuclear Waste. Melt it into glass and lock it into a Waste Cask, then it does not radiate any more
+- New Nuclear Bomb with a countdown of 60 seconds, a mushroom cloud, a huge crater and radiation that stays. Server owners can turn it off with `nuclear_bomb` or change its size with `nuclear_bomb_radius` in `config/atomworks.json`
+
 **Ships**
 
 - With Sable: a Rocket Engine that burns hydrogen or methane with oxygen, and a Nuclear Thermal Engine that uses a hot Fission Core
@@ -33,7 +47,7 @@ The reactor update. From now on new versions are only for NeoForge 1.21.1, so At
 
 **Other**
 
-- Display Links read the values of cores, reactor vessels and steam turbines
+- Display Links read the values of cores, reactor vessels, steam turbines, generators, motors and batteries
 - Translations: Simplified Chinese, Russian, Spanish, German, French, Brazilian Portuguese and Japanese
 - New Ponder scenes, advancements and wiki pages
 - Server owners can turn off `radioactive_decay` and `boil_off` in `config/atomworks.json`

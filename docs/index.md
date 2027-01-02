@@ -32,6 +32,9 @@ features:
   - title: Build your own reactor
     details: Start with one core under a Create boiler and end with a pressure vessel, a steam turbine and a cooling tower.
     link: /power/fission
+  - title: Electricity and control rooms
+    details: Turn rotation into FE for other mods, watch your reactor from far away and press the big red button.
+    link: /power/electricity
   - title: A ring you lay out yourself
     details: Speed, length and cold magnets decide which of the heaviest elements your accelerator can make.
     link: /machines/particle-accelerator

@@ -3,6 +3,7 @@ package com.chesy.atomworks.ponder;
 import com.chesy.atomworks.Constants;
 import com.chesy.atomworks.ponder.scenes.AcceleratorScenes;
 import com.chesy.atomworks.ponder.scenes.ChemistryScenes;
+import com.chesy.atomworks.ponder.scenes.ElectricScenes;
 import com.chesy.atomworks.ponder.scenes.FusionScenes;
 import com.chesy.atomworks.ponder.scenes.GasScenes;
 import com.chesy.atomworks.ponder.scenes.HeatScenes;
@@ -76,6 +77,15 @@ public final class PonderScenes {
         of(helper, "fusion_controller", "fusion_vessel", "fusion_coil", "fusion_glass")
             .addStoryBoard("fusion_reactor", FusionScenes::build, PonderTags.FUSION)
             .addStoryBoard("fusion_reactor", FusionScenes::run, PonderTags.FUSION);
+
+        of(helper, "electric_generator", "electric_motor", "copper_cable", "aluminum_cable", "superconducting_cable", "lithium_battery")
+            .addStoryBoard("electricity", ElectricScenes::electricity, PonderTags.ELECTRICITY);
+        of(helper, "control_gauge", "warning_light", "alarm_siren", "emergency_button")
+            .addStoryBoard("control_room", ElectricScenes::controlRoom, PonderTags.NUCLEAR, AllCreatePonderTags.REDSTONE);
+        of(helper, "waste_cask", "nuclear_waste", "vitrified_waste")
+            .addStoryBoard("waste_cask", ElectricScenes::waste, PonderTags.NUCLEAR);
+        of(helper, "nuclear_bomb")
+            .addStoryBoard("nuclear_bomb", ElectricScenes::bomb, PonderTags.NUCLEAR);
 
         of(helper, "bunsen_burner")
             .addStoryBoard("bunsen_burner", LaboratoryScenes::bunsenBurner, PonderTags.LABORATORY);

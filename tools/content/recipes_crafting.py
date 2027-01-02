@@ -100,7 +100,7 @@ def nuclear_machines(g):
 
 def weapons(g):
     """Needs plutonium and the best electronics."""
-    g.shaped('nuclear_bomb', ['TQT', 'PCP', 'TLT'], {
+    g.shaped('nuclear_bomb', ['TQT', 'PCP', 'PLP'], {
         'T': 'minecraft:tnt', 'Q': 'quantum_processor', 'P': '#c:ingots/plutonium', 'C': 'create:precision_mechanism', 'L': 'lead_lined_casing'}, 'nuclear_bomb')
 
 

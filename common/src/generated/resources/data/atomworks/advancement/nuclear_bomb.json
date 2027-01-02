@@ -1,0 +1,31 @@
+{
+  "parent": "atomworks:plutonium",
+  "display": {
+    "icon": {
+      "id": "atomworks:nuclear_bomb"
+    },
+    "title": {
+      "translate": "advancement.atomworks.nuclear_bomb"
+    },
+    "description": {
+      "translate": "advancement.atomworks.nuclear_bomb.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:nuclear_bomb"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 200
+  }
+}

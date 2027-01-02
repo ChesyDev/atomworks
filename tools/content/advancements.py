@@ -110,11 +110,18 @@ def build(g):
     add('reactor_vessel', 'spent_fuel_rack', 'reactor_controller', 'Under Pressure', 'Place a reactor controller and build a closed vessel around your cores', placed('reactor_controller'), 'goal', xp=100)
     add('steam_turbine', 'reactor_vessel', 'steam_turbine', 'Full Steam Ahead', 'Place a steam turbine', placed('steam_turbine'))
     add('cooling_tower', 'steam_turbine', 'cooling_tower', 'Just a Cloud Factory', 'Place a cooling tower. That is water, not smoke.', placed('cooling_tower'))
+    add('waste_cask', 'spent_fuel_rack', 'waste_cask', 'Not My Problem Anymore', 'Place a waste cask. Your grandchildren will thank you.', placed('waste_cask'))
+    add('control_gauge', 'reactor_vessel', 'control_gauge', 'Everything Is Under Control', 'Place a control gauge', placed('control_gauge'))
     add('breeding_blanket', 'fission_core', 'breeding_blanket', 'Tucked In', 'Place a breeding blanket and make your own tritium', placed('breeding_blanket'))
     add('plutonium', 'fission_core', 'plutonium_ingot', 'Homemade', 'Breed plutonium in a reactor', has('#elements/plutonium'))
     add('radioisotope_generator', 'plutonium', 'radioisotope_generator', 'Hot Rock', 'Place a radioisotope generator', placed('radioisotope_generator'))
 
+    add('nuclear_bomb', 'plutonium', 'nuclear_bomb', 'Now I Am Become Death', 'Place a nuclear bomb. Please do not click it.', placed('nuclear_bomb'), 'challenge', xp=200)
+
+    add('electric_generator', 'electrolyzer', 'electric_generator', 'Watt Is This', 'Place an electric generator', placed('electric_generator'))
+    add('lithium_battery', 'electric_generator', 'lithium_battery', 'Fully Charged', 'Place a lithium battery', placed('lithium_battery'))
     add('superconductor', 'quantum_processor', 'superconducting_coil', 'Resistance Is Gone', 'Make a superconducting coil', has('superconducting_coil'))
+    add('superconducting_cable', 'superconductor', 'superconducting_cable', 'Cool Cable', 'Place a superconducting cable and keep it cold', placed('superconducting_cable'))
     add('ion_trap', 'superconductor', 'fermium_ion_trap', 'Caught One', 'Smash atoms together and trap a superheavy element', {id: has('#elements/' + id) for id in TRAPPED}, 'goal', any_of=True, xp=100)
     add('oganesson', 'ion_trap', 'oganesson_ion_trap', 'End of the Line', 'Make oganesson, element 118', has('#elements/oganesson'), 'challenge', xp=300)
     add('fusion', 'superconductor', 'fusion_controller', 'Star in a Bottle', 'Place a fusion controller and build the rest around it', placed('fusion_controller'), 'challenge', xp=300)

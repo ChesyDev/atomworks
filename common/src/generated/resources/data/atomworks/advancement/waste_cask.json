@@ -1,0 +1,28 @@
+{
+  "parent": "atomworks:spent_fuel_rack",
+  "display": {
+    "icon": {
+      "id": "atomworks:waste_cask"
+    },
+    "title": {
+      "translate": "advancement.atomworks.waste_cask"
+    },
+    "description": {
+      "translate": "advancement.atomworks.waste_cask.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:waste_cask"
+          }
+        ]
+      }
+    }
+  }
+}

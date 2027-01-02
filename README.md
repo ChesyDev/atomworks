@@ -40,6 +40,9 @@ Minecraft 1.21.1, NeoForge. Version 1.1.2 is the last one for Fabric and for Min
 | Steam Turbine, Cooling Tower | Up to seven stages in a row turn steam into a lot of rotation and get the water back |
 | Breeding Blanket, Spent Fuel Rack, Cryogenic Tank | Make tritium, cool used fuel under water, keep liquid gases cold |
 | Rocket Engine, Nuclear Thermal Engine, Lifting Gas Valve | Engines and balloon gas for ships of Sable and Create Aeronautics |
+| Electric Generator, Electric Motor, Cables, Lithium Battery | Turn rotation into FE and back, works with machines of other mods |
+| Control Gauge, Warning Light, Alarm Siren, Emergency Button | A control room up to 64 blocks away from your reactor |
+| Waste Cask, Nuclear Bomb | Lock nuclear waste away, or make a very big hole. The bomb can be turned off in the config |
 | Ion Injector, Beam Pipe, Superconducting Magnet, Collision Chamber | A particle accelerator ring you lay out yourself, it makes the elements 100 to 118 |
 | Fusion Reactor | The last power source |
 

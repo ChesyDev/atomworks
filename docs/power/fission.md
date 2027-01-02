@@ -93,7 +93,7 @@ How to get enriched uranium is on the [progression page](/guide/progression#atom
 
 Used rods come out of the core hot and radiate a lot. Build a pool: place Spent Fuel Racks and cover them with water. After ten minutes the rods are cold, and funnels can take them out. In dry racks they stay hot.
 
-Cold rods are worth a lot, see the [Centrifuge](/machines/centrifuge).
+Cold rods are worth a lot, see the [Centrifuge](/machines/centrifuge). What is left goes into a [Waste Cask](./waste).
 
 ## Breeding elements
 

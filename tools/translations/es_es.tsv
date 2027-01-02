@@ -1284,3 +1284,140 @@ Heats a boiler above the core with %s levels at full neutron flux	Calienta una c
 Needs a Blaze Burner below that got a Blaze Cake	Necesita debajo un quemador de blaze alimentado con un pastel de blaze
 Target, goes into the Collision Chamber	Blanco, va en la cámara de colisión
 Leaves at tray %s, counted from the bottom	Sale por el plato %s, contando desde abajo
+%1$s was too close to a nuclear bomb	%1$s estaba demasiado cerca de una bomba nuclear
+%1$s was too close to a nuclear bomb while fighting %2$s	%1$s estaba demasiado cerca de una bomba nuclear mientras luchaba contra %2$s
+%s selected. Now place the block.	%s: seleccionado. Ahora coloca el bloque.
+A Lithium Battery stores what is left over. It gives energy at the front and takes it on all other sides	Una batería de litio guarda lo que sobra. Da energía por delante y la recibe por todos los demás lados
+Alarm Siren	Sirena de alarma
+Alarm!	¡Alarma!
+All control rods drop in and the machine stays _off_ until you pull the button out again. It also gives a _redstone signal_.	Todas las barras de control bajan y la máquina queda _apagada_ hasta que vuelvas a sacar el botón. También da una _señal de redstone_.
+Aluminum Cable	Cable de aluminio
+An Electric Generator makes energy (FE) from rotation, an Electric Motor makes rotation from it. Cables connect them with machines of all mods that use FE. A line is as strong as its weakest cable. Superconducting Cables need a Cryogenic Tank with Liquid Nitrogen or Helium next to them.	Un generador eléctrico convierte la rotación en energía (FE) y un motor eléctrico la convierte en rotación. Los cables los conectan con máquinas de todos los mods que usan FE. Una línea es tan fuerte como su cable más débil. Los cables superconductores necesitan al lado un depósito criogénico con nitrógeno líquido o helio líquido.
+An Electric Generator turns Rotational Force into electricity (FE). Many other mods use the same energy	Un generador eléctrico convierte la rotación en electricidad (FE). Muchos otros mods usan la misma energía
+Armed! %s left	¡Armada! Quedan %s
+Battery Charge	Carga de la batería
+Brings electricity to machines of all mods that use FE. Carries up to _1,024 FE/t_.	Lleva electricidad a máquinas de todos los mods que usan FE. Transporta hasta _1024 FE/t_.
+Building a Control Room	Construir una sala de control
+Cables bring it to an Electric Motor, which turns it into rotation again. A part of the energy gets lost	Los cables la llevan a un motor eléctrico, que la convierte otra vez en rotación. Una parte de la energía se pierde
+Carries up to _262,144 FE/t_, but only while it is very cold.	Transporta hasta _262 144 FE/t_, pero solo mientras esté muy frío.
+Charge	Carga
+Charging: %s	Cargando: %s
+Click a reactor, turbine or battery with a Control Gauge, then place the gauge up to 64 blocks away	Haz clic en un reactor, una turbina o una batería con un indicador de control y colócalo a un máximo de 64 bloques
+Click a reactor, turbine, battery, motor or generator with it, then place it up to 64 blocks away. Gauges show values, lights and sirens warn you, the Emergency Button stops the machine.	Haz clic con él en un reactor, una turbina, una batería, un motor o un generador y colócalo a un máximo de 64 bloques. Los indicadores muestran valores, las luces y las sirenas te avisan y el botón de emergencia para la máquina.
+Close it with a Lead Plate. A closed cask does not radiate, and you can carry it away	Ciérralo con una placa de plomo. Un contenedor cerrado no irradia y puedes llevártelo
+Connected to %s	Conectado a: %s
+Connected to the machine at %s	Conectado a la máquina en %s
+Connection removed	Conexión eliminada
+Control Gauge	Indicador de control
+Control Rods	Barras de control
+Cool Cable	Cable fresquito
+Coolant	Refrigerante
+Copper Cable	Cable de cobre
+Destroys _everything_ around it and leaves a deep crater full of _radiation_. Servers can turn it off in the config.	Destruye _todo_ a su alrededor y deja un cráter profundo lleno de _radiación_. Los servidores pueden desactivarla en la configuración.
+Electric Generator	Generador eléctrico
+Electric Motor	Motor eléctrico
+Electricity	Electricidad
+Emergency Button	Botón de emergencia
+Emergency stop released	Parada de emergencia anulada
+Emergency stop!	¡Parada de emergencia!
+Energy Flow	Flujo de energía
+Energy Use	Consumo de energía
+Energy flow: %s of %s	Flujo de energía: %s de %s
+Everything Is Under Control	Todo está bajo control
+Everything is fine	Todo va bien
+Fuel Left	Combustible restante
+Fully Charged	A plena carga
+Generator Output	Producción del generador
+Gives a signal as strong as the _needle_.	Da una señal tan fuerte como marque la _aguja_.
+Giving: %s	Da: %s
+Held back by redstone	Retenida por redstone
+Holds _16_ pieces of _Vitrified Waste_ or _Spent Fuel Rods_.	Guarda _16_ piezas de _residuo vitrificado_ o _barras de combustible gastado_.
+It leaves a huge crater that stays radioactive for a long time. Server owners can turn the bomb off in the config	Deja un cráter enorme que sigue siendo radiactivo mucho tiempo. Los dueños de servidores pueden desactivar la bomba en la configuración
+It shows one value of the machine. Click it to see the next value	Muestra un valor de la máquina. Haz clic en él para ver el siguiente
+Lithium Battery	Batería de litio
+Loud alarm while a machine is in _danger_. You hear it from far away. First click a _reactor_, _turbine_ or _battery_, then place it up to _64_ blocks away.	Alarma muy fuerte mientras una máquina está en _peligro_. Se oye desde lejos. Primero haz clic en un _reactor_, una _turbina_ o una _batería_ y luego colócala a un máximo de _64_ bloques.
+Makes more _FE_ with more _speed_. It rests while nobody needs energy.	Produce más _FE_ con más _velocidad_. Descansa mientras nadie necesite energía.
+Molten Glass	Vidrio fundido
+Moving Power with Electricity	Transportar potencia con electricidad
+Next to a Cryogenic Tank with liquid nitrogen or helium	Junto a un depósito criogénico con nitrógeno o helio líquido
+No signal from %s	Sin señal de: %s
+No value	Sin valor
+Not My Problem Anymore	Ya no es mi problema
+Not connected to a machine	No está conectado a ninguna máquina
+Not enough energy	No hay suficiente energía
+Now I Am Become Death	Ahora me he convertido en la muerte
+Nuclear Bomb	Bomba nuclear
+Nuclear Waste	Residuo nuclear
+Nuclear bomb explodes	Explota una bomba nuclear
+Nuclear bomb explodes in %s. Run!	La bomba nuclear explota en %s. ¡Corre!
+Nuclear bombs are turned off in the config	Las bombas nucleares están desactivadas en la configuración
+Only uses as much energy as the _stress_ on the shaft needs. A part of the energy is always _lost_.	Solo usa la energía que necesita el _estrés_ del eje. Una parte de la energía siempre se _pierde_.
+Open. Close it with a lead plate.	Abierto. Ciérralo con una placa de plomo.
+Output: %s	Producción: %s
+Place a control gauge	Coloca un indicador de control
+Place a lithium battery	Coloca una batería de litio
+Place a nuclear bomb. Please do not click it.	Coloca una bomba nuclear. Por favor, no le hagas clic.
+Place a superconducting cable and keep it cold	Coloca un cable superconductor y mantenlo frío
+Place a waste cask. Your grandchildren will thank you.	Coloca un contenedor de residuos. Tus nietos te lo agradecerán.
+Place an electric generator	Coloca un generador eléctrico
+Plasma Heat	Calor del plasma
+Pressed, the machine has to stop	Pulsado, la máquina tiene que parar
+Recycled fuel leaves Nuclear Waste. Melt it into glass and put up to 16 pieces into a Waste Cask	El combustible reciclado deja residuo nuclear. Fúndelo en vidrio y mete hasta 16 piezas en un contenedor de residuos
+Recycled fuel leaves Nuclear Waste. Mix it with Molten Glass to get Vitrified Waste, put that into a Waste Cask and close it with a Lead Plate. Then it does not radiate any more.	El combustible reciclado deja residuo nuclear. Mézclalo con vidrio fundido para obtener residuo vitrificado, mételo en un contenedor de residuos y ciérralo con una placa de plomo. Así ya no irradia.
+Resting, nobody needs energy	En reposo, nadie necesita energía
+Safe	Segura
+Sealed, no radiation	Sellado, sin radiación
+Sealed: %s x%s	Sellado: %s x%s
+Send power over long distances and into machines of other mods	Envía potencia a grandes distancias y a máquinas de otros mods
+Set the speed of the motor on its sides	Ajusta la velocidad del motor en sus lados
+Shows a value of a machine that is far away. First click a _reactor_, _turbine_ or _battery_, then place it up to _64_ blocks away.	Muestra un valor de una máquina que está lejos. Primero haz clic en un _reactor_, una _turbina_ o una _batería_ y luego colócalo a un máximo de _64_ bloques.
+Shows how much _energy_ goes through.	Muestra cuánta _energía_ pasa por él.
+Shows the _next value_.	Muestra el _siguiente valor_.
+Siren wails	Suena una sirena
+Sneak and click the Nuclear Bomb with an empty hand to start the countdown. Redstone starts it too	Agáchate y haz clic en la bomba nuclear con la mano vacía para empezar la cuenta atrás. La redstone también la inicia
+Sneak and click to start the countdown	Agáchate y haz clic para empezar la cuenta atrás
+Sneak and click to stop the countdown	Agáchate y haz clic para parar la cuenta atrás
+Sneak and click with an empty hand to start the countdown of 60 seconds, do it again to stop it. Everything close to it is destroyed, and the crater stays radioactive.	Agáchate y haz clic con la mano vacía para empezar la cuenta atrás de 60 segundos; hazlo otra vez para pararla. Todo lo que esté cerca queda destruido y el cráter sigue siendo radiactivo.
+Sounds without a machine too.	Suena también sin máquina.
+Speed	Velocidad
+Starts a countdown of _60 seconds_. Do it again to _stop_ it.	Empieza una cuenta atrás de _60 segundos_. Hazlo otra vez para _pararla_.
+Starts the countdown. Taking the signal away does _not_ stop it.	Empieza la cuenta atrás. Quitar la señal _no_ la para.
+Stops a machine at once, even through walls. First click a _reactor_ or _turbine_, then place it up to _64_ blocks away.	Para una máquina al instante, incluso a través de paredes. Primero haz clic en un _reactor_ o una _turbina_ y luego colócalo a un máximo de _64_ bloques.
+Store your casks deep below the ground. A Wrench opens them again	Guarda tus contenedores a mucha profundidad. Una llave inglesa los vuelve a abrir
+Stores _4,000,000 FE_ and keeps it when you break the block. Gives energy at the _front_ and takes it on all other sides.	Almacena _4 000 000 FE_ y los conserva al romper el bloque. Da energía por _delante_ y la recibe por todos los demás lados.
+Storing Nuclear Waste	Almacenar residuos nucleares
+Superconducting Cable	Cable superconductor
+Superconducting Cables carry far more, but only next to a Cryogenic Tank with Liquid Nitrogen or Helium	Los cables superconductores transportan mucho más, pero solo junto a un depósito criogénico con nitrógeno o helio líquido
+Temperature	Temperatura
+The Emergency Button stops the machine until you click it again	El botón de emergencia para la máquina hasta que vuelvas a hacer clic en él
+The battery _keeps_ its energy.	La batería _conserva_ su energía.
+The bomb is safe again	La bomba vuelve a ser segura
+The generator _stops_.	El generador se _para_.
+The machine is gone	La máquina ya no está
+The motor _stops_.	El motor se _para_.
+The whole line gets _cold_ and slowly uses up the liquid. Warm, it is as weak as a _Copper Cable_.	Toda la línea se _enfría_ y gasta el líquido poco a poco. Caliente es tan débil como un _cable de cobre_.
+Thick cable for more power. Carries up to _8,192 FE/t_. The _weakest_ cable of a line sets the limit.	Cable grueso para más potencia. Transporta hasta _8192 FE/t_. El cable más _débil_ de una línea marca el límite.
+This gauge is not connected to a machine	Este indicador no está conectado a ninguna máquina
+This machine has no emergency stop	Esta máquina no tiene parada de emergencia
+Too far away, at most %s blocks are possible	Demasiado lejos, el máximo es de %s bloques
+Too warm. Put a Cryogenic Tank with liquid nitrogen or helium next to the line.	Demasiado caliente. Pon un depósito criogénico con nitrógeno o helio líquido junto a la línea.
+Turns _electricity_ (FE) into _rotation_. Set the _speed_ on its sides.	Convierte la _electricidad_ (FE) en _rotación_. Ajusta la _velocidad_ en sus lados.
+Turns _rotation_ into _electricity_ (FE). It fills cables and machines of all mods that use FE.	Convierte la _rotación_ en _electricidad_ (FE). Llena cables y máquinas de todos los mods que usan FE.
+Turns while a machine is in _danger_. First click a _reactor_, _turbine_ or _battery_, then place it up to _64_ blocks away.	Gira mientras una máquina está en _peligro_. Primero haz clic en un _reactor_, una _turbina_ o una _batería_ y luego colócala a un máximo de _64_ bloques.
+Turns without a machine too.	Gira también sin máquina.
+Used Steam	Vapor usado
+Uses: %s	Consume: %s
+Using the Nuclear Bomb	Usar la bomba nuclear
+Vitrified Waste	Residuo vitrificado
+Warning Light	Luz de advertencia
+Warning Lights and Alarm Sirens connect the same way. They start when the machine is in danger, or with Redstone	Las luces de advertencia y las sirenas de alarma se conectan igual. Se activan cuando la máquina está en peligro o con redstone
+Waste Cask	Contenedor de residuos
+Water	Agua
+Watt Is This	¿Vatio es esto?
+When clicked with a lead plate	Al hacer clic con una placa de plomo
+When pressed	Al pulsarlo
+When sneaking and clicking with an empty hand	Al agacharte y hacer clic con la mano vacía
+With a comparator	Con un comparador
+You have 60 seconds. Sneak and click again to stop it, or run very far away	Tienes 60 segundos. Agáchate y haz clic otra vez para pararla, o corre muy lejos
+_Opens_ the cask again.	Vuelve a _abrir_ el contenedor.
+_Seals_ the cask. Nothing _radiates_ out of it any more and you can carry it with everything inside.	_Sella_ el contenedor. Ya nada _irradia_ desde dentro y puedes llevarlo con todo su contenido.

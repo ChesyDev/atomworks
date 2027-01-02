@@ -1,0 +1,28 @@
+{
+  "parent": "atomworks:reactor_vessel",
+  "display": {
+    "icon": {
+      "id": "atomworks:control_gauge"
+    },
+    "title": {
+      "translate": "advancement.atomworks.control_gauge"
+    },
+    "description": {
+      "translate": "advancement.atomworks.control_gauge.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "atomworks:control_gauge"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -606,7 +606,60 @@ def cryogenic_tank():
     return s
 
 
-STAGES = [reactor_vessel, steam_turbine, spent_fuel, breeding_blanket, cryogenic_tank, atmospheric_intake, intake_sources, cryocooler, distillation_column, electrolyzer, centrifuge, chemical_reactor, arc_furnace, crystal_puller, laser_etcher,
+def cable(s, x, y, z, **sides):
+    return s.set(x, y, z, ('atomworks:copper_cable', {**{f: 'none' for f in VECTORS}, **sides, 'cold': 'false'}))
+
+
+def electricity():
+    """Generator at the back left, the motor at the front, a battery and a cold tank next to the cables."""
+    s = lab(5)
+    s.machine(5, 1, 3, 'electric_generator', 'south', 'south')
+    s.shaft(5, 1, 4, 'z', 2)
+    cable(s, 4, 1, 3, east='plug', west='cable', north='plug')
+    cable(s, 3, 1, 3, east='cable', west='plug', north='plug')
+    s.machine(2, 1, 3, 'electric_motor', 'west', 'west').cog(1, 1, 3, 'x').drive(1, 1, 3, 64)
+    s.machine(3, 1, 2, 'lithium_battery', 'north')
+    s.machine(4, 1, 2, 'cryogenic_tank', top='true', bottom='true')
+    return power(s, 5)
+
+
+def control_room():
+    s = lab(5)
+    for x in range(1, 5):
+        for y in (1, 2, 3):
+            s.set(x, y, 4, 'atomworks:reactor_casing')
+    s.machine(5, 1, 2, 'fission_core')
+    for x, y, id in ((1, 2, 'control_gauge'), (2, 3, 'warning_light'), (4, 3, 'alarm_siren'), (3, 2, 'emergency_button')):
+        s.machine(x, y, 3, id, 'north', active='false')
+    return s
+
+
+def waste_cask():
+    """Cask in a cave, the two sides to the camera are open."""
+    s = lab(5)
+    s.machine(3, 1, 3, 'waste_cask', sealed='false', filled='false')
+    for x in range(1, 6):
+        for y in (1, 2):
+            s.set(x, y, 5, 'minecraft:deepslate')
+    for z in (2, 3, 4):
+        for y in (1, 2):
+            s.set(5, y, z, 'minecraft:deepslate')
+    return s
+
+
+def nuclear_bomb():
+    s = lab(5)
+    s.machine(3, 1, 3, 'nuclear_bomb', 'north', armed='false')
+    for x in range(1, 6):
+        for y in (1, 2):
+            s.set(x, y, 5, 'minecraft:bricks')
+    for z in (2, 3, 4):
+        for y in (1, 2):
+            s.set(5, y, z, 'minecraft:bricks')
+    return s
+
+
+STAGES = [electricity, control_room, waste_cask, nuclear_bomb, reactor_vessel, steam_turbine, spent_fuel, breeding_blanket, cryogenic_tank, atmospheric_intake, intake_sources, cryocooler, distillation_column, electrolyzer, centrifuge, chemical_reactor, arc_furnace, crystal_puller, laser_etcher,
           gas_turbine, accumulator, solar_array, radioisotope_generator, fission_reactor, fission_control, radiation, particle_accelerator, fusion_reactor,
           bunsen_burner, element_display, canister]
 

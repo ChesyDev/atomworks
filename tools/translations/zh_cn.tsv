@@ -1284,3 +1284,140 @@ Heats a boiler above the core with %s levels at full neutron flux	全中子通�
 Needs a Blaze Burner below that got a Blaze Cake	下方需要喂过烈焰蛋糕的烈焰人燃烧室
 Target, goes into the Collision Chamber	靶材，放入对撞室
 Leaves at tray %s, counted from the bottom	从第 %s 层塔板排出（从下往上数）
+%1$s was too close to a nuclear bomb	%1$s离核弹太近了
+%1$s was too close to a nuclear bomb while fighting %2$s	%1$s在与%2$s战斗时离核弹太近了
+%s selected. Now place the block.	已选择%s。现在放置方块。
+A Lithium Battery stores what is left over. It gives energy at the front and takes it on all other sides	锂电池会储存多余的能量。它从正面输出能量，从其他各面输入能量
+Alarm Siren	警报器
+Alarm!	警报！
+All control rods drop in and the machine stays _off_ until you pull the button out again. It also gives a _redstone signal_.	所有控制棒落下，机器保持_关闭_，直到你把按钮重新拉出。它还会发出_红石信号_。
+Aluminum Cable	铝电缆
+An Electric Generator makes energy (FE) from rotation, an Electric Motor makes rotation from it. Cables connect them with machines of all mods that use FE. A line is as strong as its weakest cable. Superconducting Cables need a Cryogenic Tank with Liquid Nitrogen or Helium next to them.	发电机用旋转力产生能量（FE），电动机再把它变回旋转力。电缆可将它们与所有使用 FE 的模组的机器相连。一条线路的强度取决于最弱的那根电缆。超导电缆旁边需要装有液态氮或液态氦的低温储罐。
+An Electric Generator turns Rotational Force into electricity (FE). Many other mods use the same energy	发电机把旋转力转化为电力（FE）。许多其他模组也使用同样的能量
+Armed! %s left	已启动！剩余 %s
+Battery Charge	电池电量
+Brings electricity to machines of all mods that use FE. Carries up to _1,024 FE/t_.	为所有使用 FE 的模组的机器输送电力。最多传输 _1,024 FE/t_。
+Building a Control Room	建造控制室
+Cables bring it to an Electric Motor, which turns it into rotation again. A part of the energy gets lost	电缆把电力送到电动机，再次变为旋转力。一部分能量会损失
+Carries up to _262,144 FE/t_, but only while it is very cold.	最多传输 _262,144 FE/t_，但只有在极低温时才行。
+Charge	电量
+Charging: %s	充电中：%s
+Click a reactor, turbine or battery with a Control Gauge, then place the gauge up to 64 blocks away	手持控制仪表点击反应堆、汽轮机或电池，然后把仪表放在 64 格以内
+Click a reactor, turbine, battery, motor or generator with it, then place it up to 64 blocks away. Gauges show values, lights and sirens warn you, the Emergency Button stops the machine.	手持它点击反应堆、汽轮机、电池、电动机或发电机，然后放在 64 格以内。仪表显示数值，警示灯和警报器提醒你，紧急按钮会停止机器。
+Close it with a Lead Plate. A closed cask does not radiate, and you can carry it away	用铅板把它封上。封好的废料桶没有辐射，你可以把它搬走
+Connected to %s	已连接到%s
+Connected to the machine at %s	已连接到 %s 处的机器
+Connection removed	已移除连接
+Control Gauge	控制仪表
+Control Rods	控制棒
+Cool Cable	冷酷电缆
+Coolant	冷却剂
+Copper Cable	铜电缆
+Destroys _everything_ around it and leaves a deep crater full of _radiation_. Servers can turn it off in the config.	摧毁周围的_一切_，留下一个充满_辐射_的深坑。服务器可以在配置中将其关闭。
+Electric Generator	发电机
+Electric Motor	电动机
+Electricity	电力
+Emergency Button	紧急按钮
+Emergency stop released	已解除紧急停机
+Emergency stop!	紧急停机！
+Energy Flow	能量流量
+Energy Use	能量消耗
+Energy flow: %s of %s	能量流量：%s / %s
+Everything Is Under Control	一切尽在掌控
+Everything is fine	一切正常
+Fuel Left	剩余燃料
+Fully Charged	电量满满
+Generator Output	发电机输出
+Gives a signal as strong as the _needle_.	发出与_指针_读数一样强的信号。
+Giving: %s	输出中：%s
+Held back by redstone	已被红石信号阻断
+Holds _16_ pieces of _Vitrified Waste_ or _Spent Fuel Rods_.	可存放 _16_ 个_玻璃化废料_或_乏燃料棒_。
+It leaves a huge crater that stays radioactive for a long time. Server owners can turn the bomb off in the config	它会留下一个长期带有放射性的巨坑。服主可以在配置中关闭核弹
+It shows one value of the machine. Click it to see the next value	它显示机器的一项数值。点击它可查看下一项
+Lithium Battery	锂电池
+Loud alarm while a machine is in _danger_. You hear it from far away. First click a _reactor_, _turbine_ or _battery_, then place it up to _64_ blocks away.	当机器处于_危险_时发出响亮的警报，很远就能听到。先点击_反应堆_、_汽轮机_或_电池_，再把它放在 _64_ 格以内。
+Makes more _FE_ with more _speed_. It rests while nobody needs energy.	_转速_越高，产生的 _FE_ 越多。无人需要能量时它会休息。
+Molten Glass	熔融玻璃
+Moving Power with Electricity	用电力传输动力
+Next to a Cryogenic Tank with liquid nitrogen or helium	旁边有装着液态氮或液态氦的低温储罐时
+No signal from %s	%s没有信号
+No value	没有数值
+Not My Problem Anymore	再也不关我的事
+Not connected to a machine	未连接到机器
+Not enough energy	能量不足
+Now I Am Become Death	我现在成了死神
+Nuclear Bomb	核弹
+Nuclear Waste	核废料
+Nuclear bomb explodes	核弹爆炸
+Nuclear bomb explodes in %s. Run!	核弹将在 %s 后爆炸。快跑！
+Nuclear bombs are turned off in the config	核弹已在配置中关闭
+Only uses as much energy as the _stress_ on the shaft needs. A part of the energy is always _lost_.	只消耗传动杆上的_应力_所需的能量。总会有一部分能量_损失_。
+Open. Close it with a lead plate.	未封闭。用铅板把它封上。
+Output: %s	输出：%s
+Place a control gauge	放置一个控制仪表
+Place a lithium battery	放置一个锂电池
+Place a nuclear bomb. Please do not click it.	放置一枚核弹。请不要点它。
+Place a superconducting cable and keep it cold	放置一根超导电缆并让它保持低温
+Place a waste cask. Your grandchildren will thank you.	放置一个废料桶。你的子孙会感谢你。
+Place an electric generator	放置一台发电机
+Plasma Heat	等离子体热量
+Pressed, the machine has to stop	已按下，机器必须停止
+Recycled fuel leaves Nuclear Waste. Melt it into glass and put up to 16 pieces into a Waste Cask	回收燃料会留下核废料。把它熔进玻璃里，一个废料桶最多放 16 个
+Recycled fuel leaves Nuclear Waste. Mix it with Molten Glass to get Vitrified Waste, put that into a Waste Cask and close it with a Lead Plate. Then it does not radiate any more.	回收燃料会留下核废料。将它与熔融玻璃混合得到玻璃化废料，放进废料桶，再用铅板封上。这样它就不再有辐射。
+Resting, nobody needs energy	休息中，无人需要能量
+Safe	安全
+Sealed, no radiation	已密封，无辐射
+Sealed: %s x%s	已密封：%s x%s
+Send power over long distances and into machines of other mods	将动力送往远方，以及其他模组的机器
+Set the speed of the motor on its sides	在电动机的侧面设置转速
+Shows a value of a machine that is far away. First click a _reactor_, _turbine_ or _battery_, then place it up to _64_ blocks away.	显示远处机器的一项数值。先点击_反应堆_、_汽轮机_或_电池_，再把它放在 _64_ 格以内。
+Shows how much _energy_ goes through.	显示有多少_能量_通过。
+Shows the _next value_.	显示_下一项数值_。
+Siren wails	警报器：鸣响
+Sneak and click the Nuclear Bomb with an empty hand to start the countdown. Redstone starts it too	空手潜行点击核弹开始倒计时。红石信号也能启动它
+Sneak and click to start the countdown	潜行点击以开始倒计时
+Sneak and click to stop the countdown	潜行点击以停止倒计时
+Sneak and click with an empty hand to start the countdown of 60 seconds, do it again to stop it. Everything close to it is destroyed, and the crater stays radioactive.	空手潜行点击开始 60 秒倒计时，再做一次即可停止。附近的一切都会被摧毁，弹坑会一直带有放射性。
+Sounds without a machine too.	没有机器也会鸣响。
+Speed	转速
+Starts a countdown of _60 seconds_. Do it again to _stop_ it.	开始 _60 秒_倒计时。再做一次即可_停止_。
+Starts the countdown. Taking the signal away does _not_ stop it.	开始倒计时。撤掉信号_不会_让它停止。
+Stops a machine at once, even through walls. First click a _reactor_ or _turbine_, then place it up to _64_ blocks away.	立即停止一台机器，隔着墙也可以。先点击_反应堆_或_汽轮机_，再把它放在 _64_ 格以内。
+Store your casks deep below the ground. A Wrench opens them again	把废料桶存放在地下深处。扳手可以重新打开它们
+Stores _4,000,000 FE_ and keeps it when you break the block. Gives energy at the _front_ and takes it on all other sides.	储存 _4,000,000 FE_，破坏方块后仍会保留。从_正面_输出能量，从其他各面输入能量。
+Storing Nuclear Waste	储存核废料
+Superconducting Cable	超导电缆
+Superconducting Cables carry far more, but only next to a Cryogenic Tank with Liquid Nitrogen or Helium	超导电缆的传输量大得多，但旁边必须有装着液态氮或液态氦的低温储罐
+Temperature	温度
+The Emergency Button stops the machine until you click it again	紧急按钮会让机器停止，直到你再次点击它
+The battery _keeps_ its energy.	电池会_保留_能量。
+The bomb is safe again	核弹恢复安全
+The generator _stops_.	发电机_停止_。
+The machine is gone	机器已经不在了
+The motor _stops_.	电动机_停止_。
+The whole line gets _cold_ and slowly uses up the liquid. Warm, it is as weak as a _Copper Cable_.	整条线路变_冷_，并缓慢消耗液体。不冷时，它和_铜电缆_一样弱。
+Thick cable for more power. Carries up to _8,192 FE/t_. The _weakest_ cable of a line sets the limit.	用于更大功率的粗电缆。最多传输 _8,192 FE/t_。线路中_最弱_的电缆决定上限。
+This gauge is not connected to a machine	这个仪表没有连接到机器
+This machine has no emergency stop	这台机器没有紧急停机功能
+Too far away, at most %s blocks are possible	太远了，最多 %s 格
+Too warm. Put a Cryogenic Tank with liquid nitrogen or helium next to the line.	温度太高。在线路旁放置装有液态氮或液态氦的低温储罐。
+Turns _electricity_ (FE) into _rotation_. Set the _speed_ on its sides.	把_电力_（FE）转化为_旋转力_。在侧面设置_转速_。
+Turns _rotation_ into _electricity_ (FE). It fills cables and machines of all mods that use FE.	把_旋转力_转化为_电力_（FE）。为所有使用 FE 的模组的电缆和机器供电。
+Turns while a machine is in _danger_. First click a _reactor_, _turbine_ or _battery_, then place it up to _64_ blocks away.	当机器处于_危险_时旋转。先点击_反应堆_、_汽轮机_或_电池_，再把它放在 _64_ 格以内。
+Turns without a machine too.	没有机器也会旋转。
+Used Steam	用过的蒸汽
+Uses: %s	消耗：%s
+Using the Nuclear Bomb	使用核弹
+Vitrified Waste	玻璃化废料
+Warning Light	警示灯
+Warning Lights and Alarm Sirens connect the same way. They start when the machine is in danger, or with Redstone	警示灯和警报器的连接方法相同。机器处于危险或收到红石信号时它们会启动
+Waste Cask	废料桶
+Water	水
+Watt Is This	瓦特玩意儿
+When clicked with a lead plate	手持铅板点击时
+When pressed	按下时
+When sneaking and clicking with an empty hand	空手潜行点击时
+With a comparator	使用比较器时
+You have 60 seconds. Sneak and click again to stop it, or run very far away	你有 60 秒。再次潜行点击可停止它，否则就跑得远远的
+_Opens_ the cask again.	重新_打开_废料桶。
+_Seals_ the cask. Nothing _radiates_ out of it any more and you can carry it with everything inside.	_密封_废料桶。里面不再有_辐射_漏出，你可以连同里面的东西一起搬走。
