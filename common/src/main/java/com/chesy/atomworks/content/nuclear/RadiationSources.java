@@ -53,10 +53,10 @@ final class RadiationSources {
     private static final float SHIELD = 0.2f;
     /** Dose of one ingot by the radioactivity of its element. */
     private static final float[] INGOT = {0, 0.01f, 0.04f, 0.15f, 0.6f};
-    private static final Map<String, Float> COMPOUNDS = Map.of(
-        "hot_spent_fuel_rod", 4f,
-        "pitchblende", 0.005f, "yellowcake", 0.01f, "enriched_uranium", 0.03f, "depleted_uranium", 0.005f,
-        "uranium_fuel_rod", 0.05f, "mox_fuel_rod", 0.4f, "thorium_fuel_rod", 0.04f, "spent_fuel_rod", 2f);
+    private static final Map<String, Float> COMPOUNDS = Map.ofEntries(
+        Map.entry("hot_spent_fuel_rod", 4f), Map.entry("spent_fuel_rod", 2f), Map.entry("nuclear_waste", 2f), Map.entry("vitrified_waste", 1f),
+        Map.entry("pitchblende", 0.005f), Map.entry("yellowcake", 0.01f), Map.entry("enriched_uranium", 0.03f), Map.entry("depleted_uranium", 0.005f),
+        Map.entry("uranium_fuel_rod", 0.05f), Map.entry("mox_fuel_rod", 0.4f), Map.entry("thorium_fuel_rod", 0.04f));
     private static final TagKey<Item> NUGGETS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "nuggets"));
     private static final TagKey<Item> STORAGE_BLOCKS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "storage_blocks"));
 
@@ -85,6 +85,12 @@ final class RadiationSources {
 
     static void emit(ServerLevel level, BlockPos pos, float strength) {
         EMITTERS.computeIfAbsent(level, key -> new HashMap<>()).put(pos.immutable(), new Emitter(strength, level.getGameTime()));
+    }
+
+    /** For tests. */
+    static float emitted(ServerLevel level, BlockPos pos) {
+        Emitter emitter = EMITTERS.getOrDefault(level, Map.of()).get(pos);
+        return emitter == null || emitter.time < level.getGameTime() - EMITTER_LIFETIME ? 0 : emitter.strength;
     }
 
     /** A thick stack shields itself, so the dose grows slower than the count. Boxes and bundles do not stop anything. */

@@ -40,6 +40,7 @@
   {"id": "heavy_water", "name": "Heavy Water", "formula": "D2O", "color": "#3c6cc8", "kind": "liquid", "temperature": 300, "hazards": [], "element": null},
   {"id": "polymer_resin", "name": "Polymer Resin", "formula": "(C3H3N)n", "color": "#d9a86a", "kind": "liquid", "temperature": 300, "hazards": [], "element": null},
   {"id": "molten_salt", "name": "Molten Salt", "formula": "LiF BeF2", "color": "#ffb347", "kind": "molten", "temperature": 900, "hazards": [], "element": null},
+  {"id": "molten_glass", "name": "Molten Glass", "formula": "SiO2", "color": "#f2702e", "kind": "molten", "temperature": 1500, "hazards": [], "element": null},
   {"id": "liquid_air", "name": "Liquid Air", "formula": "N2 O2 Ar", "color": "#a8d4f0", "kind": "cryo", "temperature": 78, "hazards": ["cryogenic"], "element": null},
   {"id": "liquid_nitrogen", "name": "Liquid Nitrogen", "formula": "N2", "color": "#cfe4ff", "kind": "cryo", "temperature": 77, "hazards": ["cryogenic"], "element": null},
   {"id": "liquid_oxygen", "name": "Liquid Oxygen", "formula": "O2", "color": "#7cc0f8", "kind": "cryo", "temperature": 90, "hazards": ["cryogenic", "oxidizer"], "element": null},

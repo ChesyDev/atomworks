@@ -151,8 +151,55 @@ def blanket(g):
     g.drop_self('breeding_blanket')
 
 
+def cask(g):
+    """Thick barrel with cooling ribs. The open one shows the can inside, the sealed one has a bolted lid."""
+    m = Machine(g, 'waste_cask', particle=steel)
+    b = m.part('block', moving=False)
+    b.octagon(14, 0, 2, dark_steel.facet(1), ends=dark_steel.lid())
+    b.ring(13, 2.5, 2, 13, steel.facet(1), inner=lead.dark(-1), close=(False, False))
+    for y in (3.5, 6, 8.5, 11):
+        b.ring(14, 0.5, y, y + 0.8, steel.facet(0), close=(True, True), inner=steel)
+    b.around(lambda p: p.box((5.5, 4, 0.7), (10.5, 9.5, 1.6), YELLOW_PLATE, north=YELLOW_PLATE + sign(None, None, 'nuclear')), 2)
+    for x in (0.4, 13.6):
+        b.rod('x', (9, 8), 2.5, x, x + 2, brass.round(), ends=brass.lathe(1))
+    b.ring(14, 3, 13, 14, dark_steel.facet(1), inner=lead.dark())
+    b.disc(8, 2.2, lead.dark(-2))
+    can = m.part('can', moving=False)
+    can.octagon(7, 2.2, 11.5, steel.facet(1), ends=steel.lid())
+    can.disc(5, 11.55, glow('green'), rim=1)
+    lid = m.part('lid', moving=False)
+    lid.octagon(14, 14, 15.2, lead.facet(1), ends=lead.lid())
+    lid.octagon(7, 15.2, 16, dark_steel.facet(0), ends=dark_steel.lid())
+    lid.studs([(8 + 5.2 * math.cos(k * math.pi / 4 + 0.39), 8 + 5.2 * math.sin(k * math.pi / 4 + 0.39)) for k in range(8)], 15.2)
+    m.item('block', 'lid')
+    m.save()
+    g.multipart('waste_cask', [{'apply': {'model': m.model_id('block')}}, {'when': {'sealed': 'true'}, 'apply': {'model': m.model_id('lid')}},
+                               {'when': {'sealed': 'false', 'filled': 'true'}, 'apply': {'model': m.model_id('can')}}])
+    g.data('loot_table/blocks/waste_cask', {
+        'type': 'minecraft:block',
+        'pools': [{'rolls': 1, 'conditions': [{'condition': 'minecraft:survives_explosion'}],
+                   'entries': [{'type': 'minecraft:item', 'name': 'atomworks:waste_cask', 'functions': [
+                       {'function': 'minecraft:copy_components', 'source': 'block_entity', 'include': ['atomworks:sealed_waste']}]}]}],
+        'random_sequence': 'atomworks:blocks/waste_cask',
+    })
+    g.tag('item', 'cask_waste', 'vitrified_waste', 'spent_fuel_rod')
+    tip = lambda key, text: g.lang('block.atomworks.waste_cask.tooltip.' + key, text)
+    tip('summary', 'Holds _16_ pieces of _Vitrified Waste_ or _Spent Fuel Rods_.')
+    tip('condition1', 'When clicked with a lead plate')
+    tip('behaviour1', '_Seals_ the cask. Nothing _radiates_ out of it any more and you can carry it with everything inside.')
+    tip('condition2', 'When wrenched')
+    tip('behaviour2', '_Opens_ the cask again.')
+    g.lang('item.atomworks.waste_cask.contents', 'Sealed: %s x%s')
+    g.lang('goggles.atomworks.cask_sealed', 'Sealed, no radiation')
+    g.lang('goggles.atomworks.cask_open', 'Open. Close it with a lead plate.')
+
+
+YELLOW_PLATE = Paint('yellowplate', lambda w, h, rnd, edges: Canvas(w, h, YELLOW[2]).stamp(['3' * w, *['3' + '.' * (w - 2) + '1'] * (h - 2), '1' * w], 0, 0, {'3': YELLOW[3], '1': YELLOW[1]}), ao=False)
+
+
 def build(g):
     controller(g)
     port(g)
     rack(g)
     blanket(g)
+    cask(g)

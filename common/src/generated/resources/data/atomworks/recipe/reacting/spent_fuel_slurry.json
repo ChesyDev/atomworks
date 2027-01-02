@@ -14,6 +14,9 @@
   "results": [
     {
       "id": "atomworks:zirconium_dust"
+    },
+    {
+      "id": "atomworks:nuclear_waste"
     }
   ],
   "fluid_results": [

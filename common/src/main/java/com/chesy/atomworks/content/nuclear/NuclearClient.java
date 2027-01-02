@@ -44,11 +44,13 @@ public final class NuclearClient {
         ClientServices.CLIENT.setRenderLayer(NuclearContent.BREEDING_BLANKET, RenderType::cutout);
         ClientServices.CLIENT.setRenderLayer(NuclearContent.REACTOR_CONTROLLER, RenderType::cutout);
         ClientServices.CLIENT.setRenderLayer(NuclearContent.REACTOR_PORT, RenderType::cutout);
+        ClientServices.CLIENT.setRenderLayer(NuclearContent.WASTE_CASK, RenderType::cutout);
         ClientEvents.TICK.add(VesselOutline::tick);
         ClientServices.CLIENT.setRenderLayer(NuclearContent.FISSION_CORE, RenderType::cutout);
         ClientServices.CLIENT.setRenderLayer(NuclearContent.GRAPHITE_MODERATOR, RenderType::cutout);
         ClientServices.CLIENT.setRenderLayer(NuclearContent.CONTROL_ROD_DRIVE, RenderType::cutout);
         ClientEvents.SETUP.add(() -> MachineTooltips.register(NuclearContent.FISSION_CORE.get(), NuclearContent.GRAPHITE_MODERATOR.get(), NuclearContent.CONTROL_ROD_DRIVE.get(),
-            NuclearContent.SPENT_FUEL_RACK.get(), NuclearContent.BREEDING_BLANKET.get(), NuclearContent.REACTOR_CASING.get(), NuclearContent.REACTOR_CONTROLLER.get(), NuclearContent.REACTOR_PORT.get()));
+            NuclearContent.SPENT_FUEL_RACK.get(), NuclearContent.BREEDING_BLANKET.get(), NuclearContent.REACTOR_CASING.get(), NuclearContent.REACTOR_CONTROLLER.get(), NuclearContent.REACTOR_PORT.get(),
+            NuclearContent.WASTE_CASK.get()));
     }
 }

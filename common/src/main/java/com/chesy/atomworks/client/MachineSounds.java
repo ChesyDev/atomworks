@@ -31,6 +31,10 @@ public final class MachineSounds {
 
     /** Volume is 0 to 1, pitch 0.5 to 2. Both may change from tick to tick, for example with the speed. */
     public static void loop(BlockEntity entity, Supplier<SoundEvent> sound, float volume, float pitch) {
+        loop(entity, sound, volume, pitch, RANGE);
+    }
+
+    public static void loop(BlockEntity entity, Supplier<SoundEvent> sound, float volume, float pitch, double range) {
         Minecraft minecraft = Minecraft.getInstance();
         if (entity.getLevel() != minecraft.level || minecraft.options.getSoundSourceVolume(SoundSource.BLOCKS) <= 0 || minecraft.options.getSoundSourceVolume(SoundSource.MASTER) <= 0) {
             return;
@@ -38,7 +42,7 @@ public final class MachineSounds {
         BlockPos pos = entity.getBlockPos();
         Vec3 ear = minecraft.gameRenderer.getMainCamera().getPosition();
         double distance = ear.distanceTo(Vec3.atCenterOf(pos));
-        if (distance > RANGE) {
+        if (distance > range) {
             return;
         }
         List<Loop> voices = LOOPS.computeIfAbsent(sound.get(), key -> new ArrayList<>());

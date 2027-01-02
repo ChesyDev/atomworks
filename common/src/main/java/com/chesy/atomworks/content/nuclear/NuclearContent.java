@@ -9,9 +9,12 @@ import com.chesy.atomworks.registry.RegistryHandler;
 import com.chesy.atomworks.registry.Tab;
 import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.content.decoration.encasing.CasingBlock;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -39,6 +42,12 @@ public final class NuclearContent {
     public static final RegistryHandler<BreedingBlanketBlock> BREEDING_BLANKET = ModBlocks.register("breeding_blanket",
         () -> new BreedingBlanketBlock(ModBlocks.machine().strength(5, 30)), Tab.MACHINES);
     public static final RegistryHandler<BlockEntityType<BreedingBlanketBlockEntity>> BREEDING_BLANKET_ENTITY = ModBlocks.storageBlockEntity("breeding_blanket", BreedingBlanketBlockEntity::new, BREEDING_BLANKET);
+    /** What is inside a sealed cask item. It does not count as a container, so nothing radiates through it. */
+    public static final RegistryHandler<DataComponentType<ItemContainerContents>> SEALED_WASTE = Services.REGISTRY.register(Registries.DATA_COMPONENT_TYPE, "sealed_waste",
+        () -> DataComponentType.<ItemContainerContents>builder().persistent(ItemContainerContents.CODEC).networkSynchronized(ItemContainerContents.STREAM_CODEC).build());
+    public static final RegistryHandler<WasteCaskBlock> WASTE_CASK = ModBlocks.register("waste_cask", () -> new WasteCaskBlock(ModBlocks.machine().strength(5, 1200)),
+        block -> new WasteCaskItem(block, new Item.Properties().stacksTo(16)), Tab.MACHINES);
+    public static final RegistryHandler<BlockEntityType<WasteCaskBlockEntity>> WASTE_CASK_ENTITY = ModBlocks.storageBlockEntity("waste_cask", WasteCaskBlockEntity::new, WASTE_CASK);
     public static final RegistryHandler<CasingBlock> REACTOR_CASING = ModBlocks.register("reactor_casing",
         () -> new CasingBlock(ModBlocks.metal().mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).strength(5, 30).sound(SoundType.NETHERITE_BLOCK)), Tab.MACHINES);
     public static final RegistryHandler<ReactorControllerBlock> REACTOR_CONTROLLER = ModBlocks.register("reactor_controller",
@@ -62,5 +71,6 @@ public final class NuclearContent {
         NuclearTests.init();
         DecayTests.init();
         VesselTests.init();
+        WasteTests.init();
     }
 }

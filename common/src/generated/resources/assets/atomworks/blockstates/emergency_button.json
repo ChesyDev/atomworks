@@ -1,0 +1,56 @@
+{
+  "variants": {
+    "facing=up,active=false": {
+      "model": "atomworks:block/emergency_button/block"
+    },
+    "facing=up,active=true": {
+      "model": "atomworks:block/emergency_button/pressed"
+    },
+    "facing=down,active=false": {
+      "model": "atomworks:block/emergency_button/block",
+      "x": 180
+    },
+    "facing=down,active=true": {
+      "model": "atomworks:block/emergency_button/pressed",
+      "x": 180
+    },
+    "facing=north,active=false": {
+      "model": "atomworks:block/emergency_button/block",
+      "x": 90
+    },
+    "facing=north,active=true": {
+      "model": "atomworks:block/emergency_button/pressed",
+      "x": 90
+    },
+    "facing=south,active=false": {
+      "model": "atomworks:block/emergency_button/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,active=true": {
+      "model": "atomworks:block/emergency_button/pressed",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east,active=false": {
+      "model": "atomworks:block/emergency_button/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,active=true": {
+      "model": "atomworks:block/emergency_button/pressed",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,active=false": {
+      "model": "atomworks:block/emergency_button/block",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,active=true": {
+      "model": "atomworks:block/emergency_button/pressed",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

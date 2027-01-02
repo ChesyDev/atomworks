@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TAT",
+    "WWW",
+    "TAT"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "A": {
+      "item": "atomworks:alumina"
+    },
+    "W": {
+      "item": "atomworks:superconducting_wire"
+    }
+  },
+  "result": {
+    "id": "atomworks:superconducting_cable",
+    "count": 6
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GEG",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "G": {
+      "item": "minecraft:orange_stained_glass"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "C": {
+      "item": "atomworks:basic_circuit"
+    }
+  },
+  "result": {
+    "id": "atomworks:warning_light",
+    "count": 2
+  }
+}

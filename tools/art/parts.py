@@ -464,6 +464,30 @@ def spent_fuel_rod():
     return rod('#6e4a38', tip='#7d8290')
 
 
+def nuclear_waste():
+    """Grey brown ash with pieces that still glow."""
+    return heap('#6e6558', '#c8e04a', '#e08a3a', '#a8d83c')
+
+
+def vitrified_waste():
+    """Steel can with a window of dark green glass."""
+    return pic([
+        '...7665...',
+        '.87766654.',
+        '8887776654',
+        '7665554433',
+        '87mmmmmm54',
+        '87rqponn54',
+        '86qponnm44',
+        '86ponnmm44',
+        '86onnmmp44',
+        '86mmmmmm43',
+        '8776665544',
+        '7665554433',
+        '.55444333.',
+    ], 3, 2, STEEL, BRASS, '#5f9a3a')
+
+
 def control_rod():
     """Same form as a fuel rod, but dark and with a warning band at the grip."""
     s, at = lathe(lambda t: 2.1, (2.6, 13.4), (13.4, 2.6), (7, 6, 5, 4))

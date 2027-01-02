@@ -83,7 +83,7 @@ COMPONENTS = {
     'neodymium_magnet': 'Neodymium Magnet', 'samarium_magnet': 'Samarium Magnet', 'superconducting_wire': 'Superconducting Wire',
     'superconducting_coil': 'Superconducting Coil', 'turbine_blade': 'Turbine Blade', 'empty_fuel_rod': 'Empty Fuel Rod',
     'uranium_fuel_rod': 'Uranium Fuel Rod', 'mox_fuel_rod': 'MOX Fuel Rod', 'thorium_fuel_rod': 'Thorium Fuel Rod',
-    'hot_spent_fuel_rod': 'Hot Spent Fuel Rod', 'spent_fuel_rod': 'Spent Fuel Rod', 'control_rod': 'Control Rod', 'empty_ion_trap': 'Empty Ion Trap',
+    'hot_spent_fuel_rod': 'Hot Spent Fuel Rod', 'spent_fuel_rod': 'Spent Fuel Rod', 'nuclear_waste': 'Nuclear Waste', 'vitrified_waste': 'Vitrified Waste', 'control_rod': 'Control Rod', 'empty_ion_trap': 'Empty Ion Trap',
     'red_phosphor': 'Red Phosphor', 'green_phosphor': 'Green Phosphor', 'blue_phosphor': 'Blue Phosphor',
     'fertilizer': 'NPK Fertilizer', 'iodine_tablets': 'Iodine Tablets',
 }
@@ -112,7 +112,7 @@ MACHINES = {
     'fusion_controller': 'Fusion Controller', 'fusion_vessel': 'Fusion Vessel', 'fusion_coil': 'Fusion Coil', 'fusion_glass': 'Fusion Glass',
     'element_display': 'Element Display', 'bunsen_burner': 'Bunsen Burner',
     'electric_generator': 'Electric Generator', 'electric_motor': 'Electric Motor', 'copper_cable': 'Copper Cable', 'aluminum_cable': 'Aluminum Cable',
-    'superconducting_cable': 'Superconducting Cable', 'lithium_battery': 'Lithium Battery',
+    'superconducting_cable': 'Superconducting Cable', 'lithium_battery': 'Lithium Battery', 'waste_cask': 'Waste Cask', 'control_gauge': 'Control Gauge', 'warning_light': 'Warning Light', 'alarm_siren': 'Alarm Siren', 'emergency_button': 'Emergency Button',
     'natural_gas_vent': 'Natural Gas Vent', 'brimstone_vent': 'Brimstone Vent',
 }
 

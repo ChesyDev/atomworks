@@ -138,6 +138,50 @@
       "required": false
     },
     {
+      "id": "atomworks:electric_generator",
+      "required": false
+    },
+    {
+      "id": "atomworks:electric_motor",
+      "required": false
+    },
+    {
+      "id": "atomworks:copper_cable",
+      "required": false
+    },
+    {
+      "id": "atomworks:aluminum_cable",
+      "required": false
+    },
+    {
+      "id": "atomworks:superconducting_cable",
+      "required": false
+    },
+    {
+      "id": "atomworks:lithium_battery",
+      "required": false
+    },
+    {
+      "id": "atomworks:waste_cask",
+      "required": false
+    },
+    {
+      "id": "atomworks:control_gauge",
+      "required": false
+    },
+    {
+      "id": "atomworks:warning_light",
+      "required": false
+    },
+    {
+      "id": "atomworks:alarm_siren",
+      "required": false
+    },
+    {
+      "id": "atomworks:emergency_button",
+      "required": false
+    },
+    {
       "id": "atomworks:rocket_engine",
       "required": false
     },

@@ -72,7 +72,7 @@ def cooling_and_breeding(g):
 
 def reprocessing(g):
     """One spent rod makes 1000 mB of slurry. The item added in the centrifuge decides what is pulled out."""
-    g.machine_recipe('spent_fuel_slurry', 'reacting', items=['spent_fuel_rod'], fluids=[('nitric_acid', 500)], out=['zirconium_dust'],
+    g.machine_recipe('spent_fuel_slurry', 'reacting', items=['spent_fuel_rod'], fluids=[('nitric_acid', 500)], out=['zirconium_dust', 'nuclear_waste'],
                      fluids_out=[('spent_fuel_slurry', 1000), ('krypton', 50)], heat='heated', duration=400)
 
     def split(id, item, *out, gas):
@@ -83,6 +83,13 @@ def reprocessing(g):
           ('barium_dust', 1, 0.2), ('neodymium_dust', 1, 0.2), gas=('tritium', 10))
     split('noble_metals', '#c:dusts/sulfur', ('ruthenium_dust', 1, 0.4), ('molybdenum_dust', 1, 0.4), ('palladium_dust', 1, 0.35), ('rhodium_dust', 1, 0.25),
           ('tellurium_dust', 1, 0.15), ('silver_dust', 1, 0.1), gas=('xenon', 50))
+
+
+def waste(g):
+    """Glass holds the waste so that nothing can wash it out."""
+    g.create_recipe('molten_glass', 'mixing', ['#c:glass_blocks/colorless'], fluids_out=[('molten_glass', 1000)], heat='heated')
+    g.machine_recipe('vitrified_waste', 'reacting', items=[('nuclear_waste', 2), 'boron'], fluids=[('molten_glass', 1000)], out=['vitrified_waste'], heat='heated', duration=400)
+    g.shaped('waste_cask', ['LSL', 'L L', 'LSL'], {'L': '#c:plates/lead', 'S': '#c:plates/steel'}, 'waste_cask', 2)
 
 
 def isotopes(g):
@@ -127,6 +134,7 @@ def build(g):
     fuel(g)
     cooling_and_breeding(g)
     reprocessing(g)
+    waste(g)
     isotopes(g)
     accelerator(g)
     fusion(g)

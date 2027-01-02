@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WIW",
+    "WCW",
+    "SHS"
+  ],
+  "key": {
+    "W": {
+      "item": "atomworks:copper_cable"
+    },
+    "I": {
+      "tag": "c:storage_blocks/iron"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "H": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "atomworks:electric_generator",
+    "count": 1
+  }
+}

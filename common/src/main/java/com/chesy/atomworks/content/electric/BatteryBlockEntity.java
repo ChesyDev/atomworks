@@ -1,5 +1,6 @@
 package com.chesy.atomworks.content.electric;
 
+import com.chesy.atomworks.content.control.Monitored;
 import com.chesy.atomworks.machine.GoggleText;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
@@ -20,10 +21,11 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 /** Stores electricity. A redstone signal holds it back. */
-public class BatteryBlockEntity extends SmartBlockEntity implements EnergyHolder, IHaveGoggleInformation {
+public class BatteryBlockEntity extends SmartBlockEntity implements EnergyHolder, IHaveGoggleInformation, Monitored {
     public static final int CAPACITY = 4_000_000;
     public static final int RATE = 4096;
     private static final int SYNC_INTERVAL = 10;
+    private static final float LOW = 0.1f;
 
     private final EnergyBuffer buffer = new EnergyBuffer(CAPACITY, this::setChanged);
     private final EnergyPort in = buffer.port(RATE, 0);
@@ -100,6 +102,18 @@ public class BatteryBlockEntity extends SmartBlockEntity implements EnergyHolder
 
     public float flow() {
         return flow;
+    }
+
+    @Override
+    public List<Reading> readings() {
+        return List.of(
+            new Reading("charge", fill(), Math.round(fill() * 100) + "%", isAlarm()),
+            new Reading("battery_flow", 0.5f + flow / RATE / 2, (flow > 0 ? "+" : flow < 0 ? "-" : "") + Electricity.rate(Math.abs(flow))));
+    }
+
+    @Override
+    public boolean isAlarm() {
+        return fill() < LOW;
     }
 
     public int comparatorLevel() {

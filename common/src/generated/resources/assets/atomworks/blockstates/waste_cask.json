@@ -1,0 +1,26 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "atomworks:block/waste_cask/block"
+      }
+    },
+    {
+      "when": {
+        "sealed": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/waste_cask/lid"
+      }
+    },
+    {
+      "when": {
+        "sealed": "false",
+        "filled": "true"
+      },
+      "apply": {
+        "model": "atomworks:block/waste_cask/can"
+      }
+    }
+  ]
+}

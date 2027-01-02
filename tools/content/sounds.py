@@ -8,6 +8,7 @@ from gen.generator import NS, ROOT, rl
 
 FOLDER = 'assets/%s/sounds/' % NS
 CACHE = ROOT / 'tools/.cache/audio.json'
+FAR = {'alarm_siren': 64}
 VARIANTS = {'geiger_click': (0.96, 1.0, 1.05)}
 
 
@@ -36,6 +37,8 @@ def build(g):
         known[sound.id] = ogg.stored(data)
         g.binary(FOLDER + sound.id + '.ogg', data)
         files = [{'name': rl(sound.id), 'pitch': pitch} for pitch in VARIANTS[sound.id]] if sound.id in VARIANTS else [rl(sound.id)]
+        if sound.id in FAR:
+            files = [{'name': rl(sound.id), 'attenuation_distance': FAR[sound.id]}]
         events[sound.id] = {'subtitle': 'subtitles.%s.%s' % (NS, sound.id), 'sounds': files}
         g.lang('subtitles.%s.%s' % (NS, sound.id), sound.subtitle)
     g.json('assets/%s/sounds.json' % NS, events)

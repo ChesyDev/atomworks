@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "atomworks:vitrified_waste",
+    "atomworks:spent_fuel_rod"
+  ]
+}

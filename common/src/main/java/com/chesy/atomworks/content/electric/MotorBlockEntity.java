@@ -1,5 +1,6 @@
 package com.chesy.atomworks.content.electric;
 
+import com.chesy.atomworks.content.control.Monitored;
 import com.chesy.atomworks.content.power.ShaftTakeover;
 import com.chesy.atomworks.machine.GoggleText;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
@@ -23,7 +24,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 /** Turns electricity into rotation at a speed the player picks. Only the stress that is really used costs energy, plus a little to keep turning. */
-public class MotorBlockEntity extends GeneratingKineticBlockEntity implements EnergyHolder, ElectricBlock.Switchable {
+public class MotorBlockEntity extends GeneratingKineticBlockEntity implements EnergyHolder, ElectricBlock.Switchable, Monitored {
     public static final int MAX_SPEED = 256;
     private static final int DEFAULT_SPEED = 64;
     private static final int CAPACITY = 20000;
@@ -41,6 +42,7 @@ public class MotorBlockEntity extends GeneratingKineticBlockEntity implements En
     private float use;
     private float shownUse;
     private boolean powered;
+    private long stopUntil;
     private boolean running;
     private int switchDelay;
 
@@ -90,7 +92,7 @@ public class MotorBlockEntity extends GeneratingKineticBlockEntity implements En
             updateGeneratedRotation();
         }
         int full = Mth.ceil(Electricity.forUnits(Math.abs(speed.getValue()) * Electricity.LOAD));
-        boolean wanted = !powered && speed.getValue() != 0 && (running ? buffer.stored() > 0 : buffer.stored() >= Math.min(CAPACITY, full * START_TICKS));
+        boolean wanted = !powered && level.getGameTime() >= stopUntil && speed.getValue() != 0 && (running ? buffer.stored() > 0 : buffer.stored() >= Math.min(CAPACITY, full * START_TICKS));
         if (switchDelay > 0) {
             switchDelay--;
         }
@@ -113,6 +115,23 @@ public class MotorBlockEntity extends GeneratingKineticBlockEntity implements En
     }
 
     /** FE per tick. */
+    @Override
+    public List<Reading> readings() {
+        return List.of(
+            new Reading("use", use() / Electricity.fromUnits(256 * Electricity.LOAD), Electricity.rate(use())),
+            new Reading("speed", Math.abs(getSpeed()) / 256, Math.round(Math.abs(getSpeed())) + " RPM"));
+    }
+
+    @Override
+    public boolean canStop() {
+        return true;
+    }
+
+    @Override
+    public void holdStop() {
+        stopUntil = level.getGameTime() + STOP_TICKS;
+    }
+
     public float use() {
         return use;
     }

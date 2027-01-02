@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WEW",
+    "WCW",
+    "SHS"
+  ],
+  "key": {
+    "W": {
+      "item": "atomworks:copper_cable"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "H": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "atomworks:electric_motor",
+    "count": 1
+  }
+}

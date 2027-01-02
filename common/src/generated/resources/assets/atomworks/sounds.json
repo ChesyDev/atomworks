@@ -59,6 +59,15 @@
       "atomworks:reactor_alarm"
     ]
   },
+  "alarm_siren": {
+    "subtitle": "subtitles.atomworks.alarm_siren",
+    "sounds": [
+      {
+        "name": "atomworks:alarm_siren",
+        "attenuation_distance": 64
+      }
+    ]
+  },
   "geiger_click": {
     "subtitle": "subtitles.atomworks.geiger_click",
     "sounds": [

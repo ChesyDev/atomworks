@@ -1,5 +1,6 @@
 package com.chesy.atomworks;
 
+import com.chesy.atomworks.content.control.ControlClient;
 import com.chesy.atomworks.content.accelerator.AcceleratorClient;
 import com.chesy.atomworks.content.chemistry.ChemistryClient;
 import com.chesy.atomworks.content.decor.DecorClient;
@@ -30,6 +31,7 @@ public final class AtomworksClient {
         PowerClient.init();
         ElectricClient.init();
         NuclearClient.init();
+        ControlClient.init();
         AcceleratorClient.init();
         FusionClient.init();
         EquipmentClient.init();

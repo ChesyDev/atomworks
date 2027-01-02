@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "APA",
+    "APA",
+    "APA"
+  ],
+  "key": {
+    "A": {
+      "tag": "c:plates/aluminum"
+    },
+    "P": {
+      "item": "atomworks:polymer_sheet"
+    }
+  },
+  "result": {
+    "id": "atomworks:aluminum_cable",
+    "count": 6
+  }
+}

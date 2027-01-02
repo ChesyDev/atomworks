@@ -182,6 +182,20 @@ def reactor_alarm(rnd):
     return room(shape(out, low(2400)), rnd, 0.9, 0.35)
 
 
+@sound('Siren wails', loop=True, target=-18.0)
+def alarm_siren(rnd):
+    """Motor siren that runs up and down once, the loop closes in the middle of the low note."""
+    n = seconds(4)
+    t = time(n)
+    bend = 0.5 - 0.5 * np.cos(2 * np.pi * t / 4)
+    freq = G4 + (C5 - G4) * bend ** 0.8
+    phase = 2 * np.pi * np.cumsum(freq) / (n / 4)
+    phase *= np.round(phase[-1] / (2 * np.pi)) * 2 * np.pi / phase[-1]
+    horn = sum(share * np.sin(phase * m + 0.5 * m) for m, share in ((1, 1), (2, 0.5), (3, 0.34), (4, 0.2), (5, 0.12), (6, 0.06)))
+    horn = soft(horn / 1.7, 1.3) * (0.8 + 0.2 * bend)
+    return room(shape(horn, low(2600)), rnd, 1.1, 0.3)
+
+
 @sound('Geiger counter clicks', target=-24.0)
 def geiger_click(rnd):
     n = seconds(0.06)

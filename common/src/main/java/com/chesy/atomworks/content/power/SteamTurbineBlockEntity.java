@@ -1,5 +1,6 @@
 package com.chesy.atomworks.content.power;
 
+import com.chesy.atomworks.content.control.Monitored;
 import com.chesy.atomworks.content.equipment.FluidRelease;
 import com.chesy.atomworks.machine.GoggleText;
 import com.chesy.atomworks.platform.Services;
@@ -27,7 +28,7 @@ import java.util.List;
  * The first stage of a row does the work for all of them. Every stage takes some more energy out of the same steam, so a long turbine
  * gives much more rotation. The used steam leaves it with almost no pressure and wants to be turned into water again.
  */
-public class SteamTurbineBlockEntity extends GeneratingKineticBlockEntity implements MachineStorage {
+public class SteamTurbineBlockEntity extends GeneratingKineticBlockEntity implements MachineStorage, Monitored {
     public static final int MAX_STAGES = 7;
     public static final int MAX_FLOW = 2400;
     public static final int RPM = 256;
@@ -50,6 +51,7 @@ public class SteamTurbineBlockEntity extends GeneratingKineticBlockEntity implem
     private boolean stopped;
     private boolean venting;
     private boolean changed;
+    private long stopUntil;
 
     public SteamTurbineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -149,7 +151,7 @@ public class SteamTurbineBlockEntity extends GeneratingKineticBlockEntity implem
             setOutput(0);
             return;
         }
-        stopped = isPowered();
+        stopped = isPowered() || level.getGameTime() < stopUntil;
         float wanted = stopped ? 0 : Math.min(MAX_FLOW, steam.amount());
         float next = wanted < flow ? Math.max(wanted, flow * 0.6f) : Mth.lerp(0.25f, flow, wanted);
         next = Math.min(next, steam.amount());
@@ -197,6 +199,35 @@ public class SteamTurbineBlockEntity extends GeneratingKineticBlockEntity implem
     public float calculateAddedStressCapacity() {
         lastCapacityProvided = output / RPM;
         return lastCapacityProvided;
+    }
+
+    @Override
+    public Monitored source() {
+        return first();
+    }
+
+    @Override
+    public List<Reading> readings() {
+        float best = Math.max(1, MAX_FLOW * UNITS_PER_FLOW * efficiency(stages));
+        return List.of(
+            new Reading("output", output / best, String.format("%,d su", Math.round(output))),
+            new Reading("flow", flow / MAX_FLOW, Math.round(flow) + " mB/s"),
+            new Reading("exhaust", exhaust.fill(), Math.round(exhaust.fill() * 100) + "%", venting));
+    }
+
+    @Override
+    public boolean isAlarm() {
+        return venting;
+    }
+
+    @Override
+    public boolean canStop() {
+        return true;
+    }
+
+    @Override
+    public void holdStop() {
+        stopUntil = level.getGameTime() + STOP_TICKS;
     }
 
     public int stages() {

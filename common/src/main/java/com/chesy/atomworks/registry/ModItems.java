@@ -23,7 +23,7 @@ public final class ModItems {
         "ruby_boule", "ruby_lens", "garnet_boule", "garnet_lens", "empty_excimer_cell", "excimer_cell",
         "basic_circuit", "processor", "quantum_processor", "solar_cell", "lithium_cell", "neodymium_magnet", "samarium_magnet",
         "superconducting_wire", "superconducting_coil", "turbine_blade",
-        "empty_fuel_rod", "uranium_fuel_rod", "mox_fuel_rod", "thorium_fuel_rod", "spent_fuel_rod", "hot_spent_fuel_rod", "control_rod",
+        "empty_fuel_rod", "uranium_fuel_rod", "mox_fuel_rod", "thorium_fuel_rod", "spent_fuel_rod", "hot_spent_fuel_rod", "nuclear_waste", "vitrified_waste", "control_rod",
         "empty_ion_trap", "red_phosphor", "green_phosphor", "blue_phosphor"
     };
 

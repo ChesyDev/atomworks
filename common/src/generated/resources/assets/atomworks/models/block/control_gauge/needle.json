@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "atomworks:block/control_gauge_particle",
+    "0": "atomworks:block/control_gauge"
+  },
+  "elements": [
+    {
+      "from": [
+        7.7,
+        7.5,
+        12.05
+      ],
+      "to": [
+        8.3,
+        13.2,
+        12.2
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            12.6,
+            8.7125,
+            12.9,
+            8.7875
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12.6,
+            8.7125,
+            12.9,
+            8.7875
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            15.6,
+            11.575,
+            15.9,
+            14.425
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            15.6,
+            11.575,
+            15.9,
+            14.425
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            15.7125,
+            11.575,
+            15.7875,
+            14.425
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            15.7125,
+            11.575,
+            15.7875,
+            14.425
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LSL",
+    "L L",
+    "LSL"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:plates/lead"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "id": "atomworks:waste_cask",
+    "count": 2
+  }
+}

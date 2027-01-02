@@ -373,7 +373,7 @@ def check_uses(data, recipes):
     samples = {}
     for e in ELEMENTS:
         samples[e['id']] = {'~' + rl(f['id']) for f in FLUIDS if f['element'] == e['id']} | data.members('item', 'atomworks:elements/' + e['id'])
-    materials = {rl(id) for id in ids.COMPONENTS if id not in ('fertilizer', 'iodine_tablets')} | {'~' + rl(f['id']) for f in FLUIDS}
+    materials = {rl(id) for id in ids.COMPONENTS if id not in ('fertilizer', 'iodine_tablets', 'vitrified_waste')} | {'~' + rl(f['id']) for f in FLUIDS}
     materials |= {rl(a['id'] + '_ingot') for a in ALLOYS} | {rl(id) for id in ids.mineral_items()}
     used, unused = {'~atomworks:steam'}, dict(samples)
     for r in recipes:

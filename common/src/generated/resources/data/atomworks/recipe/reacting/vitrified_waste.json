@@ -1,0 +1,25 @@
+{
+  "type": "atomworks:reacting",
+  "ingredients": [
+    {
+      "item": "atomworks:nuclear_waste",
+      "count": 2
+    },
+    {
+      "item": "atomworks:boron"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "atomworks:molten_glass",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "atomworks:vitrified_waste"
+    }
+  ],
+  "duration": 400,
+  "heat": "heated"
+}

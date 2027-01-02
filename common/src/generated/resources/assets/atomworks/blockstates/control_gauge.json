@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "facing=up,active=false": {
+      "model": "atomworks:block/control_gauge/block"
+    },
+    "facing=up,active=true": {
+      "model": "atomworks:block/control_gauge/block"
+    },
+    "facing=down,active=false": {
+      "model": "atomworks:block/control_gauge/block"
+    },
+    "facing=down,active=true": {
+      "model": "atomworks:block/control_gauge/block"
+    },
+    "facing=north,active=false": {
+      "model": "atomworks:block/control_gauge/block"
+    },
+    "facing=north,active=true": {
+      "model": "atomworks:block/control_gauge/block"
+    },
+    "facing=south,active=false": {
+      "model": "atomworks:block/control_gauge/block",
+      "y": 180
+    },
+    "facing=south,active=true": {
+      "model": "atomworks:block/control_gauge/block",
+      "y": 180
+    },
+    "facing=east,active=false": {
+      "model": "atomworks:block/control_gauge/block",
+      "y": 90
+    },
+    "facing=east,active=true": {
+      "model": "atomworks:block/control_gauge/block",
+      "y": 90
+    },
+    "facing=west,active=false": {
+      "model": "atomworks:block/control_gauge/block",
+      "y": 270
+    },
+    "facing=west,active=true": {
+      "model": "atomworks:block/control_gauge/block",
+      "y": 270
+    }
+  }
+}

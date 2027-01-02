@@ -1,5 +1,6 @@
 package com.chesy.atomworks.content.fusion;
 
+import com.chesy.atomworks.content.control.Monitored;
 import com.chesy.atomworks.machine.GoggleText;
 import com.chesy.atomworks.machine.MachineBlockEntity;
 import com.chesy.atomworks.platform.Services;
@@ -34,7 +35,7 @@ import java.util.List;
  * Brain of the reactor. Outside rotation heats the plasma, after the ignition it burns on its own and the coil on top of the middle column
  * gives rotation. Without fuel, coolant or room for the exhaust the plasma collapses and the reactor has to cool down.
  */
-public class FusionControllerBlockEntity extends MachineBlockEntity {
+public class FusionControllerBlockEntity extends MachineBlockEntity implements Monitored {
     public enum Phase {
         COLD, HEATING, BURNING, COOLDOWN
     }
@@ -64,6 +65,7 @@ public class FusionControllerBlockEntity extends MachineBlockEntity {
     private boolean fuelled;
     private boolean drawsPower;
     private boolean changing;
+    private long stopUntil;
     @Nullable
     private FusionReport report;
 
@@ -239,6 +241,9 @@ public class FusionControllerBlockEntity extends MachineBlockEntity {
         }
         super.serverTick();
         MachineRecipe fuel = currentRecipe();
+        if (level.getGameTime() < stopUntil) {
+            shutDown();
+        }
         switch (phase) {
             case COLD, HEATING -> warmUp(fuel);
             case BURNING -> burn(fuel);
@@ -325,13 +330,39 @@ public class FusionControllerBlockEntity extends MachineBlockEntity {
     }
 
     private void collapse() {
+        shutDown();
+        collapseSounds();
+    }
+
+    private void shutDown() {
         heat = 0;
         shortage = 0;
         progress = 0;
         cooldown = COOLDOWN_TICKS;
         drive(0);
         setPhase(Phase.COOLDOWN);
-        collapseSounds();
+    }
+
+    @Override
+    public List<Reading> readings() {
+        return List.of(
+            new Reading("plasma", heat, Math.round(heat * 100) + "%", isUnstable()),
+            new Reading("coolant", coolant().fill(), Math.round(coolant().fill() * 100) + "%", coolant().fill() < 0.1f));
+    }
+
+    @Override
+    public boolean isAlarm() {
+        return isUnstable();
+    }
+
+    @Override
+    public boolean canStop() {
+        return true;
+    }
+
+    @Override
+    public void holdStop() {
+        stopUntil = level.getGameTime() + STOP_TICKS;
     }
 
     private void collapseSounds() {

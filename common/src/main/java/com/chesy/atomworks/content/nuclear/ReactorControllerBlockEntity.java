@@ -1,5 +1,6 @@
 package com.chesy.atomworks.content.nuclear;
 
+import com.chesy.atomworks.content.control.Monitored;
 import com.chesy.atomworks.machine.GoggleText;
 import com.chesy.atomworks.registry.ModFluids;
 import com.chesy.atomworks.storage.MachineTank;
@@ -27,7 +28,7 @@ import java.util.List;
 import java.util.Objects;
 
 /** Checks the vessel once per second, turns the heat of all cores into steam and works as one big control rod. */
-public class ReactorControllerBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class ReactorControllerBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, Monitored {
     static final int MAX_INSIDE = 5;
     public static final int WATER = 32000;
     static final int STEAM = 64000;
@@ -58,6 +59,7 @@ public class ReactorControllerBlockEntity extends SmartBlockEntity implements IH
     private float rate;
     private int synced;
     private boolean changed;
+    private long stopUntil;
 
     public ReactorControllerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -221,7 +223,38 @@ public class ReactorControllerBlockEntity extends SmartBlockEntity implements IH
 
     /** How far all cores are stopped, from 0 to 1. */
     float rods() {
-        return scram ? 1 : signal / 15f;
+        return scram || isStopped() ? 1 : signal / 15f;
+    }
+
+    private boolean isStopped() {
+        return level != null && level.getGameTime() < stopUntil;
+    }
+
+    @Override
+    public List<Reading> readings() {
+        return List.of(
+            new Reading("temperature", (hottest - ReactorRules.AMBIENT) / (ReactorRules.MELTING - ReactorRules.AMBIENT), Math.round(hottest) + " °C", hottest >= ReactorRules.HOT),
+            new Reading("steam", rate / (STEAM / 8f), Math.round(rate) + " mB/s"),
+            new Reading("water", water.fill(), Math.round(water.fill() * 100) + "%", water.fill() < 0.1f),
+            new Reading("rods", rods(), Math.round(rods() * 100) + "%"));
+    }
+
+    @Override
+    public boolean isAlarm() {
+        return isFormed() && (scram || hottest >= ReactorRules.ALARM || water.isEmpty() && hottest >= ReactorRules.HOT);
+    }
+
+    @Override
+    public boolean canStop() {
+        return true;
+    }
+
+    @Override
+    public void holdStop() {
+        if (!isStopped()) {
+            changed = true;
+        }
+        stopUntil = level.getGameTime() + STOP_TICKS;
     }
 
     /** Boils water for one core and returns the heat this took away. */

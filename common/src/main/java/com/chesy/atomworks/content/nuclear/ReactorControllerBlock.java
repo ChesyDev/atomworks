@@ -1,5 +1,6 @@
 package com.chesy.atomworks.content.nuclear;
 
+import com.chesy.atomworks.content.control.ControlItem;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
@@ -51,7 +52,7 @@ public class ReactorControllerBlock extends Block implements IBE<ReactorControll
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof ReactorControllerBlockEntity controller)) {
+        if (ControlItem.isHeldBy(player) || !(level.getBlockEntity(pos) instanceof ReactorControllerBlockEntity controller)) {
             return InteractionResult.PASS;
         }
         if (level.isClientSide) {

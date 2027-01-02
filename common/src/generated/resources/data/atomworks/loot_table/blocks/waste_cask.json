@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "atomworks:waste_cask",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "source": "block_entity",
+              "include": [
+                "atomworks:sealed_waste"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "atomworks:blocks/waste_cask"
+}

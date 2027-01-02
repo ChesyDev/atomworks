@@ -1,5 +1,6 @@
 package com.chesy.atomworks.content.electric;
 
+import com.chesy.atomworks.content.control.Monitored;
 import com.chesy.atomworks.machine.GoggleText;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import net.minecraft.ChatFormatting;
@@ -15,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 /** Turns rotation into electricity. It lets go of the shaft while nobody needs the energy. */
-public class GeneratorBlockEntity extends KineticBlockEntity implements EnergyHolder, ElectricBlock.Switchable {
+public class GeneratorBlockEntity extends KineticBlockEntity implements EnergyHolder, ElectricBlock.Switchable, Monitored {
     private static final int CAPACITY = 20000;
     private static final int SWITCH_DELAY = 20;
     private static final int SYNC_INTERVAL = 10;
@@ -28,6 +29,7 @@ public class GeneratorBlockEntity extends KineticBlockEntity implements EnergyHo
     private boolean powered;
     private boolean resting;
     private int switchDelay;
+    private long stopUntil;
 
     public GeneratorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -53,7 +55,7 @@ public class GeneratorBlockEntity extends KineticBlockEntity implements EnergyHo
             ElectricEffects.tick(this);
             return;
         }
-        boolean wanted = powered || (resting ? buffer.fill() > 0.5f : buffer.space() == 0);
+        boolean wanted = powered || level.getGameTime() < stopUntil || (resting ? buffer.fill() > 0.5f : buffer.space() == 0);
         if (switchDelay > 0) {
             switchDelay--;
         } else if (wanted != resting) {
@@ -87,6 +89,21 @@ public class GeneratorBlockEntity extends KineticBlockEntity implements EnergyHo
     /** FE per tick. */
     public float output() {
         return output;
+    }
+
+    @Override
+    public List<Reading> readings() {
+        return List.of(new Reading("output", output / Electricity.fromUnits(256 * Electricity.LOAD), Electricity.rate(output)));
+    }
+
+    @Override
+    public boolean canStop() {
+        return true;
+    }
+
+    @Override
+    public void holdStop() {
+        stopUntil = level.getGameTime() + STOP_TICKS;
     }
 
     EnergyBuffer buffer() {

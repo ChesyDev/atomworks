@@ -71,6 +71,15 @@ def electric_machines(g):
         'L': 'lithium_cell', 'W': 'copper_cable', 'B': 'basic_circuit', 'C': CASING}, 'lithium_battery')
 
 
+def control_room(g):
+    """Cheap, a control room needs many of them."""
+    g.shaped('control_gauge', ['SSS', 'BEC', 'SSS'], {'S': '#c:plates/steel', 'B': '#c:plates/brass', 'E': 'create:electron_tube', 'C': 'basic_circuit'}, 'control_gauge', 4)
+    g.shaped('warning_light', [' G ', 'GEG', 'SCS'], {'S': '#c:plates/steel', 'G': 'minecraft:orange_stained_glass', 'E': 'create:electron_tube', 'C': 'basic_circuit'}, 'warning_light', 2)
+    g.shaped('alarm_siren', ['P P', 'PNP', 'SCS'], {'S': '#c:plates/steel', 'P': '#c:plates/copper', 'N': 'minecraft:note_block', 'C': 'basic_circuit'}, 'alarm_siren', 2)
+    g.shaped('emergency_button', [' R ', 'YLY', 'SCS'], {
+        'S': '#c:plates/steel', 'R': 'minecraft:red_dye', 'Y': 'minecraft:yellow_dye', 'L': 'minecraft:lever', 'C': 'basic_circuit'}, 'emergency_button', 2)
+
+
 def nuclear_machines(g):
     g.shaped('radioisotope_generator', ['TIT', 'NCN', 'PHP'], {
         'T': 'tellurium', 'I': '#c:ingots/iridium', 'N': 'neodymium_magnet', 'C': 'lead_lined_casing', 'P': '#c:plates/copper', 'H': 'create:shaft'},
@@ -186,6 +195,7 @@ def build(g):
     cryogenic_machines(g)
     electronic_machines(g)
     electric_machines(g)
+    control_room(g)
     nuclear_machines(g)
     ship_machines(g)
     high_energy_machines(g)

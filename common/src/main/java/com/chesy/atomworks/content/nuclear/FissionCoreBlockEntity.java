@@ -1,5 +1,6 @@
 package com.chesy.atomworks.content.nuclear;
 
+import com.chesy.atomworks.content.control.Monitored;
 import com.chesy.atomworks.content.nuclear.ReactorRules.Surroundings;
 import com.chesy.atomworks.machine.GoggleText;
 import com.chesy.atomworks.platform.Services;
@@ -43,12 +44,13 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
 /** One fuel channel of the reactor. It is simulated once per second, {@link ReactorRules} has the numbers. */
-public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineStorage, IHaveGoggleInformation, IHaveHoveringInformation {
+public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineStorage, IHaveGoggleInformation, IHaveHoveringInformation, Monitored {
     static final int FUEL = 0;
     static final int SAMPLE = 1;
     static final int SPENT = 2;
@@ -57,6 +59,7 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
     private static final int STEP = 20;
     private static final int SYNC_INTERVAL = 5;
     private static final int COUNTDOWN = 8;
+    private static final int MAX_GROUP = 256;
     private static final float DOSE_AT_FULL_FLUX = 3;
 
     /** What the core found above it, the names are lang keys. */
@@ -111,6 +114,7 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
     private ReactorControllerBlockEntity vessel;
     private long vesselTime;
     private boolean enclosed;
+    private long stopUntil;
 
     public FissionCoreBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -166,7 +170,7 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
         enclosed = vessel != null;
         iodine = ReactorRules.nextIodine(iodine, flux);
         xenon = ReactorRules.nextXenon(xenon, iodine, flux);
-        float free = (1 - ReactorRules.poison(xenon)) * (enclosed ? 1 - vessel.rods() : 1);
+        float free = level.getGameTime() < stopUntil ? 0 : (1 - ReactorRules.poison(xenon)) * (enclosed ? 1 - vessel.rods() : 1);
         flux = ReactorRules.nextFlux(flux, Surroundings.of(level, worldPosition).flux(burning ? ReactorRules.fuelFlux(fuel) : 0) * free);
         if (burning) {
             burned += flux * STEP / fuel.duration();
@@ -428,7 +432,6 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
         return shownTemperature.getValue(partialTicks);
     }
 
-    /** For tests. */
     /** Takes heat out of the core for an engine and returns how hot it was. */
     public float cool(float degrees) {
         float before = temperature;
@@ -451,6 +454,43 @@ public class FissionCoreBlockEntity extends SmartBlockEntity implements MachineS
     void setProgress(float burned, float irradiated) {
         this.burned = burned;
         this.irradiated = irradiated;
+    }
+
+    @Override
+    public List<Reading> readings() {
+        ItemStack fuel = inventory.getItem(FUEL);
+        float left = fuel.isEmpty() ? 0 : (fuel.getCount() - burned) / RODS;
+        return List.of(
+            new Reading("temperature", (temperature - ReactorRules.AMBIENT) / (ReactorRules.MELTING - ReactorRules.AMBIENT), Math.round(temperature) + " °C", temperature >= ReactorRules.HOT),
+            new Reading("flux", flux, Math.round(flux * 100) + "%"),
+            new Reading("fuel", left, Math.round(left * 100) + "%", left <= 0));
+    }
+
+    @Override
+    public boolean isAlarm() {
+        return temperature >= ReactorRules.ALARM;
+    }
+
+    @Override
+    public boolean canStop() {
+        return true;
+    }
+
+    /** Stops all cores that touch each other, one alone would not help. */
+    @Override
+    public void holdStop() {
+        List<FissionCoreBlockEntity> group = new ArrayList<>(List.of(this));
+        long until = level.getGameTime() + STOP_TICKS;
+        stopUntil = until;
+        for (int i = 0; i < group.size() && group.size() < MAX_GROUP; i++) {
+            for (Direction direction : Direction.values()) {
+                BlockPos side = group.get(i).worldPosition.relative(direction);
+                if (level.isLoaded(side) && level.getBlockEntity(side) instanceof FissionCoreBlockEntity other && other.stopUntil != until) {
+                    other.stopUntil = until;
+                    group.add(other);
+                }
+            }
+        }
     }
 
     @Override
